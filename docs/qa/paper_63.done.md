@@ -325,6 +325,11 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-21 (claim-search DELTA, unseeded, PI-invoked) — **DEFECTS, remediated (v6.8.4). RESEARCH-GRADE not earned
+  (1 OWNER-LARGE).** Gates 14/14. OWNER-LARGE: the l > 0 branch passage called the Pi = 0 cancelling root attained against its
+  own definition. SURFACE-LARGE converted: C16 p63-correlated-triangle-climbs, p63-cancelling-root-attainment,
+  p63-order-bound-as-rung; atlas-door18-reduction-route, p63-banana-same-integrals, p63-fibre-attainment-stale widened.
+  Self-check: round 1 1 OWNER-LARGE (the opening gloss the first fix missed), round 2 0 LARGE. Coverage 12/14.
 - 2026-11-21 (FULL #4, unseeded, PI-invoked) — **FAIL, remediated (v6.8.3). RESEARCH-GRADE not earned (2 OWNER-LARGE).**
   Gates 14/14 + C10; six reviewers + critic; 540 tests pass. OWNER-LARGE: the Coulomb ring's elliptic rung stated without
   its one computed slice (1,1,t); Scope cap three called every computed fibre observed next to the attainment

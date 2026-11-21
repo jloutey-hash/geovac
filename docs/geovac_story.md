@@ -42,7 +42,7 @@ Sorted this way, the building blocks of chemistry sit on a ladder.
   geometry alone seems to stop at the doughnut.
 - **Linking more electrons together:** this keeps climbing, one step for each electron cloud in the chain.
 
-The higher steps are the same mathematical objects that particle physicists meet when they calculate collisions.
+The higher steps are the same rungs that particle physicists meet when they calculate collisions (checked up to five linked clouds).
 That is the project's main finding: the mathematics of molecules and the mathematics of particle physics share a
 ladder, and the project has mapped where the molecular pieces sit on it, with proofs for some steps and computer
 checks for others.

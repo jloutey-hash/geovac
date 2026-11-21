@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.4] - 2026-11-21
+
+**/qa paper_63 claim-search DELTA (unseeded, PI-invoked) = DEFECTS, remediated; RESEARCH-GRADE not earned (1 OWNER-LARGE).**
+
+### Run
+- Criteria as frozen (PI confirmed). Gates 14/14 PASS incl. C25. Three owner reads in full (Paper 63 in two halves, Paper 57)
+  and three claim searches (Coulomb ring; dictionary / bounds / attainment; tree identity / banana). No tests or
+  bibliographies changed, so no code or citation reviewers. Unseeded; trust rests on the 2026-11-20 seeded Paper 58 run.
+- This run's v6.8.3 fixes (ring slice, Scope cap three) held at every locus.
+
+### OWNER-LARGE (1), fixed
+- Paper 63's l > 0 branch passage defined attainment as a nonvanishing leading branch coefficient, then called the cancelling
+  root (leading coefficient exactly zero; Pi = 0) attained too, at the opening gloss and at "This too is attainment for those
+  shapes only". Now two of the three shapes are credited; the cancelling root reaches the branch one order lower. The first
+  fix missed the opening gloss; self-check round 1 found it.
+
+### SURFACE-LARGE, fixed and converted (gate-first)
+- New C16: `p63-correlated-triangle-climbs` (INDEX row 63 "geminal triangle climbs", Avery map), `p63-cancelling-root-attainment`,
+  `p63-order-bound-as-rung` (Avery map and letter turned the proved order bound into a rung bound Scope calls open).
+  Widened: `atlas-door18-reduction-route` (seam and Paper 57 J8 routed the r12 bridge through the 3-D reduction; now the tree
+  identity), `p63-banana-same-integrals` (geovac_story "the same mathematical objects"; README row 63 banana now n <= 5),
+  `p63-fibre-attainment-stale` (INDEX "other cases observed"; INDEX row also gains Coulomb kernels and one free scale).
+  Each fired on the old wording (10 loci) and is silent now.
+
+### Self-check (two rounds)
+- Round 1: 1 OWNER-LARGE (the opening gloss above, left by the first fix); fixed. Round 2: 0 OWNER-LARGE, 0 SURFACE-LARGE,
+  three SMALL. Coverage 12/14 owner units (7/14 before).
+
+### SMALL and PI items
+- In `docs/qa/paper_63.debt.md`. New PI items: Paper 57 / seam J4 carries F while its owner section is tagged [MEASURED];
+  Paper 63's "rung bound" proposition titles prove an order bound. Avery letter draft tightened again (uncommitted).
+
 ## [v6.8.3] - 2026-11-21
 
 **/qa paper_63 FULL #4 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned (2 OWNER-LARGE).**

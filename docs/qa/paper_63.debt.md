@@ -146,3 +146,40 @@ SMALL (guards / tests):
   general-orbital fibres; l.1716 / l.1725-1727 Coulomb-ring lines unsliced (covered by the l.1736 cap); abstract l.78 and
   cap four say the Coulomb triangle was tested only at the fibre on one slice, but it also has one-centre closed forms
   ("as a rung reading" would be exact).
+
+## From /qa paper_63 claim-search DELTA 2026-11-21 (unseeded) — SMALL debt and PI items
+
+PI decisions:
+- Paper 57 / seam J4 "(F, pre-registered and confirmed)" rests on Paper 63 sec:four_centre, tagged [MEASURED] ("a calibration
+  rather than a hard test"). Either upgrade the owner tag (the kernel step is derived) or re-tag J4 (Paper 57's forced count
+  moves). Predates this cycle.
+- Owner wording: prop:tree_rung / tree_rung_l are titled "rung bound" but prove an ORDER bound; Scope lists "stays at or below
+  its graph's 1s rung" as open "even for s-type trees". Retitle "order bound" or say which weights Scope means.
+
+SMALL (owner):
+- l.580-583 "on a one-parameter slice it is a K3 function integrated once" (two slices computed).
+- Intro l.143 / conclusion l.2245 "the correlated triangle sits with the chain" without gamma (abstract: 1, 3/2, 2).
+- l.1430 "The same holds for the physical weights" now reads as the ring; the chain is meant.
+- Abstract l.63-64 "its operators follow from integration by parts on the kite and the tetrahedron" (kite at five gamma; Y
+  only at gamma = 3/2 and off the slice).
+- l.2104, l.404, l.857, l.2203: star_attain restated without the one free scale. l.399, l.700 tree reduction without "s-type".
+- l.2242-2243 conclusion "stay elliptic at the fibre" -> "at or below". l.2107 "collapses onto K3 periods" flat vs [OBSERVATION].
+- Abstract l.49 / conclusion l.2236 "the same period" for trees drops "1s"; l.1080-1086 the tree of five listed twice;
+  l.1199 "exactly" ambiguous (star-of-five amplitude was BORDERLINE); [ARGUMENT] l.1187 understates the proved L-independence.
+- Abstract l.59 / period_ladder l.448: the slice before a colon can read as governing the general uniqueness step.
+
+SMALL (surfaces, NIT unless noted):
+- Paper 57 J11 "this falsified its own registered prediction" antecedent; J11 "operator factors into elementary, algebraic and
+  elliptic pieces" (elementary is the source term); J9 drops "at the fibre"; J9/J11/l.158 cite the correlated triangle at
+  gamma = 1 only; abstract "with dilogarithms at one centre" ambiguous; J8 understated (tree_reduction, star_attain).
+- Seam md J9 (l.157) and the sub-domain J header (l.145): Coulomb ring without the slice.
+- Website pages viz/public/papers/paper_63_*.html and paper_57_*.html carry the pre-v6.8.3 abstracts (rebuild at Release;
+  C16 `files` does not cover viz/).
+- Synthesis/doc loci: group3 synthesis l.1509 and claim matrix l.175 "every computed case" drops "s-type"; group3 synthesis
+  l.1527-1529 drops 3 <= n <= 8 on the Pi clause; period_ladder l.47-51 and field guide l.727 drop "1s"; field guide l.746
+  credits the tree identity to Paper 57 J10; tests/test_paper63_fibre_l1.py:2 stale "One l > 0 shape reaches its rung";
+  tests/test_paper63_star_attainment.py:1 drops "s-type, fingerprint"; Avery map l.346 "every case computed" drops "s-type".
+- DELTA self-check round 2 SMALLs: "attainment" means the period at l.292-294 and a nonzero fibre branch coefficient at
+  l.305 (rename one); l.316 / l.341 "attainment for that shape only" understated (prop:tree_attain_hom covers both Pi != 0
+  shapes; PI upgrade item); l.305 / abstract / conclusion "no operator computed" vs l.1170-1172 (step-(i) operator computed
+  for an s root over p_z leaves and a d root) -- say "no minimal operator".

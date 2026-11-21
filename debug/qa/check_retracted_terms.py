@@ -10428,7 +10428,8 @@ REGISTRY = [
                    r"|the\s+fibre\s+and\s+other\s+cases\s+observed\s+in\s+every\s+computed\s+case"
                    r"|general\s+attainment\s+statement\s+not\s+proved"
                    r"|statements\s+above\s+hold\s+where\s+they\s+are\s+proved:\\\s+for\s+\$s\$-type\s+densities,"
-                   r"|CLOSED\s+for\s+two\s+more\s+shapes",
+                   r"|CLOSED\s+for\s+two\s+more\s+shapes"
+                   r"|\),\s+other\s+cases\s+observed",
         "exempt_if_nearby": withdrawal_marker("p63-fibre-attainment-stale"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10452,7 +10453,9 @@ REGISTRY = [
         # The CLAIM (Paper 63 intro, sec:four_density): for n = 2..5 the n-density rung is THAT OF the equal-mass
         # banana (one Hadamard product with Legendre's operator); F_n is not the banana family. Retired: "the same
         # K3 and Calabi-Yau integrals that particle physicists meet".
-        "pattern": r"same\s+K3\s+and\s+Calabi.{1,3}Yau\s+integrals\s+that\s+particle",
+        "pattern": r"same\s+K3\s+and\s+Calabi.{1,3}Yau\s+integrals\s+that\s+particle"
+                   r"|same\s+mathematical\s+objects\s+that\s+particle\s+physic"
+                   r"|Calabi.{1,3}Yau,\s+those\s+of\s+the\s+banana\s+integrals\*\*",
         "exempt_if_nearby": withdrawal_marker("p63-banana-same-integrals"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10466,7 +10469,8 @@ REGISTRY = [
             "docs/outreach/*.tex",
         ],
         "cited_by": {
-            "README.md": "remediated 2026-11-21 (PM) -- opening paragraph",
+            "README.md": "remediated 2026-11-21 (PM) -- opening paragraph; row 63 banana n <= 5 (DELTA)",
+            "docs/geovac_story.md": "remediated 2026-11-21 (PM, DELTA) -- 'higher steps' paragraph",
         },
     },
     {
@@ -10475,7 +10479,8 @@ REGISTRY = [
         # bridge sits on door 20's rung by the tree identity (rational kernels); the three-dimensional reduction
         # does not bound the rung for geminal kernels. Retired: the rung reached "through that door's
         # three-dimensional reduction".
-        "pattern": r"sits\s+on\s+door\s+20's\s+rung\s+through\s+that\s+door's\s+three-dimensional\s+reduction",
+        "pattern": r"sits\s+on\s+door\s+20's\s+rung\s+through\s+that\s+door's\s+three-dimensional\s+reduction"
+                   r"|rung\s+of\s+J10,?\s+through\s+J10's\s+three-dimensional\s+reduction",
         "exempt_if_nearby": withdrawal_marker("atlas-door18-reduction-route"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10490,6 +10495,77 @@ REGISTRY = [
         ],
         "cited_by": {
             "docs/atlas.md": "remediated 2026-11-21 (PM) -- period-ladder paragraph",
+            "docs/forced_free_seam.md": "remediated 2026-11-21 (PM, DELTA) -- J8",
+            "papers/group3_foundations/paper_57_forced_free_seam.tex": "remediated 2026-11-21 (PM, DELTA) -- J8",
+        },
+    },
+    {
+        "id": "p63-correlated-triangle-climbs",
+        # The CLAIM (Paper 63 sec:density_ring): the correlated (geminal) triangle SITS WITH the three-density chain on
+        # the K3 rung (gamma = 1, 3/2, 2); in the owner's vocabulary "climb" means landing above the chain. Retired:
+        # "geminal triangle climbs" / "the correlated triangle does [climb]".
+        "pattern": r"geminal\s+triangle\s+climbs|the\s+correlated\s+triangle\s+does;",
+        "exempt_if_nearby": withdrawal_marker("p63-correlated-triangle-climbs"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA, SURFACE-LARGE INDEX row 63 + Avery map).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/outreach/*.md",
+        ],
+        "cited_by": {
+            "papers/INDEX.md": "remediated 2026-11-21 (PM, DELTA) -- row 63",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-21 (PM, DELTA) -- Paper 63 item",
+        },
+    },
+    {
+        "id": "p63-cancelling-root-attainment",
+        # The CLAIM (Paper 63 l.303-341): branch "attainment" means the leading branch coefficient at t = -2 does not
+        # vanish. The cancelling root (nabla^2 - 5/2 h_2, Pi = 0) has that coefficient exactly zero; it reaches the
+        # branch one order lower. Retired: "This too is attainment for those shapes only" (covering the cancelling root).
+        "pattern": r"This\s+too\s+is\s+attainment\s+for\s+those\s+shapes\s+only"
+                   r"|branch\s+at\s+\$t=-2\$:\\\s+attainment\s+here\s+means",
+        "exempt_if_nearby": withdrawal_marker("p63-cancelling-root-attainment"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA, OWNER-LARGE: a Pi = 0 shape called attained against the passage's own definition).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/outreach/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-order-bound-as-rung",
+        # The CLAIM (Paper 63 prop:tree_rung, prop:tree_rung_l): every composition factor of the fibre has ORDER at most
+        # n; Scope lists "whether a general-orbital fibre stays at or below its graph's 1s rung" as open. Retired: the
+        # order bound restated as the fibre staying at or below rung n.
+        "pattern": r"fibre\s+is\s+proved\s+to\s+stay\s+at\s+or\s+below\s+rung|pieces\s+never\s+go\s+above\s+rung",
+        "exempt_if_nearby": withdrawal_marker("p63-order-bound-as-rung"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA, SURFACE-LARGE Avery map + letter).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/outreach/*.md",
+        ],
+        "cited_by": {
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-21 (PM, DELTA) -- Paper 63 item",
         },
     },
 ]
