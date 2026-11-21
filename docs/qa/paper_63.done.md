@@ -325,6 +325,12 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-21 (FULL #4, unseeded, PI-invoked) — **FAIL, remediated (v6.8.3). RESEARCH-GRADE not earned (2 OWNER-LARGE).**
+  Gates 14/14 + C10; six reviewers + critic; 540 tests pass. OWNER-LARGE: the Coulomb ring's elliptic rung stated without
+  its one computed slice (1,1,t); Scope cap three called every computed fibre observed next to the attainment
+  propositions. SURFACE-LARGE converted to C16 p63-ring-slice-scope, p63-fibre-attainment-stale, p63-banana-same-integrals,
+  atlas-door18-reduction-route; p63-attainment-scope widened. Citations 36/0/9. Self-check: round 1 1 OWNER-LARGE (from the
+  cap-three fix) + slice over-attachment, round 2 0 LARGE. Coverage 7/14. Debt and PI items: `docs/qa/paper_63.debt.md`.
 - 2026-11-21 (after FULL #3) — **RE-FROZEN, PI co-write ("Approve as drafted, write it in").** Brought the goalposts
   to the owner, nothing relaxed: criterion 1 names the three attainment clauses (tree_bound, star_attain,
   tree_attain_hom with Pi != 0) and adds the odd-piece n <= 7 rule; criterion 5 moves the open case to Pi = 0 (and

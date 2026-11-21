@@ -10358,7 +10358,8 @@ REGISTRY = [
         # weights) are not covered and Pi = 0 is a conjecture. Retired: "up to eight s-type densities" (drops n >= 3
         # and the 1s weights) and README's unconditional "Trees of n linked densities reach rung n".
         "pattern": r"up\s+to\s+eight\s+\$?s\$?-type\s+densities"
-                   r"|Trees\s+of\s+n\s+linked\s+densities\s+reach\s+rung\s+n",
+                   r"|Trees\s+of\s+n\s+linked\s+densities\s+reach\s+rung\s+n"
+                   r"|The\s+fibre\s+of\s+a\s+tree\s+of\s+n\s+linked\s+densities\s+reaches\s+rung\s+n\s+\(proved",
         "exempt_if_nearby": withdrawal_marker("p63-attainment-scope"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10375,6 +10376,120 @@ REGISTRY = [
             "README.md": "remediated 2026-11-21 (PM) -- Paper 63 row",
             "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM) -- 'what the series adds'",
             "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-11-21 (PM) -- tree sentence; review owed (self-check)",
+        },
+    },
+    {
+        "id": "p63-ring-slice-scope",
+        # The CLAIM (Paper 63 sec:density_ring): the Coulomb triangle's fibre operator was computed on ONE slice,
+        # scales (1,1,t), where it factors into elementary, algebraic and Legendre-equivalent pieces (the elliptic
+        # rung). Unequal scales were not computed. Retired: the ring's drop stated without the slice.
+        "pattern": r"Coulomb\s+ring\s+of\s+three(?:\s+densities)?(?:,\s+the\s+triangle[^,]{0,90},)?\s+does\s+not\s+climb(?![^.;]{0,60}(?:slice|\(1,1,t\)))"
+                   r"|only\s+ring\s+tested\s+is\s+the\s+triangle(?![^.;]{0,40}slice)"
+                   r"|only\s+the\s+triangle\s+among\s+rings(?![^.;]{0,40}slice)"
+                   r"|among\s+rings\s+only\s+the\s+triangle\s+was\s+computed(?![^.;]{0,40}slice)"
+                   r"|[Oo]nly\s+the\s+triangle\s+was\s+computed(?![^.;]{0,40}slice)"
+                   r"|rests\s+on\s+one\s+ring,\s+the\s+triangle(?![^.;]{0,40}slice)"
+                   r"|triangle\s+sits\s+on\s+the\s+elliptic\s+rung\s+of\s+a\s+single"
+                   r"|Coulomb\s+ring\s+lowers\s+the\s+rung\s+at\s+the\s+fibre(?![^.;]{0,40}slice)"
+                   r"|so\s+the\s+ring\s+sits\s+on\s+the\s+elliptic\s+rung(?![^.;]{0,40}slice)"
+                   r"|ring\s+of\s+three\s+densities\s+sits\s+on\s+the\s+elliptic\s+rung\s+at\s+the\s+fibre(?![^.;]{0,30}slice)"
+                   r"|at\s+the\s+fibre,\s+the\s+elliptic\s+rung,\s+below\s+the\s+chain's\s+K3"
+                   r"|the\s+elliptic\s+rung,\s+below\s+the\s+chain;"
+                   r"|elliptic\s+\(Coulomb\s+kernels;"
+                   r"|Coulomb\s+ring\s+of\s+three\s+drops(?![^.;|]{0,30}slice)",
+        "exempt_if_nearby": withdrawal_marker("p63-ring-slice-scope"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #4, OWNER-LARGE). The Coulomb ring's elliptic rung is computed on the slice (1,1,t) only; state the slice.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-11-21 (PM) -- ladder subsection; review owed (self-check)",
+            "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM) -- door table + 'Second' paragraph; review owed (self-check)",
+            "papers/synthesis/geovac_field_guide.tex": "remediated 2026-11-21 (PM) -- door table row 21",
+            "docs/atlas.md": "remediated 2026-11-21 (PM) -- door 21",
+            "docs/forced_free_seam.md": "remediated 2026-11-21 (PM) -- J11",
+            "papers/group3_foundations/paper_57_forced_free_seam.tex": "remediated 2026-11-21 (PM) -- J11",
+            "papers/INDEX.md": "remediated 2026-11-21 (PM) -- row 63",
+        },
+    },
+    {
+        "id": "p63-fibre-attainment-stale",
+        # The CLAIM (Paper 63 prop:star_attain, prop:tree_attain_hom, prop:tree_rung(_l)): fibre bounds and fibre
+        # attainment are PROVED in their stated scopes. Retired: restatements that still call every computed fibre
+        # observed / attainment not proved, and one that called a Pi = 0 branch-only shape 'attainment CLOSED'.
+        "pattern": r"every\s+computed\s+fibre\s+sits\s+on\s+the\s+\$1s\$\s+rung\s+is\s+observed"
+                   r"|the\s+fibre\s+and\s+other\s+cases\s+observed\s+in\s+every\s+computed\s+case"
+                   r"|general\s+attainment\s+statement\s+not\s+proved"
+                   r"|statements\s+above\s+hold\s+where\s+they\s+are\s+proved:\\\s+for\s+\$s\$-type\s+densities,"
+                   r"|CLOSED\s+for\s+two\s+more\s+shapes",
+        "exempt_if_nearby": withdrawal_marker("p63-fibre-attainment-stale"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #4: OWNER-LARGE Scope cap three + SURFACE-LARGE INDEX, inventory, period ladder).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/INDEX.md": "remediated 2026-11-21 (PM) -- row 63",
+            "docs/chemistry_period_inventory.md": "remediated 2026-11-21 (PM) -- row 8",
+            "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM) -- 'Fourth' cap; review owed (self-check)",
+        },
+    },
+    {
+        "id": "p63-banana-same-integrals",
+        # The CLAIM (Paper 63 intro, sec:four_density): for n = 2..5 the n-density rung is THAT OF the equal-mass
+        # banana (one Hadamard product with Legendre's operator); F_n is not the banana family. Retired: "the same
+        # K3 and Calabi-Yau integrals that particle physicists meet".
+        "pattern": r"same\s+K3\s+and\s+Calabi.{1,3}Yau\s+integrals\s+that\s+particle",
+        "exempt_if_nearby": withdrawal_marker("p63-banana-same-integrals"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #4, SURFACE-LARGE README opening).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "README.md": "remediated 2026-11-21 (PM) -- opening paragraph",
+        },
+    },
+    {
+        "id": "atlas-door18-reduction-route",
+        # The CLAIM (Paper 63 eq:tree, prop:tree_reduction, prop:tree_rung): the 1s HOLOMORPHIC PERIOD of the r12
+        # bridge sits on door 20's rung by the tree identity (rational kernels); the three-dimensional reduction
+        # does not bound the rung for geminal kernels. Retired: the rung reached "through that door's
+        # three-dimensional reduction".
+        "pattern": r"sits\s+on\s+door\s+20's\s+rung\s+through\s+that\s+door's\s+three-dimensional\s+reduction",
+        "exempt_if_nearby": withdrawal_marker("atlas-door18-reduction-route"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #4, SURFACE-LARGE atlas period-ladder paragraph).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "docs/atlas.md": "remediated 2026-11-21 (PM) -- period-ladder paragraph",
         },
     },
 ]

@@ -364,8 +364,8 @@ CLAIMS = {
                   "a sum of two products of complete elliptic integrals ('elliptic squared'; BBBG 2008 eq. 33, from an identity of Bailey) [MEASURED + PRIOR ART]; the TRUE fibre collapses to K3 "
                   "periods at equal scales (evidence); at four generic scale triples integer-relation searches in five "
                   "bases built from K3 and elliptic periods, polylogarithms and Tate numbers find no relation "
-                  "(evidence, not proof); Calabi-Yau n-folds for longer "
-                  "trees are OPEN.",
+                  "(evidence, not proof); longer trees: for n = 2..5 the n-density rung is that of the "
+                  "equal-mass banana (Calabi-Yau (n-1)-fold), n = 4 AESZ #58 (Paper 63 sec:four_density).",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
         owner_anchor=r"A three-electron chain lives on a K3", owner_tier=r"\[MEASURED \+ PRIOR ART\]",
         tier="MEASURED + PRIOR ART", owner_window=20,
@@ -406,10 +406,10 @@ CLAIMS = {
         load_bearing=True, changed="2026-10-15"),
     "p59-coulomb-ring-elliptic": dict(
         statement="A Coulomb ring of three linked densities does not climb: at the 3-D fingerprint fibre "
-                  "the triangle's operator factors exactly as M o (theta - r) with an algebraic piece and M "
+                  "the triangle's operator, on the slice (1,1,t), factors exactly as M o (theta - r) with an algebraic piece and M "
                   "equivalent to Legendre's equation, so it sits on the elliptic rung, below the chain's K3; "
                   "at one centre it carries dilogarithms where the chain is rational [SYMBOLIC + MEASURED]. "
-                  "Scope: Coulomb kernels; the drop is the exact (unique) integration of the loop, and the "
+                  "Scope: Coulomb kernels, one slice (1,1,t) (unequal scales not computed); the drop is the exact (unique) integration of the loop, and the "
                   "correlated (geminal) triangle does not drop.",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
         owner_anchor=r"Coulomb ring of three densities does not climb", owner_tier=r"\[SYMBOLIC \+ MEASURED\]",

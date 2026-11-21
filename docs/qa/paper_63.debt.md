@@ -101,3 +101,48 @@ Guard pass (separate, fire-tested):
 - mg kite guard compares stored data only (a perturbed operator passes); ga1 distinctness accepts a rescaled operator; geminal_shapes a < n vs "most primes"; pricing figures (timings, 2e-69 two routes, M13 five t, the plain and weighted fit figures).
 - test_paper63_four_centre_matched.py and test_paper63_fxk_per_key.py import debug/ modules and skip silently if debug/data files vanish.
 - Tautological asserts: tree_rung:122, odd_banana:409-410, tree_attainment:406/411; literal pin odd_banana:401.
+
+## From /qa paper_63 FULL #4 2026-11-21 (unseeded) — SMALL debt and PI items
+
+PI decisions (raised, not acted on):
+- Upgrade candidates: the s root over two p_z leaves (Pi = 1/3) and the d root over p_z, p_z (Pi = 8/15) are instances of
+  prop:tree_attain_hom at n = 3; five loci (abstract l.48, intro l.142, l.303-341, conclusion, open list) still call them
+  branch-only. Also: atlas door 20 / seam J10 / Paper 57 J10 call the star and path reductions measured, while
+  prop:star_attain now proves F_4 in their module (minimality and "no K3 piece" stay measured); eq:tree to SYMBOLIC PROOF.
+- Whether prop:tree_rung_l (any degree in d/da) already gives the Coulomb rung bound at Slater weights (Scope's open
+  list names it open; needs a check that every s-type Slater weight is a polynomial in d/da on the slice).
+- The Coulomb ring at unequal scales (a, b, t): rung undetermined (code reviewer: Mellin operator order 11, non-minimal).
+- Paper 63 has no Acknowledgments / AI-workflow disclosure (five group3 papers carry one).
+
+SMALL (owner):
+- l.485-487 "the coefficients are exact ... the known identities" vs body "mod two primes ... the IBP identities".
+- l.2179-2184 Avery short-range difficulty stated as "where the series confronts the genus jump" (reading, not shown).
+- l.2146 "The operators of the ladder are known" unscoped (n = 2..5).
+- conj:tree_attain l.1121 "which covers every homogeneous tree" -> "every homogeneous tree satisfying the hypothesis".
+- prop:tree_attain_hom: <.> is the sphere average there and a full integral elsewhere (l.537, 1312); define it. sigma_v sign
+  convention (formula right because odd total degree averages to zero). Pi undefined in the abstract / used at l.296.
+- l.298 odd-piece sentence says "at the fingerprint weights" while citing tree_rung_l.
+- l.660 mirror map "integer coefficients" (finite check, matrix row 187 gap); l.643 "to 1e-28" with no n range; l.649 AESZ #58
+  credit 560 lines after the operator; l.673 irreducibility n = 6..8 provenance (guard exists); l.691-693 "stay on the
+  elliptic rung" -> "at or below"; l.703 star_attain restatement drops the slice; l.1283 threshold reading vs its n = 8 cap.
+- l.1596-1613 gamma = 1 mechanism stated flatly under [SYMBOLIC + MEASURED], own cap says not derived.
+- Missing references: Newton shell theorem (prop:tree_reduction PRIOR ART tag), Roothaan-Ruedenberg (l.100), Hobson,
+  Lee-Pomeransky, McMurchie-Davidson; Gegelia-van Straten table numbers follow the HTML render.
+- Matrix row 180 Monte Carlo figure (1.5e8, 1.25 SE) vs owner (2e7, 4 SE).
+- atlas door 18 price cell "the four-density rung of door 20" drops 1s / holomorphic period.
+
+SMALL (guards / tests):
+- MEASURED prose quotes record coverage the named guards do not rerun: tree_bound (9 products, 4e-38 vs 4 at 1e-15),
+  tree_rung (m <= 4, 1e-27 vs m <= 3, 1e-18), star_attain (transfer 2e-16 at 40 digits; C for nine trees vs six; mod-p
+  stored subsets), tree_attain_hom (eleven mod-p trees vs four stored; nine top constants vs three).
+- generic_slice no-split guard cannot fail on its search box (plant Bp,a,Dg = 0,0,2 did not fire); Slater-slice no-split
+  record-only under [SYMBOLIC + MEASURED]; mg gamma = 1 kite: no annihilation or Legendre-map guard (operator checked
+  independently, residual 1e-11).
+- mpmath global dps leaks: tree_rung.py:161, odd_banana.py:245,307,319,327. attainment_l2 slow tier reads debug/data.
+- test_paper59_c2b_feynman_g2.py (cited at l.1593) keeps its Paper 59 name/docstring and was not run this cycle;
+  test_paper59_h2_geminal_master.py not run; fxk_per_key's four ~2000 s slow cases not finished.
+- Self-check round 2 SMALLs: cap three "observed, not proved" understates the l>0 n = 3 trees where tree_rung_l (bound)
+  and tree_attain_hom (attainment) both apply (PI item, frozen wording); cap three cites star_attain in a sentence about
+  general-orbital fibres; l.1716 / l.1725-1727 Coulomb-ring lines unsliced (covered by the l.1736 cap); abstract l.78 and
+  cap four say the Coulomb triangle was tested only at the fibre on one slice, but it also has one-centre closed forms
+  ("as a rung reading" would be exact).

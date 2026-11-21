@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.3] - 2026-11-21
+
+**/qa paper_63 FULL #4 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned (2 OWNER-LARGE).**
+
+### Run
+- Criteria re-frozen with the PI before the run (three attainment clauses, odd-piece n <= 7 rule, open case Pi = 0, W11).
+  PI chose FULL over the protocol's claim-search DELTA. Unseeded; trust rests on the 2026-11-20 seeded Paper 58 run (14/14,
+  0 FP) plus PM verification of every MATERIAL finding.
+- Deterministic gates on scope paper_63: 14/14 PASS; C10 clean (0 undefined). Six Opus reviewers (two code, two claims,
+  citations, derived documents) plus a completeness critic. 540 tests run, all pass (four ~2000 s FXK slow cases not
+  finished). Independently re-derived: Pi = 4/5, 5 pi/2, the step-(ii) branch table n = 3..8, BBBG eq. 33 at fresh triples,
+  z9, the tree constant, the F_4 recurrence. 21 guard plants, 19 fired (two misses: a 15% star-five tolerance covered by an
+  exact guard; the generic-slice no-split box, now debt).
+- Citations: 36 CONFIRMED, 0 WRONG, 9 UNVERIFIABLE (paywalled). The Avery characterization in the abstract checked by the
+  PM against the Averys' own book source (Ch. 9: "an approximation rather than an exact equality", "not sparse", small
+  eigenvalues "gradually phased out" per their 2013 paper).
+
+### OWNER-LARGE (2), fixed
+- The Coulomb ring of three was computed at the fibre only on the slice (1,1,t), an equal-scale case, but the abstract,
+  intro, ring section, caps, conjecture status, Scope and conclusion stated its elliptic rung without the slice. Slice
+  copied in at every locus (the star-triangle reduction and the one-centre closed forms are not slice-limited and say so).
+- Scope cap three said every computed fibre on the 1s rung is "observed, not proved" next to the two fibre-attainment
+  propositions. Now the frozen wording for general-orbital fibres plus "Propositions star_attain and tree_attain_hom prove
+  only that the fibre reaches the rung".
+
+### SURFACE-LARGE, fixed and converted (gate-first)
+- New C16: `p63-ring-slice-scope` (22 loci: Paper 63, Paper 57 abstract/J9/J11, seam J11, atlas doors 21 and the ladder
+  paragraph, field guide, group3 synthesis, period ladder, INDEX, Avery map), `p63-fibre-attainment-stale` (INDEX row 63,
+  chemistry inventory row 8 incl. "attainment CLOSED" for branch-only shapes, period-ladder "Fourth" cap),
+  `p63-banana-same-integrals` (README opening: "the same K3 and Calabi-Yau integrals"), `atlas-door18-reduction-route`
+  (the r12 bridge reaches door 20's rung by the tree identity, not by the 3-D reduction); `p63-attainment-scope` widened
+  (README row 63 stated the attainment conjecture as fact). Each fired on the old wording (29 loci) and is silent now.
+- C25 statements: p59-coulomb-ring-elliptic carries the slice; p59-three-electron-k3 no longer calls longer-tree CY OPEN.
+
+### Self-check (two rounds)
+- Round 1: 1 OWNER-LARGE introduced by the cap-three fix (it claimed general-orbital fibres proved where the open list
+  says open) and four loci where "on one slice" had been put on the whole triangle (the correlated triangle was computed off
+  it); fixed. Round 2: 0 OWNER-LARGE, 0 SURFACE-LARGE, four SMALL. Coverage 7/14 owner units (8/14 at plan time).
+
+### SMALL and PI items
+- About 45 in `docs/qa/paper_63.debt.md`, including PI items: two n = 3 l > 0 shapes now covered by prop:tree_attain_hom
+  (upgrade), the star/path F_4 attainment in atlas/seam J10, Slater weights under prop:tree_rung_l, the ring at unequal
+  scales, and the missing Acknowledgments. Avery letter draft tightened (uncommitted, as always).
+
 ## [v6.8.2] - 2026-11-21
 
 **/qa paper_63 FULL (unseeded, PI-invoked) = FAIL, remediated; attainment extended to every centre derivative with Pi != 0 (PI-directed).**

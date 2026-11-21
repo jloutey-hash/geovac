@@ -4,7 +4,7 @@
 
 Inside the hydrogen atom there is a sphere. Fock showed in 1935 that the atom's bound states are the harmonics of a three-dimensional sphere, and on that sphere everything is counted in whole numbers and fractions: the labels (n, l, m), how many states share an energy, which transitions are allowed. GeoVac starts from that exact, compact picture and asks one question of everything it studies: **when you leave it, what does it cost?**
 
-Each way of leaving has a price, and the price is a kind of number. Measuring the sphere costs π. Adding a second nucleus costs logarithms. A third costs elliptic integrals, and there the geometry stops climbing. Linking more electrons together keeps climbing, onto the same K3 and Calabi–Yau integrals that particle physicists meet in Feynman diagrams. The project's record of these prices is [`docs/atlas.md`](docs/atlas.md): one row per way out, with what breaks, what survives and what it costs.
+Each way of leaving has a price, and the price is a kind of number. Measuring the sphere costs π. Adding a second nucleus costs logarithms. A third costs elliptic integrals, and there the geometry stops climbing. Linking more electrons together keeps climbing, onto the same K3 and Calabi–Yau rungs as the banana Feynman integrals of particle physics (checked up to five linked densities). The project's record of these prices is [`docs/atlas.md`](docs/atlas.md): one row per way out, with what breaks, what survives and what it costs.
 
 Two things this is not. It is not a new foundation for quantum mechanics: the sphere and the Schrödinger equation are two descriptions of the same mathematics. And it is not a replacement for production quantum chemistry: its own Hamiltonian builder is a fast, cheap estimator, compared with Gaussian bases at matched qubit counts, not at matched accuracy. The one matched-accuracy comparison (Paper 62: water, with a tuned Slater basis) finds that a Gaussian basis reaching the same accuracy costs at most 4.7 times the Pauli terms, and how much depends on the Gaussian family. No result here is externally peer-reviewed; every headline claim, with its evidence and what would refute it, is in [`docs/claims_register.md`](docs/claims_register.md).
 
@@ -238,7 +238,7 @@ The "C-arc closure" sprints of June 2026 placed the Forced-Count dimension count
 | 60 | Sturmian secular equation as a quantum algorithm | Metric-free eigenproblem for atoms; two-centre Sturmian H₂ |
 | 61 | Bessel-moment periods | The number theory of the three-centre integral (modular family, CM points) |
 | 62 | Water at equal size | Slater versus Gaussian bases at equal size; the matched-accuracy Pauli cost of a Gaussian basis is at most 4.7×, depending on the Gaussian family |
-| **63** | **The density-graph ladder** | **The fibre of a tree of n linked densities reaches rung n (proved for 3 ≤ n ≤ 8 at the 1s weights, and for centre derivatives with a nonzero leading coefficient Π): elliptic, K3, Calabi–Yau, the banana integrals** |
+| **63** | **The density-graph ladder** | **Proved for 3 ≤ n ≤ 8, Coulomb kernels, one free scale: the fibre of a tree of n linked densities reaches rung n at the 1s weights, and for centre derivatives with a nonzero leading coefficient Π (in general a conjecture); the rungs are elliptic, K3, Calabi–Yau, those of the banana integrals** |
 
 ---
 
