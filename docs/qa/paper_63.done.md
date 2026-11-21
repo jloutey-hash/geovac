@@ -325,6 +325,11 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-21 (claim-search DELTA #2, unseeded, PI-invoked) — **DEFECTS (surface only), remediated (v6.8.5). 0 OWNER-LARGE.
+  RESEARCH-GRADE not earned: the code unit is uncertified (coverage 13/14).** Gates 14/14. SURFACE-LARGE: seam J9 "drops";
+  claim matrix rows 182/906 credit the Pi = 0 shape; story "one step for each electron cloud" unbounded. Converted: C16
+  p63-correlated-triangle-drops; p63-cancelling-root-attainment, p63-attainment-scope widened. No owner unit changed, so the
+  self-check had no scope. Debt and PI items: `docs/qa/paper_63.debt.md`.
 - 2026-11-21 (claim-search DELTA, unseeded, PI-invoked) — **DEFECTS, remediated (v6.8.4). RESEARCH-GRADE not earned
   (1 OWNER-LARGE).** Gates 14/14. OWNER-LARGE: the l > 0 branch passage called the Pi = 0 cancelling root attained against its
   own definition. SURFACE-LARGE converted: C16 p63-correlated-triangle-climbs, p63-cancelling-root-attainment,

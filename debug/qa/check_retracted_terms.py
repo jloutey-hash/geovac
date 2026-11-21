@@ -10359,7 +10359,8 @@ REGISTRY = [
         # and the 1s weights) and README's unconditional "Trees of n linked densities reach rung n".
         "pattern": r"up\s+to\s+eight\s+\$?s\$?-type\s+densities"
                    r"|Trees\s+of\s+n\s+linked\s+densities\s+reach\s+rung\s+n"
-                   r"|The\s+fibre\s+of\s+a\s+tree\s+of\s+n\s+linked\s+densities\s+reaches\s+rung\s+n\s+\(proved",
+                   r"|The\s+fibre\s+of\s+a\s+tree\s+of\s+n\s+linked\s+densities\s+reaches\s+rung\s+n\s+\(proved"
+                   r"|one\s+step\s+for\s+each\s+electron\s+cloud\s+in\s+the\s+chain\.",
         "exempt_if_nearby": withdrawal_marker("p63-attainment-scope"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10376,6 +10377,7 @@ REGISTRY = [
             "README.md": "remediated 2026-11-21 (PM) -- Paper 63 row",
             "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM) -- 'what the series adds'",
             "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-11-21 (PM) -- tree sentence; review owed (self-check)",
+            "docs/geovac_story.md": "remediated 2026-11-21 (PM, DELTA #2) -- 'linking more electrons' line",
         },
     },
     {
@@ -10529,11 +10531,12 @@ REGISTRY = [
         # vanish. The cancelling root (nabla^2 - 5/2 h_2, Pi = 0) has that coefficient exactly zero; it reaches the
         # branch one order lower. Retired: "This too is attainment for those shapes only" (covering the cancelling root).
         "pattern": r"This\s+too\s+is\s+attainment\s+for\s+those\s+shapes\s+only"
-                   r"|branch\s+at\s+\$t=-2\$:\\\s+attainment\s+here\s+means",
+                   r"|branch\s+at\s+\$t=-2\$:\\\s+attainment\s+here\s+means"
+                   r"|for\s+these\s+two\s+shapes\s+only|P63L1,\s+P63L2\s+shapes",
         "exempt_if_nearby": withdrawal_marker("p63-cancelling-root-attainment"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
-        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA, OWNER-LARGE: a Pi = 0 shape called attained against the passage's own definition).",
+        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA, OWNER-LARGE: a Pi = 0 shape called attained against the passage's own definition; widened DELTA #2 for the claim matrix rows 182 and 906).",
         "files": [
             "papers/group*/*.tex",
             "papers/synthesis/*.tex",
@@ -10543,7 +10546,9 @@ REGISTRY = [
             "docs/outreach/*.tex",
             "docs/outreach/*.md",
         ],
-        "cited_by": {},
+        "cited_by": {
+            "docs/claim_test_matrix.md": "remediated 2026-11-21 (PM, DELTA #2) -- rows 182, 906",
+        },
     },
     {
         "id": "p63-order-bound-as-rung",
@@ -10566,6 +10571,27 @@ REGISTRY = [
         ],
         "cited_by": {
             "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-21 (PM, DELTA) -- Paper 63 item",
+        },
+    },
+    {
+        "id": "p63-correlated-triangle-drops",
+        # The CLAIM (Paper 63 l.1514): "At gamma = 1 the correlated triangle does not drop"; only its operator's ORDER
+        # falls (the equal-mass degeneration) and it stays on the K3 rung. Retired: "it drops at the equal-mass value".
+        "pattern": r"it\s+drops\s+at\s+the\s+equal-mass\s+value",
+        "exempt_if_nearby": withdrawal_marker("p63-correlated-triangle-drops"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 claim-search DELTA #2, SURFACE-LARGE seam J9).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "docs/forced_free_seam.md": "remediated 2026-11-21 (PM, DELTA #2) -- J9",
         },
     },
 ]

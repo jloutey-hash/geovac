@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.5] - 2026-11-21
+
+**/qa paper_63 claim-search DELTA #2 (unseeded, PI-invoked) = DEFECTS (surface only), remediated; 0 OWNER-LARGE. RESEARCH-GRADE
+not earned: one owner unit (the test-backing unit) is not certified.**
+
+### Run
+- Criteria as frozen (PI confirmed). Gates 14/14 PASS incl. C25. Owner reads in full (Paper 63 in two halves, Paper 57) and
+  three claim searches (l>0 attainment / order vs rung; the correlated triangle; tree identity / banana / r12 bridge). No
+  tests or bibliographies changed, so no code or citation reviewers. Unseeded; trust rests on the 2026-11-20 seeded Paper 58 run.
+- Every fix from v6.8.3 and v6.8.4 held. Zero OWNER-LARGE: no owner sentence credits the Pi = 0 shape, restates the order
+  bound as a rung bound, or drops the ring's slice.
+
+### SURFACE-LARGE (4), fixed and converted (gate-first)
+- Seam J9 said the correlated triangle "drops" at gamma = 1; the owner says it does not (only its order falls; it stays on
+  K3). New C16 `p63-correlated-triangle-drops`.
+- Claim matrix rows 182 and 906 still counted the cancelling root (Pi = 0) as attained. `p63-cancelling-root-attainment`
+  widened.
+- docs/geovac_story.md "keeps climbing, one step for each electron cloud" with no bound (front door, load-bearing claim);
+  now "(shown up to eight clouds)". `p63-attainment-scope` widened.
+- Each fired on the old wording and is silent now. No owner unit changed, so the self-check had no scope.
+
+### Coverage and what blocks RESEARCH-GRADE
+- 13/14 owner units (12/14 before): every prose and cite unit current. The code unit stays CHANGED: FULL #4 did not run
+  test_paper59_c2b_feynman_g2.py (+ its helper), test_paper59_h2_geminal_master.py or the four ~2000 s fxk slow cases, and
+  code units are not stamped from --unchanged-since.
+
+### SMALL and PI items
+- In `docs/qa/paper_63.debt.md` (DELTA #2 section): a possible attainment proof for the one Pi = 0 tree, atlas door 27's K3
+  piece at gamma = 1/2 and 3, the conjecture falsifier's "class", and about 25 SMALL. Avery letter tightened again (uncommitted).
+
 ## [v6.8.4] - 2026-11-21
 
 **/qa paper_63 claim-search DELTA (unseeded, PI-invoked) = DEFECTS, remediated; RESEARCH-GRADE not earned (1 OWNER-LARGE).**

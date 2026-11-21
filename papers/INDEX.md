@@ -40,7 +40,7 @@ are fixed on sight; any that cannot be are listed in `docs/qa/<target>.debt.md`.
 | group2 | 8, 11, 12, 13, 15, 17, 19, FCI-A, FCI-M, 58, 59, 60, 62 | OWED — He retirement, Paper 11 label, LiH −8.0585 (v5.20.6) |
 | group3 | 18, 22, 24, 31, 54, 55, 56, 57, 61 + group3 synthesis | OWED |
 | group4 | 14, 16, 20, 23 + group4 synthesis | OWED |
-| paper_63 | 63 + group3 synthesis (ladder subsection) | claim-search DELTA (v6.8.4, 2026-11-21) = DEFECTS, remediated (1 OWNER-LARGE fixed); RESEARCH-GRADE last earned at FULL #2 (v6.4.4, 2026-11-06), not re-earned; coverage 12/14; SMALL debt `docs/qa/paper_63.debt.md` |
+| paper_63 | 63 + group3 synthesis (ladder subsection) | claim-search DELTA #2 (v6.8.5, 2026-11-21) = DEFECTS (surface only, fixed), 0 OWNER-LARGE; RESEARCH-GRADE last earned at FULL #2 (v6.4.4, 2026-11-06), blocked now only by the uncertified code unit; coverage 13/14; SMALL debt `docs/qa/paper_63.debt.md` |
 | group5 | 2, 28, 30, 33, 51 | NOT RESEARCH-GRADE — FULL #1 (v6.5.0, 2026-11-07) = FAIL, remediated (owner LARGE in P28/P30/P33/P36/P41/P51/P2; self-check 2 rounds); coverage 300/300; a FULL #2 or claim-search DELTA owed; debt `docs/qa/group5.debt.md` |
 | group6 | 26, 27, 34, 35, 36 | OWED |
 | synthesis | field guide + group syntheses | OWED |

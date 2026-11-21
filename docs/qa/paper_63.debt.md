@@ -183,3 +183,37 @@ SMALL (surfaces, NIT unless noted):
   l.305 (rename one); l.316 / l.341 "attainment for that shape only" understated (prop:tree_attain_hom covers both Pi != 0
   shapes; PI upgrade item); l.305 / abstract / conclusion "no operator computed" vs l.1170-1172 (step-(i) operator computed
   for an s root over p_z leaves and a d root) -- say "no minimal operator".
+
+## From /qa paper_63 claim-search DELTA #2 2026-11-21 (unseeded) — SMALL debt and PI items
+
+PI decisions:
+- Code unit `code:paper_63` still CHANGED (stamp 2026-11-06): FULL #4 reviewed the tests but did not run
+  tests/test_paper59_c2b_feynman_g2.py (cited l.1593), its helper test_paper59_c2b_elliptic.py,
+  test_paper59_h2_geminal_master.py (cited l.2056), or the four ~2000 s fxk_per_key slow cases; code units are never
+  stamped from --unchanged-since. RESEARCH-GRADE needs every owner unit stamped.
+- Possible upgrade: the cancelling root (Pi = 0, n = 3) has a derived nonzero eps^-1/2 branch (amplitude 3/(8 pi)); with
+  steps (i) and (iii) of prop:tree_attain_hom that may prove attainment for this one Pi = 0 tree (needs: non-holomorphy on
+  every branch from the next-order term; the odd-sqrt(eps) coefficients are fitted).
+- Atlas door 27 "the same at gamma = 1/2 and 3" (K3 piece): owner prose gives order nine at both and the K3 piece explicitly
+  at gamma = 3 only; matrix row 214 has the K3 piece at both (RECORD ONLY). Owner upgrade or trim.
+- Conjecture falsifier l.2053-2055 / l.2130-2132 "a Slater-geminal integral whose class does not change at an equal-mass
+  value": read as the rung, the triangle meets it (K3 at gamma = 1 and 3/2); say "whose operator does not degenerate".
+
+SMALL:
+- Paper 57 J8 "sits on the four-density rung of J10" at the bridge's generic scales (the identity gives the period; the rung
+  is read on the one-scale family; the owner's bridge line is [OBSERVATION]); Paper 57 J9 "the kernel's mass and shape move
+  the correlated triangle's class (Paper~59)"; seam md J8 class column "CY-type ... (via J10)".
+- Paper 63: open list l.2216-2218 undersells the order bound; ninth-point novelty stated twice (l.1939, l.1958); l.76,
+  l.933, l.295 and Scope l.2203 drop "degree at most two" (l.933 also 3 <= n <= 8); conclusion l.2245 "A Slater geminal is
+  an imaginary external momentum" (abstract: "acting as"); title "Climb the Banana Ladder" unscoped (PI).
+- Surfaces: README l.241 and INDEX l.77 drop "degree <= 2" (the C25 p63-dictionary-module statement does too; add it);
+  INDEX l.77 "geminal triangle sits with the chain (K3)" drops "exponential" and gamma; INDEX l.77 "trees of n densities =
+  Legendre * banana" drops 1s; atlas door 20 "whatever the tree's shape" (1s holomorphic period only) and the r12 bridge
+  example; atlas door 27 "is the equal-mass degeneration" drops its cap; atlas l.19 triangle at gamma = 1 only; story l.46
+  "share a ladder" without prior-art credit, l.45 "collisions" (the banana integrals are self-energies); README l.9 points to
+  claims_register.md, which has no Paper 63 row; Paper 59 l.800 "class ... move with the kernel's mass"; group3 synthesis
+  l.1535 "is a two-dimensional bubble"; Avery map l.335 drops 1s, l.338 "Hadamard the ... integral" (operator).
+- Tests/docstrings: test_paper63_mg_mechanism.py:1 "drops at gamma = 1"; tree_attainment_l.py:1 "homogeneous ... part of
+  conj:tree_attain" (now proved); tree_rung_l.py:1, inventory l.40, matrix l.905 "rung bound" (follows the titles).
+- C25 gaps: p59-tree-banana-hadamard mention misses "banana Feynman integrals", "Legendre ⋆", "same rungs"; the
+  p59-correlated-triangle-k3 qualifier accepts its own words (K3|chain); no C25 entry for the tree identity's 1s scope.

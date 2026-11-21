@@ -40,7 +40,7 @@ Sorted this way, the building blocks of chemistry sit on a ladder.
 - **Three atoms:** numbers that come from curves shaped like the surface of a doughnut.
 - **More atoms, bending, squashing, outside fields:** in every case checked so far, nothing higher. Changing the
   geometry alone seems to stop at the doughnut.
-- **Linking more electrons together:** this keeps climbing, one step for each electron cloud in the chain.
+- **Linking more electrons together:** this keeps climbing, one step for each electron cloud in the chain (shown up to eight clouds).
 
 The higher steps are the same rungs that particle physicists meet when they calculate collisions (checked up to five linked clouds).
 That is the project's main finding: the mathematics of molecules and the mathematics of particle physics share a
