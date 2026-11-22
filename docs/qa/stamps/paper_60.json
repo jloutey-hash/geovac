@@ -1,0 +1,40 @@
+{
+ "target": "paper_60",
+ "units": {
+  "cite:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex": {
+   "date": "2026-11-22",
+   "hash": "79253758326bb07c",
+   "run": "FULL #3 2026-11-22"
+  },
+  "code:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex": {
+   "date": "2026-11-22",
+   "hash": "01cf91ded41ad53e",
+   "run": "FULL #3 2026-11-22"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Introduction": {
+   "date": "2026-11-22",
+   "hash": "5680101187b116e0",
+   "run": "FULL #3 2026-11-22"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Radial-domain convergence rule": {
+   "date": "2026-11-22",
+   "hash": "0e34ddda3d5ef2ea",
+   "run": "FULL #3 2026-11-22"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The isoenergetic reformulation is metric-free for atoms": {
+   "date": "2026-11-22",
+   "hash": "b0cfee0d706f9369",
+   "run": "FULL #3 2026-11-22"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The molecular frontier: Shibuya--Wulfman conditioning": {
+   "date": "2026-11-22",
+   "hash": "e9ed42d789a43208",
+   "run": "FULL #3 2026-11-22"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The quantum algorithm and its novelty": {
+   "date": "2026-11-22",
+   "hash": "e41b4671226fbf51",
+   "run": "FULL #3 2026-11-22"
+  }
+ }
+}

@@ -13,6 +13,9 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
+> **STATUS (2026-11-22): latest run FULL #3 (v6.8.9, unseeded) = FAIL, remediated; RESEARCH-GRADE NOT earned
+> (8 OWNER-LARGE). Next: a claim-search DELTA over the six remediated units. Criteria re-frozen 2026-11-22.**
+
 > **RUN 2026-09-11 — DELTA verification, unseeded: DEFECTS, remediated. NOT certified.**
 > Five dimensions. Deterministic layer 12/12. Citations CLEAN. **2 LARGE + 25
 > MATERIAL-SMALL + 5 upgrade candidates, and zero mathematical defects** — every
@@ -309,10 +312,11 @@ row family, He −2.847/−2.897/−2.90372).
 
 ## Dimensions exercised (ALL, one invocation — FULL run, first cert of a fresh target)
 
-- **Code / test-backing (C1–C2)** — `code-reviewer` ×1 on Paper 60. **RUN
-  `pytest tests/test_paper60_sturmian.py --slow` (17 tests; `--slow` MANDATORY — the 8
-  default-skipped tests carry the sublinear-1-norm, gerade-conditioning, water-probe, and
-  H2-CI headlines).** Map each headline to its test and audit whether the test *proves* the
+- **Code / test-backing (C1–C2)** — `code-reviewer` on Paper 60. **RUN every
+  `tests/test_paper60_*.py` plus `tests/test_sturmian_*.py` and
+  `tests/test_molecular_sturmian.py` with `--slow` (updated 2026-11-22: the backing grew
+  from one file of 17 tests to ~18 files; `--slow` MANDATORY — default-skipped tests carry
+  the sublinear-1-norm, gerade-conditioning, water-probe and H2-CI headlines).** Map each headline to its test and audit whether the test *proves* the
   claim (not tautological / weaker than prose): potential-weighted orthonormality (diag);
   L2 overlap NON-ORTHOGONALITY growth (cond is modest — do NOT audit this as
   ill-conditioning, that reading is withdrawn); F0=5/8; single-config He
@@ -527,25 +531,35 @@ registered rather than guessed.
    EXACT identity; better at large R) but still grows: cond(S)∼N^1.85 (≈ L2 N^1.70;
    power-law not exponential; lambda_max<2, all growth in lambda_min→0), inter-center-coupling
    driven (off-block ~0.4–0.6). Cross-checked 3 ways (2D position grid / closed-form momentum
-   quadrature / 3D momentum integral) to ~10^−10.
+   quadrature / 3D momentum integral) to ~10^−10. **Scope (re-frozen 2026-11-22):**
+   measured on the s-only (sine) basis; on a full sigma basis the growth is exponential
+   in shells (item 28). Stating the power law without the s-sector scope = MATERIAL.
 7. **Gerade lever + resource model [RESOURCE MODEL / MEASURED].** H2+ sigma_g is gerade; gerade
    sector flat kappa≈2 across N=4–20; ground-state d_inv≈16–18 basis-independent → ~60× vs full
    SW metric (d_inv 1050→18). `tab:resource` (N=16): atomic 23q/kappa1/d_inv0; SW gerade
    26q/kappa2.3/d_inv18; SW full 31q/kappa91.8/d_inv1050; Gaussian LCAO(r2) 31q/kappa1.99×10^4/d_inv3.3×10^5.
    SW vs Gaussian: 10^2–3×10^2 (full) / 10^3–10^4× (gerade) [body/table]; ratio-dependent caveat.
-   H2+ binds 1.3% s-only.
+   H2+ binds 1.3% s-only. **Scope (re-frozen 2026-11-22):** the flat gerade kappa and the
+   table are s-sector; the sigma-basis gerade block grows exponentially (item 28).
+   Stating the flat gerade constant as a basis-independent property = MATERIAL.
 8. **Metric cost is ONE-electron [MEASURED].** k-electron config overlap = k-th compound
    matrix of the 1e overlap; SW-orthonormal molecular Sturmians → identity metric at every k;
    metric discharged once at the 1e MO construction — does not compound with electron number.
 9. **Water gerade-lever-FAILS [MEASURED].** C2v water A1 ground-state block cond∼N^1.97
    (R^2=1.000; 19.9→698 over N=6→36), NOT flat; zeroing the O↔H block → cond≈2. The lever is
-   equivalent-center-only, not symmetry-as-such.
-10. **N-electron 1-norm NOT sublinear [MEASURED; the OPEN question answered negative].**
-    Two-center CI (H2 dissociates correctly, E→−1.0 at R=6; underbinds −1.09 vs exact −1.174
-    at R_eq) has a standard POLYNOMIAL block-encoding λ — exponent owned by C17 family
-    `paper60-molecular-lambda-exponent` — with no sublinear behaviour;
-    the atomic sublinearity rides on the single-center diagonal T0=Z R_nu. Real molecular
-    savings = the metric levers (gerade / large-R / one-electron), not a sublinear matrix.
+   equivalent-center-only, not symmetry-as-such. **Scope (re-frozen 2026-11-22):** s-only
+   shared-scale basis.
+10. **N-electron molecular 1-norm [OPEN, with the obstruction identified] (re-frozen
+    2026-11-22, PI: "Update the 3 spots"; v5.20.8 changed the owner from "answered in the
+    negative" to OPEN).** The single-center diagonal T0=Z R_nu makes the atomic secular
+    matrix linear and p_kappa-independent (it lowers, but does not alone carry, the
+    fixed-l_max sublinearity: T' is itself sublinear there, corrected at FULL #3); on two centers T0 is neither diagonal nor p_kappa-independent, and a
+    fixed-scale molecular-Sturmian shortcut is not the isoenergetic matrix (fails the
+    non-interacting limit). The two-center CI measurement (H2 dissociates, underbinds at
+    R_eq; polynomial λ, exponent owned by C17 family `paper60-molecular-lambda-exponent`)
+    stays [MEASURED] for that construction. Stating the N-electron question as answered
+    (either way), or implying a molecular sublinear matrix, = MATERIAL. Real molecular
+    savings = the metric levers, each with its own scope (items 6, 7, 9, 15-17, 28).
 
 
 11. **Metric-free ⟺ the scale is locked to the eigenvalue [INTERNAL THEOREM].**
@@ -599,6 +613,8 @@ registered rather than guessed.
     exponent is `N^1.950` against the raw `N^1.967`. The discriminating control is the
     SELECTIVE `blockdiag(P,I)` in the UNROTATED frame: `N^3.79`, ending 106x WORSE
     than untreated. Reporting the gain without THAT control = MATERIAL. Backing `tests/test_paper60_preconditioner.py`.
+    **Scope (re-frozen 2026-11-22):** s-sector, like item 15; no such preconditioner
+    exists on the sigma basis (item 28).
 17. **The M-centre null space is geometry-independent; its RATES are not [MEASURED,
     SCOPE].** At the symbol point every block symbol tends to `j0(0)`, so the null space is
     the constants' orthogonal complement for every arrangement — but the order at which each
@@ -691,6 +707,22 @@ registered rather than guessed.
     REQUIREMENT. **Provenance cap:** that paper's two-page body is UNREAD (closed, no
     repository copy); the mechanism is reconstructed from the lineage and the paper says so.
     Dropping that cap = MATERIAL-SMALL.
+28. **The full sigma basis: exponential conditioning, and no s-sector-kind preconditioner
+    [MEASURED + DERIVED + MEASURED] (added 2026-11-22, PI: "Update the 3 spots"; owner
+    sec:molecular, v5.20.7).** Adding l>0 makes cond(S), gerade block included, exponential
+    in the number of shells (ordinary overcompleteness, not a symbol zero); the s-sector
+    levers are not established beyond the s-sector. Derived: in the own-center-weighted
+    metric the two-center metric is a finite section of [[I,U],[U*,I]], U unitary
+    (translation reading = Shibuya-Wulfman prior art), spectrum {0,2}; a center-block-
+    diagonal preconditioner provably gains nothing (cond(P^-1 S) >= cond(S)). Measured:
+    per-l / per-shell / band-Toeplitz preconditioners change it by constant factors
+    (through 21 functions per center); canonical orthogonalization (Avery and Avery's
+    remedy, credited) removes directions rather than preconditioning, needs a classical
+    eigendecomposition, and its threshold must fall with the basis; large R only delays.
+    Sigma numbers reproduced by an independent quadrature-free route. Backing
+    `tests/test_paper60_sigma_basis.py`, `tests/test_paper60_sigma_redundancy.py`. Claiming
+    a sigma-basis preconditioner, presenting overcompleteness as a symbol zero, or claiming
+    the canonical-orthogonalization remedy as ours = MATERIAL.
 
 > **Pre-registration completed 2026-09-12 (PI-confirmed) for v5.11.0–v5.11.4.** Headlines
 > 15–27 cover the preconditioner lever, the water `A_1` transfer, the M-centre rate scoping,
@@ -714,6 +746,29 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-22 — **FULL #3 (unseeded, PI-invoked; criteria re-frozen) = FAIL, remediated (v6.8.9). RESEARCH-GRADE
+  NOT earned.** Gates 16/16 PASS (incl. C25 + selftest). Dispatched: claims x3 (Opus), code x2 (Opus; 138 + 143
+  passed with --slow; every atomic and molecular keystone constant re-derived independently; guards fire-tested),
+  citations (Opus; 51 bibitems, Avery PhD thesis read: every attribution to it CONFIRMED), C9 on the group2
+  synthesis + the Avery reading map, completeness critic. OWNER-LARGE (7 + 1 from self-check round 1): the measured
+  Loewdin CI stated as answering the OPEN molecular 1-norm, with 'a property of the isoenergetic secular matrix, not
+  of the basis'; 'the sublinearity rides on the diagonal T0' (T' is itself sublinear at fixed l_max; abstract,
+  sec:atomic, sec:manyelectron); 'intrinsic to the L2 posing rather than to a choice of orthogonalization' (Loewdin
+  only measured; plus l.67/l.253 residue, self-check round 1); eq:W_diagonal claimed as ours in the Acks (it is the
+  generalized-Sturmian potential-weighted orthogonality); 'none of it growing with basis size' (penalty n^3 -> n);
+  'the interacting method binds a molecule' (an ordinary closed-shell calculation); interlacing 'at any K' (6.82 ->
+  6.78 at K=514). SURFACE-LARGE 4: synthesis 'does not survive two centers' and 'That split is what decides the
+  molecular case' and 'the method binds ... H2'; Avery map 'the 1-norm is ordinary polynomial' and 'It is bought with
+  the same tied scale'. Converted: 8 C16 families p60-* (two-way tested: 20 loci fire on the snapshot, 0 on the fix).
+  Self-check: round 1 1 OWNER + 2 SURFACE; round 2 0 OWNER + 1 SURFACE. ~70 SMALL/NIT to paper_60.debt.md.
+  Coverage 0/13 -> 7/13. Criteria corrections this run (match the owner, nothing relaxed): headline 10 wording
+  (T0 does not alone carry the sublinearity).
+- 2026-11-22 — **RE-FROZEN for FULL #3 (PI: "Update the 3 spots"; run shape "FULL, unseeded,
+  + Avery map").** Headline 10 re-tiered to the owner's [OPEN, with the obstruction
+  identified] (v5.20.8); s-sector scope added to headlines 6, 7, 9, 16 (v5.20.7); headline 28
+  added (sigma basis exponential, no s-sector-kind preconditioner). Code-dimension test list
+  widened to the current backing. Nothing relaxed. C9 derived documents this run: group2
+  synthesis + `docs/outreach/avery_hyperspherical_map.tex`.
 - 2026-09-13 — **FULL certifying run = FAIL (PI-invoked).** Whole-paper, unseeded, tree
   frozen. **5 of 6 dimensions PASS with zero mathematical/content defects:** deterministic
   14/14, code 136/136 `--slow` (C21 green), claims (1 SMALL), citations (49/49 resolve),

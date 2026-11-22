@@ -64,7 +64,7 @@ obstruction to that idea---the cost of \emph{encoding} the basis---and find it
 turns sharply on how the basis is posed.  \textbf{[MEASURED]} Encoded naively,
 in the ordinary $L^2$ Schr\"odinger framework, the genuine shared-scale
 Coulomb--Sturmian basis is $L^2$-non-orthogonal; a second-quantized (Jordan--Wigner)
-encoding must L\"owdin-orthogonalize it, and the LCU $1$-norm $\lambda$ then
+encoding must orthogonalize it (we measure L\"owdin), and the LCU $1$-norm $\lambda$ then
 \emph{inflates} as $\lambda\sim Q^{3.3}$ (versus $Q^{1.2}$ for an orthonormal
 hydrogenic basis), driven by the dense $S^{-1/2}$ that L\"owdin
 orthogonalization introduces as the basis members grow increasingly
@@ -137,14 +137,14 @@ apparently novel, metric-free quantum secular equation;\ the molecular case is a
 frontier on which the \emph{conditioning} axis is removable on $s$-sector
 shared-scale bases at $M=2$ and non-collinear $M=3$, the \emph{locality} cost is capped by the symbol's other
 pole, and the $\ell$-block sparsity loss is structural and not a conditioning
-effect at all.  \textbf{[MEASURED]} Its remaining
+effect at all.  \textbf{[OPEN, with the obstruction identified]} Its remaining
 question---whether the $N$-electron $1$-norm stays sublinear as it does for atoms---is open, and we
-identify the obstruction: the atomic sublinearity rides on a diagonal nuclear matrix $T^0=Z R_\nu$ that is
-single-center-specific, and a validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
+identify the obstruction: the diagonal nuclear block $T^0=Z R_\nu$ that makes the atomic secular matrix
+linear and $p_\kappa$-independent is single-center-specific in the configuration-scaled form.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
 \emph{standard} block-encoding $1$-norm growing polynomially ($\sim n_{\rm orb}^{2.2}$), with no
-sublinear behavior.  The real molecular savings are the metric levers (the band-Toeplitz
-preconditioner, the gerade sector, large separation, one-electron-only metric),
-not a sublinear matrix --- and the first two are $s$-sector results, while on a full
+sublinear behavior for that construction.  The measured molecular savings are the metric levers (the band-Toeplitz
+preconditioner, the gerade sector, large separation, one-electron-only metric)
+--- and the first two are $s$-sector results, while on a full
 $\sigma$ basis large separation only delays the growth.  We do not
 demonstrate the algorithm on hardware; this is a structural and resource
 analysis.
@@ -231,8 +231,8 @@ overlap metric never disappears; moving it densifies operators, states, or
 coefficients~\cite{loutey_paper58}).  Encoded this way, the Sturmian basis is the
 \emph{worst}, not the best, choice.
 
-\textbf{[MEASURED]} The obstruction is intrinsic to the $L^{2}$ posing rather
-than to a choice of orthogonalization:\ the $L^{2}$ L\"owdin encoding inflates
+\textbf{[MEASURED]} The obstruction is measured for the $L^{2}$ L\"owdin
+encoding, which inflates
 the LCU $1$-norm as $\lambda\sim Q^{3.33}$ against $Q^{1.19}$ for an
 orthonormal hydrogenic basis (Eq.~\eqref{eq:blowup}), measured through a
 faithful Jordan--Wigner LCU.  That is the cost obstruction, and it stands.
@@ -250,7 +250,7 @@ where $n_{\max}^{2}$ first exceeds the domain size, and every domain agrees to
 four digits below that point.  The $L^{2}$ Gram matrix of this basis is
 therefore ordinary, not ill-conditioned, and we no longer claim the
 metric-free posing is the \emph{only} well-conditioned one.  What we do claim
-is the cost statement above:\ the $L^{2}$ posing is expensive to
+is the cost statement above:\ the $L^{2}$ L\"owdin encoding is expensive to
 \emph{encode}, which is a different assertion from being numerically
 unstable, and is the one this paper's argument needs.
 
@@ -436,9 +436,9 @@ interlacing would not apply.
 optimized Coulomb--Sturmian configurations~\cite{avery2006} is therefore
 \emph{withdrawn}, and on stronger grounds than a mismatch of numbers:\ by
 Eq.~\eqref{eq:no_selection} that figure ($1.2$~mHa short) \emph{cannot} have come
-from the locked-scale Goscinskian posing, at any $K$ or under any selection ---
-our largest computed family stands at $6.82$~mHa and the ladder is monotone.  It
-matches instead our scale-optimized ladder ($1.64$~mHa at $K=100$).
+from any selection within our computed locked-scale families, the largest of which
+stands at $6.78$~mHa.  It
+is close instead to our scale-optimized ladder ($1.64$~mHa at $K=100$).
 \textbf{[OBSERVATION]} Consultations of the primary canon, relayed,
 settle the attribution --- and one of them supplies an external test of
 Eq.~\eqref{eq:scale_lock}.  The posing was identified first:\ the scaling
@@ -521,9 +521,7 @@ part crosses near $K\approx91$ and falls to $0.841$.  The nuclear diagonal is
 nonetheless the slowest-growing block, and its share of the norm falls
 monotonically ($64.9\%$ at $K=74$ to $57.0\%$ at $K=340$), so
 Eq.~\eqref{eq:sublinear}'s exponent sits between the two and drifts with their
-mixture.  This is the same structural fact Sec.~\ref{sec:molecular} reaches from
-the other side:\ the advantage rides on the clean single-center diagonal $T^0$,
-which is exactly what two centers destroy.  Angular structure dilutes but does
+mixture.  Angular structure dilutes but does
 not break the contrast --- the $s$-only exponent
 $\gvq{p60_onenorm_exponent_sonly}{0.73}$ rises to
 $\gvq{p60_onenorm_exponent}{0.82}$ with $p,d,f$ present, on matched windows.
@@ -1537,7 +1535,7 @@ $160$ & $2.229$ & $0.118$ & $\mathbf{1.234}$ & $\mathbf{1.0013}$\\
 So the whole metric factor is three explicitly-known pieces:\ a DST-I, a
 diagonal computed from the index, and a degree-$\approx\!24$ QSVT on a
 directly-encoded Toeplitz-minus-Hankel matrix whose subnormalization is
-$O(1)$---none of it growing with basis size
+$O(1)$
 (\texttt{tests/test\_paper60\_direct\_encoding.py}).
 
 \emph{Scope.} What is established is the \emph{conditioning} statement, on
@@ -1629,16 +1627,16 @@ $(pq|rs)$ numerically (a single multipole route about one nucleus, so every cent
 and validate them against the framework's \emph{exact} closed form: the one-center
 $(1s\,1s|1s\,1s)=\tfrac58$ to $4\times10^{-6}$, and the two-center $(AA|BB)$ to $\sim\!10^{-4}$
 against $\texttt{aabb\_value}$ at $R\in\{1.4,2.0,3.0\}$ (the $(AA|BB)$ closed forms themselves are weight-one,
-$\pi$-free $\{E_1,\ln,\gamma\}$~\cite{loutey_paper58,loutey_paper59}).  With these, the interacting
-method binds a molecule: minimal-basis ($1s$ on each center, common scale) $\mathrm{H}_2$ in the
-metric-free molecular-Sturmian basis has an interior minimum at $R\approx1.6$~bohr with
+$\pi$-free $\{E_1,\ln,\gamma\}$~\cite{loutey_paper58,loutey_paper59}).  With these, an ordinary closed-shell
+variational calculation (not the isoenergetic matrix, nor the shortcut below) binds a molecule: minimal-basis
+($1s$ on each center, common scale) $\mathrm{H}_2$ has an interior minimum at $R\approx1.6$~bohr with
 $E_{\rm tot}\approx-1.09$~Ha---the single-$\zeta$ minimal-basis value, underbinding the exact $-1.174$~Ha as
 $s$-only single-$\zeta$ must, above the exact energy throughout.
 
 \textbf{[OPEN, with the obstruction identified]} What remains is the block-encoding $1$-norm of the
 full $N$-electron secular matrix $T^0+T'$, and here the molecular case parts from the atomic one at a
-structural level, not merely a computational one.  The atomic sublinearity of Eq.~\eqref{eq:sublinear}
-rides on the \emph{clean diagonal} $T^0=Z R_\nu$, which exists only because (i) the Goscinskian
+structural level, not merely a computational one.  The atomic secular matrix has a
+\emph{clean diagonal} $T^0=Z R_\nu$, which exists only because (i) the Goscinskian
 orbitals scale \emph{with} $p_\kappa$ (charge $Q_\nu=p_\kappa/R_\nu$), so the $p_\kappa$ in
 $\langle 1/r\rangle$ cancels the $-p_\kappa^{-1}$ prefactor and $M$ is a $p_\kappa$-independent linear
 matrix, and (ii) on a \emph{single} center $\langle 1/r\rangle=Q/n^2$ collapses the collective scale
@@ -1653,7 +1651,7 @@ molecular Goscinskian (config charge $Q_\nu=p_\kappa/R_\nu$, two-center nuclear 
 ERIs at the config scale, solved self-consistently; validated at $R\!\to\!\infty=2$ H atoms and
 $R\!\to\!0=$ He).  The obstruction is thus not that the integrals are hard---the two-center integrals close
 (Papers~\cite{loutey_paper58,loutey_paper59})---but that the single-center diagonal-$T^0$ structure
-that \emph{produced} the sublinearity does not transfer.
+of the atomic matrix does not transfer.
 
 \textbf{[MEASURED]} We can nonetheless price the practical alternative.  Building the two-center
 mixed-charge integrals (overlap, nuclear attraction, and ERIs, validated against the exact closed
@@ -1662,12 +1660,9 @@ Loewdin-orthonormalized Sturmian basis yields a \emph{validated} molecular solve
 dissociates correctly to two H atoms ($E_{\rm tot}\!\to\!-1.0$~Ha at $R=6$) and binds above the exact
 $-1.174$~Ha at $R_{\rm eq}$.  Its \emph{standard} block-encoding $1$-norm
 $\lambda=\sum_{pq}|h_{pq}|+\sum_{pqrs}|(pq|rs)|$ grows polynomially, $\lambda\sim n_{\rm orb}^{2.2}$, with
-no sublinear behavior---the atomic advantage of Eq.~\eqref{eq:sublinear} is a property of the
-isoenergetic secular matrix, not of the basis, and it does not survive the loss of the diagonal
-$T^0$.  For molecules the resource question therefore answers in the ordinary way: the block-encoding
-cost scales polynomially, and the metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
-(the gerade sector, large-$R$, one-electron-only metric) are the real savings, not a sublinear
-matrix --- the gerade and large-$R$ levers measured on the $s$-sector only (Sec.~\ref{sec:molecular}).
+no sublinear behavior for this construction;\ the isoenergetic molecular matrix remains the open
+case above.  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
+(the gerade sector, large-$R$, one-electron-only metric) are the measured molecular savings --- the gerade and large-$R$ levers measured on the $s$-sector only (Sec.~\ref{sec:molecular}).
 
 \section{Conclusion and scope}
 \label{sec:conclusion}
@@ -1737,8 +1732,7 @@ of why the helium ground state in particular resists the method.  To these this
 paper adds its reading as a quantum-encoding target, the resource measurements,
 and the results we claim as our own, which are (the list is enumerated,
 not exhaustive of the paper's smaller observations):\ the scale-lock identity
-Eq.~\eqref{eq:scale_lock} together with the one-body Coulomb metric
-Eq.~\eqref{eq:W_diagonal} it rests on;\ the interlacing bound
+Eq.~\eqref{eq:scale_lock};\ the interlacing bound
 Eq.~\eqref{eq:no_selection};\ and the variational bound for the fixed-scale
 metric-free problem.  The general-$V_0$ secular equation
 Eq.~\eqref{eq:general_v0}, the molecular identity-form secular equation and the

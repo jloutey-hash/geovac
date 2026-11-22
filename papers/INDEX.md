@@ -41,6 +41,7 @@ are fixed on sight; any that cannot be are listed in `docs/qa/<target>.debt.md`.
 | group3 | 18, 22, 24, 31, 54, 55, 56, 57, 61 + group3 synthesis | OWED |
 | group4 | 14, 16, 20, 23 + group4 synthesis | OWED |
 | paper_63 | 63 + group3 synthesis (ladder subsection) | claim-search DELTA #3 (v6.8.8, 2026-11-22) = DEFECTS (surface only), remediated; RESEARCH-GRADE earned (0 OWNER-LARGE; 3 SURFACE-LARGE fixed and converted to C16/C25); coverage 15/15; SMALL debt `docs/qa/paper_63.debt.md` |
+| paper_60 | 60 + group2 synthesis (Paper 60 block) + Avery reading map | FULL #3 (v6.8.9, 2026-11-22, unseeded) = FAIL, remediated (8 OWNER-LARGE incl. 1 from self-check round 1; 4 SURFACE-LARGE fixed and converted to C16); RESEARCH-GRADE not earned; self-check 2 rounds (round 2: 0 OWNER-LARGE); coverage 0/13 -> 7/13; SMALL debt `docs/qa/paper_60.debt.md` |
 | group5 | 2, 28, 30, 33, 51 | NOT RESEARCH-GRADE — FULL #1 (v6.5.0, 2026-11-07) = FAIL, remediated (owner LARGE in P28/P30/P33/P36/P41/P51/P2; self-check 2 rounds); coverage 300/300; a FULL #2 or claim-search DELTA owed; debt `docs/qa/group5.debt.md` |
 | group6 | 26, 27, 34, 35, 36 | OWED |
 | synthesis | field guide + group syntheses | OWED |

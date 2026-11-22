@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.9] - 2026-11-22
+
+**/qa paper_60 FULL #3 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (8 OWNER-LARGE). Coverage
+0/13 -> 7/13.**
+
+### Run
+- Criteria re-frozen with the PI ("Update the 3 spots"): headline 10 OPEN (owner v5.20.8), s-sector scope on 6/7/9/16,
+  new headline 28 (full sigma basis). Run shape FULL, unseeded, with the Avery reading map added as a derived document.
+  Gates 16/16 PASS incl. C25. Standing calibration record cited (trunk FULL #2 and DELTAs #1/#2, 2026-09-02).
+- Panel: claims x3, code x2 (138 + 143 tests passed with --slow; F0 = 5/8, E(1s^2) = -729/256, the scale-lock identity,
+  Sylvester inertia, the {0,2} spectrum, the centre-block lemma, the sigma ladder and the water controls all
+  re-derived; guards fire-tested), citations (all 51 bibitems; every attribution to Avery's PhD thesis confirmed),
+  C9 (group2 synthesis + Avery map), completeness critic.
+- OWNER-LARGE fixed: the molecular 1-norm stated as answered from the Loewdin CI; "the sublinearity rides on T0"
+  (abstract, sec:atomic, sec:manyelectron); the L2 obstruction stated as orthogonalization-independent (Loewdin only
+  measured; l.67, l.234, l.253); eq:W_diagonal claimed as ours; "none of it growing with basis size"; "the interacting
+  method binds a molecule"; interlacing "at any K" (and 6.82 -> 6.78 mHa at K=514).
+- SURFACE-LARGE fixed: group2 synthesis (three sentences) and the Avery map (two sentences); map PDF rebuilt.
+- Converted: 8 C16 families `p60-*`, discrimination-tested two ways against the frozen snapshot. Claim matrix rows
+  709-711 re-tiered; two frontier-archive bullets marked.
+- Self-check: round 1 1 OWNER-LARGE (Loewdin residue) + 2 SURFACE; round 2 0 OWNER-LARGE + 1 SURFACE (map).
+- ~70 SMALL/NIT to the new `docs/qa/paper_60.debt.md` (coverage gaps: the sigma-basis preconditioner legs and the
+  exact Slater route have no tracked test; App. A figures unbacked; truncated-domain guards; Avery remedy wording).
+- Stamps: 5 prose units --unchanged-since 5b1dfd63; code and cite units (no change to tests/, geovac/ or citations).
+
 ## [v6.8.8] - 2026-11-22
 
 **/qa paper_63 claim-search DELTA #3 (unseeded, PI-invoked) = DEFECTS (surface only), remediated. RESEARCH-GRADE

@@ -859,8 +859,8 @@ integral already reaches the three-center curve~\cite{loutey_paper59}.
 Paper~60 carries the Sturmian thread into the quantum-algorithm setting
 and, in doing so, exhibits the binding the scoped guardrail above does
 not forbid.  Naively encoding shared-scale Coulomb--Sturmians in $L^2$
-inflates the block-encoding $1$-norm (the non-orthogonal overlap must be
-L\"owdin-inverted, and $S^{-1/2}$ is dense);\ Avery's \emph{isoenergetic} (potential-weighted)
+inflates the block-encoding $1$-norm (measured with the L\"owdin
+inverse, whose $S^{-1/2}$ is dense);\ Avery's \emph{isoenergetic} (potential-weighted)
 reformulation removes the metric \emph{for atoms} entirely---a metric-free
 standard eigenproblem whose eigenvalues are the scaling parameters
 $p_\kappa=\sqrt{-2E}$, from which the energies follow
@@ -903,7 +903,7 @@ quoting one against the other is the defect this sentence was rewritten to
 remove.)  (Superseded 2026-09-07:\ the earlier $K^{0.84}$,
 ``drifts upward'', $T^0$-at-$K^{0.70}$ and $T'$-superlinear-at-$K^{1.05}$ [retracted 2026-09-08: p60-tprime-superlinear]
 readings were measured on a truncated radial domain whose error grew with
-the fit variable.)  That split is what decides the molecular case.  For molecules the Shibuya--Wulfman metric returns, and the paper
+the fit variable.)  For molecules the Shibuya--Wulfman metric returns, and the paper
 measures rather than assumes its cost:\ on the $s$-sector the conditioning grows
 polynomially, at a band-limited concentration rate that is the
 Kac--Murdock--Szeg\H{o} asymptotic (what is the paper's own is the
@@ -925,14 +925,14 @@ basis is where the accuracy is ($\mathrm{H}_2^+$ to $5\times10^{-6}$~Ha at
 fifteen functions per center).  What remains standing is the \emph{locality} cost,
 capped by the symbol's other pole, and the $\ell$-block sparsity loss, which is
 structural rather than a conditioning effect.  The $N$-electron $1$-norm question is open, with the
-obstruction identified:\ the atomic sublinearity is a property of the isoenergetic
-secular matrix's single-center diagonal, not of the basis, and it does not
-survive two centers.
+obstruction identified:\ the single-center diagonal that makes the atomic
+secular matrix linear and $p_\kappa$-independent does not transfer to two
+centers.
 
 For the guardrail above this is the operative datum:\ the method
-\emph{binds}---$\mathrm{H}_2^+$ at $1.3\%$ $s$-only underbinding and a
-minimal-basis $\mathrm{H}_2$ at $E_{\rm tot}\approx-1.09$~Ha, in a
-common-scale basis---because the genuine overlap supplies the
+\emph{binds} $\mathrm{H}_2^+$ at $1.3\%$ $s$-only underbinding, and an
+ordinary closed-shell calculation binds a minimal-basis $\mathrm{H}_2$ at
+$E_{\rm tot}\approx-1.09$~Ha, in a common-scale basis---because the genuine overlap supplies the
 $R$-dependence the single-$n$ approximation lacked.  What it does not do
 is recover GeoVac's angular sparsity, which is the trade Paper~58 states
 as a conservation law.

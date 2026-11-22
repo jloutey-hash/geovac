@@ -10595,6 +10595,196 @@ REGISTRY = [
         },
     },
     {
+        "id": "p60-sublinearity-is-isoenergetic",
+        # The CLAIM (Paper 60 sec:atomic): the sublinearity is a property of how the basis is grown, not of the
+        # isoenergetic construction (full shells give K^1.07). Retired: 'a property of the isoenergetic secular
+        # matrix, not of the basis' (sec:manyelectron), the pre-growth-rule reading.
+        "pattern": r"property\s+of\s+the\s+isoenergetic\s+secular\s+matrix,?\s+not\s+of\s+the\s+basis"
+                   r"|fixed\s+\$l_\{\\max\}\$\.\s+It\s+is\s+bought\s+with\s+the\s+same\s+tied\s+scale",
+        "exempt_if_nearby": withdrawal_marker("p60-sublinearity-is-isoenergetic"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+        },
+    },
+    {
+        "id": "p60-molecular-onenorm-answered",
+        # The CLAIM (Paper 60 sec:manyelectron, [OPEN, with the obstruction identified]): the isoenergetic
+        # molecular N-electron 1-norm is open; only an ordinary Loewdin two-centre CI was measured (polynomial).
+        # Retired: wording that answers the open question from that other construction.
+        "pattern": r"resource\s+question\s+therefore\s+answers\s+in\s+the\s+ordinary\s+way"
+                   r"|does\s+not\s+survive\s+(?:the\s+loss\s+of\s+the\s+diagonal|two\s+cent)"
+                   r"|the\s+1-norm\s+is\s+ordinary\s+polynomial"
+                   r"|1-norm\s+question\s+answered\s+(?:in\s+the\s+)?negative"
+                   r"|molecular\s+1-norm\s+ANSWERED"
+                   r"|split\s+is\s+what\s+decides\s+the\s+molecular\s+case",
+        "exempt_if_nearby": withdrawal_marker("p60-molecular-onenorm-answered"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+        },
+    },
+    {
+        "id": "p60-sublinearity-rides-on-t0",
+        # The CLAIM (Paper 60 eq:sublinear_split): on the fixed-l_max family neither T' grouping is
+        # superlinear (K^0.88, K^0.94); the diagonal T0 is the slowest block and lowers the exponent but does
+        # not carry the sublinearity alone. Retired: 'the advantage/sublinearity rides on the (clean) diagonal
+        # T0', 'exactly what two centers destroy', 'the structure that produced the sublinearity'.
+        "pattern": r"(?:sublinearity|advantage)(?:[^.]|\.~){0,80}rides\s+on\s+(?:a|the)\s+(?:\\emph\{)?(?:clean|diagonal|single)"
+                   r"|exactly\s+what\s+two\s+cent(?:er|re)s\s+destroy"
+                   r"|that\s+(?:\\emph\{)?produced\}?\s+the\s+sublinearity",
+        "exempt_if_nearby": withdrawal_marker("p60-sublinearity-rides-on-t0"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-22 (PM, /qa paper_60 FULL #3)",
+        },
+    },
+    {
+        "id": "p60-obstruction-orthogonalization-independent",
+        # The CLAIM (Paper 60 sec:obstruction, eq:blowup): the Q^3.33 inflation is measured for the L2 Loewdin
+        # encoding. No other orthogonalization was measured. Retired: 'intrinsic to the L2 posing rather than
+        # to a choice of orthogonalization'.
+        "pattern": r"rather\s+than\s+to\s+a\s+choice\s+of\s+orthogonali[sz]ation"
+                   r"|must\s+L\\\"owdin-orthogonali[sz]e"
+                   r"|must\s+be\s+L\\\"owdin-inverted"
+                   r"|\$L\^\{2\}\$\s+posing\s+is\s+expensive\s+to",
+        "exempt_if_nearby": withdrawal_marker("p60-obstruction-orthogonalization-independent"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-wdiagonal-claimed-as-ours",
+        # The CLAIM (Paper 60 eq:W_diagonal): the diagonal one-body Coulomb metric is the potential-weighted
+        # orthogonality of generalized Sturmians (the body says so), read in its atomic special case. Retired:
+        # listing it among 'the results we claim as our own' in the Acknowledgments.
+        "pattern": r"one-body\s+Coulomb\s+metric\s+Eq\.~\\eqref\{eq:W_diagonal\}\s+it\s+rests\s+on",
+        "exempt_if_nearby": withdrawal_marker("p60-wdiagonal-claimed-as-ours"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-direct-encoding-nothing-grows",
+        # The CLAIM (Paper 60 eq:amplitude_floor, headline 19): the direct block-encoding takes the metric
+        # penalty from n^3 to n; the amplitude floor ||S^-1/2|| grows like n. Retired: 'none of it growing
+        # with basis size' for the whole metric factor.
+        "pattern": r"none\s+of\s+it\s+growing\s+with\s+basis\s+size",
+        "exempt_if_nearby": withdrawal_marker("p60-direct-encoding-nothing-grows"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-h2-interacting-method-binds",
+        # The CLAIM (Paper 60 sec:manyelectron): the minimal-basis H2 binding is an ordinary closed-shell
+        # energy at a common fixed scale, which the paper says is not the isoenergetic matrix. Retired: 'the
+        # interacting method binds a molecule'.
+        "pattern": r"interacting\s+method\s+binds\s+a\s+molecule"
+                   r"|interacting\s+metric-free\s+many-electron\s+molecular\s+method\s+binds",
+        "exempt_if_nearby": withdrawal_marker("p60-h2-interacting-method-binds"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-no-selection-any-k",
+        # The CLAIM (Paper 60 eq:no_selection): interlacing bounds every selection from a computed family.
+        # 'At any K' rests on the measured floor bracket, not on the theorem. Retired: 'cannot have come from
+        # the locked-scale Goscinskian posing, at any K or under any selection'.
+        "pattern": r"posing,\s+at\s+any\s+\$K\$\s+or\s+under\s+any\s+selection",
+        "exempt_if_nearby": withdrawal_marker("p60-no-selection-any-k"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_60 FULL #3, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}
