@@ -234,3 +234,43 @@ P(L^2); fxk slow tier reruns the scored code path and run files skip rather than
 New SMALL (self-check): l.935-936 and l.295-299 omit cor:cancelling_root (understatement); abstract caps sentence
 l.75 drops the slice; possible upgrade: l <= 1 Slater weights with no Delta^-1 part may already sit inside
 prop:tree_rung_l (PM check before any wording).
+
+## FULL #5 (2026-11-21, unseeded) — SMALL sweep list and gaps
+
+Owner SMALL (not in a unit the LARGE fixes opened, or left out to keep the diff minimal):
+- Ring unit: l.1783-1784 and l.1793-1794 state the Coulomb ring's drop without the slice (1,1,t) (the cap sits in
+  the same paragraph); l.1420-1421 "weight-one two-center seed set" without "per Neumann term" (W9), and check
+  l.2191-2192 "closes at genus zero" against Paper 58's unequal-exponent master integral; l.1676-1681 "no factor is
+  lost", "present at both values", "colliding thresholds remove nothing" rest on order-nine minimality that the record
+  bounds by search only, and on one collision.
+- Normalisation of S(eps): l.330 gives the d root amplitude 1/(12 pi) "through S" while l.1264 uses "1/(8 pi) in the
+  normalisation of S"; test_paper63_attainment_l2.py scales S1 by 2/3 per Legendre component and S2 by 4 pi/3. Both
+  right in their own normalisation; the paper defines neither (a reader re-deriving 3/(8 pi) from l.330 is off by 5/3).
+- prop:tree_reduction is tagged [... + PRIOR ART] with no citation at the locus (only Newton's shell theorem named);
+  locate the credit (Brown 2015 per CHANGELOG v6.7.20) after checking it is prior art for the reduction.
+- Conclusion l.2313 "The operators are known;" carries no n = 2..5 scope in its own sentence.
+- Bibitems: monkhorst_jeziorski1979 title is "No linear dependence or many-center integral problems ..." (bibitem
+  "and multi-center"), and its use for "the overcompleteness itself is older" is unverified; bourjaily2019 title is
+  "A (Bounded) Bestiary of Feynman Integral Calabi-Yau Geometries". AESZ entry #39 for F_5 unverified.
+NITs: falsifier tests an equal-mass drop conj:ladder does not state; "What is proved" and the falsifier omit the slice
+and cor:slater_order; [ARGUMENT] pointer to cor:cancelling_root attached to the wrong clause; eq:tree tagged
+[SYMBOLIC + MEASURED] while "proved for all n"; abstract under-tags the l > 0 branch result ([MEASURED] vs body
+[SYMBOLIC + MEASURED]); "the referee's integrand" (l.339); the abstract attainment clause could attach centre
+derivatives to Slater weights; eq:four_density_op lacks its AESZ #58 cite at the locus; the proof of
+cor:cancelling_root leaves implicit that the tail's asymptotic series equals the formal solution one order on.
+Surface (NIT/SMALL): group3 synthesis l.1525-1529 drops the slice and "degree <= 2"; l.1509 drops "s-type"; l.1510 and
+period_ladder l.252 tag the four-centre result [MEASURED] (owner now [SYMBOLIC + MEASURED]); period_ladder l.470-473
+drops "at the fibre"; neither synthesis mentions cor:slater_order; Paper 59 l.175-178 "curve unchanged"; claim matrix
+row 176 [MEASURED], row 179 lists the 1/Delta tree constant as guarded (only the Delta^-3 analogue is), row 907
+"rests on the local rule"; C16 p63-dictionary-attainment note stale ("proved in none"); done.md headline 4 tier.
+Upgrades to check: odd-piece identification at Slater weights (n <= 7) via cor:slater_order; the [ARGUMENT] tag
+understates the proved L-independent leading constant.
+Gaps: docs/claims_register.md has no Paper 63 row; headline 8's 21% LiH share unguarded; headline 15 mixed-degree checks
+records only. Process: the v6.8.6 "code 1/1" stamp was taken before the last prose edits, and
+test_paper63_local_rule.py's paper-text pin failed at HEAD 8b3d3e11 (re-pinned and fire-tested 2/2 in FULL #5).
+Self-check round 1 (0 LARGE), new SMALL: "fingerprint fibre" names the 1-D 1s model at l.617-619 and the 3-D
+Delta^-3 fibre at l.708 and l.1422 (say "at the fingerprint weights" at the latter two); the defining locus l.755 does
+not say the fingerprint weight is the Delta^-3 transform, not the 1s weight (only l.947 does). NITs: the cap names the
+slice two ways (l.75, l.77); the Pi = 0 example could name the s-type tree at the true 1s weight (P_v = 1 - nabla^2,
+Pi = 0); l.396-398 "same composition factors as the chain at the fingerprint weights"; period_ladder l.782 uses
+"fingerprint weights" undefined in the synthesis.

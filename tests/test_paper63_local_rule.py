@@ -578,7 +578,7 @@ PHRASES = [
     r"\int_{S^2}\prod_v\sigma_v(-\omega)\,d\omega\neq0",
     r"($\partial\to-\omega$, $\nabla^2\to1$)",
     r"fingerprint case, every $P_v=1$, is Proposition~\ref{prop:star_attain},",
-    r"\textbf{[ARGUMENT]} The local rule behind step (ii) is this;\ it does not reach the open case $\Pi=0$.",
+    r"\textbf{[ARGUMENT]} The local rule behind step (ii) is this;\ by itself it does not reach the case $\Pi=0$.",
     # (1)
     r"For a source $e^{-kr}r^{a}\sum_js_jr^{-j}$ in angular channel $L$, the exponential part of its Coulomb "
     r"potential is the formal solution of $(\theta-L)(\theta+L+1)\Phi=-4\pi r^2s$, whose leading term "
@@ -593,12 +593,12 @@ PHRASES = [
     r"$d$ root gives $\varepsilon^{-3/2}$ with amplitude $1/(12\pi)$ and first correction "
     r"$(1+\tfrac{15}{8}\varepsilon)$",
     # (4)
-    r"The second shape there lies outside the conjecture:\ its angular integral vanishes, the leading term "
+    r"The third shape there, the cancelling root, lies outside the conjecture:\ its angular integral vanishes, the leading term "
     r"cancels, and the branch is reached one order lower.",
     r"$(\nabla^2-\tfrac52h_2(\partial))\,t^3K_0(tr)/(2\pi^2)$, whose angular weight against $\cos^2\theta$ vanishes",
     # (3)
     r"For a star of pure harmonics a vanishing angular integral makes the fibre vanish identically.",
-    r"These records read a branch coefficient;\ none computes an operator",
+    r"These records read a branch coefficient;\ none computes a minimal operator",
 ]
 RECORDS = ["2026-11-13_star5_attainment.md", "2026-11-16_paper63_fibre_l1.md", "2026-11-17_paper63_attainment_l2.md"]
 

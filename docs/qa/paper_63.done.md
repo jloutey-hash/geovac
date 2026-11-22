@@ -102,13 +102,18 @@ verify ALL of:
    holomorphic-period level. Any sentence asserting or relying on a rung bound outside
    that scope (rings, other slices, the integrated value; the fibre bounds of
    prop:tree_rung / prop:tree_rung_l are separate, Coulomb kernels at the fingerprint
-   weights), is MATERIAL. **Attainment (re-frozen 2026-11-21) is proved in exactly three
+   weights; cor:slater_order extends prop:tree_rung to every $s$-type Slater weight of prop:rung on
+   the same slice with Coulomb kernels; $\ell>0$ at Slater weights is not covered), is MATERIAL.
+   **Attainment (re-frozen 2026-11-21, clause (d) added after v6.8.6) is proved in exactly four
    clauses:** (a) prop:tree_bound, the holomorphic period, $n\le8$, period not identically
-   zero; (b) prop:star_attain, the fibre of $s$-type trees at the fingerprint ($1s$)
+   zero; (b) prop:star_attain, the fibre of $s$-type trees at the fingerprint
    weights, $3\le n\le8$, slice with one free scale; (c) prop:tree_attain_hom, centre
    derivatives of degree $\le2$ (mixed degrees allowed, scale derivatives not covered)
-   with $\Pi\neq0$, $3\le n\le8$, same slice. Any attainment claim outside these ("trees
-   reach their rung" without the $1s$-weight or $\Pi\neq0$ scope, $\Pi=0$, scale
+   with $\Pi\neq0$, $3\le n\le8$, same slice; (d) cor:cancelling_root, the single $\Pi=0$ tree it
+   names (the chain of three with $p_z$ leaf, $p_z$ middle and the cancelling root
+   $(\nabla^2-\tfrac52h_2)$, slice $(t;1,1)$, Coulomb kernels). Any attainment claim outside these
+   ("trees reach their rung" without the fingerprint-weight or $\Pi\neq0$ scope, $\Pi=0$ beyond the
+   tree of clause (d), scale
    derivatives, $n\ge9$, "the rung equals the $1s$ rung" for general fibres,
    "orbital-independent" read as equality) is MATERIAL. **The odd-piece identification**
    (every composition factor is a factor of some $F_k$ or of a banana operator) holds for
@@ -140,10 +145,11 @@ verify ALL of:
    (b) and (c) of criterion 1; the dictionary a bound only for $s$-type trees on the
    one-scale slice, attainment there at the holomorphic-period level for $n\le8$; one
    ring, and the generic fibre's content evidence). conj:tree_attain is open only for
-   $\Pi=0$ (and scale derivatives are outside it); its [ARGUMENT] paragraph does not reach
-   $\Pi=0$. The nearest theorem (Brown, massless graphs) is cited as such; the
+   $\Pi=0$ beyond the one tree of cor:cancelling_root (and scale derivatives are outside it);
+   its [ARGUMENT] paragraph does not reach $\Pi=0$. The nearest theorem (Brown, massless graphs) is cited as such; the
    Symanzik-polynomial proof is explicitly not attempted. Any "theorem", "derived" or
-   "proved" on the conjecture, on $\Pi=0$ or on scale derivatives = MATERIAL.
+   "proved" on the conjecture, on $\Pi=0$ beyond cor:cancelling_root's tree, or on scale
+   derivatives = MATERIAL.
 6. **Pricing is pricing.** The operator-evaluator and production-fit results are
    `[MEASURED]` costs on one machine and one configuration, on model densities; the
    operators are "structure, not a shortcut" for chemistry. Any "exact ⇒ faster
@@ -257,7 +263,7 @@ are superseded where these say more); these are added at the paper's own tiers.
 13. **Odd pieces [SYMBOLIC PROOF, stated range]** (`prop:odd_banana`): odd-lambda pieces carry Vanhove's
     two-dimensional banana operators for 2 <= m <= 5, order m-1; even pieces those of F_{m+1}.
 14. **s-type trees at the fingerprint weights reach their rung [SYMBOLIC PROOF; step (i) checked exactly for small
-    trees, mod primes beyond n = 5]** (`prop:star_attain`, retitled 2026-11-21): fingerprint (1s) weights,
+    trees, mod primes beyond n = 5]** (`prop:star_attain`, retitled 2026-11-21): fingerprint weights,
     3 <= n <= 8, any root; F_n lies in the fibre's D-module; n >= 9 the modules meet nontrivially.
 15. **Centre derivatives reach the rung [SYMBOLIC PROOF]** (`prop:tree_attain_hom`, extended 2026-11-21, PI-directed
     derivation, cold-reviewed): every P_v of degree <= 2, mixed degrees or not, with
@@ -267,12 +273,27 @@ are superseded where these say more); these are added at the paper's own tiers.
     (mod-p step (i) for six trees; the 5 pi/2 top constant) are records, not yet guarded.
 16. **l > 0 records [MEASURED]**: P63L1 / P63L2 branch exponents and amplitudes (registered before computing).
 
+## 2026-11-21 additions after v6.8.6 (FROZEN with the PI, 2026-11-21: "Update it")
+
+17. **The order bound at Slater weights [SYMBOLIC PROOF]** (`cor:slater_order`): every s-type weight
+    P(L^2) Delta^{-(2m+1)}, deg P <= m, in place of the fingerprint weight; slice (t;1,...,1), Coulomb kernels; every
+    composition factor has order <= n. l > 0 at Slater weights and geminal kernels not covered. Guards
+    `tests/test_paper63_slater_order.py`, `tests/test_paper63_chain_slater_slice.py`.
+18. **The cancelling root reaches the rung [SYMBOLIC PROOF]** (`cor:cancelling_root`): the one Pi = 0 tree named
+    (chain of three, p_z leaf, p_z middle, root (nabla^2 - 5/2 h_2) t^3 K_0(tr)/(2 pi^2), slice (t;1,1)); F_3 in the
+    fibre's D-module via the first nonzero top coefficient (branch eps^{-1/2}, amplitude 3/(8 pi)). Pi = 0 in general
+    stays the conjecture. Guard `tests/test_paper63_cancelling_root.py`.
+
+Watch-note W12: the owner units these touched (abstract, l > 0 passage, conjecture, [ARGUMENT] paragraph, "What is
+proved", Scope, conclusion) must state clause (d) as one tree, never as "Pi = 0 is proved", and cor:slater_order as
+s-type only.
+
 Added watch-notes:
 - **W7 — proof vs check.** Which steps of star_attain / tree_attain_hom are exact, which mod a prime, which
   sampled; the paper's own disclosure ("checks of (i) beyond n = 5 are modulo primes, not exact") must hold at
   every restatement.
 - **W8 — conjecture stays a conjecture (re-frozen 2026-11-21).** conj:tree_attain is open only for Pi = 0; no
-  locus may say "trees reach their rung" without the fingerprint (1s) weights or the Pi != 0 scope (C16
+  locus may say "trees reach their rung" without the fingerprint weights or the Pi != 0 scope (C16
   `p63-attainment-scope`), and no locus may credit the Pi = 0 case to the [ARGUMENT] paragraph.
 - **W11 — dictionary vs fibre attainment (added 2026-11-21).** Scope cap three says the dictionary "bounds no fibre"
   and that every computed general-orbital fibre on the 1s rung is "observed, not proved", next to the two fibre
@@ -296,8 +317,10 @@ Paper 57 sub-domain J (as restatement).
   weights with Coulomb kernels its composition factors have order at most $n$ for every
   tree (prop:tree_rung; prop:tree_rung_l for centre derivatives of degree $\le2$);
   reaching rung $n$ is computed for the chain of three and the star and path of four and
-  proved only for $s$-type trees at the $1s$ weights, $3\le n\le8$ (prop:star_attain), and
-  centre derivatives with $\Pi\neq0$, $3\le n\le8$ (prop:tree_attain_hom).
+  proved only for $s$-type trees at the fingerprint weights, $3\le n\le8$ (prop:star_attain),
+  centre derivatives with $\Pi\neq0$, $3\le n\le8$ (prop:tree_attain_hom), and one tree with
+  $\Pi=0$ (cor:cancelling_root); the order bound also holds at every $s$-type Slater weight
+  (cor:slater_order).
 - The dictionary places every orbital in the $1s$ module; it bounds the holomorphic
   period only for $s$-type trees on the one-scale slice, on the rung there for $n\le8$
   (nonzero period); it bounds no fibre, and that every computed general-orbital fibre
@@ -325,6 +348,17 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-21 (FULL #5, unseeded, PI-invoked) — **FAIL, remediated (v6.8.7). RESEARCH-GRADE not earned (2 OWNER-LARGE).**
+  Gates 15/15. OWNER-LARGE [retracted 2026-11-21: p63-fingerprint-1s-gloss]: "fingerprint ($1s$) weights" at six loci (the fingerprint weight is Delta^-3, the 1s weight
+  Delta^-1, where Pi = 0); the general "same argument covers a tree with Pi = 0" sentence in cor:cancelling_root's proof.
+  SURFACE: README, period_ladder, Avery draft. Converted: C16 p63-fingerprint-1s-gloss, p63-pi0-general-coverage. This
+  file's own "(1s)" label (criterion 1(b), headline 14, W8, cap two) corrected to "fingerprint" during the run
+  (a correction of a false label, nothing relaxed; PI told). Code: stale paper-text pin re-pinned. Self-check: round 1
+  0 LARGE. Coverage 5/15 before, 9/15 after (code unit unstamped: its test file changed). Debt: `docs/qa/paper_63.debt.md`.
+- 2026-11-21 (before FULL #5, PI: "Update it") — **RE-FROZEN, nothing relaxed.** Criterion 1 gains attainment clause (d)
+  (cor:cancelling_root, one Pi = 0 tree) and the cor:slater_order extension of the order bound; criterion 5's open
+  case is Pi = 0 beyond that tree; headlines 17-18 and W12 added; cap two updated to the owner's Scope. Run shape FULL
+  incremental, unseeded.
 - 2026-11-21 (v6.8.6, PI-approved, between runs) — the title line above follows the paper's retitling
   ("Trees of ..."); no criterion added or relaxed. PI items worked; cor:cancelling_root and cor:slater_order
   added; code unit stamped (code 1/1). The next run reviews the nine changed prose units.

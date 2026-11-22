@@ -473,7 +473,7 @@ CLAIMS = {
                   "record RB 2026-11-06), and ON rung n for n <= 8 when the period is not identically zero (F_n's "
                   "operator irreducible for n = 2..8). For the fibre on the slice (t;1,...,1) with Coulomb kernels the "
                   "order bound is proved (prop:tree_rung; l > 0 to degree 2, prop:tree_rung_l) and attainment for "
-                  "3 <= n <= 8 at the fingerprint (1s) weights (prop:star_attain) and for centre "
+                  "3 <= n <= 8 at the fingerprint weights (prop:star_attain) and for centre "
                   "derivatives with Pi != 0 (prop:tree_attain_hom); rings and other slices are "
                   "not shown, and that every computed general-orbital fibre sits on the 1s rung is observed. "
                   "The fibre Euler-operator weight identities hold for s-type densities only.",

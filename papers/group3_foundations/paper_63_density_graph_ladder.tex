@@ -72,9 +72,9 @@ every slice tested the three-electron fibre is a K3 function integrated
 once and at generic scales it has no relation to the K3 and elliptic periods
 in any basis tried;\ rings are ordered by uniqueness, not by count;\ and the
 integrated value sits at or below its fibre.  The caps are stated:\ the
-three-dimensional fibre of a Coulomb tree at the fingerprint weights has
+three-dimensional fibre of a Coulomb tree at the fingerprint weights on the slice $(t;1,\dots,1)$ has
 composition factors of order at most $n$ for every $n$, and reaches rung $n$
-where computed ($n=3,4$), for every tree of three to eight $s$-type densities at the fingerprint ($1s$) weights on the slice with one free scale, and for center-derivative trees with $\Pi\neq0$, $3\le n\le8$, and one with $\Pi=0$;\ the
+where computed ($n=3,4$), for every tree of three to eight $s$-type densities at the fingerprint weights on the slice with one free scale, and for center-derivative trees with $\Pi\neq0$, $3\le n\le8$, and one with $\Pi=0$;\ the
 dictionary's rung bound only for $s$-type trees on the one-scale slice, the
 only ring tested is the triangle (the Coulomb one at the fibre on one slice), and the generic fibre's content is
 evidence.
@@ -403,7 +403,7 @@ every tree reduces to one-dimensional Bessel integrals
 supply, and with Coulomb kernels at the fingerprint weights its
 composition factors have order at most $n$
 (Proposition~\ref{prop:tree_rung}), while that it reaches the rung is computed
-below for the chain of three and the two trees of four and proved for trees of three to eight $s$-type densities at the fingerprint ($1s$) weights (Proposition~\ref{prop:star_attain}).  Gaussian orbitals and Gaussian geminals are outside
+below for the chain of three and the two trees of four and proved for trees of three to eight $s$-type densities at the fingerprint weights (Proposition~\ref{prop:star_attain}).  Gaussian orbitals and Gaussian geminals are outside
 the lemma:\ $e^{-\alpha r^2}$ is no derivative of a Yukawa, its transform is
 not rational, and Sec.~\ref{sec:density_ring} finds its integrals off the
 ladder.
@@ -704,7 +704,7 @@ integrals (Proposition~\ref{prop:tree_reduction} below), with Coulomb
 kernels at the fingerprint weights its composition factors have order at most
 $n$ (Proposition~\ref{prop:tree_rung}), and that it
 reaches rung $n$ is computed for the chain of three and the two trees of four
-and proved for trees of three to eight $s$-type densities at the fingerprint ($1s$) weights (Proposition~\ref{prop:star_attain}).  \textbf{[SYMBOLIC +
+and proved for trees of three to eight $s$-type densities at the fingerprint weights (Proposition~\ref{prop:star_attain}).  \textbf{[SYMBOLIC +
 MEASURED]} At the fingerprint fibre on the slice $(t;1,1,1)$ the star is
 $(16/\pi^4)\,t^3\int_0^\infty\chi(x)^3K_0(tx)\,dx/x$, with
 $\chi=\int_0^x sK_1(s)\,ds$ (Sec.~\ref{sec:density_ring}), checked against
@@ -856,7 +856,7 @@ composition factors computed above at $n=3,4$ (chain, star, path) are those
 of $F_k$, $k\le n$, and pieces of order one, inside the bound;\ none comes from
 an odd moment.  Guard:\ \texttt{tests/test\_paper63\_tree\_rung.py}.  The
 proposition bounds the fibre;\ that the piece of $F_n$ is present is computed
-for $n=3,4$ and proved below for trees of three to eight $s$-type densities at the fingerprint ($1s$) weights.
+for $n=3,4$ and proved below for trees of three to eight $s$-type densities at the fingerprint weights.
 
 \begin{proposition}[the order bound for $\ell>0$ densities]
 \label{prop:tree_rung_l}
@@ -1265,10 +1265,8 @@ $I_0+I_1/y\sim1+\tfrac98y^{-1}$ against $I_2\sim1-\tfrac{15}{8}y^{-1}$:\ each ch
 of $S$, times $\tfrac98+\tfrac{15}{8}$, halved because $y\approx2x$ and doubled by
 $\Gamma(\tfrac12)/\Gamma(\tfrac32)$, gives the branch $\varepsilon^{-1/2}$ with amplitude
 $3/(8\pi)\neq0$, derived from the tails.  So the top term is unbounded as $\varepsilon\to0$, the fibre is not
-holomorphic at $t=-2$, and step (iii) concludes.  The same argument covers a
-tree with $\Pi=0$ once the first nonzero coefficient $c_j$ of its top term
-$x^{(5-n)/2}e^{-(n-1)x}\sum_jc_jx^{-j}$ is found, with the exponent lowered by
-$j$;\ no other such tree is computed.  Guard:\
+holomorphic at $t=-2$, and step (iii) concludes.  No other tree with $\Pi=0$
+is computed.  Guard:\
 \texttt{tests/test\_paper63\_attainment\_l2.py} (the amplitude, the
 cancellation and the agreement of the potentials) and
 \texttt{tests/test\_paper63\_cancelling\_root.py}.
@@ -2169,7 +2167,7 @@ fingerprint weights with Coulomb kernels, its composition factors have order
 at most $n$ and come from the moments of at most $n$ Bessel functions
 (Proposition~\ref{prop:tree_rung}), which is the order bound of ``nothing above
 it'' in part (i) there, and the same bound holds for densities that are center
-derivatives of degree at most two (Proposition~\ref{prop:tree_rung_l});\ the piece of $F_n$ is present for trees of three to eight $s$-type densities at the fingerprint ($1s$) weights (Proposition~\ref{prop:star_attain}), and for center-derivative densities with $\Pi\neq0$ (homogeneous ones with a nonzero angular integral), $3\le n\le8$
+derivatives of degree at most two (Proposition~\ref{prop:tree_rung_l});\ the piece of $F_n$ is present for trees of three to eight $s$-type densities at the fingerprint weights (Proposition~\ref{prop:star_attain}), and for center-derivative densities with $\Pi\neq0$ (homogeneous ones with a nonzero angular integral), $3\le n\le8$
 (Proposition~\ref{prop:tree_attain_hom});\ for $\Pi=0$ it is shown only for the tree of
 Corollary~\ref{cor:cancelling_root}.  Part (ii) is the lesson of the three-electron chain
 (Sec.~\ref{sec:three_electron}):\ at equal scales the fibre collapses onto
@@ -2268,7 +2266,7 @@ tree of $s$-type densities reduces to one-dimensional Bessel integrals
 $(t;1,\dots,1)$ its composition factors have order at most $n$ for every tree
 (Proposition~\ref{prop:tree_rung}, Proposition~\ref{prop:tree_rung_l} for center
 derivatives of degree at most two, and Corollary~\ref{cor:slater_order} at every $s$-type Slater weight), and that it reaches rung $n$ is computed
-for the chain of three and the star and path of four and proved for trees of three to eight $s$-type densities at the fingerprint ($1s$) weights (Proposition~\ref{prop:star_attain}) and for center derivatives with $\Pi\neq0$, $3\le n\le8$ (Proposition~\ref{prop:tree_attain_hom}), and for one tree with $\Pi=0$ (Corollary~\ref{cor:cancelling_root}).  Third, the
+for the chain of three and the star and path of four and proved for trees of three to eight $s$-type densities at the fingerprint weights (Proposition~\ref{prop:star_attain}) and for center derivatives with $\Pi\neq0$, $3\le n\le8$ (Proposition~\ref{prop:tree_attain_hom}), and for one tree with $\Pi=0$ (Corollary~\ref{cor:cancelling_root}).  Third, the
 dictionary places a general-orbital integral in the $D$-module of its graph's
 $1s$ integral;\ it keeps the holomorphic period at or below the $1s$ rung
 only for trees of $s$-type densities on the one-scale slice, and on it there

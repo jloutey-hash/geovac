@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.7] - 2026-11-21
+
+**/qa paper_63 FULL #5 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (2 OWNER-LARGE).**
+
+### Run
+- Criteria re-frozen first with the PI ("Update it"): attainment clause (d) cor:cancelling_root (one Pi = 0 tree),
+  cor:slater_order in criterion 1, headlines 17-18, W12; nothing relaxed. Incremental FULL: three claims reviewers
+  (the whole paper), synthesis/derived-document check, citations (audit), code (audit), completeness critic.
+  Deterministic gates 15/15 PASS (C5, C10, C11, C13-C22, C24, C25, C16). Standing calibration record cited (trunk
+  FULL #2 and DELTAs #1/#2, 2026-09-02).
+- OWNER-LARGE 1: "at the fingerprint ($1s$) weights" at six owner loci. The fingerprint weight a^3 K_0(ar)/(2 pi^2) is
+  the transform of Delta^{-3}; the paper's own 1s weight is Delta^{-1} (prop:rung; "the 1s weight in place of w_v
+  misses by more than a percent"), and at it Pi = 0, so the gloss read attainment as proved for real 1s densities.
+  "(1s)" deleted. Family: README Paper 63 row, period_ladder novelty paragraph, the C25 p63-dictionary-module
+  statement, the criteria file (label corrected, PI told), the unsent Avery draft (fixed locally, not committed).
+  Converted: C16 p63-fingerprint-1s-gloss (fires 8/8 on the retired loci, silent on the fixes).
+- OWNER-LARGE 2: cor:cancelling_root's proof ended "The same argument covers a tree with Pi = 0 once the first
+  nonzero coefficient c_j ... is found", which fails when the lowered exponent is a non-negative integer (the term is
+  then holomorphic at t = -2). Replaced by "No other tree with $\Pi=0$ is computed." C16 p63-pi0-general-coverage.
+- Code: the fast tier failed at HEAD 8b3d3e11 (1 of 493): test_paper63_local_rule.py's paper-text pin predated the
+  v6.8.6 rewording (the v6.8.6 code stamp was taken before the last prose edits). Re-pinned to the owner wording and
+  fire-tested 2/2. Four guards audited in depth, constants re-derived, 12/12 plants fired.
+- Citations: 45 external, 34 confirmed / 2 wrong titles (SMALL) / 9 unverifiable; Lim-Tu-Yu, BBBG 30/33, Broadhurst,
+  Bonisch 3.7, PKP, Brown confirmed against the primary sources. Synthesis: no STRONGER or STALE restatement.
+- Self-check: round 1 0 LARGE (two SMALL, to debt). SMALL list (ring slice phrasing, S normalisation, prior-art locus
+  for prop:tree_reduction, two bibitem titles, matrix rows, claims register has no Paper 63 row):
+  docs/qa/paper_63.debt.md. Coverage 5/15 before, 9/15 after (code unit unstamped: its test file changed).
+
 ## [v6.8.6] - 2026-11-21
 
 **Paper 63 PI items worked (PI-approved, all recommendations); the code unit certified. Two new corollaries.**

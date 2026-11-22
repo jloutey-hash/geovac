@@ -10353,10 +10353,10 @@ REGISTRY = [
     {
         "id": "p63-attainment-scope",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_attain_hom): the fibre reaches rung n for 3 <= n <= 8 for
-        # Coulomb trees of s-type densities AT THE FINGERPRINT (1s) WEIGHTS on the one-free-scale slice, and for
+        # Coulomb trees of s-type densities AT THE FINGERPRINT WEIGHTS on the one-free-scale slice, and for
         # centre derivatives with Pi != 0 (homogeneous: a nonzero angular integral); scale derivatives (2s, 3s
         # weights) are not covered and Pi = 0 is a conjecture. Retired: "up to eight s-type densities" (drops n >= 3
-        # and the 1s weights) and README's unconditional "Trees of n linked densities reach rung n".
+        # and the fingerprint weights) and README's unconditional "Trees of n linked densities reach rung n".
         "pattern": r"up\s+to\s+eight\s+\$?s\$?-type\s+densities"
                    r"|Trees\s+of\s+n\s+linked\s+densities\s+reach\s+rung\s+n"
                    r"|The\s+fibre\s+of\s+a\s+tree\s+of\s+n\s+linked\s+densities\s+reaches\s+rung\s+n\s+\(proved"
@@ -10364,7 +10364,7 @@ REGISTRY = [
         "exempt_if_nearby": withdrawal_marker("p63-attainment-scope"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
-        "note": "Registered 2026-11-21 (/qa paper_63 FULL, SURFACE-LARGE README + owner-unit restatements). Attainment is proved at the 1s weights, 3 <= n <= 8; centre derivatives need Pi != 0 (homogeneous: a nonzero angular integral.",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL, SURFACE-LARGE README + owner-unit restatements). Attainment is proved at the fingerprint weights, 3 <= n <= 8; centre derivatives need Pi != 0 (homogeneous: a nonzero angular integral.",
         "files": [
             "papers/group*/*.tex",
             "papers/synthesis/*.tex",
@@ -10593,6 +10593,53 @@ REGISTRY = [
         "cited_by": {
             "docs/forced_free_seam.md": "remediated 2026-11-21 (PM, DELTA #2) -- J9",
         },
+    },
+    {
+        "id": "p63-fingerprint-1s-gloss",
+        # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
+        # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}
+        # (prop:rung; l.275-282: "the 1s weight in place of w_v misses by more than a percent"), and at it Pi = 0.
+        # Retired: the gloss "fingerprint (1s) weights" and "reaches rung n at the 1s weights", which read attainment
+        # as proved for real 1s orbital densities.
+        "pattern": r"fingerprint\s*\(\s*\$?1s\$?\s*\)\s*weights"
+                   r"|(?:rung|attain\w*|reach\w*)[^.|]{0,80}\bat\s+the\s+\$?1s\$?\s+weights",
+        "exempt_if_nearby": withdrawal_marker("p63-fingerprint-1s-gloss"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #5, OWNER-LARGE at six owner loci + README + period_ladder). The fingerprint weight is Delta^{-3}, not the 1s weight Delta^{-1}.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/qa/*.md",
+            "docs/outreach/*.md",
+        ],
+        "cited_by": {
+            "README.md": "remediated 2026-11-21 (PM, FULL #5) -- Paper 63 row",
+            "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM, FULL #5) -- novelty paragraph",
+        },
+    },
+    {
+        "id": "p63-pi0-general-coverage",
+        # The CLAIM (Paper 63 cor:cancelling_root): ONE Pi = 0 tree reaches the rung, through the eps^{-1/2} branch.
+        # The argument needs the next term to be non-holomorphic at t = -2, which fails when the lowered exponent is
+        # a non-negative integer. Retired: "The same argument covers a tree with Pi = 0 once the first nonzero
+        # coefficient c_j ... is found".
+        "pattern": r"same\s+argument\s+covers\s+a\s+tree\s+with\s+\$\\Pi=0\$",
+        "exempt_if_nearby": withdrawal_marker("p63-pi0-general-coverage"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-21 (/qa paper_63 FULL #5, OWNER-LARGE, cor:cancelling_root proof's closing sentence).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+        ],
+        "cited_by": {},
     },
 ]
 
