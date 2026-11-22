@@ -217,3 +217,20 @@ SMALL:
   conj:tree_attain" (now proved); tree_rung_l.py:1, inventory l.40, matrix l.905 "rung bound" (follows the titles).
 - C25 gaps: p59-tree-banana-hadamard mention misses "banana Feynman integrals", "Legendre ⋆", "same rungs"; the
   p59-correlated-triangle-k3 qualifier accepts its own words (K3|chain); no C25 entry for the tree identity's 1s scope.
+
+## PI items worked 2026-11-21 (v6.8.6, PI-approved) — dispositions and new SMALL
+
+Resolved: code unit (all cited tests run, stamped); the two n = 3 upgrade candidates (prop:tree_attain_hom,
+Pi = 1/3, 8/15); the Pi = 0 cancelling root (cor:cancelling_root); Slater weights (cor:slater_order, s-type);
+"rung bound" titles; Acknowledgments; atlas door 27 (owner now states the gamma = 1/2 K3 piece); J4 (owner tag
+split, F stands); the falsifier's "class"; title scope. Left open (PI): the Coulomb ring at unequal scales (now on
+the open list). Not raised this round: atlas door 20 / seam J10 / Paper 57 J10 calling the star and path reductions
+measured while prop:star_attain proves F_4 in their module; eq:tree to SYMBOLIC PROOF.
+
+New SMALL (code review): g2 target operator a stored literal (disclosed); h2 master guard does not back "loses
+order" (rests on mg_mechanism); cancelling-root proportionality test is affine (shares the zero only) and the
+exponent rule is checked at n = 3, j = 1 only; slater_order has no computed instance through nabla^2 or a nontrivial
+P(L^2); fxk slow tier reruns the scored code path and run files skip rather than fail when missing.
+New SMALL (self-check): l.935-936 and l.295-299 omit cor:cancelling_root (understatement); abstract caps sentence
+l.75 drops the slice; possible upgrade: l <= 1 Slater weights with no Delta^-1 part may already sit inside
+prop:tree_rung_l (PM check before any wording).

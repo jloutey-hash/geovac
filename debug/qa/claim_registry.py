@@ -352,8 +352,8 @@ CLAIMS = {
                   "distinct centre adds no genus (no genus two) [MEASURED; agrees with an independent "
                   "McMurchie-Davidson evaluation]. Pre-registered 2026-10-13.",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
-        owner_anchor=r"A fourth distinct center adds no genus", owner_tier=r"\[MEASURED\]",
-        tier="MEASURED", owner_window=4,
+        owner_anchor=r"A fourth distinct center adds no genus", owner_tier=r"\[SYMBOLIC \+ MEASURED\]",
+        tier="SYMBOLIC + MEASURED", owner_window=4,
         mention=r"four[- ]cent(er|re)[^.;]{0,80}(genus|elliptic|period|ERI)|fourth (distinct )?cent(er|re)",
         qualifier=r"MEASURED|measured|genus[- ]one|no genus two|adds no genus|elliptic",
         overclaim=r"four[- ]cent(er|re)[^.;]{0,60}\b(theorem|proved|proven)\b|"

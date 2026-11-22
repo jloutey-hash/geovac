@@ -1,4 +1,4 @@
-# Paper 63 (Linked Electron Densities Climb the Banana Ladder) — `/qa` profile
+# Paper 63 (Trees of Linked Electron Densities Climb the Banana Ladder) — `/qa` profile
 
 > **RE-FROZEN 2026-11-06 after FULL #1 (see the change log); first frozen 2026-11-06 — PI co-write done.** Branch criterion frozen as written (six clauses);
 > all nine C8 headlines frozen; run shape **unseeded** (the standing calibration record is cited;
@@ -21,7 +21,7 @@
 
 **Scope (single-paper + synthesis footprint):**
 - **Paper 63** — `papers/group3_foundations/paper_63_density_graph_ladder.tex`
-  ("Linked Electron Densities Climb the Banana Ladder: Period Classes of Molecular
+  ("Trees of Linked Electron Densities Climb the Banana Ladder: Period Classes of Molecular
   Integrals over Exponential-Type Orbitals").
 - **C9 (synthesis) = GATING from day one.** The group3 synthesis carries
   `\subsection{The density-graph ladder (Paper~63)}` (the rung paragraph moved from the
@@ -325,6 +325,9 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-21 (v6.8.6, PI-approved, between runs) — the title line above follows the paper's retitling
+  ("Trees of ..."); no criterion added or relaxed. PI items worked; cor:cancelling_root and cor:slater_order
+  added; code unit stamped (code 1/1). The next run reviews the nine changed prose units.
 - 2026-11-21 (claim-search DELTA #2, unseeded, PI-invoked) — **DEFECTS (surface only), remediated (v6.8.5). 0 OWNER-LARGE.
   RESEARCH-GRADE not earned: the code unit is uncertified (coverage 13/14).** Gates 14/14. SURFACE-LARGE: seam J9 "drops";
   claim matrix rows 182/906 credit the Pi = 0 shape; story "one step for each electron cloud" unbounded. Converted: C16

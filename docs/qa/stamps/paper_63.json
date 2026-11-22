@@ -7,9 +7,9 @@
    "run": "claim-search DELTA #2 2026-11-21 unseeded"
   },
   "code:papers/group3_foundations/paper_63_density_graph_ladder.tex": {
-   "date": "2026-11-06",
-   "hash": "dc215f9ff756d743",
-   "run": "paper_63 FULL #2 2026-11-06 (code; 30 inputs identical to 21ed8de7)"
+   "date": "2026-11-21",
+   "hash": "a7eb0a85cef90482",
+   "run": "code-unit review 2026-11-21 (FULL #4 tests + remainder: 3 guard files, 4 fxk slow cases, 2 new guards; 0 LARGE)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Conclusion": {
    "date": "2026-11-21",

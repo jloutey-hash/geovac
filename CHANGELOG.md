@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.6] - 2026-11-21
+
+**Paper 63 PI items worked (PI-approved, all recommendations); the code unit certified. Two new corollaries.**
+
+### Code unit
+- Ran what FULL #4 had not: tests/test_paper59_c2b_feynman_g2.py, its helper test_paper59_c2b_elliptic.py and
+  test_paper59_h2_geminal_master.py (12 passed with --slow), and test_paper63_fxk_per_key.py with its four slow
+  cases (45 passed, 3698 s at -n 8). A fresh code reviewer re-ran them and the two new guards (32 passed) and
+  fire-tested 22 plants: 19 fired, the three non-fires explained (one cancels by construction, one a neutered
+  assert, one a rejected anchor). 0 LARGE, 5 SMALL (debt). Stamped `--dims code` (no --unchanged-since):
+  code 1/1.
+
+### Paper 63 (owner edits)
+- Title: "Trees of Linked Electron Densities Climb the Banana Ladder" (rings do not climb); every citing bibitem
+  updated (C11 PASS), and the title line in docs/qa/paper_63.done.md.
+- prop:tree_rung and prop:tree_rung_l retitled "order bound" (what they prove).
+- Upgrades backed by existing proofs or records: the s root over two p_z leaves (Pi = 1/3) and the d root over
+  p_z, p_z (Pi = 8/15) are instances of prop:tree_attain_hom at n = 3 (both fibres reach the rung); "no operator
+  computed" -> "no minimal operator computed" (step (i) operators were computed); the K3 piece at gamma = 1/2
+  stated (record 2026-10-23 MG1, exact map); the four-centre paragraph tagged [SYMBOLIC + MEASURED] (kernel and
+  square roots symbolic in the guard), so seam J4's F stands.
+- New cor:cancelling_root [SYMBOLIC PROOF]: the Pi = 0 cancelling-root chain reaches the rung; step (ii) runs on
+  the first nonzero top coefficient (eps^{-1/2}, amplitude 3/(8 pi), from the tails). New
+  cor:slater_order [SYMBOLIC PROOF]: the order bound at every s-type Slater weight (each is an operator in
+  nabla^2 and a d/da applied to the fingerprint weight, the transform of Delta^{-3}).
+- Conjecture falsifier: "whose operator does not lose order at an equal-mass value" (was "class does not change").
+- Scope and open list updated (Pi = 0 beyond the corollary; l > 0 at Slater weights; the Coulomb triangle off
+  the slice (1,1,t) added to the open list, PI: leave open). Acknowledgments section added (Paper 0 wording).
+- Self-check: round 1 1 LARGE (the "What is proved" paragraph still said Pi = 0 "not shown") + 3 SMALL, fixed;
+  round 2 0 LARGE, two SMALL fixed.
+
+### Guards (written separately, fire-tested 14/15; the non-fire cancels by construction and is caught by the
+local-rule guard)
+- tests/test_paper63_cancelling_root.py (Pi values incl. the mixed example; leading coefficient vanishes with Pi;
+  first surviving exponent -1/2 with 3/(8 pi)); tests/test_paper63_slater_order.py (the Euler identities, the
+  nabla^2 step, the transforms, the Slater chain leaf).
+
+### Surfaces
+- INDEX row 63, claim matrix rows 905/906 + two new rows, inventory row 8, period_ladder open list; C25
+  p59-four-centre-genus-one owner tier -> SYMBOLIC + MEASURED.
+
 ## [v6.8.5] - 2026-11-21
 
 **/qa paper_63 claim-search DELTA #2 (unseeded, PI-invoked) = DEFECTS (surface only), remediated; 0 OWNER-LARGE. RESEARCH-GRADE
