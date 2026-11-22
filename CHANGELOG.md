@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.8] - 2026-11-22
+
+**/qa paper_63 claim-search DELTA #3 (unseeded, PI-invoked) = DEFECTS (surface only), remediated. RESEARCH-GRADE
+earned (0 OWNER-LARGE). Coverage 9/15 -> 15/15.**
+
+### Run
+- Criteria confirmed unchanged with the PI (as frozen 2026-11-21). Gate-first: C25 p63-cancelling-root registered
+  before the claim search (one Pi = 0 tree; fires 3/3 on overclaims, silent 3/3 on the owner wording). Deterministic
+  gates 15/15 PASS incl. C25; C16 corpus 425/425 after the widening. Standing calibration record cited (trunk FULL #2
+  and DELTAs #1/#2, 2026-09-02).
+- Owner read in full (Opus): 0 LARGE; both FULL #5 fixes hold; every attainment locus inside clauses (a)-(d).
+  Claim search, attainment scope and Pi = 0: owner clean. Code: 111 passed, 3 slow skipped; Pi = 0 and 3/(8 pi)
+  re-derived independently; 4 plants, 3 fired, the fourth (the retired Pi = 0 sentence) is C16's, not the pin's.
+  Citations not dispatched (bibliography unchanged).
+- SURFACE-LARGE 1: papers/INDEX.md Paper 63 row "attainment proved ... 3 <= n <= 8: 1s weights" (the FULL #5 gloss
+  in a spelling C16 missed) -> "fingerprint weights".
+- SURFACE-LARGE 2: docs/outreach/avery_hyperspherical_map.tex, the p/d sentence "at the $1s$ exponents" (bound and
+  attainment are proved at the fingerprint weights; the bound at Slater weights for l > 0 is open) -> "at the
+  fingerprint weights (a model $K_0$ weight, not the $1s$ one)"; PDF rebuilt.
+- SURFACE-LARGE 3: docs/geovac_story.md l.43 (front door, load-bearing claim, no s-type scope) -> "(shown for round,
+  s-type clouds, up to eight)".
+- Converted: C16 p63-fingerprint-1s-gloss widened (two branches; docs/outreach/*.tex added; INDEX and the map in
+  cited_by; fires 4/4, silent 4/4); C25 p63-dictionary-module gains the story mention (failed before the fix,
+  passes after). C25 selftest probe for p63-cancelling-root.
+- Self-check not run: the remediation edited no owner unit. ~20 SMALL/NIT to docs/qa/paper_63.debt.md.
+- Stamps: 14 units --unchanged-since 5c80816b, code --dims code (inputs unchanged since the review).
+
 ## [v6.8.7] - 2026-11-21
 
 **/qa paper_63 FULL #5 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (2 OWNER-LARGE).**

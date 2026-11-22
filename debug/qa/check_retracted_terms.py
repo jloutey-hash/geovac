@@ -10601,8 +10601,12 @@ REGISTRY = [
         # (prop:rung; l.275-282: "the 1s weight in place of w_v misses by more than a percent"), and at it Pi = 0.
         # Retired: the gloss "fingerprint (1s) weights" and "reaches rung n at the 1s weights", which read attainment
         # as proved for real 1s orbital densities.
+        # Widened 2026-11-22 (DELTA #3): "attainment proved ... 3 <= n <= 8: 1s weights" (INDEX) and "at the $1s$
+        # exponents" (Avery map, p/d bound and attainment) escaped the first two branches.
         "pattern": r"fingerprint\s*\(\s*\$?1s\$?\s*\)\s*weights"
-                   r"|(?:rung|attain\w*|reach\w*)[^.|]{0,80}\bat\s+the\s+\$?1s\$?\s+weights",
+                   r"|(?:rung|attain\w*|reach\w*)[^.|]{0,80}\bat\s+the\s+\$?1s\$?\s+weights"
+                   r"|attain\w*[^.|]{0,200}[:;,(]\s*\$?1s\$?\s+weights"
+                   r"|\bat\s+the\s+\$?1s\$?\s+exponents\b",
         "exempt_if_nearby": withdrawal_marker("p63-fingerprint-1s-gloss"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -10615,9 +10619,12 @@ REGISTRY = [
             "docs/*.md",
             "docs/qa/*.md",
             "docs/outreach/*.md",
+            "docs/outreach/*.tex",
         ],
         "cited_by": {
             "README.md": "remediated 2026-11-21 (PM, FULL #5) -- Paper 63 row",
+            "papers/INDEX.md": "remediated 2026-11-22 (PM, DELTA #3) -- Paper 63 row",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-22 (PM, DELTA #3) -- l > 0 sentence",
             "papers/synthesis/period_ladder.tex": "remediated 2026-11-21 (PM, FULL #5) -- novelty paragraph",
         },
     },

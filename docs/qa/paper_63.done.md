@@ -8,9 +8,10 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-63 scope + deltas + watch-notes.
 
-> **STATUS (2026-11-21): latest run FULL #3 (v6.8.2) = FAIL, remediated (2 OWNER-LARGE fixed); RESEARCH-GRADE
-> not re-earned; coverage 8/14. RE-FROZEN 2026-11-21 (PI: "Approve as drafted"), governs the next run.**
-> RESEARCH-GRADE was last earned by FULL #2 (2026-11-06, v6.4.4): primary verdict FAIL on two
+> **STATUS (2026-11-22): latest run claim-search DELTA #3 (v6.8.8) = DEFECTS (surface only), remediated;
+> RESEARCH-GRADE EARNED (0 OWNER-LARGE; 3 SURFACE-LARGE fixed and converted); coverage 15/15. Not PASS (a DELTA
+> cannot PASS; the next certifying run is a FULL). Criteria as frozen 2026-11-21 ("Update it"), confirmed unchanged.**
+> Earlier, RESEARCH-GRADE was earned by FULL #2 (2026-11-06, v6.4.4): primary verdict FAIL on two
 > SURFACE-LARGE (fixed, C16 `p63-stale-owed-and-rung-rule-home`) and SMALLs (debt file); 0
 > OWNER-LARGE; every dimension exercised; gates green incl. C25; coverage 14/14. Not PASS.
 > History: FULL #1 FAIL (v6.4.1), RB sprint (v6.4.2), claim-search DELTA DEFECTS (v6.4.3).
@@ -348,6 +349,14 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-22 (claim-search DELTA #3, unseeded, PI-invoked; criteria confirmed unchanged) — **DEFECTS (surface only),
+  remediated (v6.8.8). RESEARCH-GRADE EARNED.** Gates 15/15 incl. C25. Dispatched: owner read in full (0 LARGE,
+  8 SMALL/NIT), claim search x2 (attainment scope; Pi = 0, C25 p63-cancelling-root registered first), code (111
+  passed, 4 plants: 3 fired, the non-fire covered by C16; 3/(8 pi) and Pi = 0 re-derived). Citations not dispatched
+  (bibliography unchanged). 0 OWNER-LARGE. SURFACE-LARGE [retracted 2026-11-22: p63-fingerprint-1s-gloss]: INDEX Paper 63 row "3 <= n <= 8: 1s weights"; Avery map
+  .tex p/d sentence "at the $1s$ exponents"; geovac_story l.43 (no s-type scope, front door). Converted: C16
+  p63-fingerprint-1s-gloss widened (+ docs/outreach/*.tex; fires 4/4, silent 4/4), C25 p63-dictionary-module
+  story mention. Self-check: not run, the remediation edited no owner unit. Coverage 9/15 -> 15/15.
 - 2026-11-21 (FULL #5, unseeded, PI-invoked) — **FAIL, remediated (v6.8.7). RESEARCH-GRADE not earned (2 OWNER-LARGE).**
   Gates 15/15. OWNER-LARGE [retracted 2026-11-21: p63-fingerprint-1s-gloss]: "fingerprint ($1s$) weights" at six loci (the fingerprint weight is Delta^-3, the 1s weight
   Delta^-1, where Pi = 0); the general "same argument covers a tree with Pi = 0" sentence in cor:cancelling_root's proof.

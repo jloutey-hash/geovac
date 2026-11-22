@@ -482,14 +482,31 @@ CLAIMS = {
         tier="SYMBOLIC PROOF + PRIOR ART (module membership; fibre bound and attainment as stated)", owner_window=1,
         mention=r"orbital-independent|independent of the orbitals|depend on the orbitals|"
                 r"(rung|class|ladder)[^.;|]{0,40}\b(set by|property of|bounded by)\b[^.;|]{0,10}(its|the) (density )?graph|"
-                r"graph-set|derivative of the \$?1s\$? (Yukawa|integral)",
-        qualifier=r"D-module|module|not proved|observed|every (computed )?case computed|computed case",
+                r"graph-set|derivative of the \$?1s\$? (Yukawa|integral)|"
+                r"keeps\s+climbing,\s+one\s+step\s+for\s+each\s+electron\s+cloud",
+        qualifier=r"D-module|module|not proved|observed|every (computed )?case computed|computed case|"
+                  r"round,? \$?s\$?-type clouds",
         overclaim=r"holds for all of them|does not change the genus|"
                   r"(?<!cannot )\bdepend on the orbitals|rung is graph-set|"
                   r"proves the ladder orbital-independent|(rung|ladder)( below)? is (therefore )?a property of the graph|"
                   r"rung (is )?at most (the|that of)|cannot climb above|no (other )?(exponential-type )?orbital climbs|"
                   r"bounds every (exponential-type )?orbital",
         load_bearing=True, changed="2026-11-06"),
+    "p63-cancelling-root": dict(
+        statement="One tree with Pi = 0 reaches the rung: the chain of three with a p_z leaf, a p_z middle density "
+                  "and the cancelling root (nabla^2 - 5/2 h_2) t^3 K0/(2 pi^2), on the slice (t;1,1) with Coulomb "
+                  "kernels, has F_3 in the D-module of its fibre (cor:cancelling_root) [SYMBOLIC PROOF]; its branch "
+                  "is reached one order lower (eps^{-1/2}). No other tree with Pi = 0 is computed; Pi = 0 beyond "
+                  "this tree, and scale derivatives, are open (the tree lies outside the conjecture).",
+        owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
+        owner_anchor=r"the cancelling root reaches the rung\]", owner_tier=r"\[SYMBOLIC PROOF\]",
+        tier="SYMBOLIC PROOF (one Pi = 0 tree)", owner_window=8,
+        mention=r"cancelling root|(?-i:\\Pi) ?= ?0(?![.\d])",
+        qualifier=r"one tree|single|this tree|no other|beyond|cor:cancelling_root|Corollary|conjecture|named",
+        overclaim=r"same argument covers (a|any|every) tree with \$?\\?Pi ?= ?0|"
+                  r"(every|all|any) trees? with \$?\\?Pi ?= ?0\$?[^.;|]{0,60}\b(reach|attain)\w*|"
+                  r"\$?\\?Pi ?= ?0\$?[^.;|]{0,40}\b(is|are) (now )?(proved|attained) (in general|for (every|all))",
+        load_bearing=True, changed="2026-11-21"),
     "p63-hamiltonian-elliptic-stype": dict(
         statement="Every electron-repulsion integral couples two densities, so over s-type orbitals the integrals "
                   "of a molecular Hamiltonian stay on the elliptic rung at the fibre however large the molecule "

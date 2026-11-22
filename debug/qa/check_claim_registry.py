@@ -290,6 +290,8 @@ def selftest() -> int:
                                   "By the dictionary every integral lies in the D-module of its graph's 1s integral; staying on the 1s rung is not proved."),
         "p63-hamiltonian-elliptic-stype": ("Hamiltonian ERIs stay elliptic for every basis, whatever the orbitals.",
                                            "Over s-type orbitals the integrals of a molecular Hamiltonian stay elliptic at the fibre."),
+        "p63-cancelling-root": ("The same argument covers a tree with $\\Pi=0$ once the next coefficient is known.",
+                                "Corollary cor:cancelling_root proves one tree with $\\Pi=0$; no other tree with $\\Pi=0$ is computed."),
         "p59-slater-slice-membership": ("On the Slater slice, P G = 0 follows from the measured annihilation by W.",
                                         "On the Slater slice both annihilations are derived, with the Mellin contour shift as the one cap."),
         "p59-operator-clause-scope": ("The difficulty of a two-electron integral lives entirely in the densities, never in the operator between them.",

@@ -274,3 +274,38 @@ not say the fingerprint weight is the Delta^-3 transform, not the 1s weight (onl
 slice two ways (l.75, l.77); the Pi = 0 example could name the s-type tree at the true 1s weight (P_v = 1 - nabla^2,
 Pi = 0); l.396-398 "same composition factors as the chain at the fingerprint weights"; period_ladder l.782 uses
 "fingerprint weights" undefined in the synthesis.
+
+## Claim-search DELTA #3 (2026-11-22, unseeded) — SMALL sweep list
+
+Owner (paper_63_density_graph_ladder.tex), none LARGE:
+- l.304-306 "(attainment here)" uses attainment in the branch-coefficient sense for two shapes; l.343 and
+  cor:cancelling_root use it in the D-module sense for the third. One word for two things.
+- l.1230-1232: the cor:cancelling_root pointer hangs on "even if the principal-symbol average does not"; the
+  corollary's tree has both averages zero (already noted above, l.256 item; repeat finding).
+- l.1237-1238 [MEASURED] "For a star of pure harmonics a vanishing angular integral makes the fibre vanish
+  identically" is a family statement; l.1268 says no other Pi = 0 tree is computed. Tag it [ARGUMENT] or say computed.
+- l.395-398 (and l.143, 2196, 2274, 2283, abstract l.49): "the 1s rung" is read through the fingerprint chain;
+  define it as rung n, that of the 1s holomorphic period.
+- Abstract l.49: the attainment clause names no weight; say "center derivatives of the fingerprint weight".
+- l.1153 "which covers every homogeneous tree" holds only under the conjecture's hypothesis (nonzero integral).
+- l.1122-1123: some n = 5 checks of step (i) are also modulo primes.
+- l.406, 707, 859, 2170: prop:star_attain restated without its slice.
+- Abstract l.81-84: the genus-zero reading is [OBSERVATION] in the body, not [PRIOR ART].
+- S normalisation (l.327 vs l.1264), already listed: the two S's are normalised differently; say so.
+- Possible upgrade: Scope cap three's "observed, not proved" for the Slater chain (at-or-below half derived).
+
+Tracking and tests:
+- docs/qa/paper_63.done.md criterion 5 and headline 18 read the cor:cancelling_root tree as a case of the
+  conjecture; it lies outside it (principal average zero). PI item (criteria file).
+- tests/test_paper63_cancelling_root.py docstring l.12-13 "the corollary's rule" (no rule is stated now).
+- tests/test_paper63_local_rule.py l.494 "'second shape'" (now "third"); ~l.640 comment "none computes an operator".
+- The paper-text pin does not cover cor:cancelling_root's proof (C16 covers the retired sentence).
+- C16 p63-pi0-general-coverage matches only the literal `$\Pi=0$` and "a tree"; widen to spaced forms and
+  every/any.
+- The derivative-transfer boundary terms in cor:cancelling_root's proof (l.1256-1257) are untested.
+- tests/test_paper63_fibre_l1.py:2 quotes a heading that no longer exists; test_paper63_star_attainment.py:1 and
+  tests/_tree_attain.py:1 omit "at the fingerprint weights".
+- docs/chemistry_period_inventory.md l.40: attainment in two senses; omits "fingerprint weights" in the p/d row.
+- docs/claim_test_matrix.md:909 "n <= 8" lacks 3 <=.
+- docs/predictions/2026-11-17_paper63_attainment_l2.md l.144, 196-198: "attained" in the branch sense (frozen
+  record; chronicle, leave or add an erratum line, PM/PI call).
