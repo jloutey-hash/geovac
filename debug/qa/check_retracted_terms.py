@@ -11105,6 +11105,38 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-delta2-restatements",
+        # /qa paper_59 claim-search DELTA #2 (2026-11-23). OWNER-LARGE: the old title (two linked densities, unscoped: (AA|BC) links two but one is one-centre); the one-mass slice N(D)'s irreducibility restated for the whole radial core; the untagged genus-grading law; the abstract's 'its bond-angle operator' (the value has no operator below ~1970 unknowns; the evidence is six of 31 component operators). SURFACE-LARGE: elliptic price at the third centre (Paper 57 abstract, claim matrix, test docstring); the (XY|XZ) integral itself called genus one; K(m) called the radial core rather than its period.
+        "pattern": r"Two\s+Linked\s+Densities\s+Give\s+an\s+Elliptic\s+Radial\s+Core"
+                   r"|places\s+a\s+molecular\s+integral\s+inside"
+                   r"|its\s+bond-angle\s+operator,\s+built\s+from\s+exact\s+coefficients"
+                   r"|The\s+structural\s+statement\s+is\s+that\s+the\s+embedding\s+tier"
+                   r"|radial\s+core\s+is\s+a\s+period\s+of\s+an\s+irreducible\s+connection"
+                   r"|the\s+object\s+is\s+a\s+period\s+of\s+a\s+rank-four\s+irregular\s+connection\s+which\s+we\s+prove"
+                   r"|elliptic\s+curve,\s+an\s+elliptic\s+deformation\s+of\s+the\s+Bessel"
+                   r"|elliptic\s+period\s+at\s+three"
+                   r"|third\s+cent(re|er)\s+raises"
+                   r"|genus\s+0[^|]{0,40}at\s+two\s+cent(re|er)s,[^|]{0,10}\*{0,2}genus\s+1[^|]{0,30}at\s+three"
+                   r"|(3|three)-cent(re|er)\s+integral\s+(\(XY\\?\|XZ\)\s+)?is\s+genus"
+                   r"|radial\s+core\s+is\s+an\s+elliptic\s+period\s+\$?K\(m\)"
+                   r"|closed\s+forms?\s+of\s+the\s+radial\s+core\s+(through|only)",
+        "exempt_if_nearby": withdrawal_marker("p59-delta2-restatements"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 claim-search DELTA #2: 4 OWNER-LARGE, SURFACE-LARGE restatements).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+            "tests/test_routeC_momentum.py",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

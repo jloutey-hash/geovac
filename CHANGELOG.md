@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.14] - 2026-11-23
+
+**Door tables: the elliptic price moves to door 11 (PI-approved). /qa paper_59 claim-search DELTA #2 (unseeded) =
+DEFECTS, remediated. RESEARCH-GRADE not earned (OWNER-LARGE found; coverage 16/22).**
+
+### Changed
+- Door tables (atlas, field guide, period ladder): door 11 (second nucleus) now carries the elliptic exchange fibre,
+  which still closes term by term; door 13 (third nucleus) leads with the bond-angle class result and points to door
+  11's curve for the radial core.
+- Paper 59 (owner, 4 OWNER-LARGE): irreducibility, the fourth-order Picard-Fuchs equation and the elliptic deformation
+  of K0 are now stated for the one-mass slice N(D), where they are proved, not for the whole radial core (abstract,
+  sec:scope, conclusion); the genus grading carries its [OBSERVATION] tag; the abstract's integrated-class sentence
+  copies the body (six of 31 component operators, constants independent over Qbar, minimal operators not certified);
+  retitled "Two Linked Two-Center Densities Give an Elliptic Radial Core: The Three-Center Integral (XY|XZ) in
+  Momentum-Space Slater Theory" ((AA|BC) also links two densities, one of them one-centre, and is genus zero). Owner
+  SMALLs in the opened units: hypothesis restated at the leading claims, "one remaining" sentences, order-8 wording,
+  the Paper 61 referent.
+- Restatements: Paper 57 abstract and J3; claim matrix rows 119 and 614; the test_routeC_momentum docstring; door-13/16
+  and seam J3/J6 wall cells (closed forms of the one-mass slice); README, atlas and group2 synthesis "two linked
+  two-centre densities"; the title in 12 bibitems.
+- Registries: C16 `p59-delta2-restatements` (13 patterns, fired on v6.8.13 and silent after; historical lines in the
+  build plan and frontier archive carry the withdrawal marker); C25 `p59-radial-core-genus-one` statement copies the
+  sec:f12 observation for (AA|BC).
+
+### QA
+- Run: gates whole-target; owner read in full; claim-search reviewers for p59-radial-core-genus-one and
+  p59-integrated-class; one citation reviewer on the changed attributions (14 CONFIRMED, 0 WRONG, 4 UNVERIFIABLE NITs).
+  Self-check round 1: 0 OWNER-LARGE, 3 SURFACE-LARGE fixed; closed. Calibration: unseeded, standing record (trunk FULL
+  #2, DELTAs #1-#2, 2026-09-02). Debt and PI items: `docs/qa/paper_59.debt.md`.
+
 ## [v6.8.13] - 2026-11-22
 
 **/qa paper_59 claim-search DELTA (unseeded, PI-invoked) = DEFECTS, remediated. RESEARCH-GRADE not earned (OWNER-LARGE

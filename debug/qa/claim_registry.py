@@ -365,8 +365,8 @@ CLAIMS = {
     "p59-radial-core-genus-one": dict(
         statement="Two linked two-centre densities give a radial core that is a two-scale Bessel moment on a "
                   "genus-one curve [MEASURED / classical], as in the three-centre integral (XY|XZ); the two-centre "
-                  "exchange class builds the same curve and still closes in the two-centre class; (AA|BC) keeps a "
-                  "genus-zero radial core; what the third centre adds is the integrated (XY|XZ) leaving the two-centre "
+                  "exchange class builds the same curve and still closes in the two-centre class; on every instance tested [OBSERVATION], a radial core "
+                  "linking at most one two-centre density (as in (AA|BC)) is genus zero; what the third centre adds is the integrated (XY|XZ) leaving the two-centre "
                   "class as a function of the bond angle (assuming its constants linearly independent); the class at "
                   "one geometry is not decided. Registered 2026-11-22; reframed the same day (PI-approved) by the "
                   "/qa paper_59 claim-search DELTA.",

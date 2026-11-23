@@ -139,3 +139,38 @@ Claim-search DELTA additions (2026-11-22):
 - Paper 18's "two-centre negatives ... are genus-zero properties" (l.400) and "the first object a polyatomic requires".
 - PI item: the door tables (atlas, field guide, period ladder) now name both the elliptic radial core (door 11's exchange
   shares it) and the bond-angle class result at door 13; whether to move the elliptic price to door 11.
+  DONE 2026-11-23 (v6.8.14, PI-approved): door 11 carries the exchange fibre, door 13 the bond-angle class.
+
+Claim-search DELTA #2 additions (2026-11-23; SMALL, units not opened by a LARGE fix):
+- sec:reduction Reading block (l.407-421): "the genus jump is a mass-splitting phenomenon" (gloss); "the three cusps"
+  (Paper 61's modular content, undefined here); "the physical point is one Compton wavelength of Euclidean-time
+  displacement" (the line's own a_i p_i = zeta D_i gives zeta D_i, e.g. 2 at the reference geometry; check, likely
+  delete); a [MEASURED 1.8e-10] result inside the Reading block (rule 18).
+- sec:obstruction l.513-515 "the Fuchsian elliptic-polylogarithm machinery ... cannot reach N(D)" vs l.575-579, which
+  proposes reaching N(D) by Laplace-transforming that solution; l.668 "the one problem that remains open".
+- Section 1 heading "The two-center class, and the wall beyond it" (the wall is not defined there).
+- Paper 59 l.311-312 restates the integrated class without "six of 31" / "minimal operators not certified" (names
+  sec:scope: NIT). Independence field: "over Q" (l.1027) vs Qbar elsewhere. "14 digits" (l.554) vs "19 digits" (l.443)
+  for sqrt(c1) N(0) = K(1-rho). Heading "The channel expansion converges" omits its seven-integral scope.
+- docs/chemistry_period_inventory.md rows 4 and 5 drop the independence assumption; row 5 "IC guard covers 1 of 6
+  components" is stale (tests/test_paper59_integrated_class_full.py covers all six).
+- Paper 61 l.109-113 "the three-center fibre ... leaves that tower" without the exchange-fibre qualifier (its l.80 has
+  it); Paper 34 l.1355 omits "which still closes term by term"; claim matrix l.640 "0/1/2 two-center densities ->
+  genus 0/0/1" omits the same-pair exchange clause; Avery map l.230-234 stages the genus rise at three centres.
+- Paper 18 l.398-399 and Paper 63 l.2188-2189 "closes at genus zero" for the exchange class (owner: "closes term by
+  term in the two-center seed set"; both name Paper 59: NIT). Field guide l.471 "make the radial core an elliptic
+  period" (NIT under the rung vocabulary).
+- Citations (all UNVERIFIABLE, NIT): Ozdogan-Ruiz cited for "or a one-dimensional numerical quadrature" (the abstract
+  supports one infinite expansion only; Grotendorst-Steinborn is the quadrature source); the Catalan-absence search
+  negative (abstracts only); the chi_{-4} twist attached to c_{3,0} (LMFDB confirms 48.3.e.a is the twist of 12.3.c.a,
+  but no fetched source attaches c_{3,0} to the twisted form -- near MATERIAL: cite the source or tag it as this
+  paper's computation); Avery 2013 page range and the "without the genus reading" negative.
+- No test or body sentence states the (AA|BC) radial core is genus zero on its own; it rests on the sec:f12
+  [OBSERVATION]. The C25 statement now says so.
+- PI item: the seam's P column still reads weight one for J1 and elliptic for J3 (gated by tests/test_atlas_register.py);
+  whether to move the elliptic entry to J1 as the door tables did.
+- PI item: the title "Two Linked Two-Center Densities Give an Elliptic Radial Core" states as a law what the body tags
+  [OBSERVATION] on the instances tested (the (XY|XZ) instance is MEASURED / classical). Accept as headline compression,
+  or tie it to the instance.
+- PI item (done file): criteria item 2 is still titled "Genus jump"; item 9 says the one-electron integral is "one
+  geometry decided" while the body now decides both (record IN). Both need a re-freeze.

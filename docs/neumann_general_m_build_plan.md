@@ -1154,7 +1154,7 @@ chemistry, not a GeoVac-specific wall.
   the two-body case closes is **genuinely open**; most GeoVac-native route.
   **OPENED + method validated + obstruction IDENTIFIED 2026-08-16 (§10.5): the
   coordinate wall dissolves, the angular Omega_k integral closes to a j0 Bessel
-  kernel, and the transcendence is ELLIPTIC (genus 1) — the third centre raises the
+  kernel, and the transcendence is ELLIPTIC (genus 1) — [retracted 2026-11-23: p59-delta2-restatements] the third centre raises the
   two-centre engine's genus-0 {E1,ln,gamma} to a genus-1 elliptic family, degenerate
   only on the shared-Fock-scale diagonal.**
   > **CORRECTED 2026-08-14 (Poly-2).** This bullet originally added "and the
@@ -1357,7 +1357,7 @@ whereas the diagonal gives `int dk/(c k^2+1) = pi/(2 sqrt c)`, elementary. Over 
 meromorphic on the *same* curve, so the whole ERI is a period/quasi-period of this
 elliptic family.
 
-**Resolution.** The third centre raises the transcendence from genus-0
+**Resolution.** [retracted 2026-11-23: p59-delta2-restatements] The third centre raises the transcendence from genus-0
 polylogarithms (`{E1, ln, gamma}`, the two-centre engine) to **genus-1 ELLIPTIC
 transcendentals (elliptic polylogarithms)**. This is the exact momentum-space/Fock
 form of the "no shared hypersphere for three foci" wall — the two densities' Fock

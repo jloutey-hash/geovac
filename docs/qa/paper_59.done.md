@@ -778,3 +778,24 @@ the real corpus.
   **Self-check:** round 1, 2 OWNER-LARGE (fixed) + 7 SURFACE-LARGE; round 2, 0 OWNER-LARGE + 3 SURFACE-LARGE (fixed and
   registered). PI item: whether the door tables should move the elliptic price from door 13 to door 11 (the cells now
   name both).
+- 2026-11-23 — **claim-search DELTA #2 (unseeded, PI-directed "go ahead and start"; v6.8.13 + the door move reviewed,
+  v6.8.14 remediated) = DEFECTS, remediated; RESEARCH-GRADE not earned (OWNER-LARGE found).** Door tables first
+  (PI-approved): door 11 carries the elliptic exchange fibre, door 13 the bond-angle class (atlas, field guide, period
+  ladder). Run: deterministic gates whole-target; owner read in full; two claim-search reviewers
+  (p59-radial-core-genus-one, p59-integrated-class); one citation reviewer on the changed attribution sentences (no
+  code reviewer: tests and geovac unchanged since the guard reviews). Calibration: unseeded; the standing record (trunk
+  FULL #2, DELTAs #1-#2, 2026-09-02). **OWNER-LARGE (4):** irreducibility, the fourth-order Picard-Fuchs equation and
+  "elliptic deformation of K0" are proved for the one-mass slice N(D) = M(D,0) but were restated for the radial core
+  (abstract, sec:scope, conclusion); the genus grading stated as a structural law without its [OBSERVATION] tag
+  (sec:genus); the abstract described "its bond-angle operator" where the evidence is six of 31 component operators
+  (the value has no operator below ~1970 unknowns), and dropped "over Qbar" and "minimal operators not certified"; the
+  title "Two Linked Densities" unscoped ((AA|BC) links two, one one-centre, genus zero) -> "Two Linked Two-Center
+  Densities Give an Elliptic Radial Core" (12 bibitem/title copies). **SURFACE-LARGE:** Paper 57 abstract ("an
+  elliptic period at three") and J3 (no J1 pointer, slice), claim matrix rows 119/614, tests/test_routeC_momentum.py
+  docstring ("the third centre raises"), door-13 cells calling K(m) the radial core, README/atlas/group2 synthesis
+  "two linked densities" for (XY|XZ); all fixed and converted into C16 `p59-delta2-restatements` (13 patterns; fired on
+  v6.8.13, silent after; the two historical build-plan lines and one frontier-archive line carry the withdrawal marker).
+  C25 `p59-radial-core-genus-one` statement now copies the sec:f12 [OBSERVATION] for (AA|BC). Citations: 14
+  CONFIRMED, 0 WRONG, 4 UNVERIFIABLE (NIT; debt). **Self-check:** round 1, 0 OWNER-LARGE + 3 SURFACE-LARGE (the
+  door-13/16 and seam J3/J6 wall cells "closed forms of the radial core"; fixed, pattern added and fire-tested); closed.
+  Coverage 16/22. PI items: the seam's P column (J1/J3); the title as headline compression; criteria items 2 and 9.

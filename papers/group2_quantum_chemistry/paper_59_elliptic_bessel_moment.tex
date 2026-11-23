@@ -12,7 +12,7 @@
 
 \begin{document}
 
-\title{Two Linked Densities Give an Elliptic Radial Core:\\
+\title{Two Linked Two-Center Densities Give an Elliptic Radial Core:\\
 The Three-Center Integral $(XY|XZ)$ in Momentum-Space Slater Theory}
 \thanks{Paper 59 in the Geometric Vacuum series}
 
@@ -52,28 +52,28 @@ differential---an elliptic deformation of the Bessel $K_{0}$, reducing to
 $K_{0}(D)$ when one scale decouples ($\rho\to0$) and to the complete elliptic
 integral $K$ at zero separation---and satisfies an explicit fourth-order
 Picard--Fuchs equation with polynomial coefficients, whose characteristic exponents are the four branch points
-of the curve.  \textbf{[OBSERVATION]} This places a molecular integral inside
+of the curve.  \textbf{[OBSERVATION]} This places the radial core of $(XY|XZ)$ inside
 the modern theory of Bessel moments and two-mass elliptic Feynman integrals;
 the identification appears to be unmade:\ an absence from a targeted search,
 not a proof of absence.
 \textbf{[OPEN]} We do \emph{not} give the finite closed form, and we show the
-natural route to it is obstructed: the elliptic-dilogarithm (unequal-mass
+natural route to a closed form of the one-mass slice is obstructed: the elliptic-dilogarithm (unequal-mass
 sunrise) mechanism does not engage, because the modulus Picard--Fuchs source
 is not an elementary subtopology but lies in the integral's own Gauss--Manin
 $D$-module---the branch-point boundary that would supply the sunrise's tadpole
-vanishes identically.  \textbf{[OBSERVATION]} The object is therefore an
-apparently unclaimed elliptic transcendent one level \emph{above} the
+vanishes identically.  \textbf{[OBSERVATION]} The one-mass slice is therefore an apparently unclaimed elliptic transcendent one level \emph{above} the
 elliptic-dilogarithm tower, a period of a rank-four irregular connection.
 \textbf{[SYMBOLIC + MEASURED]} That connection is \emph{irreducible}---it is the
 Fourier--Laplace transform of an irreducible connection, and its monodromy admits
 no invariant coordinate subspace---so no closed form arises through factorization;
 \textbf{[OPEN]} whether the irreducible object admits a transcendental closed form
 we leave open.  \textbf{[MEASURED]} The integrated
-three-center value leaves the two-center class too, as a function of the bond angle:\ its
-bond-angle operator, built from exact coefficients modulo primes, keeps a piece of order six
-with no first-order factor at two geometries, where a two-center-class form would factor
-completely (assuming its constants independent;\ the class of the value at one geometry is
-not decided).
+three-center value leaves the two-center class too, as a function of the bond angle:\ six of its
+31 constant components, whose bond-angle operators are built from exact coefficients modulo
+primes, stop at a piece of order six with no first-order right factor at two geometries;\ a
+two-center-class form would factor completely (assuming the 31 constants linearly independent
+over $\overline{\mathbb{Q}}$;\ minimal operators not certified;\ the class of the value at one
+geometry is not decided).
 The rungs beyond the third center---a fourth center, the three-electron
 chain's K3 surface, four linked densities and the first period beyond
 elliptic ones, and the ring of three---are taken up in
@@ -300,7 +300,7 @@ is an integral over a \emph{family} of elliptic curves, of modulus
 $m(s,t)=1-c_{\min}/c_{\max}$, degenerate only on the measure-zero locus
 $s=t$ or $s=1-t$.
 
-The structural statement is that the embedding tier of the transcendence
+\textbf{[OBSERVATION]} For the Coulomb kernel, on every instance tested, the embedding tier of the transcendence
 taxonomy (Papers~18,~34~\cite{loutey_paper18,loutey_paper34}) is \emph{genus-graded} at the
 level of the radial core:\ genus zero
 ($\{E_{1},\ln,\gamma\}$) when at most one two-center density is linked, genus one (elliptic)
@@ -1251,7 +1251,7 @@ derived, untested), argued beyond, and untested beyond.
 
 Since every channel stays in the two-center class, any higher-class content of the integrated
 value must come from the infinite channel sum.  \textbf{[MEASURED]} It does, as a function of the
-angle.  A two-center-class form in $w=|Y-Z|$ is a finite sum of rational functions, exponentials
+angle, assuming its constants linearly independent over $\overline{\mathbb{Q}}$.  A two-center-class form in $w=|Y-Z|$ is a finite sum of rational functions, exponentials
 $e^{\lambda w}$ and their iterated integrals, so its operator in $w$ factors completely into
 first-order pieces.  For each of the 31 constant components we built the operator from the exact
 coefficients modulo a prime and removed first-order right factors one at a time.  At both
@@ -1259,7 +1259,7 @@ geometries and modulo both primes, six components stop, after none or two such s
 of order $6$ with no first-order right factor.  Under the assumption that the 31 constants are
 linearly independent over $\overline{\mathbb{Q}}$, the integrated $(XY|XZ)$, as a function of the
 angle, therefore leaves the two-center class, and with it the class of iterated integrals of
-exponentials and rational functions.  The one-electron integral leaves it too:\ at both geometries
+exponentials and rational functions.  The one-electron integral leaves it too, under the same assumption for its six constants:\ at both geometries
 all six of its components stop with no factor peeled.  At the second geometry two exponential rates,
 $\pm\sqrt{11}/5$, do not split modulo the first two primes, so the test was first undecided there;\ on
 two further primes in which they split, all six stop, and the first geometry's verdict repeats
@@ -1280,11 +1280,10 @@ geometries, two primes (for the one-electron integral's second geometry two furt
 first two leaving it undecided), minimal operators not
 certified (record \texttt{docs/predictions/2026-11-01\_integrated\_class.md}, registered before
 computing;\ guards \texttt{tests/test\_paper59\_integrated\_class\_full.py}, the six components' verdicts at both
-geometries on fresh primes, and \texttt{tests/test\_paper59\_na\_class.py} for the one-electron integral).  The radial core is a period of an irreducible connection
+geometries on fresh primes, and \texttt{tests/test\_paper59\_na\_class.py} for the one-electron integral).  The one-mass slice $N(D)$ is a period of an irreducible connection
 (Sec.~\ref{sec:obstruction}, \textbf{[SYMBOLIC + MEASURED]}), so it has no
 closed form through any factorization;\ that does not bar an accurate
-evaluation, and whether the integrated three-center integral has a finite
-closed form is the open problem below.
+evaluation, and whether $N(D)$ has a transcendental closed form is the open problem below.
 
 
 
@@ -1299,13 +1298,13 @@ $\mathbb{C}(D)$---hence over $\mathbb{Q}(\rho)(D)$---because it is the
 Fourier--Laplace transform of an irreducible connection, confirmed concretely by
 its exact-integer monodromy (Sec.~\ref{sec:obstruction}), so $N(D)$ admits no
 closed form through any factorization of the operator.  The
-one remaining question is whether the irreducible connection nonetheless carries
+question left open here is whether the irreducible connection nonetheless carries
 a \emph{transcendental} closed form, which we do not settle.  As a function of the
 bond angle the integrated object is large:\ its operator in $x$ has more than about $1970$
-unknowns at every order up to $40$, where the one-electron analogue needs order $8$,
+unknowns at every order up to $40$, where the one-electron analogue obeys an operator of order $8$,
 though its Legendre coefficients obey a recurrence in $\ell$ of order $41$ derived from the
 $\ell$-recurrences (Sec.~\ref{sec:scope}).
-The companion (Paper~61) places the object as an Eisenstein /
+The companion (Paper~61) places the radial core's Bessel moment as an Eisenstein /
 complex-multiplication Bessel-moment period, not a critical $L$-value of a $\Gamma(2)$ cusp form,
 whose master family obeys the quadratic period relations
 $B=\pi\,\Omega$, $\Omega$ the canonical symplectic intersection form,
@@ -1318,9 +1317,9 @@ preserved by the integral monodromy.
 
 The radial core of the three-center electron-repulsion integral $(XY|XZ)$, read in momentum space,
 is a two-scale Bessel
-moment on an elliptic curve, an elliptic deformation of the Bessel $K_{0}$
-with an explicit fourth-order Picard--Fuchs equation and a period that is a
-complete elliptic integral;\ the two-center exchange class builds the same curve and still closes term by term in the two-center seed set.  As a function of the bond angle the
+moment on an elliptic curve whose period is a complete elliptic integral, and its one-mass slice
+is an elliptic deformation of the Bessel $K_{0}$ with an explicit fourth-order Picard--Fuchs
+equation;\ the two-center exchange class builds the same curve and still closes term by term in the two-center seed set.  As a function of the bond angle the
 integrated value leaves the two-center class too (assuming its constants
 independent;\ Sec.~\ref{sec:scope});\ and the radial core is an instance of the modern theory of elliptic Feynman
 integrals---a bridge a targeted search found undrawn.  With a Slater geminal the two-center master integral's
@@ -1328,12 +1327,12 @@ published fourth-order operator is the three-center one rescaled, and only
 symmetric exponent patterns collapse (this classifies the master's operator, not
 the physical integrals).  The finite closed form remains open---and, we have shown, past the
 reach of the sunrise's elliptic-dilogarithm mechanism, whose inhomogeneity is
-absent here: the object is a period of a rank-four irregular connection which we
+absent here: the one-mass slice is a period of a rank-four irregular connection which we
 prove irreducible---it is the Fourier--Laplace transform of an irreducible
 connection, and its monodromy admits no invariant coordinate subspace---so it does not
 close by any factorization.  Whether it closes at the irreducible level---as an Eisenstein/CM Bessel-moment
 period, a finite reduction to $\pi$ and the CM-fibre $\Gamma$-values
-(companion, Paper~61)---is the one frontier that remains.  What lies beyond the third center---how the rung climbs with the number of
+(companion, Paper~61)---remains open.  What lies beyond the third center---how the rung climbs with the number of
 densities an integral links, and how far the reading reaches past $1s$
 orbitals---is the subject of Paper~63~\cite{loutey_paper63}.
 
