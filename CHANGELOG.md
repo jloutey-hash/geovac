@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.10] - 2026-11-22
+
+**Blueprint writing rules (trial, PI-directed); Paper 59 thinned and organized under them before its `/qa`.**
+
+Diagnosis (PI): the mathematics layer passes `/qa` readily; the failures sit in the interpretation layer written on
+top of it, which had prohibitions (rules 1-13) but no construction rules. In `/qa paper_60` FULL #3 all eight
+OWNER-LARGE were interpretive sentences (cause, universal, status, ownership) while every re-derived number held,
+and they were four mistakes repeated across summary surfaces in different words.
+
+### Added
+- `docs/authoring_conventions.md` rules 14-19, on trial: (14) interpretive sentences are backed or deleted;
+  (15) summaries are copies, not paraphrases; (16) the headline list comes first; (17) papers state results, not
+  intentions (evidence-limiting history stays); (18) results and readings live in separate labelled blocks;
+  (19) one result per block, in a fixed order, findable from the headings.
+
+### Changed
+- `docs/authoring_conventions.md` rule 2: the graph Laplacian does not converge to the S^3 operator (the
+  2026-09-25 re-pricing); the rule had said it converges.
+- Paper 59: 36 deletions or rewrites under rules 14-15 (667 words, about 5%; no number, tier tag, equation or
+  theorem touched): unbacked cause sentences ("which is why ... Roothaan and Ruedenberg", "the seventy-year-old
+  reason", "This is why the two-center engine is weight one"), the thesis gloss ("a genus jump", "a precise
+  diagnosis of why it is hard"), unmeasured cost and speed claims ("cost the same", "fast"), universals, two
+  flat novelty claims beside Silverstone, one Avery-facing sentence on his 2013 review, and Paper 61's placement
+  restated as an attribution. Then rules 17-19: the collaboration sentence deleted, the kinematics reading
+  labelled, `sec:scope` split into ten subsections at its existing tier tags.
+- Group2 synthesis (Paper 59 block) and `papers/synthesis/period_ladder.tex`: two sentences that summarized
+  deleted owner text now copy the owner.
+- `docs/qa/paper_59.done.md` re-frozen for FULL #5 (PI-approved): items 7, 8, criterion 4 and W3/W5/W6/W7
+  superseded by Paper 61's checklist; headline 16 ((AA|BC) family) approved; criterion 3 "accurate".
+
+Checks: C5, C10 (three documents three-pass clean), C11, C13-C22, C25 PASS; C16 corpus-wide 433/433 PASS.
+
 ## [v6.8.9] - 2026-11-22
 
 **/qa paper_60 FULL #3 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (8 OWNER-LARGE). Coverage

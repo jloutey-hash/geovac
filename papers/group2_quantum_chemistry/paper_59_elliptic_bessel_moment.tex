@@ -30,19 +30,16 @@ A Genus-One Radial Core at the Third Center in Momentum-Space Slater Theory}
 Two-center electron-repulsion integrals over Slater-type orbitals close,
 term by term in their Neumann expansion,
 in elementary functions plus the exponential integral, the logarithm, and
-Euler's~$\gamma$---a genus-zero transcendence class---which is why the
-two-center problem has been solved since Roothaan and Ruedenberg.  The
-genuine three-center integral has resisted a closed form for seventy years,
-and the standard verdict is that it is simply hard: reduce it to an infinite
-series or a one-dimensional quadrature and be done.  We give it a structural
-reading instead.  Evaluating the two-electron three-center integral
+Euler's~$\gamma$---a genus-zero transcendence class.  The modern state of the
+art for three-center Slater repulsion integrals in linear conformations reduces
+them to a single infinite expansion or a one-dimensional numerical quadrature.
+Evaluating the two-electron three-center integral
 $(XY|XZ)$ over $1s$ orbitals in momentum space---the Fock projection under
 which Coulomb--Sturmians become hyperspherical harmonics, the setting native
 to the Averys' generalized-Sturmian program---the three centers enter as
-three \emph{phases} rather than three foci, so the coordinate obstruction
-(prolate spheroidal coordinates admit exactly two foci) dissolves.
-\textbf{[MEASURED]} The resulting momentum integral reproduces the exact
-integral (agreement $1.9\times10^{-14}$ with McMurchie--Davidson on the same
+three \emph{phases} rather than three foci.
+\textbf{[MEASURED]} The resulting momentum integral reproduces the reference
+value (agreement $1.9\times10^{-14}$ with McMurchie--Davidson on the same
 Gaussian fits; with the true Slater density, $4.3\times10^{-7}$ against the
 fitted reference, which itself sits $7\times10^{-8}$ above the Slater value), and
 its angular part collapses to a single spherical Bessel kernel.
@@ -58,7 +55,8 @@ integral $K$ at zero separation---and satisfies an explicit fourth-order
 Picard--Fuchs equation with polynomial coefficients, whose characteristic exponents are the four branch points
 of the curve.  \textbf{[OBSERVATION]} This places a molecular integral inside
 the modern theory of Bessel moments and two-mass elliptic Feynman integrals;
-a targeted literature search finds that connection unmade in either field.
+the identification appears to be unmade:\ an absence from a targeted search,
+not a proof of absence.
 \textbf{[OPEN]} We do \emph{not} give the finite closed form, and we show the
 natural route to it is obstructed: the elliptic-dilogarithm (unequal-mass
 sunrise) mechanism does not engage, because the modulus Picard--Fuchs source
@@ -71,10 +69,7 @@ elliptic-dilogarithm tower, a period of a rank-four irregular connection.
 Fourier--Laplace transform of an irreducible connection, and its monodromy admits
 no invariant coordinate subspace---so no closed form arises through factorization;
 \textbf{[OPEN]} whether the irreducible object admits a transcendental closed form
-we leave open.  The message is not a solution
-but a relocation: the third center does not make the radial core messier
-within the two-center class, it raises the radial core's transcendence one genus, past the
-reach of the sunrise's elliptic-dilogarithm mechanism.  \textbf{[MEASURED]} The integrated
+we leave open.  \textbf{[MEASURED]} The integrated
 three-center value leaves the two-center class too, as a function of the bond angle:\ its
 bond-angle operator, built from exact coefficients modulo primes, keeps a piece of order six
 with no first-order factor at two geometries, where a two-center-class form would factor
@@ -115,27 +110,23 @@ merely counted (Paper~58~\cite{loutey_paper58}).  It does not extend to the
 three genuinely cross classes, which carry $E_1$, $\ln$ and $\gamma$ seeds and
 remain counted---weight one is not the same as decidable.
 
-The genuine three-center integral has no such story.  Prolate spheroidal
+Prolate spheroidal
 coordinates are built from exactly two foci; a third nucleus has nowhere to
-sit.  Gaussians escape this because two Gaussians on different centers
-multiply into a single Gaussian on a third point~\cite{boys1950}---Slater
-orbitals have no product theorem---and this, not any Geometric-Vacuum-specific
-limitation, is the seventy-year-old reason Gaussian bases displaced Slater
-orbitals for polyatomic quantum chemistry.  The modern state of the art for three-center
+sit.  Two Gaussians on different centers
+multiply into a single Gaussian on a third point~\cite{boys1950};\ Slater
+orbitals have no product theorem.  The modern state of the art for three-center
 Slater repulsion integrals in linear conformations (Ref.~\cite{ozdogan2012}) reduces them to a single
-infinite expansion or a one-dimensional numerical quadrature; the one
-celebrated closed form in correlated three-electron theory, Fromm and Hill's
-analytic evaluation~\cite{fromm_hill1987}, is a \emph{dilogarithm}---a
+infinite expansion or a one-dimensional numerical quadrature;\ Fromm and Hill's
+analytic evaluation in correlated three-electron theory~\cite{fromm_hill1987}
+is a \emph{dilogarithm}---a
 genus-zero object---and belongs to a different integral topology (the
-one-center, explicitly correlated master integral), which lacks the structure
-we are about to exhibit.
+one-center, explicitly correlated master integral).
 
 This paper asks what the three-center integral \emph{is}, transcendentally,
 and answers for its radial core:\ an elliptic object.  The two-center weight-one closure is
 a genus-zero fact and it stops at two centers.  The third center raises the
 radial core's transcendence one genus, to the elliptic (genus-one) world of Bessel moments
-and two-mass sunrise Feynman integrals.  We establish this constructively,
-validate every step numerically, place the object in the literature, and mark
+and two-mass sunrise Feynman integrals.  We establish this constructively, place the object in the literature, and mark
 the finite closed form as open.  As a function of the bond angle, the integrated value also
 leaves the two-center class (Sec.~\ref{sec:scope}).
 
@@ -165,9 +156,8 @@ generalized-Sturmian method~\cite{avery1989,avery2006,avery_avery2015} and
 applied to Coulomb--Sturmian repulsion
 integrals~\cite{avery_avery_4center}.  The closest prior art to the present
 calculation is Avery's momentum-space route~\cite{avery2013}---the same
-Fock-projection method on the same objects, and the one place the elliptic
-structure was nearest to visible; a targeted search finds it, like all prior
-work, carrying the evaluation to expansion and numerics without drawing the
+Fock-projection method on the same objects;\ a targeted search finds it, like
+the other prior work found, carrying the evaluation to expansion and numerics without drawing the
 genus reading, though this is a search-negative inferred from the published
 abstracts, not a verified absence.  What is new here is the reading: that the residual radial object is a
 specific elliptic Bessel moment, and hence that a molecular integral is an
@@ -280,7 +270,7 @@ $k\sqrt{c}=m\sinh\theta$ it linearizes, and \textbf{[MEASURED, $6\times
 \end{equation}
 %
 a Bessel $K_{0}$: the momentum-space Coulomb--Sturmian object, living on a
-rational (genus-zero) curve.  This is why the two-center engine is weight one term by term.
+rational (genus-zero) curve.
 
 Two different scales cannot be linearized together.  Their product is
 governed by the algebraic curve
@@ -311,9 +301,7 @@ to the elementary $\pi/(2\sqrt{c})$.  Since $c_{1}=s(1-s)$ and $c_{2}=t(1-t)$
 range independently over $[0,\tfrac14]$, the full integral~\eqref{eq:reduced}
 is an integral over a \emph{family} of elliptic curves, of modulus
 $m(s,t)=1-c_{\min}/c_{\max}$, degenerate only on the measure-zero locus
-$s=t$ or $s=1-t$.  Every term generated by the $\partial_{\zeta}$'s is a
-meromorphic function on the same curve~\eqref{eq:curve}, so the whole integral
-is an integral of periods over this elliptic family.
+$s=t$ or $s=1-t$.
 
 The structural statement is that the embedding tier of the transcendence
 taxonomy (Papers~18,~34~\cite{loutey_paper18,loutey_paper34}) is \emph{genus-graded} at the
@@ -321,9 +309,8 @@ level of the radial core:\ genus zero
 ($\{E_{1},\ln,\gamma\}$) at two centers, genus one (elliptic) at three.
 The two two-center negatives---no $\pi$, no dilogarithm---are genus-zero
 properties; at the third center the radial core does not climb to a higher rung of the
-polylogarithm weight tower but leaves that tower for the elliptic one.  This
-is the transcendence-level form of ``no coordinate system for three foci.''
-It does not by itself fix the class of the integrated value:\ the two-center
+polylogarithm weight tower but leaves that tower for the elliptic one.
+This does not by itself fix the class of the integrated value:\ the two-center
 exchange class builds the same fibre family and still closes at genus zero
 (Sec.~\ref{sec:f12}).  The integrated three-center value is tested separately, as a
 function of the bond angle, and it leaves the two-center class (Sec.~\ref{sec:scope}).
@@ -369,10 +356,8 @@ integrand.  A low-dimensional reduction is the expected output of the
 Fourier-transform method---the same machinery reduces multicenter Slater
 integrals to two- or three-dimensional quadrature~\cite{grotendorst_steinborn1988}
 and three-center integrals to a semi-infinite oscillatory Bessel
-integral~\cite{safouhi2001}---so what is new is not the reduction itself but the
-\emph{elliptic reading} of the integrand it produces, which makes the genus-one
-structure manifest.
-It is an \emph{elliptic deformation of the Bessel} $K_{0}$: as $\rho\to0$
+integral~\cite{safouhi2001}.
+$N(D)$ is an \emph{elliptic deformation of the Bessel} $K_{0}$: as $\rho\to0$
 (the one-mass limit, one scale decoupling) $N\to K_{0}(D)$, and at $D=0$ it is the complete elliptic
 integral $K$ of Eq.~\eqref{eq:period}.
 
@@ -406,16 +391,12 @@ e^{-D_{1}^{2}/4s_{1}-s_{1}-D_{2}^{2}/4s_{2}-s_{2}}/\sqrt{s_{1}c_{1}+s_{2}c_{2}}$
 whose second-Symanzik-type $\sqrt{\text{linear form}}$ is the genus-one
 signature and separates only when $c_{1}=c_{2}$.
 
-One numerical fact pins the object's class beyond the period.  $N(D)$ is
-\emph{non-analytic in $D$ at $D=0$}: it carries a $D\ln D$ term
-\textbf{[MEASURED]}, so it is not a pure elliptic integral ($K$/$E$ are
-analytic in their parameters).  The elliptic $D=0$ period together with the
-$D\ln D$ nonanalyticity are the two fingerprints of an
-\emph{elliptic ${\oplus}$ logarithmic} object---the inhomogeneous
-(``regulator'') term of the Picard--Fuchs solution associated with the elliptic
-dilogarithm~\cite{blochvanhove2015,adamsbognerweinzierl2014,broedel_sunrise2018}---a
-correspondence whose reach we test, and bound, in
-Sec.~\ref{sec:obstruction}.
+$N(D)$ is
+\emph{non-analytic in $D$ at $D=0$}:\ it carries a $D\ln D$ term
+\textbf{[MEASURED]}.  Whether it is the inhomogeneous
+(``regulator'') term of a Picard--Fuchs solution of elliptic-dilogarithm
+type~\cite{blochvanhove2015,adamsbognerweinzierl2014,broedel_sunrise2018} is
+tested in Sec.~\ref{sec:obstruction}.
 
 \textbf{[SYMBOLIC + MEASURED]} \emph{The kinematics.} Equation~\eqref{eq:K0} is the frequency
 representation of the two-dimensional Euclidean propagator: with
@@ -427,7 +408,9 @@ $M=4\pi a_{1}a_{2}\int_{\mathbb{R}}db\,G_{a_{1}}(p_{1},b)\,G_{a_{2}}(p_{2},b)$: 
 packets of unequal mass, evolved from a point source for Euclidean times $p_{1},p_{2}$ and
 overlapped on one spatial slice \textbf{[MEASURED, $10^{-30}$ and $10^{-31}$ at five parameter
 points each;\ regression-tested at one point each, to $10^{-18}$ and $10^{-14}$, in
-\texttt{test\_paper59\_euclidean\_dictionary.py}]}. Three things become visible.
+\texttt{test\_paper59\_euclidean\_dictionary.py}]}.
+
+\emph{Reading.}  Three things become visible.
 First, the Feynman parameters are
 K\"all\'en--Lehmann spectral variables: $c=s(1-s)$ forces $a=\zeta/\sqrt{c}\ge2\zeta$, so each
 two-centre density is dispersed over its own two-particle cut and the elliptic modulus
@@ -456,8 +439,7 @@ source---is the elliptic dilogarithm~\cite{adamsbognerweinzierl2014,
 blochvanhove2015}.  (The full unequal-mass sunrise has since been closed to all
 orders in $\varepsilon$ as iterated integrals on $\overline{\mathcal M}_{1,3}$
 by Bogner, M\"uller-Stach and Weinzierl~\cite{bognermsw2019}---a \emph{Fuchsian}
-object; the point below is that $N(D)$ is its irregular Laplace dual and so lies
-outside that technology.)  Running the same machinery on $N(D)$ is the natural
+object.)  Running the same machinery on $N(D)$ is the natural
 attempt.  It does not close, and the reason is structural.
 
 The curve $y^{2}=Q(x,\rho)$ of Eq.~\eqref{eq:curve} moves with the modulus
@@ -477,8 +459,7 @@ and they are \emph{not} solutions of the fourth-order operator in
 $D$: a constant gives $\mathcal{O}[1]=-D(1-\rho)\neq0$, and the single
 Bessel functions of both sectors, $K_{0}(D),I_{0}(D)$ and
 $J_{0}(\omega D),Y_{0}(\omega D)$ with $\omega=\sqrt{(1-\rho)/\rho}$, are
-likewise not $D$-solutions \textbf{[MEASURED]} (they are coupled, which is why
-Eq.~\eqref{eq:pf} does not factor into elementary Bessel operators).  The
+likewise not $D$-solutions \textbf{[MEASURED]}.  The
 elliptic-dilogarithm construction lives on the periods, so it must be run in
 the modulus $\rho$.
 
@@ -538,10 +519,8 @@ $J_{0}/Y_{0}$ Bessel sectors), whereas the sunrise/Legendre period operator is
 regular singular at infinity ($\lambda=0$ only).  The two operators therefore
 sit on opposite sides of the Laplace transform, and the Fuchsian
 elliptic-polylogarithm machinery of~\cite{bognermsw2019} cannot reach $N(D)$.
-Whether $N(D)$ admits a closed form of any kind is a differential-Galois
-question---whether the fourth-order operator factors over the differential
-field generated by the periods $K(\rho),K(1-\rho)$---settled below, negatively, at the
-reducibility level (the operator does not factor);\ what remains open is only whether a
+Whether the fourth-order operator factors is settled below, negatively (it is
+irreducible);\ what remains open is whether a
 \emph{transcendental} closed form exists at the irreducible level.
 
 \textbf{[MEASURED]} The same irregularity is visible in $N(D)$ itself, as a
@@ -564,10 +543,7 @@ $\psi(\zeta)=[(\zeta+2)(\rho(1+\zeta)^{2}+1-\rho)]^{-1/2}$ on the very curve
 $\zeta\in\{-2,\,-1\pm i\sqrt{(1-\rho)/\rho}\}$---the Stokes actions linking the
 $e^{-D}$ sector to the $e^{+D}$ and $e^{\pm i\sqrt{(1-\rho)/\rho}\,D}$ ones.  A
 Borel--Pad\'e resummation confirms these locations (at $\rho=\tfrac15$:\
-$\zeta=-2$ and $-1\pm2i$, recovered to $\sim\!1\%$).  So the residual
-transcendence of $N(D)$ is not exotic:\ it is the resurgence of an elementary
-Bessel series, its Stokes data pinned to the branch points of the elliptic
-curve.
+$\zeta=-2$ and $-1\pm2i$, recovered to $\sim\!1\%$).
 
 \textbf{[MEASURED]} The resurgence, moreover, \emph{closes with algebraic Stokes
 data}.  The Borel transform $\psi(\zeta)$ carries only square-root singularities,
@@ -584,9 +560,7 @@ the open Laplace thimbles close into the cycles of the curve and
 $\sqrt{c_{1}}\,N(0)=K(1-\rho)$ exactly ($14$ digits).  So the representation at the
 irregular level is explicit:\ $N(D)$ is the Borel--Laplace transform of the algebraic
 differential $\psi$, with algebraic Stokes data and an elliptic-period
-$K(1-\rho)$ normalization---as far as a genuinely irregular, genus-one object
-reduces.  What remains transcendental is the elliptic period at the boundary and the
-standard Borel--Laplace resummation, not any new constant.
+$K(1-\rho)$ normalization.
 
 \textbf{[OBSERVATION]} Structurally this is the genus-one analogue of the classical
 resurgence of the modified Bessel function $K_{0}$---the archetypal rank-one
@@ -608,9 +582,7 @@ search, not a proof.
 transform of the sunrise elliptic differential and the unequal-mass sunrise is
 now known in full closed form~\cite{bognermsw2019}, one concrete---if not
 obviously tractable---route to $N(D)$ is to Laplace-transform that solution
-directly, an operation that necessarily leaves the elliptic-polylogarithm class
-for the Bessel-moment/resurgence one, consistent with the irregular character
-just established.  We have not carried this out.
+directly.  We have not carried this out.
 
 \emph{The rank-four label is not vacuous: a base-field reducibility scan.}
 That $N(D)$ is a period of a genuinely rank-four object---rather than one
@@ -693,11 +665,11 @@ matrices therefore \emph{do} couple the real and imaginary exponential pairs, no
 mixed plane survives, and the reducibility criterion above returns
 \emph{irreducible}---confirming the structural argument concretely.
 \textbf{[SYMBOLIC + MEASURED]} Consequently $N(D)$ is a period of an \emph{irreducible}
-rank-four connection: it admits no closed form through any factorization of $L$,
-and the sole remaining route to a closed form is a genuinely transcendental one at
-the full rank-four level---an Eisenstein / complex-multiplication Bessel-moment
+rank-four connection: it admits no closed form through any factorization of $L$.
+The companion Paper~61~\cite{loutey_paper61} places the object as an Eisenstein /
+complex-multiplication Bessel-moment
 period of the Legendre ($\Gamma(2)$) family, of which a $\Gamma(2)$ multiple modular
-value is only the regular $D\to0$ shadow (Paper~61~\cite{loutey_paper61}).  The differential-%
+value is only the regular $D\to0$ shadow.  The differential-%
 Galois \emph{reducibility} question is thereby settled (negatively: $L$ is
 irreducible); the transcendental closed form is the one problem that remains
 open~\cite{test_routeC}.
@@ -708,8 +680,7 @@ open~\cite{test_routeC}.
 %% ========================================================================
 
 The object of Eqs.~\eqref{eq:besselmoment}--\eqref{eq:pf} sits inside a
-fully developed body of mathematics, applied so far only to problems far from
-chemistry.  Two-mass elliptic Feynman integrals---the sunrise/banana
+developed body of mathematics.  Two-mass elliptic Feynman integrals---the sunrise/banana
 family---are evaluated in terms of elliptic dilogarithms as inhomogeneous
 solutions of exactly this kind of Picard--Fuchs equation
 \cite{blochvanhove2015,adamsbognerweinzierl2014,blochkerrvanhove2015}; their
@@ -719,11 +690,9 @@ $L$-values of modular
 forms~\cite{broadhurst2016,fresansabbahyu2023,zhou_wick2018,zhou_wronskian2018}.  The
 closest published analog to Eq.~\eqref{eq:besselmoment} is a doubled-argument
 Bessel moment that Broadhurst evaluated as a product of complete elliptic
-integrals via a lattice-Green-function contour~\cite{broadhurst2008}: the
-same ``two-scale moment $\to$ product of $K$'s'' mechanism we expect at
-rational $\rho$.
+integrals via a lattice-Green-function contour~\cite{broadhurst2008}.
 
-On the chemistry side the treatment is uniformly numerical: three-center
+On the chemistry side, three-center
 Slater repulsion integrals are reduced to infinite series or one-dimensional
 quadrature~\cite{ozdogan2012,barnett_coulson1951}, and the Averys'
 momentum-space Coulomb--Sturmian route~\cite{avery_avery_4center,avery2013}, closest in
@@ -750,8 +719,7 @@ twisted by $\chi_{-4}$, whose complex multiplication stays by
 $\mathbb{Q}(\sqrt{-3})$, not $\mathbb{Q}(i)$~\cite{lmfdb};\ the nearest other $\chi_{-4}$
 appearance is the topological-string sector of the Broadhurst--Dorigoni
 programme~\cite{broadhurst_dorigoni2026}.  The family thus occupies an
-apparently unclaimed arithmetic slot ($\mathbb{Z}[i]$, complex multiplication by $\mathbb{Q}(i)$) in that literature, of a
-piece with the unmade bridge above.  (Reconciliation with the value-level searches of
+apparently unclaimed arithmetic slot ($\mathbb{Z}[i]$, complex multiplication by $\mathbb{Q}(i)$) in that literature.  (Reconciliation with the value-level searches of
 the companion (Paper~61):\ the conductor-$4$ arithmetic is a property of the \emph{family} and of the
 $D\to0$ shadow;\ the physical integrated value itself shows no measured conductor-$4$
 content at reachable heights.)
@@ -815,22 +783,12 @@ same pair (the two-center exchange class) build the same fibre family yet close 
 two-center seed set (Paper~18~\cite{loutey_paper18}), so the fibre genus alone does not
 decide the class---exactly as for the repulsion integral.
 
-\textbf{[OBSERVATION]} The consequence is a \emph{unification}, not an escape.  Explicitly-correlated integrals are
-native to the Fock momentum representation and cost the same as the corresponding repulsion
-integrals, because here, for the physical integrals tested, the curve of a two-electron
+\textbf{[OBSERVATION]} For the physical integrals tested, the curve of a two-electron
 integral is built by the densities, not by the operator between them;\ the kernel's mass can
-still move the class of the integrated object (the observation closing this section).  In particular the elliptic obstruction of
-this paper---the genuine three-center, two-two-center-density integral---gates
-explicitly-correlated \emph{evaluation} as well: the corresponding closed form (the
-kernel changes the kind of period, not the curve) that would evaluate the
-three-center repulsion integral would evaluate the multi-center F12 correction.  What
-correlation buys is not a cheaper integral but a far more compact basis---a single
-$r_{12}$ factor recovers the electron--electron cusp that orbital products approach only as
-$\ell\to\infty$---so the route trades many repulsion integrals for few correlated ones drawn
-from the same transcendence classes.  We do not here treat the many-electron
+still move the class of the integrated object (the observation closing this section).
+We do not here treat the many-electron
 (resolution-of-identity) machinery of a full F12 method, nor a resource comparison with tuned
-Gaussian F12; the statement is about the two-electron integrals, whose momentum-space
-transcendence we have mapped.
+Gaussian F12;\ the statement is about the two-electron integrals.
 
 \textbf{[PRIOR ART + SYMBOLIC]} The two-center integral with a Slater geminal shows where
 this reading needs care.  Take the two-electron master integral of a diatomic molecule, with
@@ -876,12 +834,15 @@ two-center class (below).  It does not by itself deliver a polyatomic energy:
 a molecular Hamiltonian requires the full three-center tensor, and a value
 that is part closed-form and part numerical is neither more accurate (the
 Gaussian fits are already exact to fit quality) nor decidable.  What the
-reduction buys is an accurate, fast, geometry-native evaluator for the
-three-center integral and---the point of this paper---a precise diagnosis of
-why it is hard.
+reduction gives is an accurate, geometry-native evaluator for the
+three-center integral and the transcendence class of its radial core.
 
-\emph{The wall is closed-form, not computational.}  \textbf{[MEASURED]} The
-infinite series that the standard verdict falls back on is, concretely, the
+
+
+\subsection{The channel expansion converges}
+
+\textbf{[MEASURED]} The
+infinite series of the standard treatments is, concretely, the
 expansion of both densities in multipoles about the shared center (the
 Barnett--Coulson / L\"owdin $\alpha$-function route~\cite{barnett_coulson1951};
 a recent analytic treatment of the same integrals, for linear
@@ -896,7 +857,11 @@ converge onto every value; for the O $1s$ core the Gaussians approach it from
 below and are still $6\times10^{-8}$ short at $18$ Gaussians, while the
 channel sum is stable to thirteen digits
 (\texttt{tests/test\_pairwise\_general.py},
-\texttt{tests/test\_pairwise\_three\_center.py}).  \textbf{[MEASURED]} The channel sum
+\texttt{tests/test\_pairwise\_three\_center.py}).  
+
+\subsection{Where the bond-angle series is singular}
+
+\textbf{[MEASURED]} The channel sum
 is the Legendre series of the integral in $\cos\gamma$, $\gamma$ the bond angle, so the decay
 of its terms locates the nearest singular point of the integral as a function of the angle.
 In every case tested the terms keep one sign, so that point is not the linear geometry.  At
@@ -908,6 +873,10 @@ Caps:\ the registered tolerance for that rate was $1\%$ and it was missed in all
 $1s$ orbitals with two exponent sets only (record
 \texttt{docs/predictions/2026-10-27\_water\_angle\_singularities.md}, registered before
 computing;\ guard \texttt{tests/test\_paper59\_water\_bond\_angle.py}).
+
+
+\subsection{The cusp--cusp term}
+
 \textbf{[SYMBOLIC + MEASURED]} The singular term itself is derived.  Only the two hydrogen
 cusps, meeting through $1/r_{12}$, make the integral non-analytic in the angle, and the lowest
 such term is $C\,|Y-Z|^{7}$ with $C=\zeta_{\rm H}^{5}\zeta_{\rm X}^{3}e^{-\zeta_{\rm X}(D_1+D_2)}/630$.
@@ -945,7 +914,11 @@ and with the derived power the four unequal-length rates come within $0.03\%$ (r
 that run was voided by one of its own controls;\ records
 \texttt{docs/predictions/2026-10-27\_water\_cusp\_singularity.md} and
 \texttt{docs/predictions/2026-10-27\_water\_cusp\_next\_term.md}, each registered before
-computing).  \textbf{[SYMBOLIC + MEASURED]} At unequal lengths the singular point moves to
+computing).  
+
+\subsection{Unequal bond lengths}
+
+\textbf{[SYMBOLIC + MEASURED]} At unequal lengths the singular point moves to
 $x^{*}=(D_1^{2}+D_2^{2})/(2D_1D_2)>1$, where $|Y-Z|^{2}=0$ at a complex angle, and every
 gradient of the two cusp functions enters at the same order there, so the endpoint value of
 $C$ does not carry over.  Summed, those orders are the moments of $24su$ on the simplex
@@ -966,7 +939,11 @@ standard, and taking the coefficient at one point is the rule for a simple pinch
 pinch points fill a segment.  The same size, as a triangle integral of the two oxygen
 exponentials, is in Ref.~\cite{matuzas2026sc};\ its reading as a Landau pinch was not found in a
 literature search (same record).  Caps:\ $1s$ functions, oxygen exponents
-$3$ and $4$.  \textbf{[SYMBOLIC + MEASURED]} With zero contact the $\ell^{-8}$ term is absent.
+$3$ and $4$.  
+
+\subsection{Zero contact, hydrogen $p$ functions, and Gaussians}
+
+\textbf{[SYMBOLIC + MEASURED]} With zero contact the $\ell^{-8}$ term is absent.
 For a hydrogen function whose first-order cusp cancels, the derived next term, $(1-x)^{9/2}$
 with one such function and $(1-x)^{11/2}$ with two, reproduces the coefficients with nothing
 fitted, with the sign the derivation gives:\ to $0.5$--$1.9\%$ at $\ell=35$ on four cases
@@ -975,6 +952,8 @@ record \texttt{docs/predictions/2026-10-27\_water\_zero\_contact\_fresh.md}).  A
 registration stopped on a sign clause it stated wrongly;\ its size and remainder clauses held
 (record \texttt{docs/predictions/2026-10-27\_water\_zero\_contact.md}).  Caps:\ symmetric
 geometry, $1s$ on the oxygen, cusp-free pairs of $1s$ functions only.
+
+
 \textbf{[SYMBOLIC + MEASURED]} Hydrogen $p$ functions, the polarization functions of real
 water bases, have no $1s$-type contact, so the reading predicts a different tail.  A
 $p_\sigma$ function on $Y$ pointing along the bond is $\hat{\mathbf{y}}\cdot\nabla_Y
@@ -992,6 +971,8 @@ $-8.00004$ against $-4$ and $-8$ (record
 states higher angular momentum is outside its scope;\ the power rule used is its theorem,
 applied to the derived germs.  Caps:\ $1s$ on the oxygen, one hydrogen exponent, $p_\pi$ at
 equal lengths not scored, sizes not predicted.
+
+
 \textbf{[MEASURED]} Gaussian functions have no cusp, so the contact reading says their
 bond-angle series has no power-law tail.  For one $s$ Gaussian per center the integral is a
 Boys function, linear in $\cos\gamma$, and its coefficients fall like $T^{\ell}/(2\ell+1)!!$.
@@ -1006,6 +987,10 @@ stopped on a control whose precision it did not set, record
 copies a cusp only down to about $1/\sqrt{\alpha_{\max}}$ is basis-set lore;\ this is a check
 of the contact reading, not a new result.  Caps:\ symmetric geometry, $s$ functions, two
 published contractions.
+
+
+\subsection{Operators and recurrences in the bond angle}
+
 \textbf{[SYMBOLIC + MEASURED]} The bond-angle function obeys a linear differential equation in
 $x$, since the integrand is holonomic in the positions;\ we looked for it.  Each Legendre
 coefficient is a finite sum of rational numbers times fixed constants, built from the
@@ -1015,8 +1000,7 @@ exponentials and $e^{\mp\zeta_{\rm H}D_1}E_1((\zeta_{\rm X}+\zeta_{\rm H})D_2)$)
 $(XY|XZ)$, all exponentials times $1$, $E_1$ or a logarithm, so each channel stays in the
 two-center class.  Silverstone wrote a related three-center $1s$ integral,
 $(1s_a1s_a|1s_b1s_c)$, as such a Legendre series in the angle between the bond vectors, every
-term in closed form~\cite{silverstone1967pnas};\ the fixed constant set, independent of $\ell$,
-is what is new here.  With the coefficients exact, the equation is found by linear algebra modulo
+term in closed form~\cite{silverstone1967pnas}.  With the coefficients exact, the equation is found by linear algebra modulo
 primes, where an approximate fit cannot imitate it;\ from floating-point coefficients at 110 to 200
 digits, approximate low-order fits matched even a known control to the data's precision and
 hid it.  The one-electron integral obeys an operator of order $8$ with polynomial coefficients
@@ -1047,6 +1031,10 @@ computing).
 Guessing an operator from many exact terms is standard~\cite{bluemlein2009moments,bostan2009chi5};\ an
 equation in the bond angle for a three-center integral was not found in a literature search.
 Caps:\ $1s$ functions;\ the constants are assumed linearly independent over $\mathbb{Q}$.
+
+
+\subsection{The one-center-against-two-center integral $(AA|BC)$}
+
 \textbf{[SYMBOLIC + MEASURED]} The other three-center repulsion type, a one-center density
 against a two-center one, $(1s_{\rm A}1s_{\rm A}|1s_{\rm B}1s_{\rm C})$, reduces to the
 one-electron integral above.  The potential of a normalized $1s$ density is
@@ -1061,8 +1049,7 @@ $(x^{*}-x)^{3/2}$ branch that the bare $1/|\mathbf{r}-Z|$ gives the one-electron
 integral:\ the combined coefficients decay like $\ell^{-4}$ (effective exponent $-4.1$ at
 $\ell=220$) while each piece alone decays like $\ell^{-2}$, so the leading term is
 $(x^{*}-x)^{7/2}$.  Silverstone gave this integral as a Legendre series with each term in
-closed form~\cite{silverstone1967pnas};\ the fixed constant set and the cancellation are
-new.  One registered clause failed:\ the bond-angle operator has further singular points
+closed form~\cite{silverstone1967pnas}.  One registered clause failed:\ the bond-angle operator has further singular points
 that move with $\zeta_{\rm A}$, and $x^{*}$ has no $5/2$ exponent.  Its minimal operator (not certified),
 modulo two primes at both geometries, has order $14$ (an operator of order $17$ found first
 is a left multiple of it, the known trade of order against
@@ -1071,7 +1058,9 @@ computed by factorisation~\cite{lairez_vanhove2023});\ its only non-integer expo
 $x^{*}$, and the points that move with $\zeta_{\rm A}$ have integer exponents and, where
 they are read on linear factors, a forced logarithm (record \texttt{docs/predictions/2026-11-17\_aa\_bc\_minimal\_operator.md},
 registered before computing;\ guard
-\texttt{tests/test\_paper59\_aa\_bc\_minimal\_operator.py}).  \textbf{[ARGUMENT + MEASURED]} A
+\texttt{tests/test\_paper59\_aa\_bc\_minimal\_operator.py}).  
+
+\textbf{[ARGUMENT + MEASURED]} A
 counting rule accounts for these exponents.  Only five of the $21$ pieces are singular at
 $x^{*}$, all exponentials.  Three belong to the end of the radial range at the sphere through
 C;\ each sees one part of the potential of the A density, the point-charge part or the screened
@@ -1109,6 +1098,10 @@ one-electron integral's check below (records
 computing;\ guard \texttt{tests/test\_paper59\_aa\_bc.py}).  Caps:\ $1s$ functions, two
 geometries (the class test at one), the constants assumed linearly independent over
 $\overline{\mathbb{Q}}$, minimal operators not certified.
+
+
+\subsection{$p$ and $d$ functions in $(AA|BC)$}
+
 \textbf{[SYMBOLIC + MEASURED]} A $p$ function at either end keeps the constant set and the
 leading branch.
 For $(1s_{\rm A}1s_{\rm A}|1s_{\rm B}2p_{z,{\rm C}})$ the factor $z-D_1$ of the $2p$ function
@@ -1148,6 +1141,8 @@ $\ell=220$).  The reason, which covers the $2p_z$ case too (derived;\ tested at 
 and $h_l(\mathbf{a})$ does not vanish at $x^{*}$ unless $D_1=D_2$.  The decay alone cannot tell a
 $d$ function from none;\ the values test the $d$ factor (record
 \texttt{docs/predictions/2026-11-15\_aa\_bc\_d\_orbital.md}, registered before computing).
+
+
 \textbf{[SYMBOLIC + MEASURED]} At equal arms, $D_1=D_2=D$, the reason makes a prediction the $1s$
 case does not share.  The branch point moves to the end $x=1$ of the angle range, where A meets
 C and $|\mathbf{a}|^2=2D^2(1-x)$;\ on that sphere $a_z=-|\mathbf{a}|^2/(2D)$, so $h_1$ and $h_2$
@@ -1175,6 +1170,8 @@ seen (records
 \texttt{docs/predictions/2026-11-15\_aa\_bc\_equal\_arms\_2b.md}, each registered before computing).
 At each of the first two equal-arm geometries the coefficients from $\ell=2$ to $\ell=1000$ use $17$
 constants (modulo two primes), one fixed set shared by the three integrals.
+
+
 \textbf{[SYMBOLIC + MEASURED]} The same expansion gives the amplitude at unequal arms, for $1s$
 functions.  There the branch $(x^{*}-x)^{7/2}$ carries a closed-form amplitude, an average along the
 segment from A to C (derived before computing, with the analyticity of the weight along the
@@ -1188,6 +1185,8 @@ $6\times10^{-6}$ at two geometries (tolerance $3\times10^{-3}$).  This concerns 
 the exponents of its minimal operator (record
 \texttt{docs/predictions/2026-11-17\_aa\_bc\_contact\_amplitudes.md}, registered before computing;\ guard
 \texttt{tests/test\_paper59\_contact\_amplitudes.py}).
+
+
 \textbf{[MEASURED]} Changing the pair on A instead gives the same picture, with one predicted
 exception.  Against a $1s$ pair at B and C we took a $2p_\pi$ pair at A, out of the plane of the
 centers ($2p_y$) or in it and perpendicular to B--A ($2p_{x'}$), and a $3d_\sigma$ pair along B--A.
@@ -1208,6 +1207,8 @@ $-5.13$, consistent with a $(x^{*}-x)^{9/2}$ branch.  The same derivation fixes 
 the two parts' leading amplitudes at $x^{*2}-1$;\ at $\ell=220$ the measured ratio is $1.11$ and
 $1.09$ times that, inside the registered band (record
 \texttt{docs/predictions/2026-11-15\_aa\_bc\_a\_side\_ppi\_d.md}, registered before computing).
+
+
 \textbf{[MEASURED]} The rest of the $3d$ shell at C behaves the same way.  With $3d_{xz}$ ($m=1$, in
 the plane of the centers) or $3d_{x^2-y^2}$ ($m=2$) at C, the integral is
 $\sum_\ell G_\ell P_\ell^{1}(x)$ or $\sum_\ell K_\ell P_\ell^{2}(x)$ ($3d_{yz}$ and $3d_{xy}$ give zero
@@ -1224,6 +1225,8 @@ registration before the third was written, frozen by hash and read only after it
 \texttt{docs/predictions/2026-11-15\_aa\_bc\_d\_mneq0.md},
 \texttt{docs/predictions/2026-11-16\_aa\_bc\_d\_mneq0\_2.md} and
 \texttt{docs/predictions/2026-11-16\_aa\_bc\_d\_mneq0\_2b.md}, each registered before computing).
+
+
 \textbf{[MEASURED]} The rest of the $3d$ shell on A follows the same rule.  Take the axis $z'$ along
 B--A, $x'$ in the plane of the centers and $y$ out of it, and pair each of the four $m\neq0$
 functions with itself:\ $3d_{z'x'}$ and $3d_{x'^2-y^2}$ are even under reflection in the plane
@@ -1250,6 +1253,10 @@ $\overline{\mathbb{Q}}$;\ exchange
 integrals beyond $1s$ are not covered, and the degree-$l$ pattern is derived for $l\le2$
 (tested at equal arms for $m=0$, $l\le2$, at four geometries;\ the $m\neq0$ equal-arm case is
 derived, untested), argued beyond, and untested beyond.
+
+
+\subsection{The integrated value leaves the two-center class}
+
 Since every channel stays in the two-center class, any higher-class content of the integrated
 value must come from the infinite channel sum.  \textbf{[MEASURED]} It does, as a function of the
 angle.  A two-center-class form in $w=|Y-Z|$ is a finite sum of rational functions, exponentials
@@ -1286,7 +1293,11 @@ closed form through any factorization;\ that does not bar an accurate
 evaluation, and whether the integrated three-center integral has a finite
 closed form is the open problem below.
 
-\emph{The open problem.}  As shown in Sec.~\ref{sec:obstruction}, the
+
+
+\subsection{The open problem}
+
+As shown in Sec.~\ref{sec:obstruction}, the
 elliptic-dilogarithm route is obstructed: $N(D)$ is not an elliptic
 dilogarithm of elementary or period-level data but a period of the rank-four
 irregular connection~\eqref{eq:pf}.  We settle the differential-Galois
@@ -1301,20 +1312,12 @@ bond angle the integrated object is large:\ its operator in $x$ has more than ab
 unknowns at every order up to $40$, where the one-electron analogue needs order $8$,
 though its Legendre coefficients obey a recurrence in $\ell$ of order $41$ derived from the
 $\ell$-recurrences (Sec.~\ref{sec:scope}).
-The companion (Paper~61) localizes it: the object is an Eisenstein /
-complex-multiplication Bessel-moment period---not a cusp-form $L$-value and not an
-elliptic dilogarithm---whose master family obeys the quadratic period relations
-$B=\pi\,\Omega$, $\Omega$ the canonical symplectic intersection form now identified in
-closed form (developed in the companion, Paper~61), preserved by the integral monodromy; the
-open piece is the explicit finite reduction of the observable itself to $\pi$ and the
-CM-fibre $\Gamma$-values.
-(This tempers a literature-scout expectation that the object would sit at the
-tractable elliptic-dilogarithm level because it has only two propagator
-factors; that pattern-match from the sunrise is overridden by the in-module
-computation of Sec.~\ref{sec:obstruction}.)  Because it continues the Averys'
-momentum-space Sturmian program and requires elliptic-Feynman-integral
-technique one level beyond the sunrise, it is the natural place for
-collaboration.
+The companion (Paper~61) places the object as an Eisenstein /
+complex-multiplication Bessel-moment period, not a cusp-form $L$-value,
+whose master family obeys the quadratic period relations
+$B=\pi\,\Omega$, $\Omega$ the canonical symplectic intersection form,
+preserved by the integral monodromy.
+
 
 %% ========================================================================
 \section{Conclusion}
@@ -1322,26 +1325,26 @@ collaboration.
 
 The radial core of the three-center electron-repulsion integral is not merely a harder version
 of the two-center one; it is an object of higher genus.  Two centers close at
-genus zero over $\{E_{1},\ln,\gamma\}$; three centers, read in momentum space
-where the coordinate obstruction dissolves, reduce to a two-scale Bessel
+genus zero over $\{E_{1},\ln,\gamma\}$; the radial core at three centers, read in momentum space,
+is a two-scale Bessel
 moment on an elliptic curve, an elliptic deformation of the Bessel $K_{0}$
 with an explicit fourth-order Picard--Fuchs equation and a period that is a
-complete elliptic integral.  At the level of the radial core, the seventy-year difficulty of
-polyatomic Slater integrals is a genus jump;\ as a function of the bond angle the
-integrated value leaves the two-center class too (Sec.~\ref{sec:scope});\ and a classical
+complete elliptic integral.  As a function of the bond angle the
+integrated value leaves the two-center class too (assuming its constants
+independent;\ Sec.~\ref{sec:scope});\ and a classical
 molecular integral turns out to be an instance of the modern theory of
 elliptic Feynman integrals---a bridge that, to our knowledge, had not been
-drawn.  With a Slater geminal the two-center master integral already reaches the same
-curve:\ its published fourth-order operator is the three-center one rescaled, and only
-symmetric exponent patterns collapse.  The finite closed form remains open---and, we have shown, past the
+drawn.  With a Slater geminal the two-center master integral's
+published fourth-order operator is the three-center one rescaled, and only
+symmetric exponent patterns collapse (this classifies the master's operator, not
+the physical integrals).  The finite closed form remains open---and, we have shown, past the
 reach of the sunrise's elliptic-dilogarithm mechanism, whose inhomogeneity is
 absent here: the object is a period of a rank-four irregular connection which we
 prove irreducible---it is the Fourier--Laplace transform of an irreducible
 connection, and its monodromy admits no invariant coordinate subspace---so it does not
 close by any factorization.  Whether it closes at the irreducible level---as an Eisenstein/CM Bessel-moment
 period, a finite reduction to $\pi$ and the CM-fibre $\Gamma$-values
-(companion, Paper~61)---is the one frontier that remains, posed here as
-it deserves to be.  What lies beyond the third center---how the rung climbs with the number of
+(companion, Paper~61)---is the one frontier that remains.  What lies beyond the third center---how the rung climbs with the number of
 densities an integral links, and how far the reading reaches past $1s$
 orbitals---is the subject of Paper~63~\cite{loutey_paper63}.
 

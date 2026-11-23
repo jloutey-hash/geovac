@@ -13,7 +13,11 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-59 scope + deltas + watch-notes.
 
-> **STATUS: RE-RUN 2026-09-07 — clean on this paper; NOT re-certified.**
+> **STATUS 2026-11-22: RE-FROZEN for FULL #5 (unseeded, PI-invoked), the first run under the blueprint
+> rules (authoring conventions 14-19).** Items 7, 8, criterion 4 and watch-notes W3, W5, W6, W7 are
+> superseded by `docs/qa/paper_61.done.md`; headline 16 approved; criterion 3 re-frozen. See the change log.
+>
+> *(superseded)* **STATUS: RE-RUN 2026-09-07 — clean on this paper; NOT re-certified.**
 > `/qa` (PI-invoked). Deterministic layer green on scope `paper_59`; no
 > content defect found in the paper itself. One **instrument** gap closed:
 > **C21 examined ZERO annotations here** — a PASS carrying no information.
@@ -123,7 +127,8 @@ a new number. The reviewers must verify ALL of:
    collapse "irreducible ⇒ no factorization closed form" into "no closed form exists" or
    "the closed form is impossible" = MATERIAL.
 3. **The finite closed form is NOT delivered.** The paper gives a *relocation* + a
-   *diagnosis of hardness* + an *accurate/fast evaluator*, not a solution. No prose may
+   *diagnosis of hardness* + an *accurate evaluator*, not a solution. *(Re-frozen 2026-11-22, PI-approved:
+   "accurate/fast" → "accurate"; no speed measurement backs "fast", and the paper no longer says it.)* No prose may
    imply the three-center integral is solved in closed form, or that a polyatomic energy
    is delivered.
 4. **The PSLQ is NEGATIVE — never dressed up.** The guarded integer-relation search
@@ -331,6 +336,31 @@ and what is record-only, so a pass on the item cannot read as more than its back
     shared-centre expansion. Caps: NA verdict BORDERLINE, B2 BORDERLINE, WA1 STOP as registered; the order-9
     division and the no-operator-below-1970-unknowns bound are record-backed (hours of modular algebra); one
     prime in the guards.
+
+16. **(Drafted by PM and PI-approved 2026-11-22 at the FULL #5 freeze.) The one-center-against-two-center
+    integral (AA|BC) and its orbital family (`sec:scope`) [SYMBOLIC + MEASURED; one ARGUMENT].** Claims added
+    2026-11-14 to 2026-11-18, after item 15 was approved. (AA|BC) over 1s reduces to the nuclear-attraction
+    integral minus two Yukawa-screened analogues; every Legendre coefficient from l = 2 uses one fixed set of 21
+    constants; the 3/2 branch cancels and the leading term is (x*-x)^{7/2}. Its operator of least order found is
+    order 14 (not certified minimal), non-integer exponents 3/2, 7/2, 9/2 at x*. A counting rule for those
+    exponents is an [ARGUMENT], tested on one object not computed before (registered prediction held). A p or d
+    function at C, or a p or d pair at A, keeps the 21 constants; the leading branch stays 7/2 except where a
+    derived cancellation gives 9/2 (pairs odd in the out-of-plane axis; p and d at equal arms). Closed-form
+    amplitudes at equal and unequal arms match to the stated tolerances. The screened components leave the
+    two-center class as functions of the angle. Caps: 1s on the remaining centres, two geometries (four at equal
+    arms), two primes, constants assumed linearly independent, minimal operators not certified, exchange
+    integrals beyond 1s not covered, the degree-l pattern derived for l <= 2 only; several legs are record-only
+    (registered records under `docs/predictions/`), and one registered clause failed (no 5/2 exponent at x*).
+
+**Blueprint-rule note (2026-11-22, PI-directed trial; authoring conventions 14-16).** The paper was thinned
+before its next `/qa` (rules 14-16), then organized under rules 17-19 (collaboration sentence deleted; the
+kinematics reading labelled; `sec:scope` split into ten subsections at its existing tier tags; no sentence
+reworded): 36 edits, 667 words removed, all interpretive sentences of the four kinds (cause,
+universal, status, ownership) with no proof or test behind the sentence itself, plus summary sentences
+rewritten as copies of the body. Consequences for the criteria above: (a) criterion 3 re-frozen to
+"accurate evaluator" (PI-approved 2026-11-22); (b) the thesis gloss "the seventy-year difficulty is a genus
+jump" and "a precise diagnosis of why it is hard" are gone; the headline is the class of the radial core
+(items 2-5), unchanged. No headline number, tier tag or theorem was touched.
 
 ## Seeding plan (worktree only; never touches the real corpus)
 
@@ -680,3 +710,11 @@ the real corpus.
   reduction, self-contained). Paper compiles 12 pp; C10/C13/C17 re-run PASS. **NEW untracked cited
   backing to commit with the arc:** `tests/test_paper59_coarea_reduction.py`.
 - 2026-10-20 — **/qa claim-search DELTA on v5.21.2 (0d090bc5) = DEFECTS, remediated (unseeded; PI-invoked).** Deterministic gates whole-target: C5, C11, C13-C22, C24, C25 PASS; C10 three-pass clean. C25 entry `p59-slater-slice-membership` registered gate-first (fires on 6 old wordings, silent on 5 new). Three Opus reviewers (owner in full, claim search, code); no citation reviewer (no bibliography changed). **1 OWNER-LARGE**, found by all three independently: the parity proof of P G = 0 / P C = 0 starts from the measured W G = 0 / W C = 0 (N2 spurious only numerically), so "proved" overclaimed; now "follows from the measured annihilation". **2 SURFACE-LARGE**, converted into the C25 entry: the ring-paragraph cap "measured, not proved" and the claim-matrix chain row. Self-check round 1: 1 LARGE (CLAUDE.md S2 headline "membership proved"; fixed, overclaim pattern fires on it); round 2: ZERO LARGE. Code reviewer: tests 18/18 with --slow, 15/15 valid plants fired, P G at new points 3e-32 and 1e-31, G even at infinity to |c7| < 8e-8. SMALL debt: `docs/qa/v5.21.2_claim_delta.debt.md`. PI items: closing W G = 0 (new registration); `fire_test.py` counts a collection error as FIRED. Calibration: unseeded; rests on the standing record (trunk FULL #2 and DELTAs #1-#2, 2026-09-02).
+- 2026-11-22 — **RE-FROZEN for FULL #5 (PI-approved, four answers).** (1) Items 7 and 8, criterion 4 and watch-notes
+  W3, W5, W6, W7 are **superseded by `docs/qa/paper_61.done.md`**: the modular structure, the collinear value, the
+  integer-relation searches and the period algebra moved to Paper 61 and Paper 59 only points to them. They stay
+  above as a dated record and are not edited; reviewers check that Paper 59's pointer sentences match Paper 61.
+  (2) Headline 16, the (AA|BC) family, approved as drafted. (3) Criterion 3 "accurate/fast evaluator" ->
+  "accurate evaluator". (4) Run shape: checkpoint v6.8.10 (blueprint rules + thinned paper), then FULL unseeded;
+  derived documents for C9: group2 synthesis, group3 synthesis, period ladder, field guide, Avery reading map.
+  Nothing relaxed.
