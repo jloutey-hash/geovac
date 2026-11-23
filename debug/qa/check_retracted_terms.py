@@ -11217,6 +11217,77 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-not-elliptic-dilog-of-elementary",
+        # /qa paper_59 loop run 2, round 1 (2026-11-23). OWNER-LARGE: "[OBSERVATION] it is not an elliptic dilogarithm
+        # of elementary or period-level arguments" excluded a class of transcendental closed forms on one failed
+        # variation-of-parameters ansatz (for the source S, not for N(D)), while sec:scope leaves the transcendental
+        # closed form OPEN (branch criterion 2). Replaced by the body's "the sunrise mechanism supplies no reduction to
+        # the elliptic-polylogarithm tower".
+        "pattern": r"not\s+an\s+elliptic\s+dilogarithm\s+of\s+elementary",
+        "exempt_if_nearby": withdrawal_marker("p59-not-elliptic-dilog-of-elementary"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 2 round 1: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-only-symmetric-collapse",
+        # /qa paper_59 loop run 2, round 2 (2026-11-23). OWNER-LARGE: the Conclusion said "only symmetric exponent
+        # patterns collapse"; sec:f12 lists the patterns TESTED (symmetric ones give rho = 1; (AA|BB), (AA|AB) and
+        # unequal exponents give genus one). "Only" states the tested list as a law.
+        "pattern": r"only\s+symmetric\s+exponent\s+patterns",
+        "exempt_if_nearby": withdrawal_marker("p59-only-symmetric-collapse"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 2 round 2: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-unequal-exponents-genus-one",
+        # /qa paper_59 loop run 2, round 3 (2026-11-23). OWNER-LARGE: "the (AA|BB) and (AA|AB) patterns and unequal
+        # exponents give a genus-one operator" -- the guard (test_paper59_h2_geminal_master.py) factors s2 for (AA|BB)
+        # and (AA|AB) with a root at a specific geminal exponent (rho = 1 there), checks one generic unequal point, and
+        # lists Kolos-Wolniewicz (unequal exponents, s2 == 0, rho = 1) in the same sentence. Now: generic geminal
+        # exponent, one generic unequal-exponent point tested.
+        "pattern": r"and\s+unequal\s+exponents\s+give\s+a\s+genus-one"
+                   r"|unequal-exponent\s+patterns\s+(?:give|stay)",
+        "exempt_if_nearby": withdrawal_marker("p59-unequal-exponents-genus-one"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 2 round 3: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

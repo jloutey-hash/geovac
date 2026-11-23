@@ -229,3 +229,58 @@ Claim-search DELTA #2 additions (2026-11-23; SMALL, units not opened by a LARGE 
 - SMALL: l.414-416 "one Compton wavelength of Euclidean-time displacement": the twist is zeta D_i wavelengths.
 - UNBACKED: l.381-386 subordination identity casting N(D) as a two-scale sunrise integral: no tag, derivation, test or
   citation, yet l.575 reuses it. BUILD candidate (finite: a numerical identity at stated rho, D).
+
+**/qa loop run 2 (2026-11-23), round 1 SMALLs (edit bar):**
+- Abstract l.48 "rational exactly on the diagonal" / l.300 "degenerate only on ... s=t or s=1-t": the curve also drops to
+  genus zero at c_i = 0 (rho -> 0, infinity; l.412-413). Delete "exactly" and "only", or copy "(rho -> 0, infinity)".
+- l.321 "before the elementary j_0 and d_zeta wrapping": the j_0 smearing is an integral over b (l.418-420), not shown
+  elementary; only the d_zeta's are (l.242). Delete "elementary" before j_0; the abstract's slice could say "(before
+  the j_0 wrapping)".
+- Abstract l.61-63 and Conclusion "lies in the integral's own Gauss--Manin D-module": automatic from rank 4 plus
+  irreducibility, so not evidence for the obstruction; what was measured is the shape of eq:inmodule. Delete from the
+  abstract and the Conclusion; keep eq:inmodule as the measured shape. (Upgrade: membership itself is a theorem.)
+- l.1132 "(derived; tested at equal arms, below)" for every degree l; the caps (l.1245-1247) and done item 16 say
+  derived for l <= 2, argued beyond. Copy the caps.
+- l.698-699 "via the Fock projection" and l.258 "Fock's substitution": the derivation is a plain Fourier transform plus
+  Feynman parameters (l.131 "not new machinery"). "in momentum space"; the phrase is in done headline 6, so the
+  criterion is re-worded with it (standing rule).
+- l.161-162 "We work throughout with 1s orbitals at a common exponent" vs sec:scope's other exponents and p/d
+  functions; copy l.815 "The demonstration is for 1s orbitals at a common exponent".
+- Recurrences of logged items: "branch points of the curve (eq:curve)" also at l.375-376 and l.535-536; "the radial
+  content" without "at fixed Feynman parameters" also in the Conclusion's first sentence; the Paper 61 placement at
+  l.1307 has its [OBSERVATION] on the cusp-form clause only.
+- Upgrade: the D ln D term (l.388-390, [MEASURED]) follows from the exponents {0,1,1,2} [SYMBOLIC PROOF] and M_0's
+  single 2x2 Jordan block.
+
+**/qa loop run 2, round 2 SMALLs (edit bar):**
+- Abstract l.64 "is therefore an elliptic transcendent of a different type" and l.498 "N(D) is thus of a different
+  type": the type rests on the operator's irregularity (l.502-512 [SYMBOLIC]), not on the failed route; delete
+  "therefore"/"thus". Done headline 4 carries the same arrow; re-word it with the fix (standing rule).
+- l.514 "cannot reach N(D) directly" vs l.574-578 "route to N(D) is to Laplace-transform that solution directly"
+  (fix-introduced collision); the route paragraph also conflates the differential with the solved sunrise integral.
+  Delete the "A concrete route from the solved dual" paragraph or show the transform. The abstract's "does not reach"
+  lacks "directly".
+- l.503-505 \cite{bonisch2021} sits on a claim about N(D) that only this paper's obstruction backs; move the cite to
+  "elliptic-polylogarithm tower" as a definition or delete it.
+- l.825-826 "an accurate, geometry-native evaluator" for the reduction: its residuals are 4.3e-7 / 1.8e-6 against a
+  7e-8 Gaussian fit; the accurate evaluator in the body is the channel sum. Criterion 3 says "accurate evaluator"
+  (re-word with the fix).
+- Abstract l.49: "the two-center exchange class builds the same curve and still closes term by term" sits under
+  [MEASURED / classical]; the body holds it at [OBSERVATION] (l.309-311, l.766-771). Give it its own tag.
+- UNBACKED, not load-bearing: l.269-270 "a Bessel K_0: the momentum-space Coulomb--Sturmian object"; momentum-space
+  Coulomb-Sturmians are rational times Gegenbauer (l.150-152). Delete the gloss or derive it.
+- Check (F1 follow-up): whether rho = 1 has non-symmetric solutions in the five exponents (would test the Conclusion's
+  old "only").
+
+**/qa loop run 2, round 3 SMALLs (edit bar):**
+- sec:f12 l.791-792 "as it goes to zero, rho -> 0": false for the symmetric patterns, where s2 == 0 and rho = 1 for
+  every geminal exponent; scope to s2 != 0 or delete.
+- sec:f12 l.773-776 "[OBSERVATION] ... the curve of a two-electron integral is built by the densities, not by the
+  operator between them": the geminal master's quartic has its top term only through the kernel mass w1 (l.783-791);
+  delete "not by the operator between them" or scope to the Coulomb kernel and the tested multicentre instance.
+- UNBACKED, not load-bearing: sec:obstruction l.551-556 "The one genuinely elliptic ingredient enters only at the
+  boundary ... an elliptic-period K(1-rho) normalization": the D ln D term suggests second-kind periods in the higher
+  constants at D = 0; nothing computes the local expansion. Delete the gloss, keep sqrt(c_1) N(0) = K(1-rho); or
+  compute the local basis to order D^2.
+- Recurrences of the logged Fock item: abstract l.36-38 "the Fock projection under which Coulomb--Sturmians become
+  hyperspherical harmonics" and sec:f12 l.759 "a Fock dispersion factor"; "in momentum space", "a dispersion factor".

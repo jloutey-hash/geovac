@@ -813,3 +813,12 @@ the real corpus.
   ties the irreducible fixed-t fibre to a genus-zero geometry (headline: what the irreducibility theorem is about), and
   "one level above the sunrise" is frozen in headline 4 (criteria edit). Counts 2, 3, 2 (converging; one wobble); no
   tests built; L3-L5 not reached; no stamps. Debt: docs/qa/paper_59.debt.md.
+- **2026-11-23 /qa paper_59 (loop run 2, after the PI decisions and v6.11.0's standing rule; v6.11.1): STOPPED,
+  NOT CONVERGING (no verdict).** L0 green (coverage 13/22 after the decision edits). Rounds **1, 1, 1 OWNER-LARGE**,
+  all pre-existing in the body: R1 "[OBSERVATION] it is not an elliptic dilogarithm of elementary or period-level
+  arguments" excluded a closed-form class on one failed ansatz (C16 `p59-not-elliptic-dilog-of-elementary`, fired 6
+  incl. Papers 18 and 34, silent after); R2 the Conclusion's "only symmetric exponent patterns collapse" (C16
+  `p59-only-symmetric-collapse`, fired 2); R3 "(AA|BB), (AA|AB) and unequal exponents give a genus-one operator" vs
+  the guard's own factorizations and the Kolos-Wolniewicz pattern (C16 `p59-unequal-exponents-genus-one`, fired 3;
+  the R2 Conclusion fix had copied the body sentence). Two consecutive non-zero rounds without a decrease = the
+  non-convergence off-ramp. Decisions under the standing rule: none needed this run. ~20 SMALLs logged; no stamps.

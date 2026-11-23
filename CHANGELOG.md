@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.11.1] - 2026-11-23
+
+**/qa paper_59 loop run 2: STOPPED, NOT CONVERGING (no verdict).** Rounds 1, 1, 1 OWNER-LARGE, each a different
+pre-existing body overclaim; two non-decreasing non-zero rounds trip the off-ramp.
+
+### Changed
+- Paper 59: "[OBSERVATION] it is not an elliptic dilogarithm of elementary or period-level arguments" (one failed
+  ansatz excluding a class of closed forms) -> "the sunrise mechanism supplies no reduction of it to the
+  elliptic-polylogarithm tower", also in Papers 18 and 34, the claim matrix and the topic lookup; the Conclusion's
+  "only symmetric exponent patterns collapse" and the body's "unequal exponents give a genus-one operator" now copy
+  what the geminal guard tests (generic geminal exponent, one generic unequal point), also in the group2 synthesis;
+  the Conclusion carries the slice qualifier and drops "the source lies in the integral's own module".
+
+### Added
+- C16 `p59-not-elliptic-dilog-of-elementary` (fired 6), `p59-only-symmetric-collapse` (fired 2),
+  `p59-unequal-exponents-genus-one` (fired 3); all silent after.
+
+### Open (PI)
+- Whether the non-convergence rule should treat a flat count of one pre-existing finding per round as converging.
+  ~20 SMALLs in docs/qa/paper_59.debt.md. Coverage 13/22 (no stamps without a verdict).
+
 ## [v6.11.0] - 2026-11-23
 
 **/qa: deflating headline and criteria decisions are made, not raised (PI-directed; MINOR by the standing /qa-change
