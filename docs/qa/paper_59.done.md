@@ -51,8 +51,9 @@
 
 **Scope (single-paper):**
 - **Paper 59** — `papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex`
-  ("The Three-Center Electron-Repulsion Integral Is an Elliptic Bessel Moment:
-  Genus One at the Third Center in Momentum-Space Slater Theory").
+  ("An Elliptic Radial Core at the Third Center: The Three-Center Integral $(XY|XZ)$ as a Two-Scale Bessel Moment
+  in Momentum-Space Slater Theory"; retitled 2026-11-22, PI-approved, from "The Three-Center Electron-Repulsion
+  Integral Is an Elliptic Bessel Moment").
 - **C9 (synthesis) = GATING (corrected 2026-09-07).** This record said until then:
   *"N/A this run. Paper 59 has no footprint in the group2 synthesis (verified: the only
   '59' hit there is an unrelated rotational constant $B_e=59.5\,\mathrm{cm}^{-1}$)."*
@@ -255,7 +256,9 @@ a new number. The reviewers must verify ALL of:
    coordinate subspace. Supporting: $L^*=L$ ⇒ Galois ⊆ $\mathrm{Sp}_4$; exponents
    $\{0,1,1,2\}$; eigenring $E(L)=\mathbb{C}$. ⇒ no closed form via factorization;
    transcendental closed form OPEN.
-6. **Literature placement [OBSERVATION].** Three-center Slater integral (via Fock
+6. **Literature placement [OBSERVATION].** *(Re-frozen 2026-11-22, PI-approved with the retitle: "Three-center Slater
+   integral" -> "the radial core of $(XY|XZ)$"; $(AA|BC)$ is a three-center integral whose radial core stays genus
+   zero.)* The radial core of the three-center Slater integral $(XY|XZ)$ (via Fock
    projection) = two-scale Bessel moment on the sunrise elliptic curve; bridge appears
    **unmade** — absence from a targeted search, not proof of absence.
 7. **Modular structure + cosmic-Galois [MEASURED 10⁻⁴¹ / classical; OBSERVATION].**
@@ -744,3 +747,14 @@ the real corpus.
   12/22. Coverage gaps raised to the PI: the Landau-pinch amplitude Phi has no test or matrix row; the integrated-class
   guard checks one of six components at one geometry and one prime. PI items: the title and headline 6 (the radial
   core of (XY|XZ)); watch-note W4; a third self-check round. SMALL debt: `docs/qa/paper_59.debt.md`.
+- 2026-11-22 — **PI decisions on FULL #5 carried out (v6.8.12, PI: "go with your recommendation on all points").**
+  (1) Retitled "An Elliptic Radial Core at the Third Center: The Three-Center Integral $(XY|XZ)$ as a Two-Scale Bessel
+  Moment in Momentum-Space Slater Theory"; headline 6 re-frozen to the radial core of $(XY|XZ)$; twelve bibitems and the
+  Avery map's paper list updated; C16 `p59-title-integral-is-elliptic`. (2) Authoring conventions rules 20-22 (titles and
+  headings are summaries; a deletion is a claim change; a hypothesis is part of the scope), applied to Paper 59: two
+  result-stating headings reworded; the linear-independence assumption restored at 17 restatement loci; C25
+  `p59-integrated-class` (load_bearing) fires on the five old front-door lines. (3) Coverage gaps closed by
+  `tests/test_paper59_landau_pinch_amplitude.py` and `tests/test_paper59_integrated_class_full.py`, each written as a
+  separate step, fire-tested, and reviewed by a separate reviewer (both ACCEPT WITH FIXES; fixes applied; the
+  pinch guard's fast case moved to zH != 1; the integrated-class guard now pins the frozen na_exact copy).
+  (4) Next: a claim-search DELTA on paper_59 (PI-invoked) in place of a third self-check round.

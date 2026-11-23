@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.12] - 2026-11-22
+
+**PI decisions on /qa paper_59 FULL #5 carried out (PI-approved, all four recommendations).**
+
+### Changed
+- Paper 59 retitled "An Elliptic Radial Core at the Third Center: The Three-Center Integral (XY|XZ) as a Two-Scale
+  Bessel Moment in Momentum-Space Slater Theory" (the old title said more than the body, and the Avery reading map
+  copied it); headline 6 of `docs/qa/paper_59.done.md` re-frozen to match; the twelve bibitems that carry the title
+  (Papers 32, 56, 57, 60, 61, 63; the field guide, group2/group3 syntheses, period ladder) and the Avery map's paper
+  list updated. C16 `p59-title-integral-is-elliptic` (fired on 12 loci, one the text search missed; silent after).
+- Authoring conventions rules 20-22, from the trial's measured gaps: titles and headings are summaries; a deletion is
+  a claim change (sweep every copy); a hypothesis is part of the scope. Applied to Paper 59: two result-stating
+  headings now name their topic; "assuming its constants linearly independent" restored at 17 restatement loci in
+  Papers 18, 34, 58, 59, 61, 63, the field guide, the group2/group3 syntheses, the atlas, the forced/free seam, the
+  claims register and INDEX. New C25 claim `p59-integrated-class` (load_bearing; fires on the five old front-door
+  lines, silent after; self-test probe added).
+
+### Added
+- `tests/test_paper59_landau_pinch_amplitude.py`: the unequal-length pinch amplitude Phi, independent 2-D quadrature
+  against the extracted leading coefficient, all four registered cases (|A - 1| <= 3.15e-5; naive value rejected).
+- `tests/test_paper59_integrated_class_full.py` (+ verbatim support copy `ao_exact.py`): the six blocking components
+  of (XY|XZ) recomputed from the frozen engine at both geometries on two fresh primes; all 31 constants per geometry;
+  the count of six stays record-backed (disclosed).
+- Both guards written as a separate step, fire-tested (10 + 7 plants by the author, 12 + 8 by separate reviewers),
+  and reviewed (ACCEPT WITH FIXES; fixes applied). Paper 59 cites them; claim-matrix rows added.
+
 ## [v6.8.11] - 2026-11-22
 
 **/qa paper_59 FULL #5 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (8 OWNER-LARGE). Coverage

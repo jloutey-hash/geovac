@@ -12,9 +12,8 @@
 
 \begin{document}
 
-\title{The Three-Center Electron-Repulsion Integral Is an Elliptic
-Bessel Moment:\\
-A Genus-One Radial Core at the Third Center in Momentum-Space Slater Theory}
+\title{An Elliptic Radial Core at the Third Center:\\
+The Three-Center Integral $(XY|XZ)$ as a Two-Scale Bessel Moment in Momentum-Space Slater Theory}
 \thanks{Paper 59 in the Geometric Vacuum series}
 
 \author{J.~Loutey}
@@ -128,7 +127,7 @@ pairs:\ an elliptic object.  The two-center weight-one closure is a genus-zero f
 $(XY|XZ)$ the radial core's transcendence rises one genus, to the elliptic (genus-one) world of Bessel moments
 and two-mass sunrise Feynman integrals.  We establish this constructively, place the object in the literature, and mark
 the finite closed form as open.  As a function of the bond angle, the integrated value also
-leaves the two-center class (Sec.~\ref{sec:scope}).
+leaves the two-center class, assuming its constants linearly independent (Sec.~\ref{sec:scope}).
 
 \emph{Lineage and scope.}  The momentum-space route is not new machinery.
 Molecular integrals over exponential-type orbitals have long been evaluated by
@@ -251,7 +250,7 @@ $1.8\times10^{-6}$ \textbf{[MEASURED]}, the residual being the finite-order
 angular and Feynman quadrature.
 
 %% ========================================================================
-\section{The transcendence jump: genus zero to genus one}
+\section{The radial core's transcendence: genus zero to genus one}
 \label{sec:genus}
 %% ========================================================================
 
@@ -313,7 +312,7 @@ polylogarithm weight tower but leaves that tower for the elliptic one.
 This does not by itself fix the class of the integrated value:\ the two-center
 exchange class builds the same fibre family and still closes at genus zero
 (Sec.~\ref{sec:f12}).  The integrated three-center value is tested separately, as a
-function of the bond angle, and it leaves the two-center class (Sec.~\ref{sec:scope}).
+function of the bond angle, and it leaves the two-center class, assuming its constants linearly independent (Sec.~\ref{sec:scope}).
 
 %% ========================================================================
 \section{The reduction: an elliptic Bessel moment}
@@ -824,7 +823,7 @@ the weights and arguments but not the genus of the curve~\eqref{eq:curve},
 which is set by the two distinct scales (Sec.~\ref{sec:genus}).  The result is a statement about the
 transcendence \emph{class} of the radial core of $(XY|XZ)$, established on its
 simplest genuine instance;\ the integrated value, as a function of the angle, leaves the
-two-center class (below).  It does not by itself deliver a polyatomic energy:
+two-center class, assuming its constants linearly independent (below).  It does not by itself deliver a polyatomic energy:
 a molecular Hamiltonian requires the full three-center tensor, and a value
 that is part closed-form and part numerical is neither more accurate (the
 Gaussian fits are already exact to fit quality) nor decidable.  What the
@@ -928,7 +927,8 @@ computing, with both lengths and the hydrogen exponent varied and nothing fitted
 size;\ the endpoint value is off by $6.5$ to $25\%$ (record
 \texttt{docs/predictions/2026-10-28\_water\_landau\_gaussian\_fresh.md};\ a first registration
 stopped on a control bound set without measuring, record
-\texttt{docs/predictions/2026-10-28\_water\_landau\_unequal.md}).  The pinch mechanism is
+\texttt{docs/predictions/2026-10-28\_water\_landau\_unequal.md};\ guard
+\texttt{tests/test\_paper59\_landau\_pinch\_amplitude.py}).  The pinch mechanism is
 standard, and taking the coefficient at one point is the rule for a simple pinch;\ here the
 pinch points fill a segment.  The same size, as a triangle integral of the two oxygen
 exponentials, is in Ref.~\cite{matuzas2026sc};\ its reading as a Landau pinch was not found in a
@@ -1251,7 +1251,7 @@ integrals beyond $1s$ are not covered, and the degree-$l$ pattern is derived for
 derived, untested), argued beyond, and untested beyond.
 
 
-\subsection{The integrated value leaves the two-center class}
+\subsection{The integrated value as a function of the bond angle}
 
 Since every channel stays in the two-center class, any higher-class content of the integrated
 value must come from the infinite channel sum.  \textbf{[MEASURED]} It does, as a function of the
@@ -1283,7 +1283,8 @@ excludes both.  Caps:\ $1s$ functions, two
 geometries, two primes (for the one-electron integral's second geometry two further primes, the
 first two leaving it undecided), minimal operators not
 certified (record \texttt{docs/predictions/2026-11-01\_integrated\_class.md}, registered before
-computing).  The radial core is a period of an irreducible connection
+computing;\ guards \texttt{tests/test\_paper59\_integrated\_class\_full.py}, the six components' verdicts at both
+geometries on fresh primes, and \texttt{tests/test\_paper59\_na\_class.py} for the one-electron integral).  The radial core is a period of an irreducible connection
 (Sec.~\ref{sec:obstruction}, \textbf{[SYMBOLIC + MEASURED]}), so it has no
 closed form through any factorization;\ that does not bar an accurate
 evaluation, and whether the integrated three-center integral has a finite

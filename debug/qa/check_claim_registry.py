@@ -296,6 +296,8 @@ def selftest() -> int:
                                         "On the Slater slice both annihilations are derived, with the Mellin contour shift as the one cap."),
         "p59-operator-clause-scope": ("The difficulty of a two-electron integral lives entirely in the densities, never in the operator between them.",
                                       "At the level of the curve, the class is governed not by the operator but by the density topology."),
+        "p59-integrated-class": ("As a function of the bond angle the integrated value leaves the two-centre class too (Paper 59).",
+                                 "As a function of the bond angle the integrated value leaves the two-centre class too, assuming its constants linearly independent (Paper 59)."),
         "p62-matched-accuracy-ceiling": ("At matched accuracy the Slater DZP needs at least nine times fewer Pauli terms than aug-cc-pVDZ.",
                                          "The measured matched-accuracy cost of the Slater DZP is at most 4.7x the terms (ANO family)."),
         "p62-samesize-margin": ("a Slater DZP is 40.7 mHa below every same-size Gaussian basis",

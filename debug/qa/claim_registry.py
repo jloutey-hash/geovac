@@ -347,6 +347,20 @@ CLAIMS = {
         overclaim=r"Paper~?\s?45 propinquity proof|O\(T/\\Nt\)|SU\(2\) factor dominates the joint rate|"
                   r"standard Latr\S*\s+propinquity",
         load_bearing=True, changed="2026-10-02"),
+    "p59-integrated-class": dict(
+        statement="As a function of the bond angle the integrated (XY|XZ) leaves the two-centre class: six of 31 "
+                  "constant components stop at an order-6 piece with no first-order right factor, two geometries, two "
+                  "primes [MEASURED], UNDER THE ASSUMPTION that the 31 constants are linearly independent over Qbar; "
+                  "minimal operators not certified; the class of the value at one geometry is not decided. "
+                  "Registered 2026-11-22 (rule 22, after /qa paper_59 FULL #5).",
+        owner="papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex",
+        owner_anchor=r"Under the assumption that the 31 constants are", owner_tier=r"\[MEASURED\]",
+        tier="MEASURED, conditional on the linear independence of the constants", owner_window=8,
+        mention=r"integrated (three-cent(er|re) )?value[^.;|]{0,80}leaves? the two-cent(er|re) class|"
+                r"leaves? the two-cent(er|re) class[^.;|]{0,40}(bond angle|function of the angle)",
+        qualifier=r"assum|independen",
+        overclaim=r"(proved|proven|theorem)[^.;]{0,40}leaves? the two-cent",
+        load_bearing=True, changed="2026-11-22"),
     "p59-four-centre-genus-one": dict(
         statement="The general four-centre Slater ERI (XY|ZW) lives on a genus-one curve: a fourth "
                   "distinct centre adds no genus (no genus two) [MEASURED; agrees with an independent "

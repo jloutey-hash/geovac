@@ -23,7 +23,7 @@ The standards every paper is checked against in the **§9 Branch QA Review Proto
 
 ## Blueprint rules (how the prose is built; trial, added 2026-11-22, PI direction)
 
-Rules 1-13 say what not to write. These three say how a paper is put together. They are on trial on Paper 59; keep or drop them on the measured result of its next `/qa`.
+Rules 1-13 say what not to write. These three say how a paper is put together. They are on trial on Paper 59; keep or drop them on the measured result of its next `/qa`. Rules 20-22 were added from the measured gaps of the first trial run (`/qa paper_59` FULL #5, 2026-11-22, PI-approved).
 
 14. **Interpretive sentences are backed or deleted.** Four kinds of sentence connect results rather than state them: **cause** ("because", "rides on", "is why", "is paid for by"), **universal** ("any", "every", "none", "at any K", "always"), **status** ("answers", "settles", "closes", "open") and **ownership** ("we derive", "new here", "ours"). Such a sentence stays only if a proof or test in the paper backs *that exact sentence* — a test of the two numbers does not back the "because" between them; a measurement on one construction does not back "any". Otherwise delete it. Do not hedge it, and do not replace it with a weaker interpretive sentence. The result it connected still stands on its own tier tag. *Why:* in `/qa paper_60` FULL #3 all eight serious errors were sentences of these four kinds, and every re-derived number held.
 
@@ -36,6 +36,12 @@ Rules 1-13 say what not to write. These three say how a paper is put together. T
 18. **Results and readings live in separate, labelled blocks.** A *result* is a statement with a tier tag and evidence. A *reading* is a way of looking at results (an analogy, a dictionary to another field, a physical picture). A reading goes in its own paragraph labelled `\emph{Reading.}` (or a Remark), after the results it reads. The test: deleting every reading block leaves every claim, tier and proof in the paper intact. If a later result depends on a reading, it was a result and needs a tier and evidence.
 
 19. **One result per block, in a fixed order, findable from the headings.** Each result gets its own paragraph, in the order: claim with its tier tag, evidence, limits ("Caps"), then provenance (test or record). A paragraph carries one leading tier tag. A section holding more than about five results is split into subsections named for what was found, so a reader can locate any headline of `docs/qa/<target>.done.md` from the section headings alone.
+
+20. **Titles and headings are summaries.** Rule 15 applies to the paper title, the subtitle and every section or subsection heading. A heading that names a result states it with its scope, or names the topic without stating the result ("The bond-angle class" rather than "The integrated value leaves the two-center class"). *Why:* in `/qa paper_59` FULL #5 the title "The Three-Center Electron-Repulsion Integral Is an Elliptic Bessel Moment" said more than the body (the radial core of $(XY|XZ)$ only), and the Avery reading map copied it. [retracted 2026-11-22: p59-title-integral-is-elliptic]
+
+21. **A deletion is a claim change.** When a sentence is deleted or narrowed, every place that restated it changes in the same edit: register the deleted wording in C16 first, run it, and fix every locus it names, including summaries in other documents. *Why:* in FULL #5 the period ladder kept a novelty claim deleted from Paper 59 one version earlier; the deletion was not searched for.
+
+22. **A hypothesis is part of the scope.** A result that holds under an assumption ("assuming the constants linearly independent", "on the instances tested", "for the Coulomb kernel") is restated with the assumption, or not restated. Dropping it turns a conditional result into an unconditional one, which is a stronger claim, not a shorter one. *Why:* in FULL #5 the integrated-class result lost its independence assumption at about a dozen summary loci across five documents.
 
 ## Per-group (audience-specific)
 

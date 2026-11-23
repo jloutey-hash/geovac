@@ -10998,6 +10998,26 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-title-integral-is-elliptic",
+        # The CLAIM (Paper 59): the radial core of (XY|XZ) is an elliptic Bessel moment. Retired (PI-approved retitle,
+        # 2026-11-22): the title "The Three-Center Electron-Repulsion Integral Is an Elliptic Bessel Moment".
+        "pattern": r"Three-Cent(er|re)\s+(Electron-Repulsion\s+Integral|ERI)\s+Is\s+an\s+Elliptic\s+Bessel\s+Moment",
+        "exempt_if_nearby": withdrawal_marker("p59-title-integral-is-elliptic"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (PI-approved retitle after /qa paper_59 FULL #5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

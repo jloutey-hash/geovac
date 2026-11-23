@@ -82,7 +82,7 @@ Code and tests:
 - test_routeC_momentum.py:135 docstring "the integrated value's class is open" is stale.
 - Six test_paper59_* files carry "Paper 59 sec:density_ring" docstrings for content now in Paper 63.
 
-Coverage gaps (load-bearing; PI items):
+Coverage gaps (load-bearing; PI items) -- the first two CLOSED 2026-11-22 (v6.8.12, PI-approved): tests/test_paper59_landau_pinch_amplitude.py and tests/test_paper59_integrated_class_full.py, each fire-tested and separately reviewed (ACCEPT WITH FIXES, fixes applied); the count of six stays record-backed:
 - The unequal-length Landau-pinch amplitude Phi (3.2e-5 in four registered cases) has no test and no matrix row.
 - The integrated (XY|XZ) class: the guard checks one component, one geometry, one prime, on a stored sequence; the
   prose states six of 31 components at two geometries and two primes (record-backed). An NA-style fresh-prime
@@ -117,7 +117,7 @@ Self-check additions (FULL #5, rounds 1-2):
 - Paper 18 l.404-407 "the reason Gaussian orbitals ... displaced Slater orbitals" (RULE-14 cause sentence; the same
   sentence was deleted from Paper 59 in v6.8.10).
 
-PI items (FULL #5):
+PI items (FULL #5) -- the title and headline 6 DONE 2026-11-22 (v6.8.12, retitled; headline 6 re-frozen); the third round replaced by a claim-search DELTA (PI-approved):
 - Title and headline 6. The main title "The Three-Center Electron-Repulsion Integral Is an Elliptic Bessel Moment"
   says more than the body (the radial core of (XY|XZ); (AA|BC) stays genus zero; the integrated value's class at one
   geometry is undecided) and is the likely source of the Avery-map error. Frozen headline 6 uses the same
