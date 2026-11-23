@@ -7,54 +7,74 @@
    "run": "FULL #5 2026-11-22 (unseeded)"
   },
   "code:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex": {
-   "date": "2026-11-22",
-   "hash": "243dc90e59e1be6a",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "date": "2026-11-23",
+   "hash": "1cc68d9d6eb86a77",
+   "run": "guard reviews 2026-11-22 (two separate Opus code reviews, fire-tested)"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier": {
+   "date": "2026-11-23",
+   "hash": "6a99effeadbfd369",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / Operators and recurrences in the bond angle": {
+   "date": "2026-11-23",
+   "hash": "11340c1939a9b807",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The channel expansion converges": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "a69971429e8bb5ff",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The cusp--cusp term": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "9e62b7e904a7f661",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
-  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The integrated value leaves the two-center class": {
-   "date": "2026-11-22",
-   "hash": "1a30a0b458c65541",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The integrated value as a function of the bond angle": {
+   "date": "2026-11-23",
+   "hash": "d2f4dfc5ec9c60a2",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The one-center-against-two-center integral (AA|BC)": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "cf766555dabc5749",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / The open problem": {
+   "date": "2026-11-23",
+   "hash": "11e97195e29d84d1",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / Unequal bond lengths": {
-   "date": "2026-11-22",
-   "hash": "187b50b117f87895",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "date": "2026-11-23",
+   "hash": "f3d3b14a25aab748",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / Where the bond-angle series is singular": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "d4afdd4799d983ac",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / Zero contact, hydrogen p functions, and Gaussians": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "ac940a1a56194d7e",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
+  },
+  "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::Scope, and the open frontier / p and d functions in (AA|BC)": {
+   "date": "2026-11-23",
+   "hash": "3fb0031274ecf1d0",
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::The elliptic-dilogarithm route is obstructed": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "01f541540283c7e8",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::The momentum-space reduction": {
-   "date": "2026-11-22",
+   "date": "2026-11-23",
    "hash": "fc8617d2861aff69",
-   "run": "FULL #5 2026-11-22 (unseeded)"
+   "run": "claim-search DELTA 2026-11-22 (unseeded)"
   },
   "prose:papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex::front": {
    "date": "2026-11-22",

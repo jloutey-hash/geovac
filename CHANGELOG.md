@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.13] - 2026-11-22
+
+**/qa paper_59 claim-search DELTA (unseeded, PI-invoked) = DEFECTS, remediated. RESEARCH-GRADE not earned (OWNER-LARGE
+found; coverage 14/22). Paper 59 reframed and retitled (PI-approved).**
+
+Run: deterministic gates whole-target; owner read in full; three claim-search reviewers (the genus jump and the title;
+the operator rule and the integrated class; the obstruction and cross-paper pointers); code covered by this cycle's two
+separate guard reviews; bibliography unchanged (C11 covers the title updates). Self-check two rounds: round 1, 2
+OWNER-LARGE; round 2, none. Calibration: the standing record (trunk FULL #2, DELTAs #1-#2, 2026-09-02).
+
+### Changed
+- **Reframe (the owner error):** Paper 59 said the third centre lifts the radial core from genus zero to genus one, but
+  the two-centre exchange class builds the same curve (the paper, Paper 18 and Paper 63 all say so) and still closes
+  term by term. Now: two linked two-centre densities give the elliptic radial core; what the third centre adds is the
+  integrated (XY|XZ) leaving the two-centre class as a function of the bond angle (constants assumed independent).
+  Retitled "Two Linked Densities Give an Elliptic Radial Core: The Three-Center Integral (XY|XZ) in Momentum-Space Slater
+  Theory"; heading "The radial core: a genus-one curve"; abstract, introduction, sec:genus, sec:f12 rule (now "linked
+  two-center densities", exchange closure cited to Paper 58), conclusion; the novelty sentence scoped to (XY|XZ); the
+  "hence a molecular integral is an instance" and Pachucki "genus jump" clauses deleted.
+- Restatements (about 30 loci): README (line 7, the Paper 59 row), INDEX, claims register, atlas (rows 19, 39, 42, 45),
+  forced/free seam (lines 30, 145, J9), topic lookup, claim matrix, Papers 18, 34, 56, 57, 58, 61, 62, the field guide,
+  group2/group3 syntheses, period ladder (incl. its door table and an unsupported Paper 18 "Gaussians displaced Slaters"
+  attribution); the title in every bibitem and the Avery map's paper list.
+- C16 `p59-genus-jump-at-third-centre` (40 patterns) and `p59-delta-restatements` (12), each fired on v6.8.12 and silent
+  after; C25 `p59-radial-core-genus-one` registered (qualifier tightened to require the (XY|XZ) or two-density scope,
+  self-test probe) and `p59-integrated-class` widened.
+
+### Trial data (rules 14-22)
+- The run's owner errors were the rule-14 universal and rule-20 title kinds; the restatement errors were rule-21
+  (deletions and narrowings not swept) and rule-22 (assumptions dropped). Two came from this cycle's own fixes (the F12
+  sentence reworded in v6.8.11, the v6.8.12 title).
+
 ## [v6.8.12] - 2026-11-22
 
 **PI decisions on /qa paper_59 FULL #5 carried out (PI-approved, all four recommendations).**

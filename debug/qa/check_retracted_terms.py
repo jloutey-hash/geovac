@@ -11018,6 +11018,93 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-genus-jump-at-third-centre",
+        # The CLAIM (Paper 59, reframed 2026-11-22, PI-approved): two linked two-centre densities give the elliptic radial core, at two centres (exchange) as at three; what the third centre adds is the integrated value leaving the two-centre class as a function of the bond angle. Retired: the genus jump located at the third centre, and its title, heading and front-door forms.
+        "pattern": r"An\s+Elliptic\s+Radial\s+Core\s+at\s+the\s+Third\s+Cent"
+                   r"|radial\s+core's\s+transcendence:\s+genus\s+zero\s+to\s+genus\s+one"
+                   r"|radial\s+core's\s+transcendence\s+rises\s+one\s+genus"
+                   r"|degenerat(es|ing)\s+to\s+the\s+genus-zero\s+two-cent(er|re)\s+(case|curve)"
+                   r"|\(elliptic\)\s+for\s+\$\(XY\|XZ\)\$\s+at\s+three"
+                   r"|radial\s+core's\s+transcendence\s+jump"
+                   r"|genus-0\s*(→|->)\s*genus-1\s+at\s+the\s+third"
+                   r"|jumps\s+genus\s+0\s*(→|->)\s*genus\s+1\s+at\s+the\s+third"
+                   r"|three-cent(er|re)\s+genus\s+jump\s+of\s+the\s+radial\s+core"
+                   r"|hence\s+that\s+a\s+molecular\s+integral\s+is\s+an\s+instance"
+                   r"|molecular\s+integral\s+turns\s+out\s+to\s+be\s+an\s+instance"
+                   r"|not\s+merely\s+a\s+harder\s+version\s+of\s+the\s+two-cent"
+                   r"|A\s+third\s+costs\s+elliptic\s+integrals"
+                   r"|Three\s+centres:\s+the\s+elliptic\s+rung"
+                   r"|radial\s+core\s+of\s+the\s+genuine\s+three-cent"
+                   r"|three\s+centres,\s+an\s+elliptic\s+period\s+for\s+the\s+radial\s+core,"
+                   r"|an\s+elliptic\s+period\s+at\s+three,\s+for\s+the\s+radial\s+core"
+                   r"|the\s+three-centre\s+genus-one\s+fibre"
+                   r"|Three\s+centres:\\\s+an\s+elliptic\s+period\s+for\s+the\s+radial\s+core,"
+                   r"|Three\s+centres:\s+the\s+embedding\s+tier\s+is\s+genus-graded"
+                   r"|does\s+not\s+merely\s+climb\s+the\s+weight\s+ladder\s+at\s+the\s+third"
+                   r"|the\s+class\s+leaves\s+the\s+polylogarithm\s+tower"
+                   r"|radial\s+core\s+of\s+the\s+three-center\s+Slater\s+integral,\s+via"
+                   r"|Two\s+Linked\s+Densities\s+Give\s+an\s+Elliptic\s+Bessel\s+Moment"
+                   r"|the\s+genus\s+jump\s+appears\s+here\s+as\s+the\s+step"
+                   r"|genus\s+zero\s+at\s+two\s+centres,\s+genus\s+one\s+at\s+three"
+                   r"|the\s+two-cent(er|re)\s+case\s+is\s+genus\s+zero"
+                   r"|radial\s+core's\s+genus\s+rises"
+                   r"|third\s+nucleus\s+with\s+a\s+shared\s+centre\s+makes\s+the\s+integral's\s+radial\s+core"
+                   r"|A\s+third\s+nucleus\s+brings\s+an\s+elliptic\s+period"
+                   r"|degenerating\s+to\s+the\s+elementary\s+two-cent(er|re)\s+case"
+                   r"|are\s+therefore\s+\\emph\{two-centre\}\s+properties"
+                   r"|shares\s+it\s+and\s+closes\s+at\s+weight\s+one"
+                   r"|survive\s+in\s+the\s+radial\s+core\s+at\s+the\s+third\s+centre"
+                   r"|13\s+&\s+third\s+nucleus\s+&\s+elliptic\s+\$K\(m\)\$\s+&"
+                   r"|the\s+elliptic\s+class\s+of\s+door\s+13"
+                   r"|Carried\s+to\s+a\s+\\emph\{third\}\s+cent(er|re)"
+                   r"|elliptic\s+curve\s+of\s+Sec\.~\\ref\{sec:three\}\s+as\s+the\s+reason\s+Gaussian"
+                   r"|\|\s+an\s+elliptic\s+period\s+\$K\(m\)\$;\s+the\s+radial\s+core\s+leaves",
+        "exempt_if_nearby": withdrawal_marker("p59-genus-jump-at-third-centre"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 claim-search DELTA, OWNER-LARGE; reframe PI-approved).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-delta-restatements",
+        # Restatements found by the claim-search DELTA: an observation promoted to a proof, an elliptic-polylog label for the integrated value, 'exact' three-centre integrals, Paper 61 material credited to Paper 59, and the rung rule stated for the class or for distinct pairs.
+        "pattern": r"observable\s*=\s*a\s*Γ\(2\)\s*multiple\s+modular\s+value"
+                   r"|elliptic-polylogarithm\s+target\s+is\s+excluded"
+                   r"|Paper~59's\s+final\s+characteri[sz]ation"
+                   r"|Exact\s+Slater\s+integrals\s+on\s+three\s+cent(re|er)s\s+exist"
+                   r"|Paper~59's\s+own\s+deflation"
+                   r"|realisation\s+of\s+the\s+\$\\Q\(i\)\$\s+arithmetic\s+\(Paper~59\)"
+                   r"|radial\s+core\s+is\s+not\s+an\s+elliptic\s+dilogarithm;"
+                   r"|genus-1\s+elliptic\*\*\s+\(elliptic\s+polylog"
+                   r"|WALL\s+\(closed\s+forms\s+of\s+the\s+radial\s+core;"
+                   r"|transcendence\s+class\s+of\s+a\s+two-electron\s+integral[^.;]{0,60}is\s+set\s+by\s+the\s+number"
+                   r"|the\s+class\s+is\s+set\s+by\s+the\s+number\s+of\s+distinct\s+two-centre\s+densities\s+a\s+rational\s+kernel"
+                   r"|genus\s+of\s+the\s+radial\s+core\s+is\s+set\s+by\s+the\s+number\s+of\s+two-center\s+transition\s+densities\s+on\s+distinct",
+        "exempt_if_nearby": withdrawal_marker("p59-delta-restatements"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 claim-search DELTA, SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

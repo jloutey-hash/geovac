@@ -125,3 +125,17 @@ PI items (FULL #5) -- the title and headline 6 DONE 2026-11-22 (v6.8.12, retitle
 - Watch-note W4 asks for "the two-center negatives are genus-zero properties", which is not literally true (the
   dilogarithm and pi are genus zero); re-freeze to "weight statements inside genus zero".
 - A third self-check round on sec:f12 (the round-2 fix), or leave it to the next DELTA.
+
+Claim-search DELTA additions (2026-11-22):
+- "too" with an unclear referent after the exchange sentence: abstract l.72, Conclusion, Paper 18 l.400, Paper 34
+  l.1356, claims register l.48, atlas l.19, seam l.145.
+- Paper 57 J3 (l.163) and seam J3 (l.151) file the genus-one fibre under "third nucleus" with no note that J1's
+  exchange shares it; the seam's P column mixes integrated-value classes (J1) with fibre classes (J3, J4, J6).
+- group2 synthesis heading "The transcendence frontier at the third center" (body scoped).
+- topic lookup l.408-409 name the integral where the owner names the one-mass slice or radial core; Paper 61's title.
+- docs/neumann_general_m_build_plan.md l.1157, l.1332 "the third centre is ELLIPTIC" (historical plan; archive or point).
+- No test builds the exchange specialisation (Z = Y) of eq:reduced; tests/test_routeC_momentum.py checks the curve only.
+- Paper 59 l.1031 vs l.1264: independence over Q vs Qbar; sec:f12 cites Paper 58 now, other loci cite Paper 18.
+- Paper 18's "two-centre negatives ... are genus-zero properties" (l.400) and "the first object a polyatomic requires".
+- PI item: the door tables (atlas, field guide, period ladder) now name both the elliptic radial core (door 11's exchange
+  shares it) and the bond-angle class result at door 13; whether to move the elliptic price to door 11.

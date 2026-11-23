@@ -758,3 +758,23 @@ the real corpus.
   separate step, fire-tested, and reviewed by a separate reviewer (both ACCEPT WITH FIXES; fixes applied; the
   pinch guard's fast case moved to zH != 1; the integrated-class guard now pins the frozen na_exact copy).
   (4) Next: a claim-search DELTA on paper_59 (PI-invoked) in place of a third self-check round.
+- 2026-11-22 — **claim-search DELTA (unseeded, PI-invoked; v6.8.12 reviewed, v6.8.13 remediated) = DEFECTS, remediated;
+  RESEARCH-GRADE not earned.** Owner read in full + three claim-search reviewers (genus/title; operator rule + integrated
+  class; obstruction + pointers); code dimension covered by the two separate guard reviews of this cycle; bibliography
+  unchanged (C11 covers the title updates). Calibration: unseeded; the standing record (trunk FULL #2, DELTAs #1-#2,
+  2026-09-02). **OWNER-LARGE (4 + 2 from self-check round 1):** the genus jump placed at the third centre (the two-centre
+  exchange class builds the same curve, as the paper itself says) — title, heading, abstract, intro, sec:genus,
+  conclusion; the novelty sentence unscoped to (XY|XZ); "hence a molecular integral is an instance of the elliptic
+  Feynman class"; the sec:f12 rule "on distinct center pairs" contradicting its own exchange clause; round 1: the title's
+  "Elliptic Bessel Moment" without "radial core", and the Pachucki "genus jump" clause. **Reframe PI-approved:** two
+  linked two-centre densities give the elliptic radial core (exchange too, which still closes term by term); the third
+  centre's content is the integrated (XY|XZ) leaving the two-centre class in the bond angle (constants assumed
+  independent). Retitled "Two Linked Densities Give an Elliptic Radial Core: The Three-Center Integral $(XY|XZ)$ in
+  Momentum-Space Slater Theory" (headline 6 still reads "the radial core of $(XY|XZ)$"; it stays true). **SURFACE-LARGE:**
+  about 30 loci (front door README/INDEX/claims register/atlas/seam, Papers 18, 34, 56, 57, 58, 61, 62, the syntheses,
+  topic lookup, claim matrix, door tables), all fixed and converted into C16 `p59-genus-jump-at-third-centre` (40
+  patterns) and `p59-delta-restatements` (12), each fired on v6.8.12 and silent after; C25 `p59-radial-core-genus-one`
+  registered and its qualifier tightened to require the (XY|XZ)/two-density scope; `p59-integrated-class` widened.
+  **Self-check:** round 1, 2 OWNER-LARGE (fixed) + 7 SURFACE-LARGE; round 2, 0 OWNER-LARGE + 3 SURFACE-LARGE (fixed and
+  registered). PI item: whether the door tables should move the elliptic price from door 13 to door 11 (the cells now
+  name both).

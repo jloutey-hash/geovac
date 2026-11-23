@@ -357,9 +357,28 @@ CLAIMS = {
         owner_anchor=r"Under the assumption that the 31 constants are", owner_tier=r"\[MEASURED\]",
         tier="MEASURED, conditional on the linear independence of the constants", owner_window=8,
         mention=r"integrated (three-cent(er|re) )?value[^.;|]{0,80}leaves? the two-cent(er|re) class|"
+                r"bond angle[^.;|]{0,40}\bintegral leaves? the two-cent(er|re) class|"
                 r"leaves? the two-cent(er|re) class[^.;|]{0,40}(bond angle|function of the angle)",
         qualifier=r"assum|independen",
         overclaim=r"(proved|proven|theorem)[^.;]{0,40}leaves? the two-cent",
+        load_bearing=True, changed="2026-11-22"),
+    "p59-radial-core-genus-one": dict(
+        statement="Two linked two-centre densities give a radial core that is a two-scale Bessel moment on a "
+                  "genus-one curve [MEASURED / classical], as in the three-centre integral (XY|XZ); the two-centre "
+                  "exchange class builds the same curve and still closes in the two-centre class; (AA|BC) keeps a "
+                  "genus-zero radial core; what the third centre adds is the integrated (XY|XZ) leaving the two-centre "
+                  "class as a function of the bond angle (assuming its constants linearly independent); the class at "
+                  "one geometry is not decided. Registered 2026-11-22; reframed the same day (PI-approved) by the "
+                  "/qa paper_59 claim-search DELTA.",
+        owner="papers/group2_quantum_chemistry/paper_59_elliptic_bessel_moment.tex",
+        owner_anchor=r"What remains---the radial content---is a", owner_tier=r"\[MEASURED / classical\]",
+        tier="MEASURED / classical (radial core of (XY|XZ))", owner_window=1,
+        mention=r"three-cent(er|re)[^.;|]{0,60}(genus[- ]one|elliptic Bessel moment|elliptic period)|"
+                r"third cent(er|re)[^.;|]{0,40}(genus|elliptic)|genus[- ]one[^.;|]{0,30}(at|for) three cent|"
+                r"\b(a|the)\s+third\b[^.;|]{0,40}\belliptic|three cent(er|re)s?[,:]\s+(an )?elliptic",
+        qualifier=r"\(XY\\?\|XZ\)|XY\\?\|XZ|two (linked )?two-cent(er|re) densities|linked (two-cent(er|re) )?densities|exchange",
+        overclaim=r"three-cent(er|re) (electron-repulsion )?integral (itself )?is (an elliptic|genus)|"
+                  r"every three-cent(er|re) integral[^.;]{0,40}genus[- ]one",
         load_bearing=True, changed="2026-11-22"),
     "p59-four-centre-genus-one": dict(
         statement="The general four-centre Slater ERI (XY|ZW) lives on a genus-one curve: a fourth "
