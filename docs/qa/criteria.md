@@ -834,6 +834,14 @@ is probably the certifying run" four times. Run shapes are therefore:
   it, and the claim-impact reviewer was one generalist reading broadly. A
   per-claim reviewer holding the owner's exact current wording and an
   exhaustive locus list is the specific instrument for that class.
+- **Loop run** (`/qa <target> loop`, 2026-11-23, PI-directed). A fresh-reviewer
+  read>fix loop on the owner paper, counting verified OWNER-LARGE only, run until
+  two consecutive clean rounds (converging = each round at most the previous + 2,
+  one wobble; cap 8), then test building, one checkpoint, the claim-search DELTA
+  and, if clean, the FULL certifying run. The PM decides build-a-test vs re-tier
+  vs delete for unbacked claims; the PI is reached only at the off-ramps
+  (mathematics/code, headline, criteria, non-convergence, hard prohibitions).
+  Protocol: `.claude/commands/qa.md`, "Loop mode".
 - **Rationale:** text that survived a calibrated panel does not lose its
   verification by sitting unchanged; the deterministic layer (now including
   the C16 zombie registry and the C17 headline-number registry) guards the

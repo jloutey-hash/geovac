@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.9.0] - 2026-11-23
+
+**/qa loop mode (PI-directed; MINOR, the standing /qa-change rule).** `/qa <target> loop` runs a fresh-reviewer
+read>fix loop on the owner paper to convergence, then builds tests, checkpoints once, and certifies (claim-search
+DELTA, then FULL if clean), in one PI invocation.
+
+### Added
+- `.claude/commands/qa.md` section "Loop mode" (L0-L5). Counts verified OWNER-LARGE in the owner paper only. Stops
+  clean at two consecutive zero rounds; converging = each round at most the previous + 2 (one wobble); off-ramp on
+  no decrease for two non-zero rounds, a second rise, fix-introduced findings in the majority twice, or 8 rounds.
+- Test-or-tier rule for unbacked claims, decided by the PM: BUILD when finite, fire-testable, bounded (~200 lines,
+  ~10 min, no new method) and independent; else TIER (scope to the checks, or re-tier with "test owed") or DELETE
+  (not load-bearing). Load-bearing + buildable is always built.
+- Off-ramps to the PI: mathematics/code disagreement (incl. a built test failing), headline change, criteria edit,
+  non-convergence or cap, hard prohibitions. Ordinary downgrades are the PM's call.
+
+### Changed
+- The two-round self-check bound does not apply in loop mode (qa.md hard rule; memory rule updated); `docs/qa/criteria.md`
+  Run shapes gains the Loop run bullet.
+
+### Why
+- Paper 59 FULL #5, DELTA #1 and DELTA #2 each failed on owner prose while the mathematics held; each failure cost a
+  full cycle. The v6.0.0 bound answered loops that ran 15/10/4/4/6/4 rounds by counting SURFACE restatements and
+  re-reading their own hedges; the v6.0.0 study found the OWNER count well-behaved, and the edit bar removes the hedge
+  source, so an owner-only loop is expected to converge. If it does not, the off-ramp reports it.
+
 ## [v6.8.14] - 2026-11-23
 
 **Door tables: the elliptic price moves to door 11 (PI-approved). /qa paper_59 claim-search DELTA #2 (unseeded) =
