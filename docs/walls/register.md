@@ -402,7 +402,7 @@ not triggered. Three clarifications, none a change of the rule:
    in momentum space. IC tests the class of the function of the angle. A function can lie outside a class that
    contains each of its values, so the two can disagree without either being wrong.
 2. *Genus zero is not the two-centre seed class.* Genus zero already holds non-elementary objects. Paper 59's
-   one-mass slice reduces to the Bessel K0(D) when one scale decouples, and K0 is genus zero but non-Liouvillian.
+   slice N(D) (D2 = 0) reduces to the Bessel K0(D) when one scale decouples, and K0 is genus zero but non-Liouvillian.
    IC control B1 is that case. Read "zero or one distinct two-centre density gives genus zero" as a statement about
    the curve, not as "lands in {E1, ln, gamma}".
 3. *First measured instance.* IC's N1 is the first measured case of a one-density integral leaving the triangular

@@ -174,3 +174,58 @@ Claim-search DELTA #2 additions (2026-11-23; SMALL, units not opened by a LARGE 
   or tie it to the instance.
 - PI item (done file): criteria item 2 is still titled "Genus jump"; item 9 says the one-electron integral is "one
   geometry decided" while the body now decides both (record IN). Both need a re-freeze.
+
+**/qa loop run (2026-11-23), round-1 SMALLs outside opened units (edit bar):**
+- l.1047 sec:scope (AA|BC): "Its minimal operator (not certified) ... has order 14" asserts minimality inside the hedge;
+  copy the criteria wording "operator of least order found (not certified minimal)".
+- l.1027 sec:scope (operators in the bond angle): the no-operator-below-~1970-unknowns cap assumes independence "over Q";
+  the integrated-class subsection and the IC record need "over Qbar". Copy "over $\overline{\mathbb{Q}}$".
+- l.824-825 sec:scope: "a value that is part closed-form and part numerical is neither more accurate (the Gaussian fits are
+  already exact to fit quality)" is contradicted by l.845-848 (the channel sum beats the Gaussians for the O 1s core).
+  Delete the parenthetical or scope it to the momentum reduction's value.
+- l.661-666 sec:obstruction: the Paper 61 placement sentence sits inside a [SYMBOLIC + MEASURED] paragraph; Paper 61's
+  not-cusp-form part is [OBSERVATION] (Paper 61 l.741).
+- For Paper 61's own QA (not Paper 59's owner text): Paper 61 abstract l.61-62 says the radial core is "past the reach of
+  the elliptic-dilogarithm mechanism" (Paper 59 shows that for the D_2 = 0 slice N(D) only); Paper 61 l.390 calls N(D)
+  "only its rho -> 0 slice" of the scale-integrated fibre, which needs checking against N(D)'s rho-dependence.
+
+**/qa loop run, round-2 items outside opened units (edit bar):**
+- l.1254-1262 sec:scope integrated value: "its operator in w factors completely" holds for the MINIMAL operator only; a
+  non-minimal annihilator can stop at a spurious factor after two first-order steps. Name minimality as a second
+  assumption in the "therefore" sentence, or restrict to the components that stop after zero steps (check record IC).
+- l.549-552 sec:obstruction: "the entire trans-series ... has algebraic connection data" goes past what was measured (the
+  Borel transform of the e^{-D} sector); scope to the Stokes data out of that sector. Needs a check of the record first.
+- l.694-697 placement: "no chemistry reference names an electron-repulsion integral as a Bessel moment" sits beside
+  sec:f12's credit of Lesiuk-Moszynski 2012 for the same operator; check lesiuk2012 for a Bessel-moment / tetrahedron
+  reading (citation reviewer) and add the pointer if needed.
+- Upgrade: the resurgence series (sec:obstruction, now written with ~) follows symbolically from the binomial expansion
+  and int_1^inf e^{-Dx}(x^2-1)^{n-1/2} dx = (2n-1)!! K_n(D)/D^n; it could carry [SYMBOLIC] with a test.
+- PI item: the title states "Two Linked Two-Center Densities Give an Elliptic Radial Core"; the D_2 = 0 slice (one
+  two-center density, the third center on the shared one) still has an elliptic fixed-Feynman-parameter fibre. The
+  genus grading counts the natural representation of each density; whether the title should say so is the PI's call.
+
+**/qa loop run, round 3 (2026-11-23): stopped at an off-ramp. Open items:**
+- OFF-RAMP (PI): F1 - what N(D) is. At fixed Feynman parameters the D_2 = 0 slice has no physical geometry of its own:
+  at |X-Z| = 0 the integral is (XY|XX), a two-center hybrid that closes in the genus-zero class (intro l.94-97; the
+  sec:genus [OBSERVATION]); the c_2 = t(1-t) factor is a Feynman-parameter artifact the t-integration removes
+  (l.244-245). Round 2 asked for the gloss "(the third center on the shared one)"; round 3 says the gloss ties the
+  irreducible fibre to a genus-zero geometry. Options: "the slice p_2 = 0 of M (a fixed-Feynman-parameter fibre; the
+  (s,t) integrations can lower its class)", or keep the geometric gloss with that caveat.
+- OFF-RAMP (PI, criteria): F2 - "one level above the elliptic-dilogarithm tower / the sunrise" (abstract l.64-65,
+  body l.498-502) rests only on "the sunrise is Fuchsian, N(D) is not"; the body's own K_0 example (irregular, genus
+  zero) shows irregularity does not grade transcendence upward. The reading is frozen in done-file headline 4
+  ("=> one level above the sunrise"), so changing it is a criteria edit.
+- SMALL: abstract "characteristic roots are exactly the four branch points of the curve (eq:curve)": the roots are
+  the zeros of Q(x), a different genus-one curve under the 2:1 map x = sqrt(c_1 k^2+1); copy l.646 "of y^2 = Q".
+- SMALL: abstract "[MEASURED] ... is not an elementary subtopology" / l.479 "only inside": one VoP ansatz failing to
+  saturate rules out that ansatz; "is not the tested elementary Bessel subtopology".
+- SMALL: abstract "What remains---the radial content---is a two-scale Bessel moment": add "at fixed Feynman parameters".
+- SMALL: l.443 "L(0,rho) = K(1-rho) to 19 digits" vs l.554 "exactly (14 digits)", same identity.
+- SMALL: l.532 "Equivalently the D -> infinity expansion": a different expansion; "Separately".
+- SMALL: l.1032 (AA|BC) "reduces to the one-electron integral above": copy "the nuclear-attraction integral minus two
+  Yukawa-screened analogues".
+- SMALL: l.1303 "its operator in x has more than about 1970 unknowns": copy l.1003-1005 (no operator found below,
+  2001 coefficients, two geometries, two primes, STOP).
+- SMALL: l.414-416 "one Compton wavelength of Euclidean-time displacement": the twist is zeta D_i wavelengths.
+- UNBACKED: l.381-386 subordination identity casting N(D) as a two-scale sunrise integral: no tag, derivation, test or
+  citation, yet l.575 reuses it. BUILD candidate (finite: a numerical identity at stated rho, D).

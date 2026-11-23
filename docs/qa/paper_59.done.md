@@ -799,3 +799,14 @@ the real corpus.
   CONFIRMED, 0 WRONG, 4 UNVERIFIABLE (NIT; debt). **Self-check:** round 1, 0 OWNER-LARGE + 3 SURFACE-LARGE (the
   door-13/16 and seam J3/J6 wall cells "closed forms of the radial core"; fixed, pattern added and fire-tested); closed.
   Coverage 16/22. PI items: the seam's P column (J1/J3); the title as headline compression; criteria items 2 and 9.
+- **2026-11-23 /qa paper_59 (loop mode, first default loop run, v6.10.1): STOPPED AT AN OFF-RAMP, no verdict.** L0
+  gates all green (C13/C14/C15 rerun at --gate group2). L1 rounds: **R1 2 OWNER-LARGE** (pre-existing: "one-mass
+  slice" names N(D) = M(D,0), the D_2 = 0 slice, with the label of the body's rho -> 0 limit; the Conclusion extended
+  the slice's obstruction to "the finite closed form") -> C16 `p59-one-mass-slice-label` (fired 29 loci, silent after;
+  14 files incl. Papers 57/58/61/63, both syntheses, atlas, seam, walls register; archive line marked). **R2 3
+  OWNER-LARGE** (pre-existing: the slice not located physically; "apparently unclaimed" vs the paper's own
+  Lesiuk-Moszynski credit; "[SYMBOLIC] cannot reach N(D)" vs the named Laplace route) -> C16 `p59-loop-round2` (fired
+  4, silent after); one fix-introduced SMALL fixed. **R3 2 OWNER-LARGE**, both off-ramps: the D_2 = 0 gloss added in R2
+  ties the irreducible fixed-t fibre to a genus-zero geometry (headline: what the irreducibility theorem is about), and
+  "one level above the sunrise" is frozen in headline 4 (criteria edit). Counts 2, 3, 2 (converging; one wobble); no
+  tests built; L3-L5 not reached; no stamps. Debt: docs/qa/paper_59.debt.md.

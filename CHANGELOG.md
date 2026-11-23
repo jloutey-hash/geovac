@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.10.1] - 2026-11-23
+
+**/qa paper_59, first default loop run: STOPPED AT AN OFF-RAMP (no verdict).** Rounds found 2, 3, 2 OWNER-LARGE
+(converging, one wobble); the round-3 pair needs the PI: what the D_2 = 0 slice N(D) is physically (headline), and
+"one level above the sunrise", which is frozen in done-file headline 4 (criteria).
+
+### Changed
+- Paper 59: "one-mass slice" -> "the D_2 = 0 slice" (the body's own "one-mass limit" is rho -> 0); the Conclusion's
+  obstruction scoped to that slice; "apparently unclaimed" deleted (the paper credits Lesiuk-Moszynski 2012 with the
+  same operator); "cannot reach N(D) directly" (the paper names the Laplace route); the LM operator is "Eq. (pf)
+  rescaled", not "the three-center one"; abstract obstruction split into [MEASURED] in-module + [SYMBOLIC PROOF]
+  boundary; resurgence series written with ~ (asymptotic); Conclusion carries "over Qbar, minimal operators not
+  certified"; Paper 61 placement copied with its [OBSERVATION] tag.
+- Family closure in Papers 57, 58, 61, 63, both syntheses, the period ladder, atlas, seam, chemistry inventory, claim
+  matrix, certified reference values, walls register (archive line marked).
+
+### Added
+- C16 `p59-one-mass-slice-label` (fired 29, silent after) and `p59-loop-round2` (fired 4, silent after).
+
+### Open (PI)
+- The two off-ramps above; round-1 to round-3 SMALLs and one UNBACKED (the subordination identity, a BUILD candidate)
+  in docs/qa/paper_59.debt.md. Coverage unchanged at 16/22 (no stamps without a verdict).
+
 ## [v6.10.0] - 2026-11-23
 
 **/qa: the loop is the default (PI-directed; MINOR by the standing /qa-change rule).** There is no `loop` flag; every

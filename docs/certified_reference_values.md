@@ -1258,7 +1258,7 @@ Connection data for the corpus's divergent-series objects.  A divergent asymptot
 * **transcendence class:** {} (algebraic over Q(rho); pi-power 0)
 * **backing test:** `tests/test_routeC_momentum.py`
 
-**Method.** N(D) is the one-mass fibre of the Paper 59 three-centre integral, a divergent (Gevrey-1) Bessel series whose Borel transform is the algebraic function psi(z) = [(z+2)(rho(1+z)^2 + 1 - rho)]^{-1/2}. The amplitude of its real branch point at z = -2 is the limit of psi(-2 + h) sqrt(h) as h -> 0, which is exactly 1 -- independent of the modulus rho.  Square-root branch point, so the pi-power is 0.
+**Method.** N(D) is the D_2 = 0 fibre of the Paper 59 three-centre integral, a divergent (Gevrey-1) Bessel series whose Borel transform is the algebraic function psi(z) = [(z+2)(rho(1+z)^2 + 1 - rho)]^{-1/2}. The amplitude of its real branch point at z = -2 is the limit of psi(-2 + h) sqrt(h) as h -> 0, which is exactly 1 -- independent of the modulus rho.  Square-root branch point, so the pi-power is 0.
 
 **Evidence.** EXACT algebraic value.  Recomputed here at working precision 70 for both reference moduli rho = 1/5 and rho = 1/2: worst deviation from 1 is 0.0.  Backing test: tests/test_routeC_momentum.py::test_N_stokes_constants_algebraic.
 
@@ -1374,7 +1374,7 @@ The fixed constants the rest of the table is stated against, at a uniform 50 dig
 * **transcendence class:** {Gamma(1/4), pi} -- a CM period at discriminant -4
 * **backing test:** `tests/test_routeC_momentum.py`
 
-**Method.** K(m) = int_0^{pi/2} dtheta / sqrt(1 - m sin^2 theta) at m = 1/2 (mpmath's ellipk convention: the argument is the PARAMETER m, not the modulus k; K here corresponds to modulus k = 1/sqrt(2), the lemniscatic case).  Closed form K(1/2) = Gamma(1/4)^2 / (4 sqrt(pi)). This is the boundary period of the Paper 59 one-mass fibre at its CM modulus rho = 1/2, and the generator of the corpus's period ring in the T2 PSLQ searches.
+**Method.** K(m) = int_0^{pi/2} dtheta / sqrt(1 - m sin^2 theta) at m = 1/2 (mpmath's ellipk convention: the argument is the PARAMETER m, not the modulus k; K here corresponds to modulus k = 1/sqrt(2), the lemniscatic case).  Closed form K(1/2) = Gamma(1/4)^2 / (4 sqrt(pi)). This is the boundary period of the Paper 59 fibre N(D) at its CM modulus rho = 1/2, and the generator of the corpus's period ring in the T2 PSLQ searches.
 
 **Evidence.** Two independent evaluations at working precision 70: mpmath's arithmetic-geometric-mean ellipk and the Gamma closed form Gamma(1/4)^2/(4 sqrt(pi)), agreeing to 0.0 absolute -- bit-identical at this precision.  Claiming 50 digits.  The identification of this value as the corpus fibre's boundary period is backed by tests/test_routeC_momentum.py::test_N_stokes_constants_algebraic.
 

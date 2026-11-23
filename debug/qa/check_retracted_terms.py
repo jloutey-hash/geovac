@@ -11137,6 +11137,59 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-one-mass-slice-label",
+        # /qa paper_59 loop round 1 (2026-11-23). OWNER-LARGE: N(D) = M(D,0) is the D_2 = |X-Z| = 0 slice of the
+        # two-mass Bessel moment (both masses a_1, a_2 present; rho = c_2/c_1 free). Paper 59 itself calls rho -> 0
+        # "the one-mass limit", so "one-mass slice/fibre" named the headline object with the label of a different
+        # limit. Also retired: the Conclusion's "past the reach of the sunrise's elliptic-dilogarithm mechanism",
+        # which extended the slice's obstruction to the integral's finite closed form.
+        "pattern": r"one-mass\s+(?:slice|fibre|fiber)"
+                   r"|one-mass\s+\$N\(D\)"
+                   r"|past\s+the\s+reach\s+of\s+the\s+sunrise's",
+        "exempt_if_nearby": withdrawal_marker("p59-one-mass-slice-label"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop round 1: 2 OWNER-LARGE). N(D) is the D_2 = 0 slice, not a one-mass object.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-loop-round2",
+        # /qa paper_59 loop round 2 (2026-11-23). OWNER-LARGE: (1) the slice N(D) is the D_2 = |X-Z| = 0 geometry
+        # (third centre on the shared one) at fixed Feynman parameters, and its operator eq:pf is the one
+        # Lesiuk-Moszynski published for a TWO-centre master (sec:f12), so "the three-center one rescaled" names it
+        # wrongly; (2) "apparently unclaimed elliptic transcendent" is contradicted by sec:f12 (LM 2012 defined the
+        # solutions of the same operator); (3) "[SYMBOLIC] ... cannot reach N(D)." fences off the Laplace route the
+        # paper itself names in sec:obstruction.
+        "pattern": r"apparently\s+unclaimed\s+elliptic\s+transcendent"
+                   r"|three-cent(?:er|re)\s+one\s+rescaled"
+                   r"|cannot\s+reach\s+\$N\(D\)\$\.",
+        "exempt_if_nearby": withdrawal_marker("p59-loop-round2"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop round 2: 3 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}
