@@ -11190,6 +11190,33 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-slice-and-level-readings",
+        # PI decisions after the 2026-11-23 loop off-ramp. (1) N(D) is a fixed-Feynman-parameter fibre at D_2 = 0; the
+        # gloss "the third center on the shared one" tied it to a geometry whose integral, (XY|XX), is two-center and
+        # genus zero. (2) "one (transcendence) level above the sunrise / elliptic-dilogarithm tower" rested only on
+        # irregular-vs-Fuchsian, and the paper's own K_0 is irregular and genus zero; now "of a different type, which
+        # the sunrise mechanism does not reach".
+        "pattern": r"third\s+cent(?:er|re)\s+on\s+the\s+shared\s+one"
+                   r"|transcendence\s+level\s+above\s+the"
+                   r"|one\s+level\s+\\emph\{above\}"
+                   r"|one\s+level\s+above\s+the\s+(?:sunrise|elliptic-dilogarithm)",
+        "exempt_if_nearby": withdrawal_marker("p59-slice-and-level-readings"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (PI decisions on the /qa paper_59 loop off-ramps).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

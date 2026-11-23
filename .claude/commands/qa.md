@@ -191,7 +191,7 @@ One invocation takes an owner paper from its current state to a certifying verdi
 
 *Why this is not the loop v6.0.0 bounded.* That loop ran 15, 10, 4, 4, 6 and 4 rounds because it counted SURFACE restatements across the corpus and reread hedge text its own fixes had written. The v6.0.0 study found the OWNER instrument well-behaved (0-10 per run, all real). This loop counts **verified OWNER-LARGE in the owner paper only**, and it fixes under the edit bar (delete, don't hedge), which removes the hedge-text source.
 
-**L0 Setup.** Quote the frozen criteria and proceed. Run `cert_stamps.py --target <t> --plan` and every deterministic gate. A criterion the paper has outgrown (stale wording) is listed for the PI and never edited.
+**L0 Setup.** Quote the frozen criteria and proceed. Run `cert_stamps.py --target <t> --plan` and every deterministic gate. A criterion whose wording the paper has outgrown is re-worded under the standing rule for headline and criteria decisions (below) and reported.
 
 **L1 Prose loop.** Each round:
 - **(a) Read.** A **fresh** Opus `claims-reviewer` reads the **whole** owner paper in full against the criteria (enumeration and internal-consistency mandates; chunk it if it is too long for one read).
@@ -226,7 +226,7 @@ One invocation takes an owner paper from its current state to a certifying verdi
 - **DELETE** when the sentence is not load-bearing (not in the title, the abstract, a theorem or proposition, the conclusion or a table) and BUILD fails.
 - **Precedence.** A load-bearing claim that passes BUILD is always built, never tiered for convenience.
 - **Wording.** TIER wording copies the tier language of the owner's own body, with no new numbers or comparisons.
-- **Off-ramp** if a built test fails on the paper's value, or if TIER would change the headline.
+- **Off-ramp** if a built test fails on the paper's value. A TIER that changes the headline is a headline decision: apply the recommendation under the standing rule below.
 
 **L2 Test building.** This is a separate activity from the fixes (guard-writing rule).
 - Write each BUILD test.
@@ -247,14 +247,19 @@ One invocation takes an owner paper from its current state to a certifying verdi
 
 **Off-ramps.** Stop, checkpoint the work so far without claiming a verdict, and report to the PI:
 1. **Mathematics or code.** A proof step, a computation or a test result disagrees with the paper, or a finding can only be settled by computation the test-or-tier rule does not cover.
-2. **Headline.** A fix would re-tier, narrow or withdraw the title's claim or the abstract's lead result.
-3. **Criteria.** The frozen done-file would need editing.
-4. **Non-convergence or cap** (above).
-5. **Hard prohibitions.** A fix would touch one (CLAUDE.md §13.5).
+2. **Strengthening.** A fix would make the title, the abstract's lead result or a frozen criterion claim *more* than it did. Strengthening always needs the PI.
+3. **Non-convergence or cap** (above).
+4. **Hard prohibitions.** A fix would touch one (CLAUDE.md §13.5).
 
-Everything else is the PM's call, recorded in the run line. That includes ordinary downgrades that do not touch the headline.
+**Headline and criteria decisions: do the recommended thing (2026-11-23, PI-directed).** When a fix would narrow, re-tier down, re-word or withdraw the title's claim or the abstract's lead result, or would need a frozen done-file criterion re-worded, the PM does **not** stop. It writes the decision the way it would put it to the PI (the question, its recommendation, and why), applies the recommendation, and continues the loop. Four conditions:
+- **Deflation only.** The recommendation must move the text toward what the body proves: copying the body's wording, its tier or its caps. Anything that strengthens is off-ramp 2.
+- **Criteria follow the paper, never the reverse.** A criterion may be re-worded only to match the paper as it now stands after a deflating fix, or to correct a stale description. A criterion is never dropped, loosened or narrowed so that a defect passes. Each re-worded criterion is marked `(re-frozen <date>, PM under the PI's standing rule)` and keeps its old text struck through beside it.
+- **One recommendation, no menu.** If two options both deflate and the PM cannot rank them, it takes the one closer to the body's wording.
+- **Reported, not hidden.** Every such decision goes in the run line and in a "Decisions made under the standing rule" block of the report, so the PI can reverse any of them after the fact.
 
-**Report.** The verdict(s), the per-round tally table, every BUILD / TIER / DELETE disposition with one line each, the off-ramp and its reason (if any), and the coverage line.
+Everything else is the PM's call, recorded in the run line. That includes ordinary downgrades.
+
+**Report.** The verdict(s), the per-round tally table, every BUILD / TIER / DELETE disposition with one line each, the "Decisions made under the standing rule" block (each headline or criteria decision: question, recommendation applied, why), the off-ramp and its reason (if any), and the coverage line.
 
 ## Output to the PI
 
@@ -279,7 +284,7 @@ Everything else is the PM's call, recorded in the run line. That includes ordina
 - **The edit bar: only a LARGE opens a unit; delete, don't hedge; minimal diff (hard, added 2026-10-03, PI-directed after FULL #12; MINOR bump).** Inside a cert cycle, text changes only to fix a LARGE (SMALLs in a unit the fix opens ride along; the rest batch to the SMALL sweep; gate-demanded mechanical fixes are exempt). A withdrawn or false claim is **removed or replaced by the true statement — never annotated**: no "an earlier version stated…", "(corrected 2026-…)", "[withdrawn]" or retraction-marker prose in papers, syntheses, docstrings or front-door docs; the withdrawal's record is the CHANGELOG entry and the C16 note. Existing history notes go from any paragraph a fix edits; the rest wait for the SMALL sweep or the chronicle relocation. A fix changes the fewest sentences that make the unit true and adds no new paragraphs, remarks or caveat blocks. *Why, measured (DELTA #26 + FULL #12):* ten self-check rounds, most finding restatements or hedge text the previous fix had written; one round-9 LARGE introduced by the fix itself; and every FULL re-read prose nobody had read since the last FULL.
 - **Remediated text is not clean text.** Findings cluster in recently-changed passages: one delta run found that 4 of its 11 genuine findings were defects *introduced by the previous run's own remediation*. Name the recently-changed loci explicitly in every reviewer prompt so they are weighted, and treat a clean delta — not a clean intention — as the precondition for a full certifying run.
 - **PI-invoked only.** PM never self-triggers, runs proactively, or suggests it each sprint.
-- Pre-registered criteria are **frozen before** the review — no goalpost-moving in either direction.
+- Pre-registered criteria are **frozen before** the review — no goalpost-moving in either direction. The one exception is the loop's standing rule (Loop mode, "Headline and criteria decisions"): a criterion may be re-worded to follow a deflating fix or a stale description, marked and reported, never loosened so that a defect passes.
 - In `seeded` mode seeds live only in the worktree; never commit/leak them; always remove the worktree.
 - In `seeded` mode a reviewer's verdict is trusted only **after** it passes calibration (caught the plants, passed the controls); an uncalibrated panel ⇒ INCONCLUSIVE, never PASS. In default mode the trust rests on the standing calibration record plus the PM's verification of every MATERIAL finding against primary text or code; the PI may demand `seeded` at any time, and the PM recommends it whenever a reviewer model or tier changes.
 - **All dimensions every run.** One `/qa` run exercises *every* review dimension the criteria reference — code/test-backing, paper-claims, citations, **and** synthesis — in a single invocation. Dimensions are independent: a clean one never short-circuits another, the run never stops early on a pass, and an **unexercised gating dimension forces INCONCLUSIVE, not PASS** (the run-#2 lesson: a "PASS on the exercised dimensions" hid real defects in the two dimensions that were skipped). The verdict is the AND across all dimensions.

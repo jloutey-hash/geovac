@@ -238,7 +238,7 @@ a new number. The reviewers must verify ALL of:
    not three foci; eq:momentum exact) reproduces ground truth $0.204941722$ to
    **1.9×10⁻¹⁴** (closed-form Gaussian FT) / **4.3×10⁻⁷** (true Slater transform); angular
    integral → single $j_0$ (eq:angular); reduced eq:reduced to **1.8×10⁻⁶**.
-2. **Genus jump [MEASURED / classical].** Single-scale $K_0$ identity eq:K0 (**6×10⁻¹⁸**);
+2. **Genus-one radial core [MEASURED / classical].** *(Re-frozen 2026-11-23, PI-approved: ~~Genus jump~~.)* Single-scale $K_0$ identity eq:K0 (**6×10⁻¹⁸**);
    curve eq:curve elliptic (genus 1) for $c_1\neq c_2$, genus-0 on the diagonal; period
    eq:period = complete elliptic $K(m)$ (**31 digits**), diagonal → $\pi/(2\sqrt c)$.
 3. **Picard–Fuchs [SYMBOLIC PROOF; MEASURED residual ~10⁻²⁴].** $N(D)$ = Laplace transform
@@ -247,7 +247,9 @@ a new number. The reviewers must verify ALL of:
 4. **Elliptic-dilog route obstructed [SYMBOLIC PROOF; exact residual 0 / MEASURED 45
    digits].** $\mathcal{M}_\rho[Q^{-1/2}]$ = total derivative (eq:exactform, $g(1)=0$ ⇒ no
    tadpole); source closes only in-module (eq:inmodule, residual **5×10⁻⁴⁴**); VoP against
-   periods only approximates (never saturates) ⇒ one level above the sunrise.
+   periods only approximates (never saturates) ⇒ a different type from the sunrise (irregular, not Fuchsian), which
+   the sunrise mechanism does not reach. *(Re-frozen 2026-11-23, PI-approved: ~~one level above the sunrise~~; the
+   body's own K_0 is irregular and genus zero, so irregularity does not grade transcendence upward.)*
 5. **L₄ irreducibility [SYMBOLIC PROOF, positive-control validated; MEASURED integer
    monodromy].** eq:pf irreducible over $\mathbb{C}(D)$ hence $\mathbb{Q}(\rho)(D)$: (i) FL
    of the irreducible rank-1 $Q^{-1/2}$ connection is simple, generic rank 4 = total drop
@@ -284,7 +286,8 @@ a new number. The reviewers must verify ALL of:
 9. **Integrated class (IC) [MEASURED, pre-registered GO; drafted 2026-11-02, PI-approved 2026-11-02].**
    As a function of the bond angle the integrated $(XY|XZ)$ is not triangular, so it leaves the two-centre
    class: six of 31 constant components stop at an order-6 piece with no order-one factor, at two geometries
-   mod two primes; the one-electron integral too (one geometry decided). Caps: Qbar-independence of the 31
+   mod two primes; the one-electron integral too (both geometries decided, the second on two further primes; re-frozen
+   2026-11-23, PI-approved: ~~one geometry decided~~). Caps: Qbar-independence of the 31
    constants assumed; minimal operators not certified; the search is complete only where genuine singular
    factors have degree one or exponents are integers (record erratum + 2026-11-02 addendum). Backing:
    `tests/test_paper59_integrated_class.py` (one component, one prime, L = 600; the rest READ).

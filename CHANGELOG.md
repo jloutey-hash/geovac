@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.11.0] - 2026-11-23
+
+**/qa: deflating headline and criteria decisions are made, not raised (PI-directed; MINOR by the standing /qa-change
+rule). PI decisions on the Paper 59 off-ramps applied.**
+
+### Changed
+- `.claude/commands/qa.md` Loop mode: the headline and criteria off-ramps are replaced by a standing rule. When a fix
+  would narrow, re-tier down or withdraw the title's claim or the abstract's lead result, or needs a stale criterion
+  re-worded, the PM applies its recommendation and keeps looping. Conditions: deflation toward the body only;
+  criteria follow the paper, never loosened so a defect passes, marked "re-frozen <date>, PM under the PI's standing
+  rule" with the old text struck; one recommendation; every such decision reported in a "Decisions made under the
+  standing rule" block. Strengthening stays an off-ramp, as do mathematics/code, non-convergence and hard
+  prohibitions. Memory rule `feedback_decisions_with_recommendations` carries the exception.
+- Paper 59 (PI-approved): the slice N(D) is described as a fixed-Feynman-parameter fibre at D_2 = 0 that the (s,t)
+  integrations can lower in class (the gloss "the third center on the shared one" is gone); "one level above the
+  sunrise / elliptic-dilogarithm tower" -> "of a different type, which the elliptic-dilogarithm mechanism does not
+  reach". C16 `p59-slice-and-level-readings` (fired 4, silent after).
+- `docs/qa/paper_59.done.md` re-frozen (PI-approved): item 2 "Genus-one radial core" (was "Genus jump"); headline 4
+  "a different type from the sunrise" (was "one level above"); item 9 "both geometries decided".
+
 ## [v6.10.1] - 2026-11-23
 
 **/qa paper_59, first default loop run: STOPPED AT AN OFF-RAMP (no verdict).** Rounds found 2, 3, 2 OWNER-LARGE
