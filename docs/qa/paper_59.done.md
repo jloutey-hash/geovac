@@ -13,7 +13,11 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-59 scope + deltas + watch-notes.
 
-> **STATUS 2026-11-22: RE-FROZEN for FULL #5 (unseeded, PI-invoked), the first run under the blueprint
+> **STATUS 2026-11-22: FULL #5 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned.** 8 OWNER-LARGE
+> (6 panel, 1 per self-check round), 3 SURFACE-LARGE, all fixed and converted to 10 C16 families; self-check closed
+> with an open owner fix (sec:f12 unstamped); coverage 0/22 -> 12/22; debt `docs/qa/paper_59.debt.md`.
+>
+> **Re-frozen 2026-11-22 for FULL #5, the first run under the blueprint
 > rules (authoring conventions 14-19).** Items 7, 8, criterion 4 and watch-notes W3, W5, W6, W7 are
 > superseded by `docs/qa/paper_61.done.md`; headline 16 approved; criterion 3 re-frozen. See the change log.
 >
@@ -718,3 +722,25 @@ the real corpus.
   "accurate evaluator". (4) Run shape: checkpoint v6.8.10 (blueprint rules + thinned paper), then FULL unseeded;
   derived documents for C9: group2 synthesis, group3 synthesis, period ladder, field guide, Avery reading map.
   Nothing relaxed.
+- 2026-11-22 — **FULL #5 (unseeded, PI-invoked; v6.8.10 reviewed, v6.8.11 remediated) = FAIL, remediated; RESEARCH-GRADE
+  not earned.** First run under authoring conventions 14-19. Deterministic gates whole-target PASS (C5, C10, C11, C13-C22,
+  C24, C25; C16 corpus-wide). Panel (all Opus): claims x3, code x2 (170 + ~420 tests passed; 29 constants re-derived; 19
+  guards fired, all fired), citations (50 external bibitems; no fabricated or wrong reference), C9 on five derived
+  documents, completeness critic. Calibration: unseeded; rests on the standing record (trunk FULL #2 and DELTAs #1-#2,
+  2026-09-02). **OWNER-LARGE (6, all pre-dating the v6.8.10 rewrite):** Pachucki's equation "closing it in elementary
+  functions" (it has Bessel solutions); the untagged sec:f12 lead "governed not by the operator but by the density
+  topology" and the unscoped class observation; the p/d universal opener "keeps the constant set and the leading
+  branch"; the bond-angle operator records cited with no verdicts (NA, B2 BORDERLINE; AO, AO3 STOP); the
+  Bessel-moment level survey and "unclaimed arithmetic slot" (Broadhurst 2016 has level 525; Lim-Tu-Yu 48, 8, 60, 24);
+  "As shown ... N(D) is not an elliptic dilogarithm" (the body tags it OBSERVATION). **SURFACE-LARGE (3):** the Avery
+  reading map stated the integral itself genus one and its class identified; the period ladder kept a novelty claim the
+  owner had deleted in v6.8.10 (caused by the rewrite); the group3 synthesis attributed Paper 61's material to Paper 59.
+  Same-family restatements fixed in Papers 18, 34, 56, 57. **Self-check:** round 1, 0 OWNER-LARGE in the fixes but one
+  pre-existing OWNER-LARGE family (the genus jump stated for every three-centre integral; (AA|BC) stays genus zero; 12
+  loci in Papers 59, 18, 57, the group2 synthesis and the period ladder, scoped to (XY|XZ)); round 2, one OWNER-LARGE
+  in a round-1-adjacent sentence (sec:f12 "the transcendence class is set by the number of densities": the paper's own
+  one-density integrals leave that class as functions of the angle; now "the genus of the radial core"), fixed; no
+  round 3 (PI call), so the self-check closed with an open owner fix and sec:f12 stays unstamped. Coverage 0/22 ->
+  12/22. Coverage gaps raised to the PI: the Landau-pinch amplitude Phi has no test or matrix row; the integrated-class
+  guard checks one of six components at one geometry and one prime. PI items: the title and headline 6 (the radial
+  core of (XY|XZ)); watch-note W4; a third self-check round. SMALL debt: `docs/qa/paper_59.debt.md`.

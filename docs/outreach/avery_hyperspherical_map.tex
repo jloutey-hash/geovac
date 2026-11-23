@@ -230,8 +230,8 @@ be a small set of radial seeds rather than an $O(M^4)$ integral tensor.
 \item For two centres those seeds close over $\{e^aE_1(a),\ \ln,\ \gamma\}$,
 classically (Sugiura, Roothaan, Ruedenberg), term by term in the Neumann
 expansion;\ Paper~58 organises them as a seed set, and at unequal exponents the
-exchange sum also carries the two-centre master integral. At three centres the $(XY|XZ)$ integral over $1s$ orbitals at
-a common exponent becomes an elliptic Bessel moment, genus one, in your
+exchange sum also carries the two-centre master integral. At three centres the radial core of the $(XY|XZ)$ integral over $1s$ orbitals at
+a common exponent is an elliptic Bessel moment, genus one, in your
 momentum-space setting (Paper~59, which names your 2013 review as the
 closest prior art);\ the rungs beyond it, and the dictionary placing every exponential-type
 orbital's integral in the $1s$ module, are Paper~63.
@@ -294,7 +294,7 @@ Ch.~8, Shibuya--Wulfman translation construction & Paper~60:\ two-centre metric 
 Ch.~9, 2-center densities:\ $1+W$ ill-conditioned by overcompleteness;\ phase out the smallest eigenvectors (text after eq.~(9.75)) & Paper~60:\ the same remedy applied to the Shibuya--Wulfman metric on the $\sigma$ basis;\ at $10^{-6}$ it keeps $\mathrm{H}_2^+$ within $10^{-7}$~Ha through 36 functions per centre & puts numbers on & \tst{test_paper60_sigma_redundancy}\\
 Ch.~8 and Ch.~9, one-centre coefficients large but very sparse & Paper~14 Gaunt selection rules;\ Paper~22 sparsity depends only on $l_{\max}$ & independent & Paper~22 / 14 suites\\
 Ch.~9, two-centre density coefficients not sparse & Papers~14 and 58:\ $l$ selection lost at two centres, axial $m$ survives & independent & Paper~14 suite\\
-Ch.~9, interelectron repulsion between one-centre densities, momentum space, eqs.~(9.52)--(9.60) & Paper~59:\ the $(XY|XZ)$ three-centre integral over $1s$ at a common exponent is an elliptic Bessel moment, genus one (names your 2013 review as closest prior art) & extends & \tst{test_paper59_*}\\
+Ch.~9, interelectron repulsion between one-centre densities, momentum space, eqs.~(9.52)--(9.60) & Paper~59:\ in the $(XY|XZ)$ three-centre integral over $1s$ at a common exponent, the radial core is an elliptic Bessel moment, genus one (names your 2013 review as closest prior art) & extends & \tst{test_paper59_*}\\
 App.~B, Coulomb-Sturmian expansion of functions of $s=kr$, eq.~(B.5);\ STO integrals & Paper~58:\ these integrals are standard Coulomb--Sturmian practice, which GeoVac does not add to & builds on & ---\\
 Ch.~8 and Ch.~9, cross-centre overlap couples $n$ & Paper~8:\ our no-binding theorem holds only for a single-$n$ rotation approximation;\ the genuine Sturmian overlap escapes it and binds & scope of our claim & \tst{test_paper8_overlap_cross_n}\\
 Ch.~7, generalized Sturmians, eq.~(7.1) & Paper~8 structural theorem, scoped to the approximation, not to your basis & scope of our claim & \tst{test_paper8_sturmian_structural}\\
@@ -327,11 +327,11 @@ you:\ in $1s^2$ both electrons share one exponent, so the in-out correlation
 that a split-shell $1s\,1s'$ pair carries is missing. What it leaves open is
 whether a weighting potential of a different radial shape could lower the
 ground-state floor while keeping the Fock mapping.
-\item[Three centres.] The three-centre two-electron integral $(XY|XZ)$, over
-$1s$ orbitals at a common exponent, is genus one:\ an elliptic Bessel moment
+\item[Three centres.] In the three-centre two-electron integral $(XY|XZ)$, over
+$1s$ orbitals at a common exponent, the radial core is genus one:\ an elliptic Bessel moment
 in the momentum-space Slater theory of your Ch.~9 (Paper~59, which names your
-2013 review as the closest prior art). Paper~59 identifies the class;\ a
-closed form is not known.
+2013 review as the closest prior art). Paper~59 places the radial core in that class;\ the class of the
+integrated value at one geometry is not decided, and a closed form is not known.
 \item[The rungs beyond, and a question for you.] Paper~63 follows the class
 upward. Any tree of $n$ linked two-centre densities has one holomorphic
 period, a Bessel moment $\int\prod_v K_0(a_vx)\,dx$ in $n$ scales, whose

@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.8.11] - 2026-11-22
+
+**/qa paper_59 FULL #5 (unseeded, PI-invoked) = FAIL, remediated. RESEARCH-GRADE not earned (8 OWNER-LARGE). Coverage
+0/22 -> 12/22.** First run under the blueprint rules (authoring conventions 14-19, v6.8.10).
+
+Run: deterministic gates whole-target PASS; Opus panel of claims x3, code x2 (about 590 tests passed with --slow; 29
+constants re-derived by independent routes; 19 regression guards fire-tested, all fired), citations (50 external
+references read, none fabricated or wrong), C9 on five derived documents, completeness critic; bounded self-check, two
+rounds. Calibration: unseeded; the standing record (trunk FULL #2 and DELTAs #1-#2, 2026-09-02). No defect was found in
+the mathematics.
+
+### Changed
+- Paper 59 (OWNER-LARGE, all pre-dating the v6.8.10 rewrite): Pachucki's equation now "with Bessel solutions" (was
+  "closing it in elementary functions"); sec:f12's untagged lead "governed not by the operator but by the density
+  topology" deleted, the class observation scoped to the Coulomb kernel and to the genus of the radial core; the p/d
+  opener "A p function at either end keeps the constant set and the leading branch" deleted; the bond-angle operator
+  records now carry their verdicts (NA and B2 BORDERLINE, AO and AO3 STOP); the Bessel-moment level survey and the
+  "unclaimed arithmetic slot" deleted (the searched negative, no Catalan constant, kept); "not an elliptic dilogarithm"
+  carries its OBSERVATION tier in The open problem; the genus jump scoped to (XY|XZ) in the introduction, sec:genus,
+  the scope paragraph and the conclusion ((AA|BC) is a three-centre integral whose radial core stays genus zero).
+- Restatements: the Avery reading map (radial core; class of the integrated value not decided; PDF rebuilt), the
+  period ladder (a novelty claim the owner deleted in v6.8.10, and "a relocation, not a solution"), the group2 and
+  group3 syntheses, Papers 18, 34, 56 and 57 (scope, tier, and Paper 61/63 owner pointers).
+- C16: ten families `p59-*` registered gate-first, each fired on the reviewed snapshot (v6.8.10) and silent on the
+  fix; claim registry `p59-operator-clause-scope` re-anchored to the surviving sentence.
+- New `docs/qa/paper_59.debt.md` (about 80 SMALL/NIT, coverage gaps, PI items); `paper_59.done.md` status and change
+  log; stamps; INDEX QA row.
+
+### Trial result (rules 14-19)
+- The rewrite introduced one SURFACE-LARGE (a summary kept a claim the owner had deleted) and three SMALL residues.
+- All eight OWNER-LARGE were of the four kinds rule 14 names (cause, universal, status, ownership) or rule-15 summary
+  slips, and all sat in text the rewrite had not touched; four of them in the sec:scope material the rules were not
+  applied to. Paper 60 FULL #3 found eight; the like-for-like comparison is not available (different papers).
+- Gaps the rules did not cover: titles and section headings as summary surfaces; a deletion in the owner leaving a
+  copy standing in a citer; a dropped hypothesis (the independence assumption) on about a dozen summary loci.
+
 ## [v6.8.10] - 2026-11-22
 
 **Blueprint writing rules (trial, PI-directed); Paper 59 thinned and organized under them before its `/qa`.**

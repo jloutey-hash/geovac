@@ -10785,6 +10785,219 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-pachucki-elementary",
+        # The CLAIM (Paper 59 sec:f12; Paper 58): Pachucki's second-order equation has Bessel solutions; the master needs E_1/Ei. Retired: 'closing it in elementary functions'.
+        "pattern": r"closing\s+it\s+in\s+elementary\s+functions"
+                   r"|Pachucki~?\\cite\{pachucki2009\}[^.]{0,160}\belementary\s+functions",
+        "exempt_if_nearby": withdrawal_marker("p59-pachucki-elementary"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-kernel-never-decides-class",
+        # The CLAIM (Paper 59 sec:f12): for the Coulomb kernel the density topology sets the class on the instances tested; a Slater geminal lifts the same-pair master to genus one. Retired: the untagged 'governed not by the operator but by the density topology' and the unscoped 'exactly as for the repulsion integral' observation.
+        "pattern": r"closes\s+in\s+elementary\s+functions\s+is\s+governed\s+\\emph\{not\}\s+by\s+the\s+operator"
+                   r"|governed\s+\\emph\{not\}\s+by\s+the\s+operator\s+but\s+by\s+the\s+\\emph\{density\s+topology\}"
+                   r"|decide\s+the\s+class---exactly\s+as\s+for\s+the\s+repulsion\s+integral"
+                   r"|the\s+transcendence\s+class\s+is\s+set\s+by\s+the\s+number\s+of\s+(two-cent(er|re)\s+transition\s+densities|distinct\s+two-cent(er|re)\s+densities)",
+        "exempt_if_nearby": withdrawal_marker("p59-kernel-never-decides-class"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-p-function-keeps-branch",
+        # The CLAIM (Paper 59 (AA|BC) p and d): the leading branch stays 7/2 except where a derived cancellation gives 9/2 (pairs odd in the out-of-plane axis; equal arms). Retired: the universal opener.
+        "pattern": r"A\s+\$p\$\s+function\s+at\s+either\s+end\s+keeps\s+the\s+constant\s+set\s+and\s+the\s+leading\s+branch",
+        "exempt_if_nearby": withdrawal_marker("p59-p-function-keeps-branch"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-bessel-moment-levels",
+        # The CLAIM (Paper 59 sec:literature): a targeted search finds no Catalan-constant appearance in the Bessel-moment corpus. Retired: the level survey (Broadhurst 2016 also has level 525 with a quartic nebentypus; Lim-Tu-Yu have levels 48, 8, 60, 24) and the 'Z[i] does not appear' / 'unclaimed arithmetic slot' claims resting on it.
+        "pattern": r"levels\s+\$3,\s*6,\s*8,\s*15\$"
+                   r"|unclaimed\s+arithmetic\s+slot"
+                   r"|does\s+not\s+appear\s+in\s+the\s+established\s+Bessel-moment\s+corpus",
+        "exempt_if_nearby": withdrawal_marker("p59-bessel-moment-levels"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE; citation reviewer read Broadhurst 2016 and Lim-Tu-Yu Thm 1.2.2).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-not-elliptic-dilog-shown",
+        # The CLAIM (Paper 59 sec:obstruction): the route is obstructed [SYMBOLIC]; that N(D) is not an elliptic dilogarithm of elementary or period-level arguments is [OBSERVATION]. Retired: restatements that drop the tier ('As shown ... N(D) is not'; Paper 18's parenthesis).
+        "pattern": r"route\s+is\s+obstructed:\s+\$N\(D\)\$\s+is\s+not\s+an\s+elliptic"
+                   r"|radial\s+core\s+is\s+not\s+an\s+elliptic\s+dilogarithm,\s+Paper~59"
+                   r"|radial\s+core\s+is\s+not\s+an\s+elliptic\s+dilogarithm\s+\(Paper~59\)",
+        "exempt_if_nearby": withdrawal_marker("p59-not-elliptic-dilog-shown"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE in Paper 59; the Paper 18 locus is a restatement).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-bond-angle-verdicts-unreported",
+        # The CLAIM (Paper 59 bond-angle operators; headline 15 caps): NA was BORDERLINE (NA2 missed), B2 BORDERLINE (B2-3 missed as worded), AO and AO3 STOP. Retired: the record lists cited as 'each registered before computing' with no verdicts.
+        "pattern": r"2026-10-28\\_angle\\_operator\.md\},\s+each\s+registered\s+before\s+computing\)"
+                   r"|2026-10-29\\_two\\_electron\\_large\\_l\.md\},\s+each\s+registered\s+before\s+computing\)",
+        "exempt_if_nearby": withdrawal_marker("p59-bond-angle-verdicts-unreported"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-xyxz-integral-genus-one",
+        # The CLAIM (Paper 59): the RADIAL CORE of (XY|XZ) is an elliptic Bessel moment, genus one; the class of the integrated value at one geometry is not decided. Retired (Avery reading map): the integral itself 'is genus one' and 'Paper 59 identifies the class'.
+        "pattern": r"Paper~59\s+identifies\s+the\s+class"
+                   r"|integral\s+over\s+\$1s\$\s+orbitals\s+at\s+a\s+common\s+exponent\s+becomes\s+an\s+elliptic"
+                   r"|three-centre\s+integral\s+over\s+\$1s\$\s+at\s+a\s+common\s+exponent\s+is\s+an\s+elliptic"
+                   r"|orbitals\s+at\s+a\s+common\s+exponent,\s+is\s+genus\s+one",
+        "exempt_if_nearby": withdrawal_marker("p59-xyxz-integral-genus-one"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, SURFACE-LARGE, Avery-facing).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-fixed-constant-sets-novel",
+        # The CLAIM (Paper 59): an equation in the bond angle for a three-center integral was not found in a literature search; the Legendre series in closed form is Silverstone's. Retired: novelty for the fixed constant sets (deleted from the owner 2026-11-22, v6.8.10).
+        "pattern": r"fixed\s+constant\s+sets\s+of\s+the\s+bond-angle\s+series,\s+and\s+its\s+differential\s+equations,\s+which\s+were\s+not\s+found"
+                   r"|fixed\s+constant\s+set(s)?[^.]{0,40}\b(is|are)\s+(what\s+is\s+)?new\b",
+        "exempt_if_nearby": withdrawal_marker("p59-fixed-constant-sets-novel"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-modular-attributed-to-59",
+        # The CLAIM: the Legendre/Gamma(2) family, X_0(2) and theta_3^2 material is Paper 61's; Paper 59 points to it. Retired: 'Paper 59 now instantiates that layer' with that material.
+        "pattern": r"Paper~59\s+now\s+instantiates\s+that\s+layer"
+                   r"|descends\s+to\s+\$X_0\(2\)\$,\s+Paper~59\)"
+                   r"|observable\s+\(Paper~59,\s+the\s+\$\(k,w\)\$\s+frame\)"
+                   r"|move\s+the\s+correlated\s+triangle's\s+class\s+\(Paper~59\)",
+        "exempt_if_nearby": withdrawal_marker("p59-modular-attributed-to-59"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5, SURFACE-LARGE (STALE attribution)).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-genus-jump-every-three-centre",
+        # The CLAIM (Paper 59): the radial core of (XY|XZ), whose two densities lie on distinct centre pairs, is genus
+        # one; (AA|BC), a three-centre integral with one two-centre density, keeps a genus-zero radial core. Retired:
+        # the jump stated for 'the three-center integral' and 'stops at two centers'.
+        "pattern": r"genus-zero\}?\s+fact,?\s+and\s+it\s+stops\s+at\s+two\s+cent"
+                   r"|the\s+third\s+cent(er|re)\s+raises\s+the\s+radial\s+core"
+                   r"|radial\s+core\s+of\s+the\s+three-cent(er|re)\s+electron-repulsion\s+integral\s+is\s+not\s+merely"
+                   r"|radial\s+core\s+of\s+the\s+three-center\s+integral,\s+established"
+                   r"|genus\s+one\s+\(elliptic\)\s+at\s+three\."
+                   r"|at\s+three\s+centres\s+the\s+fibre\s+is\s+a\s+genus-one\s+curve",
+        "exempt_if_nearby": withdrawal_marker("p59-genus-jump-every-three-centre"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-22 (/qa paper_59 FULL #5 self-check round 1, OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

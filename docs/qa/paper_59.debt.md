@@ -1,0 +1,127 @@
+# Paper 59 — QA debt
+
+Created 2026-11-22 by /qa paper_59 FULL #5 (unseeded; the first run under authoring conventions 14-19). Edit bar:
+SMALLs are fixed in one scheduled sweep, not inside a cert cycle. Line numbers are the reviewed snapshot (tag
+v6.8.10); search by quoted text.
+
+## SMALL sweep (FULL #5, 2026-11-22)
+
+Owner, front matter to sec:reduction (l.1-431):
+- l.310-311 "The two two-center negatives---no pi, no dilogarithm---are genus-zero properties": the dilogarithm is
+  itself genus zero and the diagonal period is pi/(2 sqrt c); say "weight statements inside genus zero". Watch-note
+  W4 asks for the current wording (criteria re-freeze, PI item).
+- l.302-304 "degenerate only on ... s=t or s=1-t" omits s,t in {0,1} (c=0).
+- l.379-380 the characteristic roots are branch points of y^2=Q(x), the x-model, not of eq:curve in k.
+- l.249-251 the 1.8e-6 residual is the finite-difference zeta-derivative (h=2e-3; measured 1.82e-6, 3.7e-7 at
+  h=1e-3), not "angular and Feynman quadrature" (RULE-14 cause sentence); eq:reduced prints Delta without zeta.
+- l.209-211 4.3e-7 is measured against the 8-Gaussian value; against the Slater value it is 5.0e-7.
+- Reading paragraph l.417-427: "one Compton wavelength" holds only at zeta D = 1; "third centre enters only through
+  space" (D2 is the third centre's position); "the three cusps" has no referent since the move to Paper 61.
+- l.147-148 "the production baseline for any cost claim below": no cost claim remains (rewrite residue).
+- Abstract l.60-65 the obstruction sits under [OPEN] (it is SYMBOLIC + MEASURED); l.53-56 "characteristic exponents"
+  means characteristic-polynomial roots; l.78-80 lists "a fourth center" among rungs (it adds no genus).
+- l.162-164 "What is new here is the reading" flat, and "hence ... a molecular integral" drops the radial-core scope
+  (headline 6 integral-level: PI item with the title).
+- Conclusion: "Two centers close at genus zero over {E1, ln, gamma}" drops "term by term" and the unequal-exponent
+  master caveat (Paper 58); eq:pf attributed to the radial core rather than the one-mass slice N(D); "the one
+  frontier that remains" beside the undecided class at one geometry; "to our knowledge" paraphrases the body hedge.
+- Two-way upgrades: l.409-411 "regression-tested at one point each" (test_paper59_pf_dictionary_guards: five points,
+  1e-28); l.427 "not regression-tested" (guarded at 1e-12); eq:K0 "[MEASURED, 6e-18]" (witnessed 1e-35, classical);
+  L(0,rho)=K(1-rho) quoted at 19 (l.449) and 14 (l.560) digits, exact by substitution.
+
+Owner, sec:obstruction to sec:f12:
+- l.520-521 "cannot reach N(D)" vs l.581-585 the Laplace route ("directly in D").
+- l.571-573 "local at the irregular point (hence algebraic)": locality does not imply algebraic Stokes data (RULE-14).
+- l.556-558 "the entire trans-series ... algebraic connection data" from one sector measured.
+- l.545-546 Borel-Pade "confirms" runs on the closed-form psi (tautological), tolerance 2.5% vs "~1%", -1-2i unchecked;
+  l.552-555 Stokes amplitudes "1e-37" tested at 1e-30, one sign, rho=1/5 only.
+- l.610 eigenring "robust across pole windows": one window tested; l.661 "topological invariant" from two rho.
+- l.805-806 "the same-pair collapse is a property of the Coulomb kernel" (symmetric patterns still collapse).
+- l.817 [OBSERVATION + PRIOR ART] tag with no citation in the paragraph; the paragraph is a reading (RULE-18).
+- l.811-813 "two test points ... to 1e-15": Table III matches its printed digits only; HG3 scored after disposition.
+- F12 tests: 1e-14 claimed, 1e-10 tested, R=0 only; the multicentre test's geminal half is a weak discriminator.
+- Paper 61 pointer l.669-672 sits under [SYMBOLIC + MEASURED]; the placement is [OBSERVATION] in Paper 61.
+- Upgrade candidates: "N(D) is not a period of a Fuchsian connection" is provable from irreducibility plus the e^{+D}
+  solutions; eq:inmodule existence is automatic for the rank-four module (only deg P_k = 2 is measured).
+- No test: D ln D (re-measured, coefficient rho^(-1/2)), eq:laplace slice, large-order constants, rho = 1/4 switch.
+
+Owner, sec:scope:
+- Heading "The integrated value leaves the two-center class" and loci l.130-131, l.315-316, l.832-833 drop the
+  linear-independence assumption (the abstract and conclusion keep it); the assumption is "over Q" at l.1033 and
+  "over Qbar" at l.1268 (say why, once).
+- Record-only legs not marked as such beside guarded ones: the l = 1000 constant scans, the l = 220/580 exponents,
+  the equal-arm 17 constants, the l = 300 decay, the order-9 division and the 1970-unknown bound; guards one prime.
+- l.1140 "(derived; ...)" for degree-l harmonics: matrix row 897 says "argued" beyond l = 2.
+- l.1154-1155 "within 1.8e-10 (tolerance 1e-10 at the first two geometries ...)": give the maximum per geometry.
+- l.1293-1294 "the open problem below" poses only the radial core's question.
+- l.1285 "record IC's addendum", "record IN's check": code names undefined in the paper.
+- Water: "~1e-9 by L ~ 12" (max 5.4e-9); O 1s "6e-8 short at 18 Gaussians" and "stable to thirteen digits" are
+  CHANGELOG-only; hydrogen p "within 0.002" (PB-U 0.00203); alpha7+alpha9 "1e-4 at l = 60" (guard: l = 40, 1.5e-3);
+  zero contact "0.5-1.9% at l = 35, four cases" (guard: one case, l = 30, 2%); "each piece alone ~ l^-2" (NA piece
+  only tested); C|Y-Z|^7 with its D1 = D2 constant stated without "at equal lengths".
+- RULE-17 history lines: l.903-904 "Our earlier literature search ... missed it", l.995 "we looked for it";
+  RULE-18 unlabelled readings: l.890-891 (Tan), l.958, l.976-977, l.988, l.1311.
+- Two-way upgrades: p_pi / odd 3d amplitude ratios extrapolate to the derived value within 1% (prose gives raw
+  l = 220 ratios); "x* has no 5/2 exponent" needs no minimality hedge; water one-sign holds from l = 0.
+
+Citations:
+- ozdogan2012 described as "expansion or one-dimensional numerical quadrature" (the source is analytic, one
+  expansion) and called both "analytic" and one of "the numerical treatments" (l.117-119, l.848-849).
+- bbbg2008 Eq. 30 carries a cos(wt) factor; it is not the p1 = p2 = 0 case of M (l.339).
+- broadhurst2016's main results are non-critical L-values (l.690 "reach critical L-values").
+- novosadov2025 DOI does not resolve; add mathnet mm4599 or Math. Models Comput. Simul. 17(4), 435-441 (2025).
+- Metadata: hofmann2013 PRB 87, 235125; lairez_vanhove2023 article number; harris_michels1967 pages.
+- katz1990: add the pinpoint (2.10.2). Silverstone 1967 PNAS content UNVERIFIABLE (paywalled): if it already gives
+  (AA|BC) coefficient by coefficient in closed form with a fixed constant set, the 21-constant result overlaps it.
+- bibitem test_routeC still annotates test_paper59_corner_sigma2.py with Paper 61 claims.
+
+Code and tests:
+- tests/test_paper59_operator_exponents.py and test_paper59_contact_amplitudes.py read debug/data at test time
+  (tracked, hash-pinned); move the files to tests/data/ before the next debug/ archive sweep.
+- test_paper59_pinch_germ.py header says it guards a sentence "PROPOSED ... not in the paper".
+- test_routeC_momentum.py:135 docstring "the integrated value's class is open" is stale.
+- Six test_paper59_* files carry "Paper 59 sec:density_ring" docstrings for content now in Paper 63.
+
+Coverage gaps (load-bearing; PI items):
+- The unequal-length Landau-pinch amplitude Phi (3.2e-5 in four registered cases) has no test and no matrix row.
+- The integrated (XY|XZ) class: the guard checks one component, one geometry, one prime, on a stored sequence; the
+  prose states six of 31 components at two geometries and two primes (record-backed). An NA-style fresh-prime
+  recompute of all six components at both geometries would close it.
+- The Gaussian crossover l* (self-described as not new) has no test or row.
+
+Synthesis, front door and other owners (SURFACE, SMALL/NIT):
+- group2 synthesis l.845-848 "The gate is therefore set by the densities" (residue of the deleted F12 claim);
+  l.821-825 "The exception is" (two kernel-moves-the-class cases) and the dropped "master's operator, not the
+  physical integrals" cap.
+- period_ladder l.605-606 "The message of that paper is a relocation, not a solution" (an owner reading the owner
+  no longer states).
+- Integrated class restated without the independence assumption: group2 synthesis l.807-808, group3 synthesis
+  l.1478-1479, field guide l.472-474 and l.738-739, INDEX row 59, claims_register row 23, atlas rows 19 and 39,
+  Paper 18 l.400-401, Paper 34 l.1356, Paper 58 l.776.
+- Paper 58 l.768-770 attributes the Gamma(2) family to Paper 59 (Paper 61's).
+- Paper 57 J9 "rational kernel ... test-backed at several": the geminal is tested at zero and two two-centre
+  densities only; the owner now scopes the observation to the Coulomb kernel.
+- docs/walls/register.md points to "Paper 59 sec:beyond" (no longer exists).
+- The Paper 59 \date (August 16, 2026) predates its revisions.
+
+Self-check additions (FULL #5, rounds 1-2):
+- Abstract l.72-75 "its bond-angle operator ... keeps a piece of order six": the integral's own operator was not
+  found; the operators of its 31 constant components were built (say so); name "(XY|XZ)" there too.
+- Bond-angle operators subsection: "the constant components alone carry seven distinct operators of orders 6 to 13"
+  is reported-only in record AO3 (one geometry, one prime, L <= 1000; five components with no operator to R = 24);
+  "the first on floating-point data" reads as the exact search (name the floating-point search).
+- l.714-715 the Paper 63 pointer sits on c_{3,0} = int K0^3 only; the chi_{-4} twist and level-12 form rest on LMFDB.
+- l.1289-1290 "the open problem below" vs the subsection's "one remaining question" (N(D)'s closed form).
+- l.782 "(the observation closing this section)" points weakly at the kernel-mass evidence (the geminal paragraph).
+- Paper 57 l.158 "the class leaves the polylogarithm tower" (say "the radial core").
+- Paper 18 l.404-407 "the reason Gaussian orbitals ... displaced Slater orbitals" (RULE-14 cause sentence; the same
+  sentence was deleted from Paper 59 in v6.8.10).
+
+PI items (FULL #5):
+- Title and headline 6. The main title "The Three-Center Electron-Repulsion Integral Is an Elliptic Bessel Moment"
+  says more than the body (the radial core of (XY|XZ); (AA|BC) stays genus zero; the integrated value's class at one
+  geometry is undecided) and is the likely source of the Avery-map error. Frozen headline 6 uses the same
+  integral-level wording. Recommendation: retitle to the radial core of (XY|XZ) and re-freeze headline 6 to match.
+- Watch-note W4 asks for "the two-center negatives are genus-zero properties", which is not literally true (the
+  dilogarithm and pi are genus zero); re-freeze to "weight statements inside genus zero".
+- A third self-check round on sec:f12 (the round-2 fix), or leave it to the next DELTA.
