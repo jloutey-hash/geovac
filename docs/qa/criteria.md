@@ -834,7 +834,8 @@ is probably the certifying run" four times. Run shapes are therefore:
   it, and the claim-impact reviewer was one generalist reading broadly. A
   per-claim reviewer holding the owner's exact current wording and an
   exhaustive locus list is the specific instrument for that class.
-- **Loop run** (`/qa <target> loop`, 2026-11-23, PI-directed). A fresh-reviewer
+- **Loop run = every `/qa` invocation** (2026-11-23, PI-directed; the two shapes
+  above are its phases). A fresh-reviewer
   read>fix loop on the owner paper, counting verified OWNER-LARGE only, run until
   two consecutive clean rounds (converging = each round at most the previous + 2,
   one wobble; cap 8), then test building, one checkpoint, the claim-search DELTA

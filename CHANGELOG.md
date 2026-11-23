@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.10.0] - 2026-11-23
+
+**/qa: the loop is the default (PI-directed; MINOR by the standing /qa-change rule).** There is no `loop` flag; every
+`/qa <target>` runs the Loop mode protocol (owner read>fix to convergence, test building, one checkpoint, DELTA, then
+FULL if clean). FULL and claim-search DELTA are its phases. Multi-paper targets loop per owner paper in dependency
+order. The two-round self-check bound now governs only remediation done outside /qa. `seeded` stays opt-in.
+
 ## [v6.9.0] - 2026-11-23
 
 **/qa loop mode (PI-directed; MINOR, the standing /qa-change rule).** `/qa <target> loop` runs a fresh-reviewer
