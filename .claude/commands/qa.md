@@ -193,6 +193,16 @@ One invocation takes an owner paper from its current state to a certifying verdi
 
 **L0 Setup.** Quote the frozen criteria and proceed. Run `cert_stamps.py --target <t> --plan` and every deterministic gate. A criterion whose wording the paper has outgrown is re-worded under the standing rule for headline and criteria decisions (below) and reported.
 
+**L0b Claim inventory (added 2026-11-23, PI-directed; runs once per owner paper, before round 1).** *Why:* run 2 on Paper 59 went 1, 1, 1, each round a fresh reviewer finding a *different* pre-existing sentence that claimed more than its backing ("is not" from one failed route; "only symmetric patterns" from a short list; "unequal exponents give genus one" against its own test). A reviewer asked to find problems reports the worst few and stops, so one-per-round is sampling, not convergence. An enumeration is exhaustive where a hunt is not.
+- One **fresh** Opus `claims-reviewer` (chunked by section if long) lists **every sentence that states a result**: abstract, body, theorem and proposition statements, captions, table cells, conclusion.
+- For each sentence it records the **backing** it rests on (equation, proof, test or citation, with its locus) and one verdict: **MATCHES**; **OVERSTATES** (its quantifier, scope or tier goes beyond the backing); **UNBACKED**; or **CONTRADICTS** (its backing or another sentence of the paper).
+- Strong words are checked first and never waved through: *only, all, every, always, never, is not, cannot, unique, exactly, generic, any, no*.
+- The inventory is written to `docs/qa/<paper>.inventory.md` (one row per sentence) so the next run re-checks only changed rows.
+- The PM verifies every non-MATCHES row. Verified OVERSTATES and CONTRADICTS rows on load-bearing text are fixed as LARGE (families rule, edit bar); UNBACKED rows go through the test-or-tier rule; the rest go to the debt file as SMALL.
+- The inventory is not a round of the stop rule. Its fixes are added to the loci given to L1's reviewers, and L1 round 1 starts after them.
+
+**Check before writing (every fix, added 2026-11-23, PI-directed).** Before any replacement sentence goes in, the PM opens the backing that sentence rests on (the test, the proof, the cited table) and confirms its quantifiers, scope and tier do not exceed it. **Copied owner wording is not exempt:** the copy rule assumes the body is right, and in run 2 a copied body sentence carried its overstatement into the Conclusion. If the body sentence fails the check, it is the same family and is fixed with it. Each fix records the backing locus it was checked against in the round record.
+
 **L1 Prose loop.** Each round:
 - **(a) Read.** A **fresh** Opus `claims-reviewer` reads the **whole** owner paper in full against the criteria (enumeration and internal-consistency mandates; chunk it if it is too long for one read).
   - It is never shown an earlier round's findings.
@@ -201,7 +211,8 @@ One invocation takes an owner paper from its current state to a certifying verdi
   - It reports OWNER-LARGE, OWNER-SMALL and UNBACKED claims (no derivation, test or citation).
 - **(b) Verify.** The PM verifies every finding against the text. The round's count is the number of verified OWNER-LARGE. Each one is marked *fix-introduced* (in text the loop wrote) or *pre-existing*.
 - **(c) Fix.**
-  - LARGE findings are fixed under the families rule (gate-first C16/C25 entry, every locus it names) and the edit bar.
+  - LARGE findings are fixed under the families rule (gate-first C16/C25 entry, every locus it names) and the edit bar, and every replacement passes the check-before-writing rule above.
+  - The inventory rows of every edited sentence are updated.
   - UNBACKED claims go through the test-or-tier rule below.
   - A SMALL is fixed only inside a unit a LARGE fix opened; every other SMALL goes to the debt file.
 - **(d) Gates.** Run C16, C19, C25 and C11, and compile every touched paper. A red gate is fixed before the next round.

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.12.0] - 2026-11-23
+
+**/qa gains a claim inventory and a check-before-writing rule (PI-directed; MINOR by the standing /qa-change rule).**
+The PI asked why the overclaim class kept resurfacing. Diagnosis: run 2's 1, 1, 1 were three different pre-existing
+sentences claiming more than their backing, each found by a fresh reviewer that reports the worst few and stops
+(sampling, not convergence); the after-edit gates check that retired wording is gone, not that the new wording is
+true; and the copy-owner-wording fix rule copied an overstated body sentence into the Conclusion.
+
+### Changed
+- `.claude/commands/qa.md` Loop mode: new **L0b Claim inventory**, run once per owner paper before round 1. A fresh
+  Opus reviewer lists every result-stating sentence with its backing and a verdict (MATCHES / OVERSTATES / UNBACKED /
+  CONTRADICTS), strong quantifiers first; written to `docs/qa/<paper>.inventory.md`; PM verifies every non-MATCHES
+  row; not a stop-rule round.
+- New **Check before writing** rule: every replacement sentence, copied owner wording included, is checked against
+  the test or proof it rests on before it is written; the backing locus is recorded per fix. L1 (c) updated to match.
+
 ## [v6.11.1] - 2026-11-23
 
 **/qa paper_59 loop run 2: STOPPED, NOT CONVERGING (no verdict).** Rounds 1, 1, 1 OWNER-LARGE, each a different
