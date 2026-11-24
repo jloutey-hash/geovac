@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.13.1] - 2026-11-23
+
+**/qa paper_59 loop run 4 (first under v6.13.0): STOPPED, NOT CONVERGING (no verdict).** The read>fix phase reached
+two clean rounds (0, 0); the citation review then found four misattributions, and the two rounds after its fixes
+found 1 and 1.
+
+### Changed
+- **PI decision, Fock as background link.** Paper 59 no longer says its calculation is done "via the Fock
+  projection" or with "Fock's substitution": it is a Fourier transform with Feynman parameters and never performs the
+  map to S^3. A "Reading" paragraph keeps the link: Fock's projection has one focal length shared by all orbitals at a
+  common exponent; each two-center density is spread by its Feynman parameter over a family of scales; the two
+  densities' scales differ (c1 != c2) and cannot be straightened together, which is the elliptic curve. (The first
+  draft of that paragraph put one focal length per density; the run's own inventory caught it.) Papers 58 and 18 had
+  "the two densities Fock-project onto spheres of different radii"; replaced. Frozen headline 6 re-worded (struck
+  through). C16 `p59-fock-method-attribution`, `p59-run4-inventory`.
+- **Inventory delta** (absence + later-record checks): "genus-one signature" deleted; the cusp constant C "at equal
+  bond lengths" (a later record has it 6.5-25% off otherwise); the abstract's D = 0 value K(1-rho)/sqrt(c1);
+  integrated-class hypotheses (over Q-bar, minimal operators not certified) at three summary loci.
+- **Citations (L3, primary sources read).** Ozdogan-Ruiz (arXiv:1209.3755) reduces only the one-center-against-two-
+  center type (AA|BC), formally, radial part, linear conformation, deferring (AB|AC): it was called "the modern state
+  of the art" (abstract, Sec. 1) and "a treatment of the same integrals"; the 2026-10-10 reading of its abstract was
+  too broad. Boenisch et al. 2021 (Fuchsian banana integrals) no longer backs a claim about N(D). "(hence algebraic)"
+  is no longer credited to Sabbah. Novosadov 2025's dead DOI replaced by its Math-Net.Ru id. C16 `p59-citation-framing`.
+- **Rounds after L3.** R3: "one-dimensional" quadrature credited to Grotendorst-Steinborn (they give two- or
+  three-dimensional; fix-introduced). R4: the abstract named this paper's route without the credit the body gives it
+  (the Fourier-transform-with-Feynman-parameters route is the quadrature literature's). C16 `p59-run4-round3`,
+  `p59-run4-round4`.
+- Gates green (C16 462 entries, C19, C25, C11, C20); Papers 59, 58 and 18 compile clean. Coverage 5/22; no stamps.
+
 ## [v6.13.0] - 2026-11-23
 
 **/qa claim inventory gains two whole-paper checks (PI-approved; MINOR by the standing /qa-change rule).**

@@ -260,8 +260,9 @@ a new number. The reviewers must verify ALL of:
    transcendental closed form OPEN.
 6. **Literature placement [OBSERVATION].** *(Re-frozen 2026-11-22, PI-approved with the retitle: "Three-center Slater
    integral" -> "the radial core of $(XY|XZ)$"; $(AA|BC)$ is a three-center integral whose radial core stays genus
-   zero.)* The radial core of the three-center Slater integral $(XY|XZ)$ (via Fock
-   projection) = two-scale Bessel moment on the sunrise elliptic curve; bridge appears
+   zero.)* *(Re-worded 2026-11-23, PI-approved: the calculation is in momentum space and does not perform the
+   S^3 map; Fock stays as the background link and the per-density focal-length reading.)* The radial core of the
+   three-center Slater integral $(XY|XZ)$ (read in momentum space; ~~via Fock projection~~) = two-scale Bessel moment on the sunrise elliptic curve; bridge appears
    **unmade** — absence from a targeted search, not proof of absence.
 7. **Modular structure + cosmic-Galois [MEASURED 10⁻⁴¹ / classical; OBSERVATION].**
    $\lambda(\tau(\rho))=1-\rho$ exact (**10⁻⁴¹**); Legendre/Γ(2) universal family, 3 cusps;
@@ -835,3 +836,16 @@ the real corpus.
   operators of orders 6 to 13" contradicted by the later record IC (orders 6 to 20; pre-existing, deleted; C16
   `p59-component-operator-orders`). The second rise (0 -> 1) is the non-convergence off-ramp. Decisions under the
   standing rule: none needed. SMALLs logged; no stamps.
+- **2026-11-23 /qa paper_59 (loop run 4, first under v6.13.0; v6.13.1): STOPPED, NOT CONVERGING (no verdict).** PI
+  decision applied first: Fock is the background link, not the method (headline 6 re-worded, struck through; C16
+  `p59-fock-method-attribution`). L0 green; coverage 5/22 (the run-3 and Fock edits changed most units). **L0b delta
+  inventory** + the new absence and later-record checks: the run's own Fock "Reading" placed one focal length per
+  density (wrong: the scales are the Feynman-parameter family c = s(1-s); corrected), plus "genus-one signature", C
+  without "at equal bond lengths", the abstract's D = 0 value, the integrated-class hypotheses at three loci; Papers 58
+  and 18 "densities Fock-project onto spheres of different radii" fixed (C16 `p59-run4-inventory`). **L1 rounds 0, 0
+  = clean.** **L3 citations** (sources read): Ozdogan-Ruiz treats only (AA|BC) formally (was "the modern state of the
+  art", and "the same integrals"); Boenisch cited for a claim it does not make; "(hence algebraic)" credited to
+  Sabbah; Novosadov DOI dead (C16 `p59-citation-framing`). The required fresh round after L3 found 1 (fix-introduced:
+  "one-dimensional" quadrature credited to Grotendorst-Steinborn; C16 `p59-run4-round3`), the next 1 (the abstract's
+  method uncredited; C16 `p59-run4-round4`). Rounds **0, 0, 1, 1**: two non-zero without a decrease = off-ramp.
+  Decisions under the standing rule: none beyond the PI's Fock decision. SMALLs logged; no stamps.

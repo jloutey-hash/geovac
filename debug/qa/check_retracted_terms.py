@@ -11398,6 +11398,139 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-fock-method-attribution",
+        # PI decision 2026-11-23: Paper 59's calculation is a Fourier transform with Feynman parameters and never
+        # performs Fock's map to S^3, so it is not described as done "via the Fock projection" (abstract, Sec.
+        # literature), as "the same Fock-projection method" as Avery's, or with "Fock's substitution" (an uncited
+        # hyperbolic substitution). Fock stays as the background link and as a reading: each two-center density
+        # carries its own focal length p0 = m/sqrt(c), and two different ones cannot be straightened together.
+        "pattern": r"momentum\s+space---the\s+Fock\s+projection\s+under"
+                   r"|Fock's\s+substitution"
+                   r"|\(XY\|XZ\)\$,\s+via\s+the\s+Fock\s+projection"
+                   r"|same\s+Fock-projection\s+method",
+        "exempt_if_nearby": withdrawal_marker("p59-fock-method-attribution"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (PI decision: Fock as background link, not the method).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run4-inventory",
+        # /qa paper_59 run 4, L0b delta inventory (2026-11-23). The Fock "Reading" written earlier the same day said
+        # each two-center density "carries its own focal length"; at a common exponent all orbitals share one Fock
+        # p0, and the scale c = s(1-s) is a Feynman parameter, so each density carries a family of scales and the
+        # mismatch is s vs t (the exchange class, one pair, builds the same curve). The same "densities Fock-project
+        # onto spheres of different radii" stood in Papers 58 and 18. Also: "is the genus-one signature" (the square
+        # root survives on the genus-zero diagonal); the abstract's "K at zero separation" (the D = 0 value is
+        # K(1 - rho)/sqrt(c1)).
+        "pattern": r"carries\s+its\s+own\s+focal\s+length"
+                   r"|densities\s+Fock-project\s+onto\s+spheres"
+                   r"|is\s+the\s+genus-one\s+signature"
+                   r"|integral\s+\$K\$\s+at\s+zero\s+separation",
+        "exempt_if_nearby": withdrawal_marker("p59-run4-inventory"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 run 4, L0b delta inventory).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-citation-framing",
+        # /qa paper_59 run 4, L3 citation review (2026-11-23), sources read. Ozdogan-Ruiz (arXiv:1209.3755) treats only
+        # the Coulomb-exchange types [aa,bc], [bb,ac] in linear conformation by an exponential series, no quadrature
+        # and not (XY|XZ): it was cited as "the modern state of the art" (abstract, Sec. 1), for "quadrature", and as
+        # "a recent analytic treatment of the same integrals". Boenisch et al. 2021 (Fuchsian banana integrals) was
+        # cited for a negative claim about N(D) it does not make. Sabbah 2013 was credited with "(hence algebraic)",
+        # the paper's own inference. Novosadov 2025's printed DOI is dead (now the Math-Net.Ru id).
+        "pattern": r"modern\s+state\s+of\s+the\s+art\s+for\s+three-cent"
+                   r"|tower~\\cite\{bonisch2021\}"
+                   r"|\(hence\s+algebraic\)"
+                   r"|treatment\s+of\s+the\s+same\s+integrals"
+                   r"|quadrature~\\cite\{ozdogan2012,barnett_coulson1951\}",
+        "exempt_if_nearby": withdrawal_marker("p59-citation-framing"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 run 4, L3 citation review).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run4-round3",
+        # /qa paper_59 run 4, round 3 (2026-11-23), after the L3 citation fixes. OWNER-LARGE (fix-introduced): the
+        # literature sentence credited Grotendorst-Steinborn with "one-dimensional quadrature"; the paper (Sec.
+        # reduction) and their method give two- or three-dimensional. Also tightened: Ozdogan-Ruiz (arXiv:1209.3755,
+        # primary text read) reduce only [aa,bc], [bb,ac] -- the paper's (AA|BC) -- formally, radial part, linear
+        # conformation, deferring [ab,ac]; "Coulomb-exchange" is their term, not this paper's.
+        "pattern": r"one-dimensional\s+quadrature~\\cite\{barnett_coulson1951,grotendorst_steinborn1988\}"
+                   r"|Coulomb-exchange\s+type",
+        "exempt_if_nearby": withdrawal_marker("p59-run4-round3"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 run 4 round 3: 1 OWNER-LARGE, fix-introduced).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run4-round4",
+        # /qa paper_59 run 4, round 4 (2026-11-23). OWNER-LARGE: the abstract presented "a Fourier transform with
+        # Feynman parameters" as this paper's route, after naming quadrature as the prior art, with no credit; the
+        # body (Sec. 1, Sec. reduction) says the low-dimensional quadrature literature is that same route
+        # (Grotendorst-Steinborn 1988). Now "the classical Fourier transform ... (the route of the quadrature literature)".
+        "pattern": r"momentum\s+space,\s+by\s+a\s+Fourier\s+transform\s+with\s+Feynman\s+parameters\s+\(not",
+        "exempt_if_nearby": withdrawal_marker("p59-run4-round4"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 run 4 round 4: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

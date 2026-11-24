@@ -29,13 +29,13 @@ The Three-Center Integral $(XY|XZ)$ in Momentum-Space Slater Theory}
 Two-center electron-repulsion integrals over Slater-type orbitals close,
 term by term in their Neumann expansion,
 in elementary functions plus the exponential integral, the logarithm, and
-Euler's~$\gamma$---a genus-zero transcendence class.  The modern state of the
-art for three-center Slater repulsion integrals in linear conformations reduces
-them to a single infinite expansion or a one-dimensional numerical quadrature.
+Euler's~$\gamma$---a genus-zero transcendence class.  Three-center Slater repulsion
+integrals are evaluated by infinite series or low-dimensional numerical quadrature.
 Evaluating the two-electron three-center integral
-$(XY|XZ)$ over $1s$ orbitals in momentum space---the Fock projection under
-which Coulomb--Sturmians become hyperspherical harmonics, the setting native
-to the Averys' generalized-Sturmian program---the three centers enter through one phase and
+$(XY|XZ)$ over $1s$ orbitals in momentum space, by the classical Fourier transform with Feynman
+parameters (the route of the quadrature literature;\ not Fock's map itself)---the setting in which, under Fock's projection,
+Coulomb--Sturmians become hyperspherical harmonics, as in the Averys' generalized-Sturmian
+program---the three centers enter through one phase and
 the two bond lengths, not as three foci.
 \textbf{[MEASURED]} The resulting momentum integral reproduces the reference
 value (agreement $1.9\times10^{-14}$ with McMurchie--Davidson on the same
@@ -49,8 +49,8 @@ $y^{2}=(c_{1}k^{2}+1)(c_{2}k^{2}+1)$, which is rational on the diagonal
 $c_{1}=c_{2}$;\ the two-center exchange class builds the same curve and still closes term by term in the two-center seed set.  \textbf{[SYMBOLIC +
 MEASURED]} At fixed Feynman parameters, the slice $N(D)$ at $D_{2}=0$ (a fibre that the $(s,t)$ integrations can lower in class) is the Laplace transform of the elliptic
 differential---an elliptic deformation of the Bessel $K_{0}$, reducing to
-$K_{0}(D)/\sqrt{c_{1}}$ when one scale decouples ($\rho\to0$) and to the complete elliptic
-integral $K$ at zero separation---and satisfies an explicit fourth-order
+$K_{0}(D)/\sqrt{c_{1}}$ when one scale decouples ($\rho\to0$) and, at $D=0$, to the complete
+elliptic integral $K(1-\rho)/\sqrt{c_{1}}$---and satisfies an explicit fourth-order
 Picard--Fuchs equation with polynomial coefficients (the operator Lesiuk and Moszynski published, rescaled, for the
 two-center geminal master integral), whose characteristic roots are exactly the four branch points
 of that differential.  \textbf{[OBSERVATION]} This places the radial core of $(XY|XZ)$ inside
@@ -113,9 +113,11 @@ Prolate spheroidal
 coordinates are built from exactly two foci; a third nucleus has nowhere to
 sit.  Two Gaussians on different centers
 multiply into a single Gaussian on a third point~\cite{boys1950};\ Slater
-orbitals have no product theorem.  The modern state of the art for three-center
-Slater repulsion integrals in linear conformations (Ref.~\cite{ozdogan2012}) reduces them to a single
-infinite expansion or a one-dimensional numerical quadrature;\ Fromm and Hill's
+orbitals have no product theorem.  Three-center Slater repulsion integrals are evaluated by
+infinite series~\cite{barnett_coulson1951} or low-dimensional numerical
+quadrature~\cite{grotendorst_steinborn1988}, and the one-center-against-two-center type $(AA|BC)$, in
+linear conformations, has been reduced formally (radial part) to three-center overlap integrals by a
+single infinite expansion, the type $(AB|AC)$ being left for later~\cite{ozdogan2012};\ Fromm and Hill's
 analytic evaluation in correlated three-electron theory~\cite{fromm_hill1987}
 is a \emph{dilogarithm}---a
 genus-zero object---and belongs to a different integral topology (the
@@ -126,7 +128,8 @@ The integral links two two-center densities, and its radial core is an elliptic 
 moment of the kind met in two-mass sunrise Feynman integrals;\ the two-center exchange class
 builds the same curve and still closes term by term in the two-center seed set (Sec.~\ref{sec:genus}).  We establish this constructively, place the object in the literature, and mark
 the finite closed form as open.  As a function of the bond angle, the integrated value
-leaves the two-center class, assuming its constants linearly independent (Sec.~\ref{sec:scope}).
+leaves the two-center class, assuming its constants linearly independent over $\overline{\mathbb{Q}}$
+(minimal operators not certified;\ Sec.~\ref{sec:scope}).
 
 \emph{Lineage and scope.}  The momentum-space route is not new machinery.
 Molecular integrals over exponential-type orbitals have long been evaluated by
@@ -154,7 +157,7 @@ generalized-Sturmian method~\cite{avery1989,avery2006,avery_avery2015} and
 applied to Coulomb--Sturmian repulsion
 integrals~\cite{avery_avery_4center}.  The closest prior art to the present
 calculation is Avery's momentum-space route~\cite{avery2013}---the same
-Fock-projection method on the same objects;\ a targeted search finds it, like
+momentum-space starting point on the same objects;\ a targeted search finds it, like
 the other prior work found, carrying the evaluation to expansion and numerics without drawing the
 genus reading, though this is a search-negative inferred from the published
 abstracts, not a verified absence.  What this paper adds is the reading: that the residual radial object is a
@@ -252,7 +255,7 @@ $1.8\times10^{-6}$ \textbf{[MEASURED]}.
 
 The radial factor of Eq.~\eqref{eq:reduced} carries two dispersion factors
 $\Delta_{1},\Delta_{2}$ with \emph{different} scales $c_{1}\neq c_{2}$.  A
-single such factor is benign.  Under Fock's substitution
+single such factor is benign.  Under the substitution
 $k\sqrt{c}=m\sinh\theta$ it linearizes, and \textbf{[MEASURED, $6\times
 10^{-18}$]}
 %
@@ -266,6 +269,14 @@ $k\sqrt{c}=m\sinh\theta$ it linearizes, and \textbf{[MEASURED, $6\times
 %
 a Bessel $K_{0}$, living on a
 rational (genus-zero) curve.
+\emph{Reading.}  Fock's projection~\cite{fock1935} is built on $k^{2}+p_{0}^{2}$ with one focal length,
+shared by all the orbitals at a common exponent.  A two-center density does not carry a single such
+scale:\ its Feynman parameter spreads it over a family, $\sqrt{c\,k^{2}+m^{2}}=\sqrt{c}\,\sqrt{k^{2}+m^{2}/c}$
+with $c=s(1-s)$.  One such scale is straightened out by the substitution above;\ the two densities'
+parameters $s$ and $t$ vary independently, so their two scales cannot be straightened together, and
+that mismatch is the elliptic curve below, whether the two densities differ, as here, or lie on one
+pair, as in the exchange class.  The calculation itself is a Fourier transform with Feynman
+parameters;\ it does not perform the map to the three-sphere.
 
 Two different scales cannot be linearized together.  Their product is
 governed by the algebraic curve
@@ -307,7 +318,8 @@ polylogarithm weight tower but leaves that tower for the elliptic one.
 The fibre genus does not fix the class of the integrated value:\ the two-center
 exchange class builds the same fibre family and still closes term by term in the
 two-center seed set (Sec.~\ref{sec:f12}).  The integrated three-center value is tested separately, as a
-function of the bond angle, and it leaves the two-center class, assuming its constants linearly independent (Sec.~\ref{sec:scope}).
+function of the bond angle, and it leaves the two-center class, assuming its constants linearly independent over
+$\overline{\mathbb{Q}}$ (minimal operators not certified;\ Sec.~\ref{sec:scope}).
 
 %% ========================================================================
 \section{The reduction: an elliptic Bessel moment}
@@ -381,8 +393,7 @@ rescaled~\cite{lesiuk2012}, Sec.~\ref{sec:f12}.)  A subordination
 identity casts the same object as a two-scale sunrise integral,
 $\propto\int\!\!\int ds_{1}ds_{2}\,(s_{1}s_{2})^{-1/2}
 e^{-D_{1}^{2}/4s_{1}-s_{1}-D_{2}^{2}/4s_{2}-s_{2}}/\sqrt{s_{1}c_{1}+s_{2}c_{2}}$,
-whose second-Symanzik-type $\sqrt{\text{linear form}}$ is the genus-one
-signature \textbf{[MEASURED]} (the constant is $1/(2\sqrt{\pi})$;\ three parameter points, \texttt{tests/test\_paper59\_subordination\_identity.py}).
+\textbf{[MEASURED]} (the constant is $1/(2\sqrt{\pi})$;\ three parameter points, \texttt{tests/test\_paper59\_subordination\_identity.py}).
 
 $N(D)$ is
 \emph{non-analytic in $D$ at $D=0$}:\ it carries a $D\ln D$ term
@@ -500,7 +511,7 @@ integrals on $\overline{\mathcal M}_{1,3}$~\cite{bognermsw2019}, a period of a
 \emph{Fuchsian} connection, whereas $N(D)$ is not:\ it is a period of the
 rank-four irregular connection defined by Eq.~\eqref{eq:pf}, for which the
 sunrise mechanism supplies no reduction to the elliptic-polylogarithm
-tower~\cite{bonisch2021}.  \textbf{[SYMBOLIC]} The irregularity is explicit at
+tower.  \textbf{[SYMBOLIC]} The irregularity is explicit at
 the operator level:\ at $D=\infty$ the operator of Eq.~\eqref{eq:pf} admits four
 formal exponential solutions $e^{\lambda D}$ with
 $\lambda\in\{\pm1,\pm i\sqrt{(1-\rho)/\rho}\}$---its leading Newton edge is a
@@ -558,9 +569,7 @@ irregular equation, whose large-argument series has an algebraic Borel transform
 elementary Stokes data~\cite{dingle1973,costin2008}.  The natural home for the
 algebraic-Stokes-versus-transcendental-period dichotomy seen here is Sabbah's theory
 of Stokes structures for Fourier--Laplace transforms of algebraic
-connections~\cite{sabbah_stokes2013}, in which the Stokes data is local at the
-irregular point (hence algebraic) while transcendental periods enter through the
-regular points (hence $K(1-\rho)$ at $D=0$).  The closest worked instance is the
+connections~\cite{sabbah_stokes2013}.  The closest worked instance is the
 rank-two, genus-\emph{zero} Bessel/Kloosterman connection treated via irregular Hodge
 theory~\cite{fresansabbahyu2023}; and the only resurgence analysis of the
 sunrise/banana family we found operates in the modular parameter $q=e^{2\pi i\tau}$
@@ -685,8 +694,8 @@ Bessel moment that Broadhurst evaluated as a product of complete elliptic
 integrals via a lattice-Green-function contour~\cite{broadhurst2008}.
 
 On the chemistry side, three-center
-Slater repulsion integrals are reduced to infinite series or one-dimensional
-quadrature~\cite{ozdogan2012,barnett_coulson1951}, and the Averys'
+Slater repulsion integrals are reduced to infinite series or low-dimensional
+quadrature~\cite{barnett_coulson1951,grotendorst_steinborn1988}, and the Averys'
 momentum-space Coulomb--Sturmian route~\cite{avery_avery_4center,avery2013}, closest in
 spirit to ours, likewise carries the evaluation to expansion and numerics with no
 genus reading our search could find.  We could find no
@@ -694,7 +703,7 @@ paper drawing the bridge in either direction: no chemistry reference names a
 three-center electron-repulsion integral as a Bessel moment or an elliptic Feynman
 integral, and no amplitudes reference applies the elliptic machinery to a
 molecular integral.  \textbf{[OBSERVATION]} The identification---that the
-radial core of the three-center Slater integral $(XY|XZ)$, via the Fock projection, is a two-scale Bessel
+radial core of the three-center Slater integral $(XY|XZ)$, read in momentum space, is a two-scale Bessel
 moment on the sunrise elliptic curve---appears to be unmade.  This is an
 absence from a targeted search, not a proof of absence; the residual risk is
 an obscure single source.  \textbf{[OBSERVATION]} A second placement datum is
@@ -816,7 +825,8 @@ the weights and arguments but not the genus of the curve~\eqref{eq:curve},
 which is set by the two distinct scales (Sec.~\ref{sec:genus}).  The result is a statement about the
 transcendence \emph{class} of the radial core of $(XY|XZ)$, established on its
 simplest genuine instance;\ the integrated value, as a function of the angle, leaves the
-two-center class, assuming its constants linearly independent (below).  It does not by itself deliver a polyatomic energy:
+two-center class, assuming its constants linearly independent over $\overline{\mathbb{Q}}$ (minimal
+operators not certified;\ below).  It does not by itself deliver a polyatomic energy:
 a molecular Hamiltonian requires the full three-center tensor, and a value
 that is part closed-form and part numerical is neither more accurate (the
 Gaussian fits are already exact to fit quality) nor decidable.  What the
@@ -830,10 +840,8 @@ three-center integral and the transcendence class of its radial core.
 \textbf{[MEASURED]} The
 infinite series of the standard treatments is, concretely, the
 expansion of both densities in multipoles about the shared center (the
-Barnett--Coulson / L\"owdin $\alpha$-function route~\cite{barnett_coulson1951};
-a recent analytic treatment of the same integrals, for linear
-geometries, is Ref.~\cite{ozdogan2012}; both are the treatments
-named in Sec.~\ref{sec:literature}).  Each channel is a product of two
+Barnett--Coulson / L\"owdin $\alpha$-function route~\cite{barnett_coulson1951}, named in
+Sec.~\ref{sec:literature}).  Each channel is a product of two
 one-pair factors, and the third center enters only through the relative
 orientation of the two pairs.  On the water geometry
 ($R_{\rm OH} = 1.809$, $104.5^\circ$) with O $1s/2s/2p$ and H $1s$ Slater
@@ -863,7 +871,7 @@ computing;\ guard \texttt{tests/test\_paper59\_water\_bond\_angle.py}).
 
 \textbf{[SYMBOLIC + MEASURED]} The singular term itself is derived.  For $1s$ orbitals the two hydrogen
 cusps, meeting through $1/r_{12}$, make the integral non-analytic in the angle, and the lowest
-such term is $C\,|Y-Z|^{7}$ with $C=\zeta_{\rm H}^{5}\zeta_{\rm X}^{3}e^{-\zeta_{\rm X}(D_1+D_2)}/630$.
+such term at equal bond lengths is $C\,|Y-Z|^{7}$ with $C=\zeta_{\rm H}^{5}\zeta_{\rm X}^{3}e^{-\zeta_{\rm X}(D_1+D_2)}/630$.
 The same local computation, run on the two-center Coulomb integral of two $1s$ densities,
 reproduces the first two odd terms of its closed form, $(2/315)R^{7}+(16/14175)R^{9}$, exactly.
 The term factors into one number per hydrogen.  Call $g_Y$ the coefficient of $|\mathbf{r}-Y|$
@@ -1380,7 +1388,7 @@ arXiv:2610.12608 (2026).
 B.~K.~Novosadov, ``An operator method for calculating matrix elements of
 quantum chemistry in the basis of Slater orbitals.\ Formulae for 3- and
 4-center integrals,'' \textit{Mat.\ Model.} \textbf{37}(2), 88--98 (2025),
-in Russian;\ doi:10.20948/mm-2025-02-07.
+in Russian;\ Math-Net.Ru mm4599.
 
 \bibitem{silverstone1967pnas}
 H.~J.~Silverstone, ``Analytical evaluation of three- and four-center integrals of

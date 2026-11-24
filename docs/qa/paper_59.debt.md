@@ -390,3 +390,72 @@ inventory fixes: the l.269-270 Coulomb-Sturmian gloss (deleted).
 - Inventory-process note: the L0b reviewer graded l.999-1001 ("seven distinct operators of orders 6 to 13") MATCHES
   against record AO3 alone; round 4 found the later record IC (cited by the paper) contradicts it. An inventory row
   backed by a record should also be checked against later records on the same object.
+
+**/qa loop run 4, L0b delta inventory (v6.13.0 checks) -- fixed and logged.** Fixed: the Fock Reading (each
+density carries a Feynman-parameter family of scales, not its own focal length; the mismatch is s vs t), "genus-one
+signature" deleted, C "at equal bond lengths", the abstract's D = 0 value K(1-rho)/sqrt(c1), the abstract's "not
+Fock's map itself", the Q-bar / not-certified hypotheses at l.128, l.315, l.824; Papers 58 and 18 "densities
+Fock-project onto spheres of different radii" replaced (C16 `p59-run4-inventory`). Logged (absences, NIT):
+- B1 title "Two Linked Two-Center Densities Give an Elliptic Radial Core" is a law-form of the l.307 [OBSERVATION]
+  ("for the Coulomb kernel, on every instance tested"); the title is the PI's (open PI item).
+- B5/B6 Conclusion: the integrated-class sentence lacks [MEASURED]; "a bridge a targeted search found undrawn" lacks
+  [OBSERVATION].
+- B7 the abstract's and l.696-698's search-negatives lack l.157-160's "inferred from the published abstracts".
+- B9 the abstract's LM identification sits under [SYMBOLIC + MEASURED]; owner l.785 is [PRIOR ART + SYMBOLIC].
+- B10-B13 [SYMBOLIC + MEASURED] tags without PRIOR ART on the claim itself, credit given later in the same
+  subsection: the cusp term (Matuzas, Silverstone, Tan), the unequal-length Phi (Matuzas), the p-function decay laws
+  (Matuzas's power rule; Weniger), (AA|BC) (Silverstone's Legendre series).
+- B14 l.81-82, l.163-165 restate Paper 63's dictionary without its PRIOR ART tag.
+- B15 independence field: Q (l.1027) vs Q-bar elsewhere vs unspecified (open problem); each restatement should copy
+  its own owner's field.
+- B16 N(D) restated without "at fixed Feynman parameters" in the open problem.
+- C2 the Landau-pinch search-negative rests on the 2026-10-28 search the paper records as having missed Matuzas.
+- eq:K0 "[MEASURED, 6e-18]" understated (test 1e-35); eq:reduced 1.8e-6 printed vs a 5e-6 guard.
+
+**/qa loop run 4, round 1 SMALLs (new; ~45 logged repeats confirmed still present):**
+- "Modulus" vs "parameter": eq:period is right only with K(m) = int_0^{pi/2}(1 - m sin^2)^{-1/2} (parameter
+  convention); l.301, l.307-308 say "modulus m", l.420 calls rho "the elliptic modulus", l.447 "moves with the
+  modulus rho". Write "parameter m" with the integral, and "rho" / "complementary parameter".
+- Run-4 Reading (l.274-276): "s and t vary independently, so their two scales cannot be straightened together"
+  names the wrong cause; the obstruction holds at every fixed (s, t) with c1 != c2, independence only makes c1 != c2
+  generic. Write "their two scales differ wherever c1 != c2 (generic, since s and t vary independently), and two
+  different scales cannot be straightened together".
+- l.157-159 Avery: "the same momentum-space starting point on the same objects" -- avery2013 treats molecular
+  Coulomb-Sturmian repulsion integrals; "on related objects".
+- l.768 "a Fock dispersion factor" (logged run 2) now sits against the run-4 Reading; fix with the Reading: "a
+  dispersion factor".
+
+**/qa loop run 4, round 2 SMALLs (new):**
+- l.313-314 [OBSERVATION] "genus zero ({E1, ln, gamma}) when at most one two-center density is linked": the seed set
+  is the integrated value's; the exchange class has a genus-one core and still closes in it (l.317-319). Delete the
+  parenthetical.
+- l.291-293 "At D1 = D2 = 0 the radial integral is exactly a complete elliptic integral": eq:period is the radial
+  factor without the j0 kernel; write "the radial factor (before the j0 smearing)". NIT.
+- l.674-675 "the one problem that remains open~\cite{test_routeC}": a test suite cannot back an open-status
+  sentence; move the cite to the irreducibility/monodromy clause.
+- l.1264-1266 "leaves the two-center class, and with it the class of iterated integrals of exponentials and rational
+  functions": l.1259-1260 defines the class as exactly that; delete the restatement. NIT.
+- UNBACKED (to the citation reviewer, L3): l.148-151 Novosadov 2025 "drop the cross term ... estimates, not exact
+  closed forms".
+
+**/qa loop run 4, round 3 (after the L3 citation fixes):** 1 OWNER-LARGE, fix-introduced ("one-dimensional
+quadrature" credited to Grotendorst-Steinborn, who give two- or three-dimensional; fixed; C16 `p59-run4-round3`).
+The Ozdogan narrowing was re-checked against the primary text (arXiv:1209.3755 abstract + ar5iv full text): only
+[aa,bc], [bb,ac] are reduced, formally, radial part, linear conformation; [ab,ac], [ab,bc] ("hybrid-exchange", the
+paper's (XY|XZ) class) are deferred. The sentence now says so. The 2026-10-10 CHANGELOG line and the registered record
+`docs/predictions/2026-10-27_water_angle_singularities.md` l.32 ("treat three-centre Slater repulsion integrals
+analytically for LINEAR geometries") read the abstract too broadly; left as dated records.
+SMALLs: l.839-842 "the infinite series of the standard treatments" cites Barnett-Coulson only, and its [MEASURED] tag
+sits on a prior-art sentence (move it to "On the water geometry"); l.363-364 safouhi2001 is three-center
+nuclear-attraction integrals (write so); Novosadov bibitem: add the English version once checked (Math. Models
+Comput. Simul. 17(4), 435-441 (2025), doi:10.1134/S2070048225700176, unverified).
+
+**/qa loop run 4, round 4:** 1 OWNER-LARGE (abstract presented the Fourier-transform-with-Feynman-parameters route
+without the credit the body gives it; fixed; C16 `p59-run4-round4`). Verified: Ozdogan-Ruiz Eq. (79) expresses the
+[aa,bc] integral as a linear combination of three-center overlap integrals (the intro's wording stands). SMALLs:
+the intro's (AA|BC) history omits Silverstone 1967 PNAS (Legendre series, closed-form terms, general bond angle;
+add it); l.573-574 fresansabbahyu2023 is "Quadratic relations between Bessel moments", not the irregular-Hodge paper
+on Kloosterman connections (citation reviewer; deflate to "treated via its period pairings"); l.843 credits Loewdin
+by name with no bibitem (cite or drop "/ Loewdin alpha-function"); l.840 "The infinite series of the standard
+treatments is ... the multipole expansion" also equates Ozdogan's and Silverstone's series with it ("One infinite
+series ..."); Novosadov volume/issue/pages unverified.

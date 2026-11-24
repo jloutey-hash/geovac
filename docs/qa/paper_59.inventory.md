@@ -64,3 +64,11 @@ withdrawal marker. Gate: C16 `p59-inventory-overstatements`.
   state the miss condition (a degree >= 2 factor with a non-integer exponent class, or exponents outside F_p) and
   that integer exponents are absorbed by the search's polynomial part. The inference is the standard one
   (Cluzeau-van Hoeij, cited). MATCHES.
+
+## Run 4 delta (2026-11-23, v6.13.0 checks)
+
+Changed sentences since run 3 (54 rows: 49 MATCHES, 3 OVERSTATES, 2 NIT), absences (16 items) and later records (1
+narrowing, 5 chains clean). Fixed: the Fock Reading (Feynman-parameter family of scales, not one focal length per
+density), "genus-one signature", C "at equal bond lengths" (later record 2026-10-28 landau), the abstract's
+K(1-rho)/sqrt(c1), "not Fock's map itself", integrated-class hypotheses at l.128, l.315, l.824; Papers 58 and 18.
+The rest logged in `docs/qa/paper_59.debt.md`.
