@@ -4,6 +4,23 @@ Created 2026-11-22 by /qa paper_59 FULL #5 (unseeded; the first run under author
 SMALLs are fixed in one scheduled sweep, not inside a cert cycle. Line numbers are the reviewed snapshot (tag
 v6.8.10); search by quoted text.
 
+## Open PI decisions (added 2026-11-24 after run 5, PI-directed)
+These are the PI's calls, not sweep items. Each is logged in full below; this list gathers them in one place.
+1. **Title scope.** "Two Linked Two-Center Densities Give an Elliptic Radial Core" states a general law, while the
+   body's radial-core analysis is for 1s orbitals at a common exponent, and the elliptic class is an
+   [OBSERVATION] "on every instance tested" (l.307). Options: keep it, or add the scope (e.g. "... for 1s Orbitals
+   at a Common Exponent"). PM recommendation: add the scope. That would be a deflating edit, but titles stay with
+   the PI. (Logged at run-3 and run-4 B1 and in the run-5 L0b notes below.)
+2. **Tag upgrades (strengthening; PM recommendation: leave as is).** Five results carry a weaker tag than they
+   could earn:
+   (a) the subordination identity, derivable in three lines -> [SYMBOLIC];
+   (b) the Borel transform psi and the Stokes amplitude a_*^2, re-derived exactly;
+   (c) the cusp constant, exact;
+   (d) eq:besselmoment, classical Parseval -> [SYMBOLIC]; L(0,rho) = K(1-rho) is exact;
+   (e) the D ln D coefficient 1/sqrt(rho), now [MEASURED] with a test, follows from the E_2 tail -> [SYMBOLIC].
+   Each needs a written derivation plus a guard before its tag moves. They are optional: no claim is wrong as
+   it stands. (Run 5 L1 round 1 and FULL code notes below.)
+
 ## SMALL sweep (FULL #5, 2026-11-22)
 
 Owner, front matter to sec:reduction (l.1-431):

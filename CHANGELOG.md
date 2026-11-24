@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.14.3] - 2026-11-24
+
+**/qa paper_60 loop run 1 = STOPPED AT THE NON-CONVERGENCE OFF-RAMP (no verdict).** PI-invoked as the pre-Avery
+check. Unseeded; standing calibration record (trunk FULL #2 19/21, DELTA #1 9/9, DELTA #2 8/9; 0 FP). L1 rounds
+3, 4, 2, 3 OWNER-LARGE (a second rise). Every verified LARGE fixed with a C16 entry; the round-4 fixes are
+unreviewed. Coverage 6/13 -> 2/12 (fixes changed units; no stamps without a verdict).
+
+### Changed
+- **L0a sources first** (two Opus citation reviewers over 49 external bibitems; the PM read Avery's PhD thesis,
+  whose appendix reprints the Avery & Avery chapter "The Generalized Sturmian Method"). Avery's own text calls the
+  -2.90250 Ha helium figure "102 isoenergetic configurations based on Coulomb Sturmians" in "a different generalized
+  Sturmian basis"; the paper's relayed "ordinary variational CI, HC = ESC" account is replaced by that (C16
+  `p60-avery102-ordinary-ci`; done-file item 3 re-frozen). Also fixed: Ahmad et al. treat the banded-Toeplitz
+  analogue (the tau identity no longer attributed to them; item 26 re-frozen); Boettcher-Widom state, not prove,
+  the KMS-type law; KMS stated for Toeplitz sections; BDGY is the collinear sinc Gramian; Loewdin "underlies";
+  sigma_max is the CBS constant; liang2022 dropped from the qubitization citation and liang/baek not called
+  block-encoded; the Shibuya-Wulfman integrals credited to Shibuya-Wulfman; an uncited "articulated independently"
+  deleted; the averymsc subtitle deleted. Source notes: `docs/qa/paper_60.inventory.md` (new).
+- **L0b inventory** (three Opus reviewers): 5 OWNER-LARGE families fixed, each gate-first:
+  sublinearity "belongs to the growth rule, not the construction" -> its strength depends on the growth rule (the
+  full-shell total stays sublinear); "exact derivation" of eq:sigma_law -> leading-order reading; "the metric does
+  not compound / one-electron, not N-electron" -> the compound-matrix identity holds for the product metric only,
+  the V_0-weighted N-electron step is not made (subsection retitled "the configuration metric"; claim matrix row
+  BACKED-WEAK, test owed; item 8 re-frozen; Paper 58 l.1100 pointer and the Avery map's molecules bullet follow);
+  "established for M = 2 and non-collinear M = 3" -> M = 2 and water's bent A_1 (item 17 re-frozen); abstract
+  "analysed" circuit -> standard, not laid out, nothing compiled.
+- **L1 rounds** (two fresh Opus claims reviewers per round). Round 1 (3): the falling trend scoped to fixed l_max;
+  the floor "strongly state-dependent, largest for the ground state", not "a ground-state pathology rather than a
+  property of the method" (item 11 re-frozen); tab:resource states the molecular outer self-consistency over k.
+  Round 2 (4): K-axis sublinearity no longer "the opposite of" the Q-axis inflation (branch criterion 1);
+  rank(PD_2P) is the dimension of the centres' affine span (at most 3), so "full rank M-1" was false for M >= 5
+  and coplanar M = 4 (test docstring corrected); "removes the conditioning cost outright" -> removes its growth,
+  not the amplitude floor; the two-centre obstruction scoped to the configuration-scaled form. Round 3 (2 + 1
+  surface): the remaining unscoped rotation clause; the Conclusion now copies the body's two OPEN questions; Paper
+  58's two-centre cost-conservation Observation no longer universalized. Round 4 (3, unreviewed): "leading-order
+  derivation" -> "reading"; "uniformly better than L2" -> "at every separation measured"; the Conclusion's K = 452
+  errors no longer called "the floor".
+- Surfaces: group2 synthesis, INDEX row 60, claims register, claim matrix, development-frontier archive markers,
+  numeric-registry note. 17 new C16 entries, 3 widened; each fired on the old wording and is silent after.
+- **PI items:** the split-shell / in-out account credited to Avery (paper and Avery map) is in no readable Avery
+  text; the Fock-rigidity theorem may already close the paper's [OPEN] weighting-potential question (a
+  strengthening). SMALL debt: `docs/qa/paper_60.debt.md`, run-1 blocks.
+- Paper 59 debt: an "Open PI decisions" block (title scope; five tag upgrades). Avery map: the Fourier-transform
+  route (Trivedi-Steinborn) credited where it described Paper 59's calculation as Avery's setting; the message
+  draft's "your momentum-space setting" -> "momentum space" (draft not committed).
+
 ## [v6.14.2] - 2026-11-24
 
 **/qa paper_59 loop run 5, L5 FULL certifying run = FAIL (surface only), remediated; RESEARCH-GRADE EARNED.**

@@ -11719,6 +11719,390 @@ REGISTRY = [
         ],
         "cited_by": {},
     },
+    {
+        "id": "p60-avery102-ordinary-ci",
+        # /qa paper_60 run 1 (loop), L0a sources first (2026-11-24). Avery's own text (the Avery & Avery chapter
+        # "The Generalized Sturmian Method", reprinted in averyphd, p.12) describes the -2.90250 Ha helium figure as
+        # "102 isoenergetic configurations based on Coulomb Sturmians" in "a different generalized Sturmian basis".
+        # Retired: the relayed account that it was an "ordinary variational" CI (HC = ESC) / the scale-optimized
+        # posing, and "102 optimized Coulomb-Sturmian configurations".
+        "pattern": r"calculation\s+was\s+an\s+\\emph\{ordinary\s+variational\}"
+                   r"|2\.90250[^\n]{0,200}(?:was\s+an\s+ordinary\s+variational|SCALE-OPTIMI[ZS]ED\s+posing)"
+                   r"|102\$?\s+optimi[sz]ed\s+Coulomb"
+                   r"|close\s+instead\s+to\s+our\s+scale-optimi[sz]ed\s+ladder",
+        "exempt_if_nearby": withdrawal_marker("p60-avery102-ordinary-ci"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0a: OVERSTATED against the primary text).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "docs/qa/paper_60.done.md": "remediated 2026-11-24 (PM, /qa paper_60 L0a) -- item 3 re-frozen",
+        },
+    },
+    {
+        "id": "p60-sublinear-not-construction",
+        # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. The paper denied the construction any share of the sublinear
+        # 1-norm ("belongs to the growth rule rather than to the construction"), while its own full-shell data stay
+        # sublinear (total local slopes 0.867 -> 0.911, below 1). Owner now: the STRENGTH and trend depend on the
+        # growth rule.
+        "pattern": r"belongs\s+to\s+(?:the\s+)?(?:\\emph\{)?basis-growth\s+rule\}?,?\s+(?:rather\s+than\s+to|not\s+to)\s+the\s+construction"
+                   r"|growth\s+rule\s+rather\s+than\s+to\s+the\s+construction"
+                   r"|not\s+of\s+the\s+isoenergetic\s+construction"
+                   r"|advantage\s+belongs\s+to\s+that\s+rule\s+rather\s+than\s+to\s+the\s+method"
+                   r"|sublinearity\s+itself\s+is\s+not:\\?\s*that\s+belongs\s+to\s+the\s+growth\s+rule"
+                   r"|since\s+it\s+belongs\s+to\s+the\s+basis-growth\s+rule"
+                   r"|advantage\s+belongs\s+to\s+the\s+\*\*basis-growth\s+rule"
+                   r"|advantage\s+belonging\s+to\s+the\s+fixed-l_max\s+growth\s+rule"
+                   r"|belongs\s+to\s+the\s+fixed-\$l_\{\\max\}\$\s+basis-growth\s+rule",
+        "exempt_if_nearby": withdrawal_marker("p60-sublinear-not-construction"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0b: CONTRADICTS its own full-shell data).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-metric-one-electron",
+        # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. "The metric does not compound / the N-electron secular equation
+        # inherits an identity metric / the metric cost is one-electron" rested on the compound-matrix identity, which
+        # holds for the PRODUCT metric; the generalized-Sturmian N-electron metric is V_0-weighted (a sum), and the SW
+        # half of the backing test takes compounds of I. Owner now: the product-metric identity, plus Avery's
+        # molecular-Sturmian form; the one-electron cost is not established here.
+        "pattern": r"metric\s+cost\s+is\s+one-electron"
+                   r"|penalty\s+is\s+one-electron,\s+not"
+                   r"|(?:inherits|carries)\s+an\s+identity\s+metric"
+                   r"|(?:penalty|metric)\s+(?:also\s+)?does\s+not\s+compound\s+with\s+electron"
+                   r"|one-electron-only\s+metric"
+                   r"|the\s+metric\s+does\s+not\s+compound"
+                   r"|it\s+does\s+not\s+compound\s+with\s+electron\s+number",
+        "exempt_if_nearby": withdrawal_marker("p60-metric-one-electron"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0b: argument for the wrong metric; test cannot fail).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/group2_quantum_chemistry/paper_58_abelian_residue.tex": "remediated 2026-11-24 (PM, /qa paper_60 L0b) -- l.1100 pointer",
+            "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-11-24 (PM, /qa paper_60 L0b) -- molecules bullet",
+        },
+    },
+    {
+        "id": "p60-noncollinear-m3-established",
+        # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. "The lever is established for M = 2 and non-collinear M = 3":
+        # the preconditioner was built and measured only on water's bent A_1 block (one null direction after C2v
+        # reduction); for a generic triangle the rank count predicts it but it was not built.
+        "pattern": r"\$?M\s*=\s*2\$?,?\s+and\s+(?:for\s+)?(?:\\emph\{)?non-collinear\}?\s*\$?M\s*=\s*3"
+                   r"|M=2\s+and\s+non-collinear\s+M=3"
+                   r"|exactly\s+why\s+a\s+fixed\s+rank-\$\(M-1\)\$\s+rotation\s+removes\s+it\.",
+        "exempt_if_nearby": withdrawal_marker("p60-noncollinear-m3-established"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0b: established only on water's A_1).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-sigma-law-exact-derivation",
+        # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. "The conditioning law has an exact derivation": the cited
+        # theorem is for Toeplitz sections under a smoothness hypothesis the symbol fails (the paper says so); the law
+        # is a leading-order reading confirmed by measurement.
+        "pattern": r"conditioning\s+law\s+has\s+an\s+exact\s+derivation"
+                   r"|conditioning\s+exponent\s+is\s+exactly\s+\$2\$\s+asymptotically"
+                   r"|conditioning\s+law\s+has\s+a\s+leading-order\s+derivation"
+                   r"|exponent\s+again\s+exactly\s+\$2\$"
+                   r"|obeys\s+the\s+same\s+exact\s+law",
+        "exempt_if_nearby": withdrawal_marker("p60-sigma-law-exact-derivation"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0b: tier above its backing).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-circuit-analysed",
+        # /qa paper_60 L0b (2026-11-24), surface STRONGER in the abstract: the circulant embedding is "standard but not
+        # laid out here" (owner Scope); the abstract said "analysed".
+        "pattern": r"circuit\s+is\s+analy[sz]ed,\s+not\s+compiled",
+        "exempt_if_nearby": withdrawal_marker("p60-circuit-analysed"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L0b: abstract stronger than owner Scope).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-sublinear-trend-unscoped",
+        # /qa paper_60 L1 round 1 (2026-11-24), OWNER-LARGE. "Over every basis we can compute, and more slowly as the
+        # basis grows / increasingly so": the falling trend holds for fixed l_max only; under full shells the total
+        # exponent RISES 0.867 -> 0.911 (test_full_shell_total_rises_but_never_reaches_one).
+        "pattern": r"over\s+every\s+basis\s+we\s+can\s+compute,\s+and\s+(?:\\emph\{more\}\s+slowly|increasingly\s+so)"
+                   r"|over\s+every\s+computable\s+basis\s+and\s+moves\s+\\emph\{away\}"
+                   r"|over\s+every\s+computable\s+basis,\s+and\s+increasingly\s+so",
+        "exempt_if_nearby": withdrawal_marker("p60-sublinear-trend-unscoped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 1: trend stated without the growth rule).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-floor-ground-state-pathology",
+        # /qa paper_60 L1 round 1 (2026-11-24), OWNER-LARGE. "The floor is a ground-state pathology rather than a
+        # property of the method": the floor is the scale lock (a property of the posing), non-zero at every root and
+        # above chemical accuracy for 2^1S too ([1.647, 1.676] mHa); it is largest for the ground state.
+        "pattern": r"ground-state\}?\s+pathology",
+        "exempt_if_nearby": withdrawal_marker("p60-floor-ground-state-pathology"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 1: contradicts the scale-lock reading and the 2^1S bracket).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-resource-no-outer-loop",
+        # /qa paper_60 L1 round 1 (2026-11-24), OWNER-LARGE. tab:resource priced one eigenvalue estimation for every
+        # row, but the SW rows are solved by an isoenergetic self-consistency over k (l.291, l.1238): the outer loop
+        # the atomic case avoids. Retired: the caption ending without that statement.
+        "pattern": r"not\s+the\s+metric\)\.\s+A\s+resource\s+model",
+        "exempt_if_nearby": withdrawal_marker("p60-resource-no-outer-loop"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 1: molecular outer loop not counted or stated).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-opposite-naive-inflation",
+        # /qa paper_60 L1 round 2 (2026-11-24), OWNER-LARGE (branch criterion 1). The K-axis sublinear 1-norm was
+        # called "the opposite of the naive inflation" lambda ~ Q^3.3, a qubit-axis quantity; on a common basis-size
+        # axis ||M||_1 grows ~ n_max^1.5-1.6, between Q^1.19 (hydrogenic) and Q^3.33. Both eq:blowup exponents are
+        # superlinear, so "the sublinear-vs-superlinear contrast" was also wrong.
+        "pattern": r"opposite\s+of\s+the\s+naive\s+inflation"
+                   r"|sublinear-vs-superlinear\s+contrast",
+        "exempt_if_nearby": withdrawal_marker("p60-opposite-naive-inflation"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 2: K axis set against a Q-axis inflation).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "tests/test_paper60_mcentre_orders.py",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-pd2p-full-rank",
+        # /qa paper_60 L1 round 2 (2026-11-24), OWNER-LARGE (mathematics). PD_2P = -2 P X X^T P has rank equal to the
+        # dimension of the centres' affine span (at most 3), so "a non-collinear geometry generically gives PD_2P full
+        # rank M-1" is false for M >= 5 and for coplanar M = 4. True for M = 3 non-collinear and M = 4 in general
+        # position (the computed cases: equilateral 2, tetrahedron 3, bent water 2).
+        "pattern": r"generically\s+gives\s+\$PD_2P\$\s+full\s+rank"
+                   r"|full\s+rank\s*\n?\s*(?:#\s*)?M-1\s+otherwise",
+        "exempt_if_nearby": withdrawal_marker("p60-pd2p-full-rank"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 2: rank is the affine-span dimension, at most 3).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "tests/test_paper60_mcentre_orders.py",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-removes-conditioning-outright",
+        # /qa paper_60 L1 round 2 (2026-11-24), OWNER-LARGE (C8#18). The abstract said the band-Toeplitz lever "removes
+        # the conditioning cost outright"; the owner keeps the amplitude floor ||S^{-1/2}|| ~ n (depth only, n^3 -> n).
+        "pattern": r"removes\s+the\s+conditioning\s+cost\s+outright",
+        "exempt_if_nearby": withdrawal_marker("p60-removes-conditioning-outright"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 2: amplitude floor dropped).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "tests/test_paper60_mcentre_orders.py",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-t0-obstruction-unscoped",
+        # /qa paper_60 L1 round 2 (2026-11-24), OWNER-LARGE (C8#10). The two-centre obstruction (T0 neither diagonal nor
+        # p_kappa-independent; the diagonal-T0 structure "does not transfer"; a faithful 1-norm "therefore requires"
+        # the p_kappa-scaled molecular Goscinskian) is the configuration-scaled form's; Avery and Avery's
+        # molecular-Sturmian form keeps T0 diagonal (l.~1572). The abstract carried the scope; the body did not.
+        "pattern": r"A\s+faithful\s+molecular\s+\$1\$-norm\s+therefore\s+requires"
+                   r"|diagonal-\$T\^0\$\s+structure\s+of\s+the\s+atomic\s+matrix\s+does\s+not\s+transfer\.",
+        "exempt_if_nearby": withdrawal_marker("p60-t0-obstruction-unscoped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 2: obstruction stated without its form).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "tests/test_paper60_mcentre_orders.py",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-excited-state-operating-point",
+        # /qa paper_60 L1 round 3 (2026-11-24), OWNER-LARGE. The Conclusion called the excited-state tier "a real
+        # operating point"; the owner (Sec. atomic, [OPEN]) asks whether it survives the state-preparation cost.
+        "pattern": r"it\s+is\s+a\s+real\s+operating\s+point",
+        "exempt_if_nearby": withdrawal_marker("p60-excited-state-operating-point"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 3: Conclusion stronger than the body's [OPEN]).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-overlap-metric-never-disappears",
+        # /qa paper_60 L1 round 3 (2026-11-24), SURFACE-LARGE. "The overlap metric never disappears" universalized
+        # Paper 58's two-centre cost-conservation Observation (five attempts) and contradicts Paper 60's own headline.
+        "pattern": r"overlap\s+metric\s+never\s+disappears",
+        "exempt_if_nearby": withdrawal_marker("p60-overlap-metric-never-disappears"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 3: stronger than Paper 58 obs:cost_conservation). Scoped to papers + front door: the 2026-07-07 ledger row states it in its own non-orthogonal-encoding context.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/atlas.md",
+            "docs/forced_free_seam.md",
+            "docs/geovac_story.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-uniformly-better-l2",
+        # /qa paper_60 L1 round 4 (2026-11-24), OWNER-LARGE. "S is uniformly better-conditioned than the L2 overlap":
+        # backed at one basis size (6) and three R; the fitted exponents (S N^1.85 vs L2 N^1.71) leave uniformity in
+        # N unbacked.
+        "pattern": r"uniformly\s+better(?:-conditioned)?\s+than\s+the\s+\$L\^2\$",
+        "exempt_if_nearby": withdrawal_marker("p60-uniformly-better-l2"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 4: quantifier beyond one basis size).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-conclusion-floor-at-k452",
+        # /qa paper_60 L1 round 4 (2026-11-24), OWNER-LARGE (fix-introduced in round 1). The Conclusion labelled the
+        # K = 452 errors (6.8 / 1.72 mHa) "the floor"; the owner says the 2^1S saturation is a model-selection reading
+        # and quotes floors only as brackets.
+        "pattern": r"floor\s+is\s+largest\s+for\s+the\s+\\emph\{ground\s+state\}\s+---\s+\$6\.8\$",
+        "exempt_if_nearby": withdrawal_marker("p60-conclusion-floor-at-k452"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 4: K=452 errors called the floor).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
 ]
 
 

@@ -28,11 +28,11 @@ both documented cost-risks of the genre (metric conditioning;\ an outer energy
 search) structurally absent---whereas the naive $L^{2}$ posing of the same
 basis inflates the cost instead.  Its block-encoding $1$-norm grows
 \emph{more slowly than the configuration count} over every basis we can
-compute, and \emph{more} slowly as the basis grows.  That advantage, however,
-belongs to the \emph{basis-growth rule} rather than to the construction:\ it
+compute, and, with $l_{\max}$ fixed, \emph{more} slowly as the basis grows.  That advantage, however,
+depends on the \emph{basis-growth rule}:\ it
 holds when $l_{\max}$ is fixed and higher-$n$ configurations are added, and
 weakens when the basis is grown as full hydrogenic shells --- there the total
-exponent rises toward $1$ ($0.867\to0.911$) while remaining below it, and only
+exponent rises ($0.867\to0.911$) while remaining below $1$, and only
 the pure-number block $T'$ itself goes superlinear.
 The cheap rule also carries an accuracy floor, whose mechanism we
 locate exactly:\ the metric-free form holds \emph{iff} the basis scale is locked
@@ -44,8 +44,8 @@ search --- along with the encoding advantage itself ($1$-norm growth from
 $K^{\gvq{p60_freescale_set_sonly}{0.72}}$ to $K^{2.75}$ on the $s$-only
 comparison ladder, $\mathrm{cond}(S)\sim K^{0.94}$).  The absence of
 those two risks and the presence of the floor are therefore not independent
-virtues and defects but one structural fact.  The floor is moreover a
-\emph{ground-state} pathology rather than a property of the method:\ because
+virtues and defects but one structural fact.  The floor is moreover
+strongly state-dependent, largest for the \emph{ground state}:\ because
 $\|M\|_1$ does not depend on which root is extracted, every $^{1}S$ state costs
 the same to encode, and at the largest basis where both roots were computed, $K=452$, the
 ground state sits $\gvq{p60_gnd_ratio_k452}{4.28}\times$ above chemical accuracy
@@ -84,18 +84,19 @@ $\gvq{p60_he_chain_spdf_k164}{-2.8964}$~Ha, toward the exact non-relativistic $-
 secular matrix grows \emph{more slowly than the matrix dimension},
 $\|M\|_1\sim K^{\gvq{p60_onenorm_exponent}{0.82}}$ over the computed range
 $K=74$--$164$ (full $s\!+\!p\!+\!d\!+\!f$, helium;
-$K^{\gvq{p60_onenorm_exponent_sonly}{0.73}}$ $s$-only)---the opposite of the
-naive inflation.  The exponent is a fit over a window and not an asymptotic
+$K^{\gvq{p60_onenorm_exponent_sonly}{0.73}}$ $s$-only), a configuration-count
+statement, not a qubit-count one.  The exponent is a fit over a window and not an asymptotic
 regime:\ its local slope \emph{falls} monotonically with $K$
-(Sec.~\ref{sec:atomic}), it moves with the nuclear charge, and it belongs to
-the fixed-$l_{\max}$ growth rule rather than to the construction.  \textbf{[OBSERVATION]} A
+(Sec.~\ref{sec:atomic}), it moves with the nuclear charge, and its value belongs to
+the fixed-$l_{\max}$ growth rule.  \textbf{[OBSERVATION]} A
 targeted prior-art search finds no existing quantum algorithm combining a
 Sturmian basis, a quantum eigenvalue routine, and the isoenergetic inversion;
 the two documented cost risks for such an algorithm---metric conditioning and an
 outer energy search---are both \emph{absent} in the atomic case (no metric; the
 eigenvalues $p_\kappa$ give the energies directly, $E=-p_\kappa^2/2$).  \textbf{[MEASURED]} For molecules the
-Shibuya--Wulfman metric returns and the problem is again generalized; we measure
-its conditioning and find it, on the $s$-sector, uniformly better than the $L^2$ overlap---its
+Shibuya--Wulfman metric returns, the problem is again generalized, and the scale is
+found by a self-consistency over $k$; we measure
+its conditioning and find it, on the $s$-sector, better than the $L^2$ overlap at every separation measured---its
 intra-center block is exactly the identity---and markedly better at larger
 internuclear separation, but still growing with basis size through the
 inter-center coupling.  \textbf{[MEASURED]} Every conditioning law below is
@@ -103,9 +104,9 @@ measured on the $s$-sector shared-scale basis;\ on a full $\sigma$
 basis ($\ell>0$) the growth is exponential in the number of shells, in the
 gerade sector too, and the one-center set approaches completeness in the
 molecular metric, so the gerade, preconditioner and one-direction levers do not
-transfer as stated;\ no preconditioner of that kind exists there, because the
+transfer as stated;\ none of the preconditioners tested helps there (the
 two-center metric is a finite section of an operator with spectrum
-$\{0,2\}$, and dropping the redundant directions is the remedy that works, at
+$\{0,2\}$), and dropping the redundant directions, Avery and Avery's remedy, is what works, at
 the price of a classical eigendecomposition of the one-electron metric.  \textbf{[PRIOR ART]} On the
 $s$-sector the growth law is not new:\ the band-limited
 concentration rate $1-\sigma_{\max}\propto(kR)^2/n^2$, asymptotic exponent
@@ -122,20 +123,19 @@ sinc symbol, $2/(1+\min_x j_0(x))=2.555041\ldots$, independent of $R$ and of bas
 size---so the ground-state metric
 penalty does \emph{not} grow with basis size---a ${\sim}60\times$ reduction versus the full
 metric and $10^3$--$10^4\times$ smaller than a standard Gaussian metric for the same problem (a metric-versus-metric ratio that scales with the Gaussian exponent spread, hence illustrative rather than a fixed factor),
-at ${\sim}30$ qubits.  \textbf{[MEASURED]} The penalty also does not compound with electron
-number: the metric is discharged once at the one-electron molecular-orbital construction, after
-which the many-electron secular equation carries an identity metric---the metric cost is
-one-electron, not $N$-electron.  \textbf{[MEASURED]} A third lever removes the conditioning cost outright
-where it applies:\ the ill-conditioning is a symbol zero of known order and
+at ${\sim}30$ qubits.  \textbf{[SYMBOLIC]} Configurations of Shibuya--Wulfman-orthonormal orbitals are
+orthonormal at every electron number in the product metric;\ the step from there to the
+$V_0$-weighted many-electron metric is not made here.  \textbf{[MEASURED]} A third lever removes the growth of the conditioning
+where it applies, though not the amplitude floor:\ the ill-conditioning is a symbol zero of known order and
 location, so a band-Toeplitz preconditioner bounds $\mathrm{cond}$ flat in basis
 size, and---unlike the gerade lever---it does not require equivalent centers,
 reaching water's $A_1$ block (bounded at $44$ out to $N=192$, against a raw
 $N^{1.97}$), provided the band is aligned to the symbol's null direction:\ in the
 unrotated frame the same band is $106\times$ \emph{worse} than no treatment at all.  \textbf{[RESOURCE MODEL]} A direct block-encoding of the preconditioned metric then takes the
-penalty from $n^3$ to $n$ (the circulant-embedded circuit is analysed, not compiled).  \textbf{[OPEN]} The atomic case is a clean,
+penalty from $n^3$ to $n$ (the circulant embedding is standard and not laid out here, and nothing is compiled).  \textbf{[OPEN]} The atomic case is a clean,
 apparently novel, metric-free quantum secular equation;\ the molecular case is a
 frontier on which the \emph{conditioning} axis is removable on $s$-sector
-shared-scale bases at $M=2$ and non-collinear $M=3$, the \emph{locality} cost is capped by the symbol's other
+shared-scale bases at $M=2$ and on water's bent $A_1$ block, the \emph{locality} cost is capped by the symbol's other
 pole, and the $\ell$-block sparsity loss is structural and not a conditioning
 effect at all.  \textbf{[OPEN, with the obstruction identified]} Its remaining
 question---whether the $N$-electron $1$-norm stays sublinear as it does for atoms---is open, and we
@@ -143,7 +143,7 @@ identify the obstruction: the diagonal nuclear block $T^0=Z R_\nu$ that makes th
 linear and $p_\kappa$-independent is single-center-specific in the configuration-scaled form.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
 \emph{standard} block-encoding $1$-norm growing polynomially ($\sim n_{\rm orb}^{2.2}$), with no
 sublinear behavior for that construction.  The measured molecular savings are the metric levers (the band-Toeplitz
-preconditioner, the gerade sector, large separation, one-electron-only metric)
+preconditioner, the gerade sector, large separation)
 --- and the first two are $s$-sector results, while on a full
 $\sigma$ basis large separation only delays the growth.  We do not
 demonstrate the algorithm on hardware; this is a structural and resource
@@ -165,8 +165,7 @@ Geometric Vacuum program reads as a graph
 (Papers~\cite{loutey_paper58,loutey_paper59}); the two frameworks meet exactly at
 those closed-form angular integrals.
 
-The angular cleanness suggests a quantum-computing use, articulated
-independently in the Sturmian and Geometric-Vacuum settings: the bottleneck in
+The angular cleanness suggests a quantum-computing use: the bottleneck in
 quantum simulation is often not the term count of the Hamiltonian but the
 \emph{input/output}---classically computing a two-electron integral tensor and
 loading it onto the device.  If the angular structure can be generated on the
@@ -182,7 +181,7 @@ The lever has a well-documented Achilles heel, however.  Its payoff is governed
 not by the loading count alone but by the \emph{LCU $1$-norm}
 $\lambda=\sum_i|c_i|$ of the encoded Hamiltonian, which sets the query and
 $T$-gate cost of qubitization and
-block-encoding~\cite{lowchuang2019,liang2022}; plane waves win the I/O yet pay a
+block-encoding~\cite{lowchuang2019}; plane waves win the I/O yet pay a
 large $\lambda$.  The question this paper addresses is whether a
 Coulomb--Sturmian encoding keeps $\lambda$ bounded.  We find that the answer
 depends entirely on \emph{how the basis is posed}, and that the isoenergetic
@@ -218,7 +217,7 @@ families coincide at $Q=2$ qubits, the LCU $1$-norm scales as
 \end{equation}
 a factor of $\sim\!18$ larger by ten qubits (a measured ratio from the
 $\lambda(Q)$ data; like Eq.~\eqref{eq:sublinear} these exponents are numerical
-fits, and the tracked claim is the sublinear-vs-superlinear contrast, not the
+fits, and the tracked claim is that the Sturmian exponent exceeds the hydrogenic one, not the
 precise value).  The mechanism is the
 $L^2$ overlap $S$: with helium Coulomb--Sturmians its condition number climbs
 ($3.0,5.8,13.9,32.2$ for $N=2,3,5,8$ --- growing, but modest), and the dense
@@ -226,8 +225,8 @@ $S^{-1/2}$ built from that increasingly non-orthogonal Gram inflates
 $\lambda$.  The inflation is driven by the \emph{density} of $S^{-1/2}$ and the
 spread it induces in the coefficient distribution, not by numerical
 instability:\ a condition number of $32$ is not ill-conditioned.  This is a currency-change of the
-familiar cost-conservation phenomenon in non-orthogonal quantum chemistry (the
-overlap metric never disappears; moving it densifies operators, states, or
+familiar cost-conservation phenomenon in non-orthogonal quantum chemistry (in
+Paper~58's two-center Observation, moving the overlap metric densifies operators, states, or
 coefficients~\cite{loutey_paper58}).  Encoded this way, the Sturmian basis is the
 \emph{worst}, not the best, choice.
 
@@ -402,12 +401,10 @@ electrons at $n=1$ and therefore at the identical exponent $Q_\nu/n_j$---for
 $\beta_\nu$ per configuration.  Excited configurations obtain two scales free
 from $n_a\neq n_b$, and the state-dependence this predicts is measurable:  the
 posing cost is $\gvq{p60_posing_cost_ground}{4.21}$~mHa for the ground state
-against $\gvq{p60_posing_cost_exc}{0.98}$~mHa for $2\,^{1}S$ at $K=105$, and the
+against $\gvq{p60_posing_cost_exc}{0.98}$~mHa for $2\,^{1}S$ at $K=105$ ($s$-only), and the
 ratio in fact \emph{narrows} slowly with basis size --- $5.17$ at $K=36$,
 $4.66$ at $78$, $4.29$ at $105$ --- while the absolute separation widens
-($2.84\to3.23$~mHa) and then flattens.  The floor is a ground-state pathology
-rather than a
-property of the method.
+($2.84\to3.23$~mHa) and then flattens.  The floor is strongly state-dependent, largest for the ground state.
 
 \textbf{[INTERNAL THEOREM]} \emph{Selection cannot rescue the locked
 posing.}  Because $T'$ is a matrix of pure numbers, its entries do not depend on
@@ -433,31 +430,14 @@ Were $T'$ basis-dependent, sub-families would not be principal submatrices and
 interlacing would not apply.
 
 \textbf{[OBSERVATION]} A comparison to the $-2.90250$~Ha reached with $102$
-optimized Coulomb--Sturmian configurations~\cite{avery2006} is therefore
+isoenergetic configurations based on Coulomb Sturmians~\cite{avery2006} is therefore
 \emph{withdrawn}, and on stronger grounds than a mismatch of numbers:\ by
 Eq.~\eqref{eq:no_selection} that figure ($1.2$~mHa short) \emph{cannot} have come
 from any selection within our computed locked-scale families, the largest of which
-stands at $6.78$~mHa.  It
-is close instead to our scale-optimized ladder ($1.64$~mHa at $K=100$).
-\textbf{[OBSERVATION]} Consultations of the primary canon, relayed,
-settle the attribution --- and one of them supplies an external test of
-Eq.~\eqref{eq:scale_lock}.  The posing was identified first:\ the scaling
-parameter \emph{scanned as a free variational parameter and minimized}, unlinked
-from the output eigenvalue, with the ground state's difficulty attributed there,
-as here, to $1s^{2}$ forcing both electrons to $Q_\nu=p_\kappa/\sqrt2$.  The same
-account also described that calculation as evaluating a \emph{metric-free} matrix
-at each step --- which Eq.~\eqref{eq:scale_lock} forbids, since projecting a basis
-built at $E_{\rm basis}$ against a target $E_{\rm out}$ leaves the $L^{2}$ overlap
-with coefficient $(E_{\rm basis}-E_{\rm out})$, and unlinking the scale is
-precisely what makes that coefficient nonzero.  Put back to the source together
-with the projection, the derivation was accepted and the description corrected:\
-the calculation was an \emph{ordinary variational} configuration interaction,
-$HC=E\,SC$, and the metric-free cancellation belongs exclusively to the locked
-isoenergetic method.  We record the attribution as secondary-source --- it is not
-a quotation, and a primary-source check remains the one thing that could overturn
-this section --- but the episode is worth stating for what it is:\ an external
-description of a calculation as simultaneously unlinked and metric-free, posed
-against Eq.~\eqref{eq:scale_lock} and withdrawn.  The machinery is correct, including the higher-$\ell$ angular
+stands at $6.78$~mHa.
+Avery's own account places that calculation in ``a different generalized
+Sturmian basis'' from the Goscinskian one~\cite{averyphd}, so it is not a
+selection from the families Eq.~\eqref{eq:no_selection} covers.  The machinery is correct, including the higher-$\ell$ angular
 correlation (Gaunt / Wigner-$3j$ multipole coupling).
 
 The decisive quantity is the block-encoding cost.  \textbf{[MEASURED]} The
@@ -469,7 +449,7 @@ the matrix dimension} $K$,
 (\text{full }s\!+\!p\!+\!d\!+\!f,\ \text{helium},\ K=74\text{--}164),
 \label{eq:sublinear}
 \end{equation}
-the opposite of the naive inflation Eq.~\eqref{eq:blowup}.
+a statement in the configuration count, not in the qubit count of Eq.~\eqref{eq:blowup}.
 
 \emph{Three qualifiers travel with that number, and none is cosmetic.}
 
@@ -480,7 +460,7 @@ $0.810$, $0.802$, $0.794$, $0.787$, $0.781$, $0.776$, $0.771$, $0.766$ across
 $K=100$--$514$, with no plateau at the largest basis we can reach.  A two-parameter
 $c\,K^{p}\log K$ form fits the data an order of magnitude better than any pure
 power law, for every norm family we measured.  The honest statement is that
-$\|M\|_1$ grows sublinearly over every computable basis and moves \emph{away}
+$\|M\|_1$ grows sublinearly over every computable basis and, in this fixed-$l_{\max}$ family, moves \emph{away}
 from linear as the basis grows;\ any single exponent is a property of the window
 it was fitted in.
 
@@ -491,8 +471,7 @@ $0.819$ at $Z=2$, and $0.717$ at $Z=30$.  Every exponent in this paper is quoted
 for helium.
 
 \textbf{[MEASURED]} \emph{Third --- and this is the substantive finding --- the
-sublinearity is a property of how the basis is grown, not of the isoenergetic
-construction.}  The family used here holds $l_{\max}$ fixed and adds
+strength of the sublinearity depends on how the basis is grown.}  The family used here holds $l_{\max}$ fixed and adds
 higher-$n$ configurations, whose couplings decay as $n^{-2}$.  Grown the other
 way, as full hydrogenic shells with $l_{\max}=n_{\max}-1$, the same secular
 construction gives $\|T'\|_1\sim K^{1.07}$ --- superlinear --- while the
@@ -502,7 +481,7 @@ slope lying wholly inside $K=56$--$220$ is $0.879$, and a global fit
 over that window is $0.893$).  A superlinear block and a rising total are therefore both
 real for a different growth rule;\ but no measured full-shell point makes the
 total itself superlinear, and we do not claim one.  What Eq.~\eqref{eq:sublinear} measures is the fixed-$l_{\max}$
-rule, and the cost advantage belongs to that rule rather than to the method.
+rule.
 
 \textbf{[MEASURED]} \emph{Which block carries it.}  Splitting
 $M=\mathrm{diag}(Z R_\nu)+T'$ and fitting each over $K=74$--$340$ on a converged
@@ -620,10 +599,10 @@ exponent of Eq.~\eqref{eq:sublinear}, so the four numbers below are quoted as on
 matched set) the locked $1$-norm's
 $K^{\gvq{p60_freescale_set_sonly}{0.72}}$ becomes $K^{1.95}$ for
 $H(\lambda^{\ast})$ and $K^{2.75}$ for the whitened $S^{-1/2}HS^{-1/2}$, with
-$\mathrm{cond}(S)\sim K^{0.94}$ --- a factor $5\times10^{3}$ at $K=136$.  \emph{Metric-free posing and accuracy floor are
+$\mathrm{cond}(S)\sim K^{0.94}$, the whitened $1$-norm exceeding the locked one by a factor $5\times10^{3}$ at $K=136$.  \emph{Metric-free posing and accuracy floor are
 one fact, not two --- both are the scale lock, and the $1$-norm advantage
 \emph{over the free-scale alternative} is its third consequence.  The
-sublinearity itself is not:\ that belongs to the growth rule.}
+sublinearity itself is not:\ its strength depends on the growth rule.}
 
 \textbf{[ESTABLISHED, from Avery]} \emph{Why the ground state in particular.}
 Helium's ground state needs \emph{in-out} radial correlation, supplied
@@ -653,7 +632,7 @@ $0.006$;\ requiring half a gap of separation gives margins of $254$, $27$,
 $8.6$ and $3.9$ --- so
 the query count $\|M\|_1/\epsilon_p\approx2\times10^{5}$ is state-independent
 through $4\,^{1}S$.  \textbf{[MEASURED]} The remaining cost of an interior root
-is state preparation, and it is modest.  In the $L^{2}$ metric the overlap of the
+is state preparation.  In the $L^{2}$ metric the overlap of the
 dominant single configuration with the true root runs $0.992$, $
 \gvq{p60_stateprep_overlap_exc}{0.798}$, $0.864$ and $0.889$ across the first
 four roots, so $2\,^{1}S$ --- not the deeper ones --- is the hardest, at
@@ -755,7 +734,7 @@ which is not the isoenergetic advantage.  The atomic algorithm therefore appears
 novel.
 
 The two documented cost risks for such a scheme are, moreover, \emph{absent in
-the atomic case}.  The metric-conditioning multiplier of block-encoded
+the atomic case}.  The metric-conditioning multiplier of quantum approaches to
 generalized eigenproblems~\cite{liang2022,baek2023} does not apply, because
 Eq.~\eqref{eq:secular} carries no metric.  The outer energy search that would
 otherwise multiply the cost does not arise, because the eigenvalues fix the
@@ -785,12 +764,12 @@ V_0|\Phi_\nu\rangle$, gives
 \end{equation}
 $\mathbf{B}=\mathrm{diag}(\beta_\nu)$.  Every $L^{2}$ overlap cancels
 \emph{identically} --- for any local $V_0$, and whether or not the configurations
-are orthonormal.  \textbf{[MEASURED]} Atomically
-$\langle\Phi_\mu|V_0|\Phi_\nu\rangle=-Z R_\nu\delta_{\mu\nu}$ and
+are orthonormal.  \textbf{[SYMBOLIC]} Atomically, by Eq.~\eqref{eq:W_diagonal} at
+unit scale, $\langle\Phi_\mu|V_0|\Phi_\nu\rangle=-Z R_\nu\delta_{\mu\nu}$ and
 $\beta_\nu Z=p_\kappa/R_\nu$, so $\mathbf{V}_0\mathbf{B}=-p_\kappa\mathbb{1}$ and
-Eq.~\eqref{eq:general_v0} collapses to Eq.~\eqref{eq:secular}:\ verified to
-$6\times10^{-10}$, with the reconstruction $Z\,\mathrm{diag}\,R_\nu-G$
-bit-identical to the assembled $M$.  \textbf{[ESTABLISHED, from Avery +
+Eq.~\eqref{eq:general_v0} collapses to Eq.~\eqref{eq:secular}\ (an implementation check
+agrees to $6\times10^{-10}$, with the reconstruction $Z\,\mathrm{diag}\,R_\nu-G$
+bit-identical to the assembled $M$).  \textbf{[ESTABLISHED, from Avery +
 MEASURED]} Molecularly, which matrix stands on the right depends on the basis.
 For configurations built from \emph{molecular} Sturmian orbitals --- eigenfunctions
 of one multi-center problem at fixed $E$ --- $\mathbf{V}_0$ is again diagonal by
@@ -845,7 +824,7 @@ $\sim\!10^{-16}$ (the $2$D-grid values $\{1,0.999,0.998\}$ are discretization
 error)---where the $L^2$ overlap's intra-center block is merely non-orthogonal
 (cond $5.8$, growing with basis), so the within-center disaster of
 Sec.~\ref{sec:obstruction} is genuinely absent from $S$; (ii) across two centers
-$S$ is uniformly better-conditioned than the $L^2$ overlap and markedly better at
+$S$ is better-conditioned than the $L^2$ overlap at every separation measured and markedly better at
 larger separation:
 \begin{center}
 \begin{tabular}{cccc}
@@ -868,8 +847,8 @@ modest at bonding distance.  All three cross-check across a $2$D position-space
 grid, the closed-form momentum-space quadrature, and a direct three-dimensional
 momentum integral (agreement to $\sim\!10^{-10}$).
 
-\textbf{[SYMBOLIC + MEASURED]} The conditioning law has an exact derivation rather than being a fit
-(the derivation is prior art --- see the \textbf{[PRIOR ART]} paragraph below ---
+\textbf{[SYMBOLIC + MEASURED]} The conditioning law is a leading-order reading rather than a fit
+(its form is prior art --- see the \textbf{[PRIOR ART]} paragraph below ---
 and what we claim is the identification), and the fitted exponent is a window
 reading.  Because the intra-center block is
 exactly the identity, $S=\bigl[\begin{smallmatrix}I&C\\C^{\mathsf T}&I
@@ -881,8 +860,8 @@ $\mathrm{cond}(S)=(1+\sigma_{\max})/(1-\sigma_{\max})$ \emph{exactly}.
 This chain is classical and we use rather than derive it:\ the principal angles
 are Jordan's~\cite{jordan1875} (their computation
 is~\cite{bjorck_golub1973}), the spectrum $\{1\pm\sigma_k\}$ is the
-Jordan--Wielandt form of the off-diagonal block, and the resulting condition
-number is the two-block CBS constant of subspace-correction
+Jordan--Wielandt form of the off-diagonal block, and $\sigma_{\max}$ is the
+two-block CBS constant of subspace-correction
 theory~\cite{eijkhout_vassilevski1991}.  In the
 sine basis the cross block is the finite section of a multiplication operator
 with symbol $j_0\!\left(kR\cot(\chi/2)\right)$, whose supremum $1$ is attained
@@ -892,7 +871,7 @@ maximum gives
 1-\sigma_{\max}\;=\;\frac{(kR)^2}{24}\,\frac{\pi^2}{n^2}+o(n^{-2}),
 \label{eq:sigma_law}
 \end{equation}
-($n$ orbitals per center), i.e.\ the conditioning exponent is exactly $2$
+($n$ orbitals per center), i.e.\ the conditioning exponent is $2$
 asymptotically, with the single-parameter collapse
 $(1-\sigma_{\max})\,(n/kR)^2\to\pi^2/24$ (confirmed to $\sim\!1\%$ at $n=160$;\
 the leading-order derivation is asymptotic, the remainder is measured, not
@@ -902,10 +881,10 @@ law read on different windows.
 
 \textbf{[PRIOR ART]} Eq.~\eqref{eq:sigma_law} is not new \emph{as an
 asymptotic law}, and we claim only the identification (whose smoothness
-hypothesis our symbol does not meet --- see below;\ that is a caveat on the
-proof we can cite, not a claim on our side of the line).  It is the
+hypothesis our symbol does not meet --- see below --- so here the law is a
+leading-order reading confirmed by measurement).  It is the
 Kac--Murdock--Szeg\H{o} extreme-eigenvalue
-asymptotic~\cite{kac_murdock_szego1953}:\ writing the relevant symbol in the
+asymptotic~\cite{kac_murdock_szego1953}, stated there for Toeplitz sections:\ writing the relevant symbol in the
 normal form $|1-t|^{2\alpha}b(t)$ used by B\"ottcher and
 Widom~\cite{bottcher_widom2005}, one has
 $\lambda_{\min}\sim(c_\alpha/n^{2\alpha})\,b(1)$, with $c_1=\pi^2$ due to Kac,
@@ -948,8 +927,8 @@ for $kR=1,2,4$, flat from $N=16$ to $N=256$
 collapses as $N^{-2}$:\ what $\sigma_{\max}\to1$ asserts there is that one
 \emph{combination} in the $B$-span is captured, concentrated where the symbol
 attains its supremum, which is why the fixed, geometry-independent
-rank-$(M-1)$ rotation of Sec.~\ref{sec:resource} removes it at $M=2$ and for
-non-collinear $M=3$.  The plateau is \emph{not} an incompleteness of the
+rank-$(M-1)$ rotation of Sec.~\ref{sec:resource} removes it at $M=2$ and on water's bent
+$A_1$ block.  The plateau is \emph{not} an incompleteness of the
 Coulomb--Sturmian set in the molecular metric.  It is the $\ell=0$ projection:\
 a function centered at $B$ carries every $\ell$ about $A$, and an $s$-only
 span holds only the first.  On a full $\sigma$ basis ($n\le N$, $\ell<n$,
@@ -966,7 +945,7 @@ this section.
 
 \textbf{[SYMBOLIC + MEASURED]} One residue is worth stating rather than
 hiding, and it has a closed form.  Our symbol does \emph{not} satisfy the
-smoothness hypothesis under which~\cite{bottcher_widom2005} proves the
+smoothness hypothesis under which~\cite{bottcher_widom2005} state the
 constant:\ at the opposite end $\chi\to0$ it is a chirp, amplitude
 $\sim\chi/(2kR)$ and phase $\sim2kR/\chi$.  Its coefficient asymptotics need no
 stationary-phase argument, because the model integral
@@ -986,7 +965,7 @@ corrections come with it.  The $\pi/4$ is the branch phase of the
 $(\pi/2z)^{1/2}$ prefactor, \emph{not} a stationary-phase signature.  And
 $\sum_j|c_j|$ \emph{converges} --- $5/4>1$, so the symbol is in the Wiener
 algebra; what diverges is $\sum_jj|c_j|$, which is the hypothesis
-B\"ottcher--Widom needs and a different condition entirely.  The constant
+B\"ottcher--Widom state and a different condition entirely.  The constant
 nevertheless holds.  Relatedly, the
 $\sim\!1\%$ figure quoted above is structure rather than scatter --- the
 relative residue halves under each doubling of $n$, falling
@@ -1007,7 +986,7 @@ eigenvalue of the boundary-value problem $(-1)^\alpha u^{(2\alpha)}=\lambda u$
 on $[0,1]$ with $u^{(j)}(0)=u^{(j)}(1)=0$, which at $\alpha=1$ is the Dirichlet
 problem for $-d^2/dx^2$ and gives $\pi^2$;\ their title names the extremal
 (Wirtinger--Sobolev) inequality that carries it, and the independence of
-$c_\alpha$ from $b$ is likewise their observation, not ours.  The constant is
+$c_\alpha$ from $b$ is part of the result as they state it, not ours.  The constant is
 therefore fixed by the order of the symbol's zero together with the finite
 section, and carries no Bessel content:\ nothing about $j_0$ beyond
 $b(1)=(kR)^2/24$ enters it.  We record the same statement in the basis's own
@@ -1061,8 +1040,9 @@ and this paragraph takes the weaker, measured position.
 prediction, it survives its own control, and it is \emph{known} --- in a
 stronger form than the one measured here.  Ahmad, Al-Aidarous, Alrehaili,
 Ekstr\"om, Furci and Serra-Capizzano~\cite{ahmad2018} give the eigenvalues of
-exactly this preconditioned pencil, and for matrices in the $\tau$ (DST-I)
-algebra their result is an identity rather than an asymptotic:\ the
+the banded-Toeplitz analogue of this preconditioned pencil as an asymptotic
+expansion, and for matrices in the $\tau$ (DST-I) algebra, which the DST-I
+diagonalizes, the statement is an identity:\ the
 eigenvalues are the ratio symbol sampled on the grid, with the weight
 cancelling identically.  \emph{Our Toeplitz-minus-Hankel form does not put our
 matrices inside it}:\ $\tau$ membership requires the coefficient sequence to
@@ -1115,7 +1095,7 @@ severity information in $1-\sigma_{\max}$
 \textbf{[SYMBOLIC]} A third cost does \emph{not} live in this spectrum, and
 separating it strengthens rather than weakens the obstruction.  The underlying
 algebra is classical rather than ours --- that a congruence preserves a block
-grading exactly when it commutes with it is the symmetry-preservation property
+grading exactly when it commutes with it underlies the symmetry-preservation property
 of L\"owdin's symmetric orthogonalization~\cite{lowdin1950}, applied to exactly
 this multi-center non-orthogonality problem by Slater and
 Koster~\cite{slater_koster1954} and since analyzed for the conditions under
@@ -1162,7 +1142,7 @@ $\mathrm{cond}(I+T(a))=(1+\max a)/(1+\min a)$
 below are this constant read at small $n$.
 
 \textbf{[MEASURED]} This lever is a property of \emph{equivalent} centers, not of symmetry as such, and a probe on water ($\mathrm{H}_2\mathrm{O}$, $C_{2v}$: O${}+{}$2H) makes the distinction sharp. For an $s$-only shared-scale basis the only symmetry action is the H${}\leftrightarrow{}$H swap (O sits on the $C_2$ axis, fixed), so the totally-symmetric $A_1$ block---which holds the ground state---contains \emph{both} the O functions and the symmetric H combinations, and with them the O${}\leftrightarrow{}$H coupling between symmetry-\emph{inequivalent} centers that the group cannot remove. Building water's three-center SW metric exactly (every $s$--$s$ block depends only on inter-center distance) and adapting to $C_{2v}$, the $A_1$ ground-state block's conditioning \emph{grows}, $\mathrm{cond}(A_1)\sim N^{1.97}$ ($R^2=1.000$), essentially the raw metric ($19.9\to698$ over $N=6\to36$)---\emph{not} flat like the $\mathrm{H}_2^+$ gerade sector ($\mathrm{cond}\approx2$ throughout). Zeroing only the O${}\leftrightarrow{}$H block collapses it back to $\mathrm{cond}\approx2$, pinning that inequivalent-center coupling as the sole driver. The lever therefore does not transfer to a polyatomic with a symmetry-unique heavy center; it is confined to homonuclear-diatomic (equivalent-center) systems and their close analogs.
-The water block obeys the same exact law:\ the O${}\leftrightarrow{}$(H${}+{}$H) canonical correlations follow Eq.~\eqref{eq:sigma_law} with symbol curvature $c_{\rm sym}=R_{\rm OH}^2/24-R_{\rm HH}^2/96$ (exponent again exactly $2$;\ the fitted $1.97$ is the same pre-asymptotic reading), and $\mathrm{cond}(A_1)\approx1.12\times(1+\sigma_{\max})/(1-\sigma_{\max})$ with a constant prefactor---the canonical correlation is the whole story.  The structural reason the symmetry cannot help is now exact:\ O and H are not exchanged by any group element, so both $1\pm\sigma$ eigenvector families remain inside $A_1$ and no block absorbs the divergent factor.  A low-rank escape is also closed \emph{structurally}:\ the coupling's singular spectrum discretizes the range of the symbol (its effective rank grows linearly with basis size, participation ratio $\approx7$ at $N=36$), and since $1-\sigma_k\approx c_{\rm sym}(k\pi)^2/n^2$, an exact rank-$r$ (Woodbury) treatment of the top correlations divides the residual $\kappa$ by $(r+1)^2$ only---a useful constant factor ($\approx40$--$75\times$ in $d_{\rm inv}$ terms at $N=12$--$36$) but never a change of exponent;\ flattening would need $r\propto n$, i.e.\ classically diagonalizing the whole coupling, the sparsity-destroying orthogonalization already excluded.
+The water block obeys the same law:\ the O${}\leftrightarrow{}$(H${}+{}$H) canonical correlations follow Eq.~\eqref{eq:sigma_law} with symbol curvature $c_{\rm sym}=R_{\rm OH}^2/24-R_{\rm HH}^2/96$ (exponent again $2$;\ the fitted $1.97$ is the same pre-asymptotic reading), and $\mathrm{cond}(A_1)\approx1.12\times(1+\sigma_{\max})/(1-\sigma_{\max})$ with a constant prefactor---the canonical correlation is the whole story.  The structural reason the symmetry cannot help is now exact:\ O and H are not exchanged by any group element, so both $1\pm\sigma$ eigenvector families remain inside $A_1$ and no block absorbs the divergent factor.  A low-rank escape is also closed \emph{structurally}:\ the coupling's singular spectrum discretizes the range of the symbol (its effective rank grows linearly with basis size, participation ratio $\approx7$ at $N=36$), and since $1-\sigma_k\approx c_{\rm sym}(k\pi)^2/n^2$, an exact rank-$r$ (Woodbury) treatment of the top correlations divides the residual $\kappa$ by $(r+1)^2$ only---a useful constant factor ($\approx40$--$75\times$ in $d_{\rm inv}$ terms at $N=12$--$36$) but never a change of exponent;\ flattening would need $r\propto n$, i.e.\ classically diagonalizing the whole coupling, the sparsity-destroying orthogonalization already excluded.
 
 \textbf{[MEASURED]} \emph{The full $\sigma$ basis.}  Everything above in this
 section is measured on $s$-orbitals, where the Fock-sphere functions are the
@@ -1193,8 +1173,8 @@ matched to a single symbol zero, the rank-$(M-1)$ rotation --- rest on the
 one-direction structure that $\ell>0$ removes, and are not established beyond
 the $s$-sector.
 
-\textbf{[DERIVED + MEASURED]} On the $\sigma$ basis no preconditioner of that
-kind exists, and the reason is exact.  The Sturmian equation turns the
+\textbf{[DERIVED + MEASURED]} On the $\sigma$ basis none of the
+preconditioners tested helps, and center-block-diagonal ones provably cannot.  The Sturmian equation turns the
 own-center-weighted metric into $\langle f|(p^2+k^2)/2k^2|g\rangle$, one inner
 product for every center;\ in it each center's axial Sturmian set is orthonormal
 and complete, and the other center's set is its image under the translation
@@ -1259,8 +1239,8 @@ reference $-1.103$~Ha---a $1.3\%$ $s$-only underbinding (no $p$-polarization, th
 basis limitation, above the exact value)---and pins $\lambda_{\rm eff}=k_{\max}\approx1.7$.
 
 \textbf{[RESOURCE MODEL, on the measured $\kappa$]} Table~\ref{tab:resource} gives the counts.
-Three readings: (i) the metric-free atomic case ($\kappa=1$, $d_{\rm inv}=0$) is recovered as
-the zero-penalty limit; (ii) the full SW metric costs $d_{\rm inv}\sim10^3$ by $N=16$; but
+Three readings: (i) the metric-free atomic case ($\kappa=1$, $d_{\rm inv}=0$) is recovered as the
+zero-penalty limit of the metric column, and needs no loop over $k$; (ii) the full SW metric costs $d_{\rm inv}\sim10^3$ by $N=16$; but
 (iii) the $\mathrm{H}_2^+$ ground state $\sigma_g$ is \emph{gerade}, and on this $s$-only basis the gerade sector's
 conditioning is flat ($\kappa_g\approx2$ across $N=4$--$20$), so the ground-state $S^{-1/2}$
 costs $d_{\rm inv}\approx16$--$18$ \emph{independent of basis size}---a ${\sim}60\times$
@@ -1275,7 +1255,8 @@ equation Eq.~\eqref{eq:sw} at chemical accuracy ($\epsilon_E=1.6$~mHa, $R=2$~boh
 $N=16$ ($n_{\max}=8$ per center).  $d_{\rm inv}$ is the QSVT degree for $S^{-1/2}$ (the metric
 penalty); qubits $=\lceil\log_2 N_{\rm dim}\rceil+n_{\rm phase}+n_{\rm anc}$ with
 $n_{\rm phase}=10$.  The qubitization query count $Q\approx2.5\times10^3$ is common to every
-row (it depends on $\lambda_{\rm eff}$ and $\epsilon_k$, not the metric).  A resource model on
+row (it depends on $\lambda_{\rm eff}$ and $\epsilon_k$, not the metric);\ the SW rows also need the isoenergetic self-consistency over $k$
+(Sec.~\ref{sec:resource}), an outer loop this count does not include.  A resource model on
 the measured $\kappa$; the $O(1)$ constant in $d_{\rm inv}$ cancels in the cross-metric ratios
 but not in the absolute counts.}
 \label{tab:resource}
@@ -1311,7 +1292,7 @@ the on-device angular generation that motivated the Sturmian encoding in the fir
 either of the two above \emph{in coverage and on the conditioning axis}, and
 ---unlike the gerade lever---it does not require equivalent centers.  It is not
 uniformly cheaper end to end:\ where the gerade lever applies its
-subnormalization is $O(1)$ (the block's least eigenvalue is bounded below by the
+subnormalization is $O(1)$ (the block's condition number tends to the
 same $2.555041\ldots$ constant) against this lever's $O(n)$, so on
 $\mathrm{H}_2^+$ the gerade route remains the cheaper one.  Because the ill-conditioning is a symbol \emph{zero} of
 known order and location, it is removable by preconditioning in the sense of
@@ -1373,8 +1354,8 @@ then makes the
 holomorphic and Riesz calculi agree, so $z^{-1/2}$ is available exactly when
 $0\notin\mathrm{spec}$.  The escape is the spectrum touching zero, not the
 decay.  Together with the block-structure
-result above, the honest summary on the $s$-sector is that the metric's \emph{conditioning} cost
-is removable, its \emph{locality} cost is capped by the chirp, and its
+result above, the honest summary on the $s$-sector is that the metric's \emph{conditioning} growth
+is removable at $M=2$ and on water's bent $A_1$ block, its \emph{locality} cost is capped by the chirp, and its
 \emph{$\ell$-block} cost is not a conditioning effect at all.
 
 \textbf{[MEASURED]} \textbf{The lever reaches the polyatomic case the gerade
@@ -1384,8 +1365,9 @@ matrix whose entries all tend to a common value degenerates to a rank-one
 all-ones matrix with an $(M-1)$-fold null space, the \emph{flat limit} of the
 radial-basis-function literature~\cite{driscoll_fornberg2002,barthelme_usevich2021}.  What is ours is
 that the block symbols realize it at a \emph{symbol point} --- $\chi=\pi$,
-i.e.\ $p=0$ --- rather than in a shape-parameter limit, which is exactly why a
-fixed rank-$(M-1)$ rotation removes it.  At $\chi=\pi$ every block symbol tends to $j_0(0)=1$
+i.e.\ $p=0$ --- rather than in a shape-parameter limit, which is why a
+fixed rank-$(M-1)$ rotation removes it at $M=2$ and on water's bent $A_1$ block
+(the opening orders below scope it further).  At $\chi=\pi$ every block symbol tends to $j_0(0)=1$
 whatever the separation, so for $M$ centers the matrix symbol degenerates to the
 rank-one all-ones matrix and its null space has dimension $M-1$, spanned by a
 fixed vector set that does not move with geometry or with basis size.
@@ -1399,22 +1381,23 @@ $d_{ij}^2=(i-j)^2h^2=h^2\bigl(i^2\mathbf{1}^{\!\top}+\mathbf{1}(j^2)^{\!\top}-2x
 and $P$ annihilates the two outer terms from both sides, leaving
 $PD_2P=-2h^2Pxx^{\!\top}P$ --- \emph{rank one}.  Exactly one of the $M-1$
 directions then opens at order $2$ and the rest at $4,6,\dots,2(M-1)$;\ a
-non-collinear geometry generically gives $PD_2P$ full rank $M-1$ and every
-direction opens at order $2$.  Measured at $\mathrm{dps}=60$ over two
+general geometry gives $PD_2P=-2PXX^{\!\top}P$, whose rank is the dimension of
+the centers' affine span (at most $3$), so every direction opens at order $2$
+only for a non-collinear $M=3$ or a non-coplanar $M=4$.  Measured at $\mathrm{dps}=60$ over two
 independent $p$-ratios:\ collinear $M=3$ gives orders $(2,4)$ and $M=4$ gives
 $(2,4,6)$, against $(2,2)$ for the equilateral triangle, $(2,2,2)$ for the
 tetrahedron and $(2,2)$ for a bent water-like triangle, with
-$\mathrm{rank}(PD_2P)=1,1,2,3,2$ respectively.  This is the cluster-size
-phenomenon of Batenkov, Demanet, Goldman and
-Yomdin~\cite{batenkov_demanet_goldman_yomdin2019}, whose exponent is controlled
-by the largest cluster and whose $\ell=2$ case is the two-center problem here.
+$\mathrm{rank}(PD_2P)=1,1,2,3,2$ respectively.  The collinear case is the
+sinc Gramian of Batenkov, Demanet, Goldman and
+Yomdin~\cite{batenkov_demanet_goldman_yomdin2019} ($j_0$ is the sinc), whose smallest eigenvalue
+opens at an order set by the largest cluster and whose $\ell=2$ case is the two-center problem here.
 Two consequences, and the second is a limit on what is claimed below.  Water's
-$A_1$ block is \emph{bent}, hence in the full-rank class --- which is why one
+$A_1$ block is \emph{bent} ($M=3$), hence in the full-rank class --- which is why one
 $\mathrm{tri}(1,2,1)$ on the rotated component suffices and the table below
 works.  A \emph{linear} polyatomic is not:\ matching a zero of order $2k$
 requires a polynomial with a zero of the same order, so the single
 $\mathrm{tri}(1,2,1)$ cures only the one order-$2$ direction there.  The lever
-is therefore established for $M=2$ and for non-collinear $M=3$;\ the collinear
+is therefore established for $M=2$ and for water's bent $A_1$ block;\ the collinear
 case is open and is not claimed.
 
 For water's $A_1$ block, $A(\chi)=\bigl[\begin{smallmatrix}1&\sqrt2 a_{\rm OH}\\
@@ -1539,7 +1522,7 @@ $O(1)$
 (\texttt{tests/test\_paper60\_direct\_encoding.py}).
 
 \emph{Scope.} What is established is the \emph{conditioning} statement, on
-$s$-sector shared-scale bases at $M=2$ and \emph{non-collinear} $M=3$ (the
+$s$-sector shared-scale bases at $M=2$ and on water's bent $A_1$ block (the
 collinear case is open and is not claimed), together with the pricing
 above under Table~\ref{tab:resource}'s cost model, and the direct construction
 of Eq.~\eqref{eq:ratio_symbol}.  What is \emph{not} established is the circuit:\
@@ -1580,17 +1563,17 @@ does not beat plain density fitting:\ eigen-Cholesky DF on the same tensor reach
 $13\%$ of its $1$-norm at rank $\le n_{\rm orb}^2$, versus $2.5$--$4.3\times10^4$ momentum
 leaves---the observed gains are DF's, not the momentum representation's.
 
-\subsection{Many-electron molecules: the metric does not compound}
+\subsection{Many-electron molecules: the configuration metric}
 \label{sec:manyelectron}
 
-For a many-electron molecule the generalized-Sturmian secular equation is still
+For a many-electron molecule whose configurations are built from molecular Sturmian
+orbitals, the generalized-Sturmian secular equation is still
 $[\,T^0+T'-p_\kappa\mathbb{1}\,]B=0$---a \emph{standard} eigenproblem, the $-p_\kappa\mathbb{1}$ being
 the identity, not a metric (Avery's general form~\cite{averyphd}); in an atom-centered or $p_\kappa$-scaled configuration
 basis the atomic conveniences ``$T^0$ diagonal'' and ``$T'$ pure numbers'' are lost (see below), while
 Avery and Avery's molecular-Sturmian form keeps $T^0$ diagonal at the price of weights $\beta_\nu$
 found numerically (Sec.~\ref{sec:molecular}).  The resource-relevant question is whether the
 Shibuya--Wulfman metric penalty of Sec.~\ref{sec:molecular} \emph{compounds} with electron number.
-It need not.
 
 \textbf{[SYMBOLIC + MEASURED]} A $k$-electron configuration is a Slater determinant of one-electron molecular
 orbitals, so its configuration-space overlap is the $k$-th compound matrix~\cite{lowdin1955,prosser_hagstrom1968,king1967,burton2021} of the one-electron
@@ -1599,16 +1582,14 @@ one-electron overlap spectrum $\{\lambda_i\}$.  Built from the \emph{raw} $L^2$-
 many-center Coulomb--Sturmians this \emph{grows} with electron number---on the H$_2$-geometry
 two-center basis ($N=6$), $1\times,8\times,9\times\,\mathrm{cond}(S_{L^2})$ at $k=1,2,3$ (worst at
 half-filling), bounded by $\mathrm{cond}(S_{L^2})^{\min(k,N-k)}$ and driven by the
-near-linear-dependence eigenvalue.  Built instead from the \emph{molecular Sturmians}---the
-Shibuya--Wulfman eigenvectors, $S_{\rm SW}$-orthonormal by construction---the configuration overlap
-is the \emph{identity at every electron number}---an algebraic consequence of the
-compound-matrix identity, not a numerical finding;\ only the $1\times,8\times,9\times$
-$L^2$ figures above are measured.  The metric is therefore paid once, at the
-one-electron molecular-orbital construction ($\mathrm{cond}(S_{\rm SW})$ above, with the gerade
-lever), and the $N$-electron secular equation inherits an identity metric:
-\textbf{the molecular metric penalty is one-electron, not $N$-electron}.  It is the on-device analogue
-of the once-executed classical mean-field step that lets production Gaussian simulation carry no
-metric into the many-body Hamiltonian.
+near-linear-dependence eigenvalue.  Built instead from the
+Shibuya--Wulfman eigenvectors (Galerkin molecular orbitals, not the exact molecular Sturmians above), $S_{\rm SW}$-orthonormal by construction---the configuration overlap
+is the \emph{identity at every electron number} in the product metric---an algebraic
+consequence of the compound-matrix identity, not a numerical finding;\ only the
+$1\times,8\times,9\times$ $L^2$ figures above are measured.  The generalized-Sturmian
+$N$-electron metric is weighted by $V_0$, a sum of one-electron terms
+(Eq.~\eqref{eq:general_v0}), not by that product, so the identity does not by itself carry
+over;\ whether the $N$-electron metric penalty stays one-electron is not established here.
 
 \textbf{[MEASURED]} The compound-matrix identity also fixes \emph{where} the
 two centers decompactify:\ because a $k$-electron configuration overlap is the
@@ -1642,16 +1623,16 @@ $\langle 1/r\rangle$ cancels the $-p_\kappa^{-1}$ prefactor and $M$ is a $p_\kap
 matrix, and (ii) on a \emph{single} center $\langle 1/r\rangle=Q/n^2$ collapses the collective scale
 to the root-sum-of-squares $T^0_{\rm bare}=\sqrt{\textstyle\sum_p k_p^2}=Z R_\nu$ (we verify: for He
 $1s^2$, $\sqrt{k^2+k^2}=2\sqrt2=Z R_\nu$ gives the exact bare $-4$~Ha; a naive sum of scales gives
-$-8$).  On \emph{two} centers the nuclear attraction $\langle 1/r_A\rangle+\langle 1/r_B\rangle$
+$-8$).  In that configuration-scaled form on \emph{two} centers the nuclear attraction $\langle 1/r_A\rangle+\langle 1/r_B\rangle$
 acquires off-center terms depending on $Q_\nu R$, so $T^0$ is neither diagonal nor $p_\kappa$-independent,
 and a fixed-scale molecular-Sturmian shortcut is not the isoenergetic matrix at all---it fails the
 non-interacting limit (returning $p_\kappa=2k_{\sigma_g}$ where the correct value is
-$\sqrt2\,k_{\sigma_g}$).  A faithful molecular $1$-norm therefore requires the $p_\kappa$-scaled
+$\sqrt2\,k_{\sigma_g}$).  A faithful $1$-norm of that form therefore needs the $p_\kappa$-scaled
 molecular Goscinskian (config charge $Q_\nu=p_\kappa/R_\nu$, two-center nuclear $T^0$ and two-center
-ERIs at the config scale, solved self-consistently; validated at $R\!\to\!\infty=2$ H atoms and
+ERIs at the config scale, solved self-consistently, and to be validated at $R\!\to\!\infty=2$ H atoms and
 $R\!\to\!0=$ He).  The obstruction is thus not that the integrals are hard---the two-center integrals close
 (Papers~\cite{loutey_paper58,loutey_paper59})---but that the single-center diagonal-$T^0$ structure
-of the atomic matrix does not transfer.
+of the atomic matrix does not transfer to the configuration-scaled form.
 
 \textbf{[MEASURED]} We can nonetheless price the practical alternative.  Building the two-center
 mixed-charge integrals (overlap, nuclear attraction, and ERIs, validated against the exact closed
@@ -1662,7 +1643,7 @@ $-1.174$~Ha at $R_{\rm eq}$.  Its \emph{standard} block-encoding $1$-norm
 $\lambda=\sum_{pq}|h_{pq}|+\sum_{pqrs}|(pq|rs)|$ grows polynomially, $\lambda\sim n_{\rm orb}^{2.2}$, with
 no sublinear behavior for this construction;\ the isoenergetic molecular matrix remains the open
 case above.  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
-(the gerade sector, large-$R$, one-electron-only metric) are the measured molecular savings --- the gerade and large-$R$ levers measured on the $s$-sector only (Sec.~\ref{sec:molecular}).
+(the band-Toeplitz preconditioner, the gerade sector, large-$R$) are the measured molecular savings --- the first two on the $s$-sector only, while on a full $\sigma$ basis large $R$ only delays the growth (Sec.~\ref{sec:molecular}).
 
 \section{Conclusion and scope}
 \label{sec:conclusion}
@@ -1672,22 +1653,21 @@ generalized-Sturmian reformulation converts electronic structure into a
 standard, metric-free eigenproblem---a clean, apparently novel quantum secular
 equation in which the two feared cost risks of the genre are structurally
 absent.  Its block-encoding $1$-norm grows more slowly than the matrix
-dimension over every basis we can compute, and increasingly so.  But the
-sharper statement is a trade-off rather than an efficiency:\ that growth
-belongs to the fixed-$l_{\max}$ basis-growth rule, weakens under full-shell
+dimension over every basis we can compute, and, with $l_{\max}$ fixed, increasingly so.  But the
+sharper statement is a trade-off rather than an efficiency:\ that advantage
+is strongest under the fixed-$l_{\max}$ basis-growth rule, weakens under full-shell
 growth, and is paid for by an accuracy floor whose mechanism is
 Eq.~\eqref{eq:scale_lock}:\ the metric-free form exists only at the scale
-$\lambda=p_\kappa$, and that scale is not the variational optimum.  The floor is
-a \emph{ground-state} pathology --- $6.8$~mHa there at $K=452$, but
+$\lambda=p_\kappa$, and that scale is not the variational optimum.  The error is
+largest for the \emph{ground state} --- $6.8$~mHa there at $K=452$, but
 $1.72$~mHa for $2\,^{1}S$ at identical encoding cost, and---on the $s$-only
 ladder at $K=105$---falling by $4.3\times$, $3.0\times$ and $2.6\times$ across
 the first three rungs of the $^{1}S$ ladder.  Read as a ground-state route to chemical accuracy it is not
-one;\ read as a cheap fixed-accuracy tier, and especially as an
-\emph{excited-state} method --- which is where the generalized-Sturmian
-literature has always been strongest --- it is a real operating point.  The open
-question we leave is whether a weighting potential of different radial shape can
-lower the ground-state floor without breaking Eq.~\eqref{eq:W_diagonal}.  \emph{For molecules}, the
-Shibuya--Wulfman metric returns; on the $s$-sector it is genuinely better-conditioned than the
+one;\ read as a cheap fixed-accuracy tier it is an operating point.  Two
+questions stay open:\ whether any weighting potential of different radial shape
+preserves the Fock mapping, and whether the \emph{excited-state} operating point
+survives the state-preparation cost.  \emph{For molecules}, the
+Shibuya--Wulfman metric returns, with a self-consistency over the scale; on the $s$-sector it is genuinely better-conditioned than the
 $L^2$ overlap---its intra-center block is the identity---and much better at large
 separation, but its inter-center coupling still costs conditioning that grows
 with basis size.  Two qualifications lift this from a caveat to a payoff.  The first is
@@ -1704,17 +1684,14 @@ known order and location, a band-Toeplitz preconditioner bounds it flat in basis
 size without requiring equivalent centers, and it reaches water's $A_1$ block
 (Sec.~\ref{sec:resource}), provided the band is aligned to the symbol's null
 direction --- the same band applied in the unrotated frame is worse than leaving
-the metric untreated.  Established on $s$-sector shared-scale bases at $M=2$ and non-collinear
-$M=3$;\ the collinear case is open and is not claimed.  Neither lever survives
+the metric untreated.  Established on $s$-sector shared-scale bases at $M=2$ and on water's bent
+$A_1$ block;\ the collinear case is open and is not claimed.  Neither lever survives
 $\ell>0$ as stated:\ on a full $\sigma$ basis the metric's conditioning grows
 exponentially in the number of shells, gerade sector included, because the
 one-center set approaches completeness in the molecular metric
-(Sec.~\ref{sec:molecular}) --- which is also where the accuracy is.  And the penalty does not compound with electron number: the
-Shibuya--Wulfman metric is discharged once, at the one-electron molecular-orbital construction,
-after which the many-electron secular equation carries an identity metric
-(Sec.~\ref{sec:manyelectron})---the metric cost is one-electron, not $N$-electron.  The atomic case is a result;\ the molecular case is a frontier that is
-\emph{removable on the conditioning axis} within the $s$-sector, and beyond it reducible, among the
-levers tested, by dropping redundant directions (no preconditioner of that kind exists there), capped on locality
+(Sec.~\ref{sec:molecular}) --- which is also where the accuracy is.  The atomic case is a result;\ the molecular case is a frontier that is
+\emph{removable on the conditioning axis} within the $s$-sector at $M=2$ and on water's bent $A_1$ block, and beyond it reducible, among the
+levers tested, by dropping redundant directions (no tested preconditioner helps there), capped on locality
 by the symbol's other pole, and structurally closed on $\ell$-sparsity.
 
 We have not run the algorithm on hardware, and we do not claim a resource
@@ -1727,7 +1704,8 @@ into a characterized boundary, clean on one side and open on the other.
 
 \begin{acknowledgments}
 The generalized-Sturmian formulation used here is that of J.~E.~Avery and
-J.~S.~Avery, as are the Shibuya--Wulfman integrals and the split-shell account
+J.~S.~Avery, as are the nuclear-attraction form of the Shibuya--Wulfman integrals
+(introduced by Shibuya and Wulfman~\cite{shibuya1965}) and the split-shell account
 of why the helium ground state in particular resists the method.  To these this
 paper adds its reading as a quantum-encoding target, the resource measurements,
 and the results we claim as our own, which are (the list is enumerated,
@@ -1737,7 +1715,7 @@ Eq.~\eqref{eq:no_selection};\ and the variational bound for the fixed-scale
 metric-free problem.  The general-$V_0$ secular equation
 Eq.~\eqref{eq:general_v0}, the molecular identity-form secular equation and the
 nuclear-attraction form of the Shibuya--Wulfman integrals are
-theirs~\cite{avery2017}.  Developed with an AI-augmented workflow under
+theirs~\cite{avery2017}, the first after Goscinski~\cite{goscinski2002}.  Developed with an AI-augmented workflow under
 principal-investigator direction, with the headline numerical claims validated against
 analytical benchmarks and a regression test suite.
 \end{acknowledgments}
@@ -1804,8 +1782,7 @@ J.~E.~Avery, \textit{New Computational Methods in the Quantum Theory of
 Nano-structures}, Ph.D.\ thesis, University of Copenhagen (DIKU), 2011.
 
 \bibitem{averymsc}
-J.~E.~Avery, \textit{The Generalized Sturmian Method: Development,
-Implementation and Applications in Atomic Physics}, M.Sc.\ thesis, University of
+J.~E.~Avery, \textit{The Generalised Sturmian Method}, M.Sc.\ thesis, University of
 Copenhagen, 2008.
 
 \bibitem{herbst2019}

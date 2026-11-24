@@ -1,0 +1,20 @@
+{
+ "target": "paper_60",
+ "date": "2026-11-24",
+ "seed": "2026-11-24",
+ "units": [
+  "cite:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex",
+  "code:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Atomic implementation, validation, and the sublinear 1 -norm",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Conclusion and scope",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Introduction",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::Radial-domain convergence rule",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The isoenergetic reformulation is metric-free for atoms",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The molecular frontier: Shibuya--Wulfman conditioning",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The molecular frontier: Shibuya--Wulfman conditioning / Many-electron molecules: the metric does not compound",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The molecular frontier: Shibuya--Wulfman conditioning / Resource estimate: the gerade lever is the equivalent-center payoff",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The naive obstruction: 1 -norm inflation from L^2 orthogonalization",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::The quantum algorithm and its novelty",
+  "prose:papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex::front"
+ ]
+}

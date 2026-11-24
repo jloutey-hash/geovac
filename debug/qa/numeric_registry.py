@@ -557,7 +557,8 @@ MEASURED = {
                                "reached by the BEST 102 configurations (ranked by "
                                "ground-state weight) drawn from the K=244 pool, "
                                "locked-scale posing -- the sharpest selection test "
-                               "of Avery's '102 optimized configurations'",
+                               "of a 102-configuration family (Avery's 102 are "
+                               "isoenergetic, in a non-Goscinskian basis)",
         q=None,
         provenance="MEASURED 2026-09-08, debug/p60_avery_102_probe.py. ABOVE the "
                    "pool's own 7.057 mHa, as Cauchy interlacing requires: a "

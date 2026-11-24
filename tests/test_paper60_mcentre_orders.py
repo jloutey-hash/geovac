@@ -104,9 +104,10 @@ def test_non_collinear_geometries_open_entirely_at_order_two(label, pos):
 def test_the_mechanism_is_the_rank_of_the_squared_distance_form():
     """Rejects: "the orders are an empirical fact with no mechanism".
 
-    The paper asserts P D2 P is rank ONE for collinear centres and full rank
-    M-1 otherwise; that rank is what predicts how many directions open at
-    order 2, so it must be tested and not merely narrated.
+    The paper asserts P D2 P = -2 P X X^T P is rank ONE for collinear centres
+    and, in general, the dimension of the centres' affine span (at most 3);
+    that rank is what predicts how many directions open at order 2, so it
+    must be tested and not merely narrated.
     """
     assert _pd2p_rank(COLLINEAR_3) == 1
     assert _pd2p_rank(COLLINEAR_4) == 1

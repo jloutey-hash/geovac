@@ -13,8 +13,12 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **STATUS (2026-11-22): latest run FULL #3 (v6.8.9, unseeded) = FAIL, remediated; RESEARCH-GRADE NOT earned
-> (8 OWNER-LARGE). Next: a claim-search DELTA over the six remediated units. Criteria re-frozen 2026-11-22.**
+> **STATUS (2026-11-24): /qa loop run 1 (v6.14.3, PI-invoked, unseeded) = STOPPED AT THE NON-CONVERGENCE
+> OFF-RAMP (no verdict).** L0a sources first fixed 16 citation/attribution rows (Avery's own text: the -2.90250 Ha
+> figure is "102 isoenergetic configurations" in a non-Goscinskian basis, not an "ordinary variational CI");
+> L0b inventory 5 OWNER-LARGE families; L1 rounds 3, 4, 2, 3 OWNER-LARGE (a second rise). Every verified LARGE fixed
+> with a C16 entry; the round-4 fixes are unreviewed. RESEARCH-GRADE not earned. Criteria items 3, 8, 11, 17, 26
+> re-frozen 2026-11-24 under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
 
 > **RUN 2026-09-11 — DELTA verification, unseeded: DEFECTS, remediated. NOT certified.**
 > Five dimensions. Deterministic layer 12/12. Citations CLEAN. **2 LARGE + 25
@@ -514,8 +518,12 @@ registered rather than guessed.
    **The residual is the SCALE LOCK, not basis incompleteness** (`eq:scale_lock`; span
    deficit owned by C21 `p60_span_deficit_spdf`). **The Avery 102-configuration comparison is
    WITHDRAWN** — `eq:no_selection` proves that figure unreachable in the locked posing at any
-   K or selection, and a relayed consultation attributes it to a scale-optimized
-   (ordinary variational CI) calculation. Any prose reinstating either = MATERIAL.
+   K or selection, and Avery's own text places it in a different (non-Goscinskian)
+   generalized-Sturmian basis, "102 isoenergetic configurations based on Coulomb Sturmians"
+   (averyphd, reprinted Avery & Avery chapter, p.12) (re-frozen 2026-11-24, PM under the PI's
+   standing rule; was: ~~and a relayed consultation attributes it to a scale-optimized (ordinary
+   variational CI) calculation~~, contradicted by the primary text; C16 `p60-avery102-ordinary-ci`).
+   Any prose reinstating the comparison, or the "ordinary variational CI" description, = MATERIAL.
 4. **Atomic sublinear 1-norm [MEASURED].** `eq:sublinear` — ‖M‖₁ grows more slowly than
    the configuration count K on a **converged radial domain**, opposite of the naive
    inflation. Exponent owned by C21 `p60_onenorm_exponent` (s-only companion
@@ -542,9 +550,14 @@ registered rather than guessed.
    H2+ binds 1.3% s-only. **Scope (re-frozen 2026-11-22):** the flat gerade kappa and the
    table are s-sector; the sigma-basis gerade block grows exponentially (item 28).
    Stating the flat gerade constant as a basis-independent property = MATERIAL.
-8. **Metric cost is ONE-electron [MEASURED].** k-electron config overlap = k-th compound
-   matrix of the 1e overlap; SW-orthonormal molecular Sturmians → identity metric at every k;
-   metric discharged once at the 1e MO construction — does not compound with electron number.
+8. **The configuration metric [SYMBOLIC] (re-frozen 2026-11-24, PM under the PI's standing
+   rule).** k-electron config overlap = k-th compound matrix of the 1e overlap; SW-orthonormal
+   molecular Sturmians → identity config overlap in the PRODUCT metric at every k. The
+   V_0-weighted N-electron metric is not that product, so "the metric cost is one-electron"
+   is not established; stating it = MATERIAL (C16 `p60-metric-one-electron`). Was:
+   ~~**Metric cost is ONE-electron [MEASURED].** ... SW-orthonormal molecular Sturmians →
+   identity metric at every k; metric discharged once at the 1e MO construction — does not
+   compound with electron number.~~
 9. **Water gerade-lever-FAILS [MEASURED].** C2v water A1 ground-state block cond∼N^1.97
    (R^2=1.000; 19.9→698 over N=6→36), NOT flat; zeroing the O↔H block → cond≈2. The lever is
    equivalent-center-only, not symmetry-as-such. **Scope (re-frozen 2026-11-22):** s-only
@@ -570,9 +583,12 @@ registered rather than guessed.
     variational bound is automatic, not fortunate; freeing the scale reaches chemical
     accuracy but hands back BOTH advertised cost risks and the encoding advantage
     (`p60_freescale_set_sonly`, a MATCHED SET on one ladder — quoting one member against a
-    value from another ladder = MATERIAL); and the floor is a **ground-state pathology**
-    (`p60_posing_cost_ground` vs `p60_posing_cost_exc`, `p60_gnd_ratio_k452` vs
-    `p60_exc_ratio_k452`), not a property of the method.
+    value from another ladder = MATERIAL); and the floor is **strongly state-dependent, largest
+    for the ground state** (`p60_posing_cost_ground` vs `p60_posing_cost_exc`, `p60_gnd_ratio_k452`
+    vs `p60_exc_ratio_k452`) (re-frozen 2026-11-24, PM under the PI's standing rule; was:
+    ~~a **ground-state pathology** ..., not a property of the method~~: the floor is the scale
+    lock, non-zero at every root, and 2^1S's bracket also sits above chemical accuracy; C16
+    `p60-floor-ground-state-pathology`).
 12. **No selection rescues the locked posing [INTERNAL THEOREM].** `eq:no_selection` — T′
     being pure numbers makes any sub-family's secular matrix exactly a principal submatrix,
     so Cauchy interlacing gives E(A) ≥ E(M). Measured corollary owned by C21
@@ -620,7 +636,10 @@ registered rather than guessed.
     the constants' orthogonal complement for every arrangement — but the order at which each
     direction opens is governed by `rank(P D2 P)`, which is ONE for collinear centres, so a
     linear polyatomic opens at orders 2, 4, ..., 2(M-1). The lever is established for `M = 2`
-    and NON-COLLINEAR `M = 3`; **claiming it for a linear polyatomic = MATERIAL.** Backing
+    and for water's bent `A_1` block (re-frozen 2026-11-24, PM under the PI's standing rule;
+    was: ~~and NON-COLLINEAR `M = 3`~~: the preconditioner was built only on water's `A_1`;
+    C16 `p60-noncollinear-m3-established`); **claiming it for a linear polyatomic, or as built
+    for a generic non-collinear `M = 3`, = MATERIAL.** Backing
     `tests/test_paper60_mcentre_orders.py`. External: Batenkov-Demanet-Goldman-Yomdin.
 18. **The amplitude floor [SYMBOLIC].** `eq:amplitude_floor` — any `X` with `X^T S X = I`
     satisfies `||X|| = ||S^{-1/2}||` EXACTLY, independent of the factorization, so no
@@ -691,9 +710,12 @@ registered rather than guessed.
 26. **The law is carried by the TRANSLATION, not the metric [MEASURED + PRIOR ART].** The
     generalized symbol is the quotient, so a smooth positive radial weight cancels; the
     vanishing-weight CONTROL is the load-bearing half and reporting the agreement without it
-    = MATERIAL. **Prior art (2026-09-12): Ahmad et al. give this EXACTLY for the tau/DST-I
-    algebra — the structure this paper works in — so the measurement confirms a theorem
-    rather than establishing one;** claiming it as novel = MATERIAL. **Scope that must stay
+    = MATERIAL. **Prior art (2026-09-12): Ahmad et al. give the banded-Toeplitz analogue as an
+    asymptotic expansion, and in the tau (DST-I) algebra the statement is an identity, so the
+    measurement confirms a known result rather than establishing one;** claiming it as novel =
+    MATERIAL. (re-frozen 2026-11-24, PM under the PI's standing rule; was: ~~Ahmad et al. give
+    this EXACTLY for the tau/DST-I algebra~~; the paper's object is not theirs and their text
+    was not reachable to confirm the tau identity.) **Scope that must stay
     attached:** this is NOT `V_0`-independence, since a position-space-local `V_0` acts by
     convolution and leaves the class. Backing `tests/test_paper60_contraction_window.py`.
 27. **The translation identification is NOT ours [PRIOR ART].** Shibuya-Wulfman's own
@@ -746,6 +768,30 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-24 — **/qa loop run 1 (v6.14.3, PI-invoked, unseeded; criteria quoted and confirmed) = STOPPED,
+  NOT CONVERGING (off-ramp 3: a second rise). No verdict; RESEARCH-GRADE not earned.** L0 gates 14/14 PASS;
+  coverage before 6/13. **L0a sources first** (two Opus citation reviewers, 49 external bibitems; Avery's PhD thesis
+  read by the PM, pp.10-25 of its reprinted Avery & Avery chapter): 16 rows fixed (-2.90250 description and
+  "102 optimized" -> "102 isoenergetic"; Ahmad et al. = banded-Toeplitz analogue, tau identity not attributed;
+  Boettcher-Widom "state", not "prove"; KMS for Toeplitz sections; BDGY = collinear sinc Gramian; Loewdin
+  "underlies"; CBS constant = sigma_max; liang2022 not qubitization, liang/baek not block-encoded; Shibuya-Wulfman
+  integrals credited to Shibuya-Wulfman; uncited "articulated independently" deleted; averymsc subtitle deleted;
+  many-electron identity form scoped to molecular-Sturmian configurations). C16 `p60-avery102-ordinary-ci`.
+  UNREADABLE and raised to the PI: the split-shell / in-out account credited to Avery (paper + Avery map).
+  **L0b inventory** (three Opus reviewers): 5 OWNER-LARGE families fixed: sublinearity "belongs to the growth rule,
+  not the construction" (contradicted the full-shell data); "exact derivation" of the conditioning law; "the metric
+  does not compound / one-electron" (argument held for the product metric only; the SW half of its test cannot
+  fail; matrix row now BACKED-WEAK); "established for non-collinear M = 3" (built only on water's A_1); abstract
+  "analysed" circuit. **L1 rounds:** 3 (growth-trend scope; floor "ground-state pathology"; tab:resource omitted the
+  molecular outer loop over k), 4 ("opposite of the naive inflation" across the K and Q axes; rank(PD_2P) "full rank
+  M-1" false for M >= 5 / coplanar M = 4; "removes the conditioning cost outright"; two-centre obstruction without
+  "configuration-scaled form"), 2 (unscoped rotation clause; Conclusion "a real operating point" vs the body's
+  [OPEN]) + 1 SURFACE-LARGE (Paper 58's two-centre cost-conservation universalized), 3 ("leading-order derivation"
+  left by the round-0 fix; "uniformly better than L2" on one basis size; Conclusion calls K = 452 errors "the
+  floor"). All fixed, 17 new C16 entries plus 3 widened (each fired on the old wording, silent after); round-4 fixes unreviewed.
+  Surfaces fixed: group2 synthesis, INDEX, claims register, claim matrix, Paper 58 l.1100, Avery map, archive
+  markers. Re-frozen under the standing rule: items 3, 8, 11, 17, 26. SMALL debt: `docs/qa/paper_60.debt.md`,
+  run-1 blocks. PI items: split-shell credit; Fock-rigidity upgrade of the [OPEN] V_0 question (strengthening).
 - 2026-11-22 — **FULL #3 (unseeded, PI-invoked; criteria re-frozen) = FAIL, remediated (v6.8.9). RESEARCH-GRADE
   NOT earned.** Gates 16/16 PASS (incl. C25 + selftest). Dispatched: claims x3 (Opus), code x2 (Opus; 138 + 143
   passed with --slow; every atomic and molecular keystone constant re-derived independently; guards fire-tested),
