@@ -822,3 +822,16 @@ the real corpus.
   the guard's own factorizations and the Kolos-Wolniewicz pattern (C16 `p59-unequal-exponents-genus-one`, fired 3;
   the R2 Conclusion fix had copied the body sentence). Two consecutive non-zero rounds without a decrease = the
   non-convergence off-ramp. Decisions under the standing rule: none needed this run. ~20 SMALLs logged; no stamps.
+- **2026-11-23 /qa paper_59 (loop run 3, first run under v6.12.0: claim inventory + check before writing; v6.12.1):
+  STOPPED, NOT CONVERGING (no verdict).** L0 gates unchanged since run 2 (green; coverage 13/22, no cert_stamps
+  rerun). **L0b inventory** (four fresh reviewers, ~330 result sentences): ~45 not MATCHES; verified overstatements
+  fixed in one pass (51 edits over P59, the period ladder, the claim matrix, the topic lookup; C16
+  `p59-inventory-overstatements`, fired 21, silent after); record `docs/qa/paper_59.inventory.md`. **L2:** the
+  subordination identity BUILT (`tests/test_paper59_subordination_identity.py`, constant 1/(2 sqrt(pi)), three
+  points; fire-tested three wrong answers; reviewed SOUND). Rounds **1, 2, 0, 1 OWNER-LARGE**: R1 eq:pf presented
+  without the Lesiuk-Moszynski credit in the abstract, Sec. reduction and Sec. literature (pre-existing; C16
+  `p59-eqpf-prior-art-credit`); R2 two fix-introduced (Paper 61 placement tag on a subordinate clause; the
+  1970-unknown restatement without its independence cap; C16 `p59-loop3-round2`); R3 zero; R4 "seven distinct
+  operators of orders 6 to 13" contradicted by the later record IC (orders 6 to 20; pre-existing, deleted; C16
+  `p59-component-operator-orders`). The second rise (0 -> 1) is the non-convergence off-ramp. Decisions under the
+  standing rule: none needed. SMALLs logged; no stamps.

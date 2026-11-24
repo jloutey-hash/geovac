@@ -284,3 +284,109 @@ Claim-search DELTA #2 additions (2026-11-23; SMALL, units not opened by a LARGE 
   compute the local basis to order D^2.
 - Recurrences of the logged Fock item: abstract l.36-38 "the Fock projection under which Coulomb--Sturmians become
   hyperspherical harmonics" and sec:f12 l.759 "a Fock dispersion factor"; "in momentum space", "a dispersion factor".
+
+**/qa loop run 3, L0b claim inventory (2026-11-23): verified wording nits not fixed (edit bar), and record notes.**
+Fixed rows are in `docs/qa/paper_59.inventory.md`. Line numbers are start-of-run. Resolved from earlier blocks by the
+inventory fixes: the l.269-270 Coulomb-Sturmian gloss (deleted).
+- Stated precisions vs guards: 31 digits (abstract, l.285) vs a 1e-30 guard; 3e-10 (l.201) vs a 1e-9 guard;
+  6e-18 (l.258) understated (guard 1e-35).
+- Integrated-class restatements at l.128-129, l.311-312, l.820-821 keep only "assuming its constants linearly
+  independent"; each names Sec. scope. Copy "over Q-bar; minimal operators not certified" if touched. Also: l.1026
+  says independent over Q, l.1093/1253/1259 over Q-bar; check whether the two assumptions are meant to differ.
+- Upgrades (deflation-safe to leave): l.388-390 D ln D is [MEASURED] but follows symbolically (exponents {0,1,1,2}
+  plus the single Jordan block); l.498-505 "[OBSERVATION] N(D) is not a period of a Fuchsian connection" follows
+  from irreducibility + irregularity (a Fuchsian annihilator would have L as a right factor).
+- l.490-494 "never saturating" generalizes from the fit degrees tried; l.546-547 "confirmed ... by singularity
+  analysis" is driver-only; l.603 "robust across pole windows" is driver-only (test: one window).
+- Citation checks for the citation reviewer: BBBG Eqs. 19/30 unshifted (l.333-336); Pachucki "second-order ...
+  Bessel" (l.379-381); BMSW "all orders in epsilon" (l.433-436); bonisch2021 relevance (l.505); Sabbah "local, hence
+  algebraic" (l.563-566); Silverstone attribution while the full text is unread (l.880-881 vs l.893-894).
+- l.688-693 drop the intro's qualifiers (Ozdogan "linear conformations", Avery "inferred from the published
+  abstracts"); l.745/748 uncited "standard" and "first workaround"; l.788 "the Laplace image of a maximal cut with
+  exponent -1/2" is an untagged reading.
+- l.792-794 "the same-pair collapse is a property of the Coulomb kernel": the symmetric same-pair patterns still
+  collapse with the geminal; scope to generic exponents.
+- l.965-966 "Gaussian functions have no cusp, so the contact reading says ... no power-law tail": cusp-free Slater
+  functions keep tails (Sec. zero contact); the operative property is that Gaussians are entire.
+- l.1018-1020 "carry zero weight" is inferred from a finite measurement (matrix row: PARTIAL, declared).
+- Guards weaker than prose, records carry the rest (no action unless a record is lost): constant sets to l = 1000,
+  decay at l = 220, the 17-constant equal-arm set (record only, no test), 1e-4 at l = 60 (guard 1.5e-3 at l = 40),
+  the Gaussian crossover l* (record only), the order-9 division and the 1970-unknown bound (matrix gap row).
+- l.574-575 "N(D) is the Laplace transform of the sunrise elliptic differential" rests on the subordination identity
+  (l.381-386), which goes to L2 as a BUILD.
+
+**/qa loop run 3, round 1 SMALLs (edit bar; line numbers as of round 1):**
+- Irreducibility statements (abstract, l.633, l.1287, Conclusion) omit rho != 1: at rho = 1 the L coefficient
+  -D(1-rho) vanishes and eq:pf factors through d/dD; the FL argument needs four distinct branch points. Add "for
+  rho != 1" at l.633.
+- l.382-383 subordination: "whose sqrt(linear form) is the genus-one signature" -- the square root of a linear form is
+  also there on the genus-zero diagonal; write "whose sqrt(s1 c1 + s2 c2) with c1 != c2" or delete the gloss.
+- l.415-416 "the third centre enters only through space": Z enters through D2 = |X-Z| too; l.833 has it right ("the
+  third center enters only through the relative orientation"); write "the bond angle".
+- l.240-243 "the transcendental content enters through the radial factor": sec:scope shows the integrated value
+  leaves the class through the angle sum; delete the clause.
+- l.1038-1039 "Its minimal operator (not certified) ... order 14": copy frozen item 16, "its operator of least order
+  found is order 14 (not certified minimal)".
+- l.1294-1295 and l.995: the 1970-unknown negative also rests on 1s functions and the independence assumption (cap
+  l.1018); append them.
+- l.198-199 prints 3e-10 against a 1e-9 guard (comment 2.7e-10); tighten the guard separately or print 1e-9.
+- Fock attribution (already logged): add l.254 "Fock's substitution k sqrt(c) = m sinh(theta)" (uncited; not Fock's)
+  and l.693 "via the Fock projection". Frozen headline 6 names the Fock projection, so the abstract wording is a
+  criteria-level decision.
+- l.657-660, l.1298-1299 Paper 61's Eisenstein/CM placement is restated without its [OBSERVATION] tier (frozen item
+  8); move the tag before "places".
+- l.499-501 \cite{bonisch2021} backs a statement about N(D) (already logged in run 2).
+- l.127-128, l.309, l.814-815 integrated-class restatements drop "over Q-bar; minimal operators not certified"; l.1018
+  says over Q where others say Q-bar (already logged).
+- l.144 "that is the production baseline for any cost claim below": no cost claim follows; delete.
+- l.835-837 names O 1s/2s/2p orbitals; the two pinned integrals use O 2p and H 1s only.
+- UNBACKED readings: l.405-410 Kallen-Lehmann / two-particle cut / mass-splitting gloss (only a >= 2 zeta is checked);
+  l.872-873 Silverstone attribution stated as fact while l.885 says the full text was not read.
+- Upgrade candidates: eq:inmodule existence may be provable (twisted de Rham rank 4, the FL rank fact), leaving only
+  deg_D P_k = 2 measured; sqrt(c1) N(0) = K(1-rho) is classical.
+
+**/qa loop run 3, round 2 SMALLs (new; repeats of logged items omitted):**
+- l.587 "A search over the base field Q(rho)(D) at rho = 1/5": at fixed rho the field is Q(D).
+- l.792-794 "(AA|AA) and (AB|AB) classes give rho = 1, the equal-scale collapse of Eq. curve": rho here is the
+  geminal master's operator parameter, not the exchange fibre curve (which l.49/308/1317 say keeps genus one); write
+  "give rho = 1 in the master's operator".
+- Abstract l.29-32 opening drops the body's l.97-99 caveat (at unequal exponents the exchange series does not stop;
+  its sum carries the master integral). "Term by term" keeps it literally true.
+- l.689-692 the Averys' route "with no genus reading our search could find" drops l.159-160's "inferred from the
+  published abstracts".
+- l.380-385 the subordination sentence says "the same object" right after N(D); the formula is M(D1, D2). Write
+  "casts M as".
+- l.864-866, l.871-872 the cusp-cusp coefficient C is the equal-length value (l.907, l.918 say it does not carry
+  over); add "at equal bond lengths". Borderline LARGE by the round-2 reviewer; logged earlier as SMALL.
+- l.664 "the one problem that remains open" -> "the one problem about N(D) that remains open".
+
+**/qa loop run 3, round 3 SMALLs (new):**
+- l.1300-1302 open problem: "the one-electron analogue obeys an operator of order 8, though its Legendre coefficients
+  obey a recurrence in ell of order 41" -- "its" reads as the one-electron integral's; the order-41 recurrence is
+  (XY|XZ)'s (l.1009-1011). Write "though the (XY|XZ) Legendre coefficients obey". (Text the loop wrote.)
+- l.659-664: "[OBSERVATION] ... Paper 61 places the object ... The differential-Galois reducibility question is
+  thereby settled" -- the settlement is the FL argument and the monodromy, not the Paper 61 sentence; delete
+  "thereby"; "places the object" -> "places the radial core" (Paper 61 l.61; P59 l.1303).
+- Abstract l.52-53 "and to the complete elliptic integral K at zero separation": body has sqrt(c1) N(0) = K(1-rho)
+  at D = 0; copy "and at D = 0 to K(1-rho)/sqrt(c1)".
+- l.997-998 "the integral is analytic at both" names three points; "at all three".
+- NIT l.188 "and there is nothing to diagonalize" is an unbacked gloss; delete.
+- Understatement: l.1303 B = pi Omega sits under [OBSERVATION]; Paper 61 has it [SYMBOLIC].
+
+**/qa loop run 3, round 4 SMALLs (new):**
+- l.101-104 "they sit at transcendence weight one, and no dilogarithm appears" can read as the whole two-center
+  class; Paper 58 l.618-620: the unequal-exponent exchange integrals have weight two. Add "term by term" or "(the
+  master integral is weight two, Paper 58)".
+- l.380-385 subordination: the "two-scale sunrise integral" label is untested (the test backs the identity for M
+  with D1, D2 >= 0.5 only); l.399-400 calls M "the two-propagator correlator", and l.571 leans on the sunrise label.
+  Check the label against the primary literature; otherwise "casts M (D1, D2 > 0) as a two-parameter Schwinger
+  integral" and drop or tag "sunrise". UNBACKED.
+- l.1263-1264 "whether the blocking piece is elliptic is a reading of local data": record IC-3 reads the six stuck
+  pieces as "other", not elliptic. Write "the six order-6 pieces are not classified" or delete the clause.
+- Conclusion l.1320-1321 "the radial core is an instance of the modern theory of elliptic Feynman integrals" is
+  untagged; the abstract (l.56) and l.696 hold this placement at [OBSERVATION].
+- Test-side NIT: `tests/test_paper59_pf_dictionary_guards.py` l.178 comment "Paper 59 prints 1.8e-10" is stale
+  (the paper now quotes the 1e-12 guard).
+- Inventory-process note: the L0b reviewer graded l.999-1001 ("seven distinct operators of orders 6 to 13") MATCHES
+  against record AO3 alone; round 4 found the later record IC (cited by the paper) contradicts it. An inventory row
+  backed by a record should also be checked against later records on the same object.

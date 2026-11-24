@@ -11288,6 +11288,116 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-inventory-overstatements",
+        # /qa paper_59 loop run 3, L0b claim inventory (2026-11-23). Sentences whose quantifier, scope or precision
+        # went beyond their backing, each checked against its test or the paper's own derivation:
+        # "three phases, not three foci" (eq:reduced carries the bond lengths in e^{-D Delta}); characteristic roots
+        # "of the curve" eq:curve (they are the branch points of Q(x), a different model); "not an elementary
+        # subtopology" (one ansatz excluded at one rho); "Only the two hydrogen cusps" (cusp-free functions give
+        # tails too, Sec. zero contact); "seven three-center integrals" (tests pin two); "two test points ... 1e-15"
+        # (Table III to its printed digits); "full closed form" (BMSW: iterated integrals); F12 "to 1e-14" (guard:
+        # same-centre densities, 1e-10); K0 "the momentum-space Coulomb--Sturmian object" (no backing); the order-41
+        # recurrence / 1970-unknown restatement without its caps.
+        "pattern": r"three\s+(?:\\emph\{)?phases\}?,?\s+(?:rather\s+than|not)\s+three\s+foci"
+                   r"|three\s+cent(?:er|re)s\s*(?:=|are)\s*three\s+(?:phases|PHASES)"
+                   r"|exactly\s+the\s+four\s+branch\s+points\s+of\s+the\s+curve"
+                   r"|not\s+an\s+elementary\s+subtopology"
+                   r"|[Oo]nly\s+the\s+two\s+hydrogen\s+cusps"
+                   r"|seven\s+three-cent(?:er|re)\s+integrals"
+                   r"|two\s+test\s+points\s+were\s+reproduced\s+to\s+\$10\^\{-15\}"
+                   r"|now\s+known\s+in\s+full\s+closed\s+form"
+                   r"|reproduces\s+a\s+direct\s+position-space\s+quadrature\s+to\s+\$10\^\{-14\}"
+                   r"|momentum-space\s+Coulomb--Sturmian\s+object"
+                   r"|its\s+operator\s+in\s+\$x\$\s+has\s+more\s+than\s+about",
+        "exempt_if_nearby": withdrawal_marker("p59-inventory-overstatements"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 3, L0b claim inventory).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-eqpf-prior-art-credit",
+        # /qa paper_59 loop run 3, round 1 (2026-11-23). OWNER-LARGE: sec:literature named Broadhurst's doubled-argument
+        # moment as "the closest published analog" of the object of Eqs. besselmoment--pf and never mentioned that the
+        # fourth-order operator eq:pf is Lesiuk--Moszynski 2012's, rescaled (sec:f12; test_lm_operator_is_eq_pf_rescaled);
+        # the abstract and sec:reduction also omitted the credit. Now credited at all three.
+        "pattern": r"closest\s+published\s+analog\s+to\s+Eq\.~\\eqref\{eq:besselmoment\}",
+        "exempt_if_nearby": withdrawal_marker("p59-eqpf-prior-art-credit"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 3 round 1: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-loop3-round2",
+        # /qa paper_59 loop run 3, round 2 (2026-11-23). Two OWNER-LARGE, both in text the loop wrote: the Paper 61
+        # Eisenstein/CM placement restated with the [OBSERVATION] tag on a subordinate clause only (Paper 61 and frozen
+        # criterion 5 hold the placement itself at OBSERVATION), at sec:obstruction and the open problem; and the
+        # 1970-unknown nonexistence restated without the body cap "1s functions; the constants are assumed linearly
+        # independent". Tags now head the sentences; the cap is copied.
+        "pattern": r"of\s+which,\s+\\textbf\{\[OBSERVATION\]\},"
+                   r"|Bessel-moment\s+period\s+and,\s+\\textbf\{\[OBSERVATION\]\},"
+                   r"|unknowns\s+exists\s+at\s+any\s+order\s+up\s+to\s+\$40\$\s+\(two\s+geometries,\s+two\s+primes\),",
+        "exempt_if_nearby": withdrawal_marker("p59-loop3-round2"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 3 round 2: 2 OWNER-LARGE, fix-introduced).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-component-operator-orders",
+        # /qa paper_59 loop run 3, round 4 (2026-11-23). OWNER-LARGE (pre-existing): "the constant components alone
+        # carry seven distinct operators of orders 6 to 13" came from record AO3, which found 26 of the 31 components
+        # (five pure-exponential ones not found); the later record IC (cited by the paper) built all 31, minimal orders
+        # 6 to 20. Clause deleted; the record pointers stay.
+        "pattern": r"carry\s+seven\s+distinct\s+operators\s+of\s+orders\s+\$6\$\s+to\s+\$13\$",
+        "exempt_if_nearby": withdrawal_marker("p59-component-operator-orders"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-23 (/qa paper_59 loop run 3 round 4: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

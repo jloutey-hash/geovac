@@ -35,8 +35,8 @@ them to a single infinite expansion or a one-dimensional numerical quadrature.
 Evaluating the two-electron three-center integral
 $(XY|XZ)$ over $1s$ orbitals in momentum space---the Fock projection under
 which Coulomb--Sturmians become hyperspherical harmonics, the setting native
-to the Averys' generalized-Sturmian program---the three centers enter as
-three \emph{phases} rather than three foci.
+to the Averys' generalized-Sturmian program---the three centers enter through one phase and
+the two bond lengths, not as three foci.
 \textbf{[MEASURED]} The resulting momentum integral reproduces the reference
 value (agreement $1.9\times10^{-14}$ with McMurchie--Davidson on the same
 Gaussian fits; with the true Slater density, $4.3\times10^{-7}$ against the
@@ -45,22 +45,23 @@ its angular part collapses to a single spherical Bessel kernel.
 \textbf{[MEASURED / classical]} What remains---the radial content---is a
 two-scale Bessel moment whose period is a \emph{complete elliptic integral}
 (verified to 31 digits), living on the genus-one curve
-$y^{2}=(c_{1}k^{2}+1)(c_{2}k^{2}+1)$, which is rational exactly on the diagonal
+$y^{2}=(c_{1}k^{2}+1)(c_{2}k^{2}+1)$, which is rational on the diagonal
 $c_{1}=c_{2}$;\ the two-center exchange class builds the same curve and still closes term by term in the two-center seed set.  \textbf{[SYMBOLIC +
 MEASURED]} At fixed Feynman parameters, the slice $N(D)$ at $D_{2}=0$ (a fibre that the $(s,t)$ integrations can lower in class) is the Laplace transform of the elliptic
 differential---an elliptic deformation of the Bessel $K_{0}$, reducing to
-$K_{0}(D)$ when one scale decouples ($\rho\to0$) and to the complete elliptic
+$K_{0}(D)/\sqrt{c_{1}}$ when one scale decouples ($\rho\to0$) and to the complete elliptic
 integral $K$ at zero separation---and satisfies an explicit fourth-order
-Picard--Fuchs equation with polynomial coefficients, whose characteristic roots are exactly the four branch points
-of the curve.  \textbf{[OBSERVATION]} This places the radial core of $(XY|XZ)$ inside
+Picard--Fuchs equation with polynomial coefficients (the operator Lesiuk and Moszynski published, rescaled, for the
+two-center geminal master integral), whose characteristic roots are exactly the four branch points
+of that differential.  \textbf{[OBSERVATION]} This places the radial core of $(XY|XZ)$ inside
 the modern theory of Bessel moments and two-mass elliptic Feynman integrals;
 the identification appears to be unmade:\ an absence from a targeted search,
 not a proof of absence.
 \textbf{[OPEN]} We do \emph{not} give the finite closed form, and we show the
 natural route to a closed form of the $D_{2}=0$ slice is obstructed: the elliptic-dilogarithm (unequal-mass
 sunrise) mechanism does not engage:\ \textbf{[MEASURED]} the modulus Picard--Fuchs source
-is not an elementary subtopology but lies in the integral's own Gauss--Manin
-$D$-module, and \textbf{[SYMBOLIC PROOF]} the branch-point boundary that would supply the sunrise's tadpole
+lies in the integral's own Gauss--Manin
+$D$-module, which a period-plus-Bessel ansatz only approximates, and \textbf{[SYMBOLIC PROOF]} the branch-point boundary that would supply the sunrise's tadpole
 vanishes identically.  \textbf{[OBSERVATION]} The $D_{2}=0$ slice is therefore an elliptic transcendent of a different type, which the
 elliptic-dilogarithm mechanism does not reach:\ a period of a rank-four irregular connection.
 \textbf{[SYMBOLIC + MEASURED]} That connection is \emph{irreducible}---it is the
@@ -90,8 +91,7 @@ orbital's integral in the $D$-module of the $1s$ one.
 The electron-repulsion integral over Slater-type orbitals on two centers is
 one of the oldest solved problems in molecular quantum
 mechanics~\cite{harris_michels1967}.  In prolate
-spheroidal coordinates, with the two nuclei at the foci, the Neumann
-expansion of $1/r_{12}$ terminates against the orbital angular momenta, and
+spheroidal coordinates, with the two nuclei at the foci,
 every integral reduces, term by term in its Neumann expansion, to elementary
 functions together with the exponential integral $E_{1}$, the logarithm, and
 Euler's constant~$\gamma$ (at unequal exponents the exchange series does not
@@ -104,7 +104,7 @@ sit at transcendence \emph{weight one}, and no dilogarithm appears, even
 though the ordered radial integral has the simplex shape that generically
 produces one.  In the direct-Coulomb $(AA|BB)$ class the closed form is a rational
 combination of $\{1,\,e^{-\lambda R}\}$ whose zeros Lindemann--Weierstrass
-separates;\ that is what lets \emph{that block} be \emph{decided} rather than
+separates at any algebraic $R$;\ that is what lets \emph{that block} be \emph{decided} rather than
 merely counted (Paper~58~\cite{loutey_paper58}).  It does not extend to the
 three genuinely cross classes, which carry $E_1$, $\ln$ and $\gamma$ seeds and
 remain counted---weight one is not the same as decidable.
@@ -157,7 +157,7 @@ calculation is Avery's momentum-space route~\cite{avery2013}---the same
 Fock-projection method on the same objects;\ a targeted search finds it, like
 the other prior work found, carrying the evaluation to expansion and numerics without drawing the
 genus reading, though this is a search-negative inferred from the published
-abstracts, not a verified absence.  What is new here is the reading: that the residual radial object is a
+abstracts, not a verified absence.  What this paper adds is the reading: that the residual radial object is a
 specific elliptic Bessel moment.  We work throughout with $1s$ orbitals at a
 common exponent; the generalization to higher $(n,\ell,m)$ multiplies the
 integrand by solid harmonics and shifts exponents, which leaves the genus of the curve
@@ -185,8 +185,7 @@ e^{i\bm k\cdot(\bm r_{1}-\bm r_{2})}/k^{2}$, the integral becomes
   \label{eq:momentum}
 \end{equation}
 %
-Each center now appears only through a phase $e^{i\bm k\cdot\bm R}$: three
-centers are three phases, not three foci, and there is nothing to
+No center is a focus, and there is nothing to
 diagonalize.  Equation~\eqref{eq:momentum} is exact; the only content is the
 density Fourier transform $\tilde\rho$ and the $\bm k$ integral.
 
@@ -244,8 +243,7 @@ Yukawa) are elementary operations; the
 transcendental content enters through the radial factor, and the $(s,t)$
 integrations can lower its class (Sec.~\ref{sec:f12}).
 Equation~\eqref{eq:reduced} reproduces the $8$-Gaussian reference to
-$1.8\times10^{-6}$ \textbf{[MEASURED]}, the residual being the finite-order
-angular and Feynman quadrature.
+$1.8\times10^{-6}$ \textbf{[MEASURED]}.
 
 %% ========================================================================
 \section{The radial core: a genus-one curve}
@@ -266,7 +264,7 @@ $k\sqrt{c}=m\sinh\theta$ it linearizes, and \textbf{[MEASURED, $6\times
   \label{eq:K0}
 \end{equation}
 %
-a Bessel $K_{0}$: the momentum-space Coulomb--Sturmian object, living on a
+a Bessel $K_{0}$, living on a
 rational (genus-zero) curve.
 
 Two different scales cannot be linearized together.  Their product is
@@ -278,7 +276,7 @@ governed by the algebraic curve
 \end{equation}
 %
 a quartic with four distinct branch points $k=\pm i/\sqrt{c_{1}},\,
-\pm i/\sqrt{c_{2}}$ whenever $c_{1}\neq c_{2}$: an \emph{elliptic curve},
+\pm i/\sqrt{c_{2}}$ whenever $c_{1}\neq c_{2}$ and both are nonzero: an \emph{elliptic curve},
 genus one.  When $c_{1}=c_{2}$ the branch points collide and the quartic
 becomes a perfect square---rational, genus zero.  The cleanest witness is the
 period.  At $D_{1}=D_{2}=0$ the radial integral is exactly a complete
@@ -298,7 +296,7 @@ to the elementary $\pi/(2\sqrt{c})$.  Since $c_{1}=s(1-s)$ and $c_{2}=t(1-t)$
 range independently over $[0,\tfrac14]$, the full integral~\eqref{eq:reduced}
 is an integral over a \emph{family} of elliptic curves, of modulus
 $m(s,t)=1-c_{\min}/c_{\max}$, degenerate only on the measure-zero locus
-$s=t$ or $s=1-t$.
+$s=t$, $s=1-t$ or $c_{1}c_{2}=0$.
 
 \textbf{[OBSERVATION]} For the Coulomb kernel, on every instance tested, the embedding tier of the transcendence
 taxonomy (Papers~18,~34~\cite{loutey_paper18,loutey_paper34}) is \emph{genus-graded} at the
@@ -354,7 +352,7 @@ integrals to two- or three-dimensional quadrature~\cite{grotendorst_steinborn198
 and three-center integrals to a semi-infinite oscillatory Bessel
 integral~\cite{safouhi2001}.
 $N(D)$ is an \emph{elliptic deformation of the Bessel} $K_{0}$: as $\rho\to0$
-(the one-mass limit, one scale decoupling) $N\to K_{0}(D)$, and at $D=0$ it is the complete elliptic
+(the one-mass limit, one scale decoupling) $\sqrt{c_{1}}\,N\to K_{0}(D)$, and at $D=0$ it is the complete elliptic
 integral $K$ of Eq.~\eqref{eq:period}.
 
 Because $1/\sqrt{Q}$, $Q(x)=(x^{2}-1)(\rho x^{2}+1-\rho)$, satisfies the
@@ -372,18 +370,19 @@ with polynomial coefficients \textbf{[SYMBOLIC PROOF]},
 %
 Its characteristic polynomial factors as
 $\rho(s^{2}-1)\big(s^{2}+(1-\rho)/\rho\big)$, whose roots $s=\pm1$ and
-$s=\pm i\sqrt{(1-\rho)/\rho}$ are exactly the four branch points of the
-curve~\eqref{eq:curve}: the $K_{0}/I_{0}$ sector from the $(x^{2}-1)$ pair,
+$s=\pm i\sqrt{(1-\rho)/\rho}$ are exactly the four branch points of
+$Q$: the $K_{0}/I_{0}$ sector from the $(x^{2}-1)$ pair,
 the oscillatory $J_{0}/Y_{0}$ sector from the other.  (A differential-equation
 method for molecular two-electron integrals is itself established:\
 Pachucki~\cite{pachucki2009} evaluates the \emph{two}-center integral from a
 second-order equation in the internuclear distance, with Bessel
-solutions.)  A subordination
+solutions;\ with a Slater geminal the equation has fourth order, and its operator is Eq.~\eqref{eq:pf}
+rescaled~\cite{lesiuk2012}, Sec.~\ref{sec:f12}.)  A subordination
 identity casts the same object as a two-scale sunrise integral,
 $\propto\int\!\!\int ds_{1}ds_{2}\,(s_{1}s_{2})^{-1/2}
 e^{-D_{1}^{2}/4s_{1}-s_{1}-D_{2}^{2}/4s_{2}-s_{2}}/\sqrt{s_{1}c_{1}+s_{2}c_{2}}$,
 whose second-Symanzik-type $\sqrt{\text{linear form}}$ is the genus-one
-signature and separates only when $c_{1}=c_{2}$.
+signature \textbf{[MEASURED]} (the constant is $1/(2\sqrt{\pi})$;\ three parameter points, \texttt{tests/test\_paper59\_subordination\_identity.py}).
 
 $N(D)$ is
 \emph{non-analytic in $D$ at $D=0$}:\ it carries a $D\ln D$ term
@@ -401,8 +400,8 @@ space $b$, and the fibre~\eqref{eq:besselmoment} is exactly the two-propagator c
 $M=4\pi a_{1}a_{2}\int_{\mathbb{R}}db\,G_{a_{1}}(p_{1},b)\,G_{a_{2}}(p_{2},b)$: two Euclidean
 packets of unequal mass, evolved from a point source for Euclidean times $p_{1},p_{2}$ and
 overlapped on one spatial slice \textbf{[MEASURED, $10^{-30}$ and $10^{-31}$ at five parameter
-points each;\ regression-tested at one point each, to $10^{-18}$ and $10^{-14}$, in
-\texttt{test\_paper59\_euclidean\_dictionary.py}]}.
+points each;\ regression-tested at all five, to $10^{-28}$, in
+\texttt{test\_paper59\_pf\_dictionary\_guards.py}]}.
 
 \emph{Reading.}  Three things become visible.
 First, the Feynman parameters are
@@ -412,13 +411,12 @@ $\rho=c_{2}/c_{1}=(a_{1}/a_{2})^{2}$ is the squared ratio of the two spectral ma
 genus jump is a mass-splitting phenomenon, and the three cusps are equal masses ($\rho=1$)
 and one mass at the heavy end of its cut ($\rho\to0,\infty$). Second, the exponential twist
 is $a_{i}p_{i}=\zeta D_{i}$, \emph{independent of the Feynman parameter}: the family is swept
-at fixed mass$\times$time, and the physical point is one Compton wavelength of Euclidean-time
-displacement, the $u=D$ endpoint of the source-time superposition
+at fixed mass$\times$time, and the physical point is the $u=D$ endpoint of the source-time superposition
 $e^{-D\Delta}\Delta^{-n}=\frac{1}{(n-1)!}\int_{D}^{\infty}(u-D)^{n-1}e^{-u\Delta}\,du$ that
 converts the Yukawa into the Slater. Third, $j_{0}(k|\bm W|)$ is a uniform smearing of the
 shared spatial coordinate over the composite separation, so the third centre enters
 \emph{only} through space while the bond lengths set the two Euclidean-time offsets
-\textbf{[MEASURED, $1.8\times10^{-10}$ for the full position-space fibre;\ not regression-tested]}.
+\textbf{[MEASURED;\ the full position-space fibre is regression-tested to $10^{-12}$ at three points in \texttt{test\_paper59\_pf\_dictionary\_guards.py}]}.
 
 %% ========================================================================
 \section{The elliptic-dilogarithm route is obstructed}
@@ -436,7 +434,7 @@ by Bogner, M\"uller-Stach and Weinzierl~\cite{bognermsw2019}---a \emph{Fuchsian}
 object.)  Running the same machinery on $N(D)$ is the natural
 attempt.  It does not close, and the reason is structural.
 
-The curve $y^{2}=Q(x,\rho)$ of Eq.~\eqref{eq:curve} moves with the modulus
+The curve $y^{2}=Q(x,\rho)$ moves with the modulus
 $\rho$, not with the Laplace variable $D$.  Accordingly the two periods
 $K(\rho),K(1-\rho)$ are the homogeneous solutions of the second-order modulus
 operator \textbf{[MEASURED: both annihilated to $10^{-25}$;
@@ -477,7 +475,7 @@ modulus produces no branch-point boundary term: the analogue of the sunrise's
 pinched propagator---the elementary tadpole that would be the
 inhomogeneity---is absent, and the source stays on the elliptic curve.
 Quantitatively \textbf{[MEASURED]}, $S$ closes exactly and
-finitely only inside the integral's own Gauss--Manin $D$-module,
+finitely inside the integral's own Gauss--Manin $D$-module,
 %
 \begin{equation}
   S(D,\rho)=\sum_{k=0}^{3}P_{k}(D,\rho)\,\partial_{D}^{k}L,
@@ -492,7 +490,7 @@ variation-of-parameters shape---period level $\{L,\partial_{D}L\}$ plus an
 elementary Bessel subtopology $\{K_{0},K_{1}\}(D)$, $\{J_{0},Y_{0}\}(\omega
 D)$---only \emph{approximates} it (residual $2\times10^{-14}$ falling
 geometrically to $3\times10^{-30}$ across fit degrees, never saturating).  The
-inhomogeneity is in-module, not a simpler subtopology, and variation of
+inhomogeneity is in-module, not the Bessel subtopology tested, and variation of
 parameters against the periods is therefore circular.
 
 \textbf{[OBSERVATION]} $N(D)$ is thus of a different type from the
@@ -507,7 +505,7 @@ the operator level:\ at $D=\infty$ the operator of Eq.~\eqref{eq:pf} admits four
 formal exponential solutions $e^{\lambda D}$ with
 $\lambda\in\{\pm1,\pm i\sqrt{(1-\rho)/\rho}\}$---its leading Newton edge is a
 full-width slope-one segment, so it is irregular of Poincar\'e rank one, the
-four $\lambda$ being exactly the branch points (the $K_{0}/I_{0}$ and
+four $\lambda$ being exactly the branch points of $Q$ (the $K_{0}/I_{0}$ and
 $J_{0}/Y_{0}$ Bessel sectors), whereas the sunrise/Legendre period operator is
 regular singular at infinity ($\lambda=0$ only).  The two operators therefore
 sit on opposite sides of the Laplace transform, and the Fuchsian
@@ -518,7 +516,7 @@ irreducible);\ what remains open is whether a
 
 \textbf{[MEASURED]} The same irregularity is visible in $N(D)$ itself, as a
 \emph{resurgent} structure.  Expanded about the Bessel point $\rho=0$
-($N\to K_{0}(D)$), the $D_{2}=0$ slice has the asymptotic Bessel-term series
+($\sqrt{c_{1}}\,N\to K_{0}(D)$), the $D_{2}=0$ slice has the asymptotic Bessel-term series
 %
 \begin{equation}
   N(D) \sim \frac{1}{\sqrt{c_{1}}}\sum_{n\ge0}(-1)^{n}
@@ -531,8 +529,7 @@ function---the transcendence does not escalate---but the series is
 $n\!\sim\!1$--$3$, a few digits, then unbounded).  Equivalently the
 $D\to\infty$ expansion $N(D)\sim e^{-D}\sum_{k}b_{k}D^{-(k+1/2)}$ is
 Gevrey-one, and its Borel transform is the algebraic function
-$\psi(\zeta)=[(\zeta+2)(\rho(1+\zeta)^{2}+1-\rho)]^{-1/2}$ on the very curve
-\eqref{eq:curve}, singular exactly at the three non-dominant branch points
+$\psi(\zeta)=[(\zeta+2)(\rho(1+\zeta)^{2}+1-\rho)]^{-1/2}$, singular exactly at the three non-dominant branch points
 $\zeta\in\{-2,\,-1\pm i\sqrt{(1-\rho)/\rho}\}$---the Stokes actions linking the
 $e^{-D}$ sector to the $e^{+D}$ and $e^{\pm i\sqrt{(1-\rho)/\rho}\,D}$ ones.  A
 Borel--Pad\'e resummation confirms these locations (at $\rho=\tfrac15$:\
@@ -550,7 +547,7 @@ four exponential sectors, so the entire trans-series of $N(D)$ over
 $\{e^{\pm D},\,e^{\pm i\sqrt{(1-\rho)/\rho}\,D}\}$ has \emph{algebraic} connection
 data.  The one genuinely elliptic ingredient enters only at the boundary:\ at $D=0$
 the open Laplace thimbles close into the cycles of the curve and
-$\sqrt{c_{1}}\,N(0)=K(1-\rho)$ exactly ($14$ digits).  So the representation at the
+$\sqrt{c_{1}}\,N(0)=K(1-\rho)$ exactly ($19$ digits).  So the representation at the
 irregular level is explicit:\ $N(D)$ is the Borel--Laplace transform of the algebraic
 differential $\psi$, with algebraic Stokes data and an elliptic-period
 $K(1-\rho)$ normalization.
@@ -573,7 +570,7 @@ search, not a proof.
 
 \emph{A concrete route from the solved dual.}  Because $N(D)$ is the Laplace
 transform of the sunrise elliptic differential and the unequal-mass sunrise is
-now known in full closed form~\cite{bognermsw2019}, one concrete---if not
+now closed as iterated integrals~\cite{bognermsw2019}, one concrete---if not
 obviously tractable---route to $N(D)$ is to Laplace-transform that solution
 directly.  We have not carried this out.
 
@@ -587,14 +584,14 @@ the symplectic group $\mathrm{Sp}_{4}(\mathbb{C})$---the signature of a
 polarized period.  Second, its indicial exponents at the regular singular point
 $D=0$ are $\{0,1,1,2\}$ \textbf{[SYMBOLIC PROOF]}; the \emph{double} exponent at
 $1$ is the local-monodromy source of the $D\ln D$ nonanalyticity noted above.
-A search over the base field $\mathbb{Q}(\rho)(D)$ then returns \emph{no} factor
+A search over the base field $\mathbb{Q}(\rho)(D)$ at $\rho=1/5$ then returns \emph{no} factor
 of order one or two---hence, by self-adjointness, none of order three---with
 polar locus at the true singularities $\{0,\infty\}$
-\textbf{[SYMBOLIC, positive-control validated]}: there is no hyperexponential
+\textbf{[SYMBOLIC at $\rho=1/5$, bounded ans\"atze;\ the order-two leg positive-control validated]}: there is no hyperexponential
 solution $e^{\lambda D}Q(D)$ for any $\lambda\in\{\pm1,\pm i\omega,0\}$, and the
 only two order-two factorizations the symbol $(s^{2}-1)(s^{2}+\omega^{2})$
 admits over $\mathbb{Q}(\rho)$---the two Bessel sectors---both fail.  The two
-natural elementary structures are excluded by the exponents alone: $L$ is
+natural elementary structures, as literal operators, are excluded by the exponents: $L$ is
 neither the symmetric product of its Bessel sectors (which would carry exponents
 $\{0,0,0,0\}$) nor a symmetric cube.  This is strong evidence
 that Eq.~\eqref{eq:pf} is irreducible over $\mathbb{Q}(\rho)(D)$, and hence that
@@ -659,7 +656,7 @@ mixed plane survives, and the reducibility criterion above returns
 \emph{irreducible}---confirming the structural argument concretely.
 \textbf{[SYMBOLIC + MEASURED]} Consequently $N(D)$ is a period of an \emph{irreducible}
 rank-four connection: it admits no closed form through any factorization of $L$.
-The companion Paper~61~\cite{loutey_paper61} places the object as an Eisenstein /
+\textbf{[OBSERVATION]} The companion Paper~61~\cite{loutey_paper61} places the object as an Eisenstein /
 complex-multiplication Bessel-moment
 period of the Legendre ($\Gamma(2)$) family, of which a $\Gamma(2)$ multiple modular
 value is only the regular $D\to0$ shadow.  The differential-%
@@ -681,7 +678,9 @@ periods are the complete elliptic integrals of Eq.~\eqref{eq:period}, and at
 special (complex-multiplication) scale ratios their values reach critical
 $L$-values of modular
 forms~\cite{broadhurst2016,fresansabbahyu2023,zhou_wick2018,zhou_wronskian2018}.  The
-closest published analog to Eq.~\eqref{eq:besselmoment} we found is a doubled-argument
+operator of Eq.~\eqref{eq:pf} itself is Lesiuk and Moszynski's, after a rescaling of the bond length,
+for the two-center master integral with a Slater geminal~\cite{lesiuk2012} (Sec.~\ref{sec:f12});\ a
+published Bessel-moment analog of Eq.~\eqref{eq:besselmoment} is a doubled-argument
 Bessel moment that Broadhurst evaluated as a product of complete elliptic
 integrals via a lattice-Green-function contour~\cite{broadhurst2008}.
 
@@ -691,8 +690,8 @@ quadrature~\cite{ozdogan2012,barnett_coulson1951}, and the Averys'
 momentum-space Coulomb--Sturmian route~\cite{avery_avery_4center,avery2013}, closest in
 spirit to ours, likewise carries the evaluation to expansion and numerics with no
 genus reading our search could find.  We could find no
-paper drawing the bridge in either direction: no chemistry reference names an
-electron-repulsion integral as a Bessel moment or an elliptic Feynman
+paper drawing the bridge in either direction: no chemistry reference names a
+three-center electron-repulsion integral as a Bessel moment or an elliptic Feynman
 integral, and no amplitudes reference applies the elliptic machinery to a
 molecular integral.  \textbf{[OBSERVATION]} The identification---that the
 radial core of the three-center Slater integral $(XY|XZ)$, via the Fock projection, is a two-scale Bessel
@@ -748,7 +747,7 @@ $\widetilde f(k)=8\pi\gamma/(k^{2}+\gamma^{2})^{2}$ is exact, elementary, and---
 Coulomb kernel---\emph{regular} at $k=0$.  In this representation the geminal is therefore
 a native object: no expansion of $e^{-\gamma r_{12}}$ in Gaussians (the first workaround of
 Gaussian-basis F12) is required.  \textbf{[MEASURED]} The momentum
-form~\eqref{eq:kernelswap} reproduces a direct position-space quadrature to $10^{-14}$, and
+form~\eqref{eq:kernelswap} reproduces, for two same-center $1s$ densities, a direct position-space quadrature to $10^{-10}$, and
 the Coulomb self-repulsion of a $1s$ density to its exact value $5a/8$
 (\texttt{test\_f12\_kernel\_swap\_and\_native\_geminal}).
 
@@ -762,8 +761,7 @@ $y^{2}=(c_{1}k^{2}+1)(c_{2}k^{2}+1)$, whose period is a complete elliptic integr
 (\texttt{test\_f12\_multicenter\_shares\_eri\_elliptic\_genus}).  A rational kernel---Coulomb
 $4\pi/k^{2}$ or geminal $8\pi\gamma/(k^{2}+\gamma^{2})^{2}$ alike---is a rational function on
 this curve, so $\widetilde f\,dk/y$ is again an elliptic integral: the genus is
-\emph{unchanged}, the geminal merely trading an elliptic integral of the first kind (the
-Coulomb period) for one of the third kind (its poles at $k^{2}=-\gamma^{2}$).  \textbf{[OBSERVATION]} For the Coulomb kernel, on every
+\emph{unchanged}.  \textbf{[OBSERVATION]} For the Coulomb kernel, on every
 instance tested, a radial core linking at most one two-center transition density is genus zero
 and one linking two is genus one, while two densities on the
 same pair (the two-center exchange class) still close term by term in the
@@ -797,7 +795,7 @@ classes, give $\rho=1$, the equal-scale collapse of Eq.~\eqref{eq:curve};\ the $
 $(AA|AB)$ patterns at a generic geminal exponent, and one generic unequal-exponent point, give a genus-one operator.  Caps:\ this classifies
 the master's operator, not the physical integrals, which are its derivatives in the
 exponents;\ the master's source term was not re-derived, though the master's published values at its two
-test points were reproduced to $10^{-15}$ by an independent momentum-space route;\ no
+test points were reproduced, the first to $10^{-15}$ and the second to its printed digits, by an independent momentum-space route;\ no
 earlier statement of the identification was found in a short search (record
 \texttt{docs/predictions/2026-10-27\_h2\_geminal\_elliptic.md}, registered before computing;\
 guard \texttt{tests/test\_paper59\_h2\_geminal\_master.py}).
@@ -834,16 +832,14 @@ infinite series of the standard treatments is, concretely, the
 expansion of both densities in multipoles about the shared center (the
 Barnett--Coulson / L\"owdin $\alpha$-function route~\cite{barnett_coulson1951};
 a recent analytic treatment of the same integrals, for linear
-geometries, is Ref.~\cite{ozdogan2012}; both are the numerical treatments
+geometries, is Ref.~\cite{ozdogan2012}; both are the treatments
 named in Sec.~\ref{sec:literature}).  Each channel is a product of two
 one-pair factors, and the third center enters only through the relative
 orientation of the two pairs.  On the water geometry
 ($R_{\rm OH} = 1.809$, $104.5^\circ$) with O $1s/2s/2p$ and H $1s$ Slater
-orbitals, seven three-center integrals of both shared-O and shared-H type
-converge to $\sim\!10^{-9}$ by $L \approx 12$.  Gaussian-fit sequences
-converge onto every value; for the O $1s$ core the Gaussians approach it from
-below and are still $6\times10^{-8}$ short at $18$ Gaussians, while the
-channel sum is stable to thirteen digits
+orbitals, a shared-O and a shared-H three-center integral reach their converged
+values to $10^{-8}$ at $L = 12$, and a $12$-Gaussian fit reproduces the shared-O value to
+$10^{-8}$
 (\texttt{tests/test\_pairwise\_general.py},
 \texttt{tests/test\_pairwise\_three\_center.py}).  
 
@@ -865,7 +861,7 @@ computing;\ guard \texttt{tests/test\_paper59\_water\_bond\_angle.py}).
 
 \subsection{The cusp--cusp term}
 
-\textbf{[SYMBOLIC + MEASURED]} The singular term itself is derived.  Only the two hydrogen
+\textbf{[SYMBOLIC + MEASURED]} The singular term itself is derived.  For $1s$ orbitals the two hydrogen
 cusps, meeting through $1/r_{12}$, make the integral non-analytic in the angle, and the lowest
 such term is $C\,|Y-Z|^{7}$ with $C=\zeta_{\rm H}^{5}\zeta_{\rm X}^{3}e^{-\zeta_{\rm X}(D_1+D_2)}/630$.
 The same local computation, run on the two-center Coulomb integral of two $1s$ densities,
@@ -995,14 +991,13 @@ digits, approximate low-order fits matched even a known control to the data's pr
 hid it.  The one-electron integral obeys an operator of order $8$ with polynomial coefficients
 of degree $31$, the same in two geometries and modulo two primes;\ an independent derivation
 from the $\ell$-recurrences alone, with no fit to the coefficients, gives an order-$9$ operator
-that the order-$8$ one divides exactly.  Its only finite singular point with a non-integer
+that the order-$8$ one divides exactly.  Its only rational finite singular point with a non-integer
 exponent is $x^{*}$, with exponents $3/2$ and $5/2$ besides integers:\ Poisson's equation turns
 the density's $|\mathbf{r}-Y|$ cusp term into a $|Z-Y|^{3}$ term of the potential.  The points
 $x=\pm1$ carry repeated integer exponents and one further rational point an exponent $-2$;\ the
 integral is analytic at both, so these belong to other solutions.  Infinity is irregular.  For
 $(XY|XZ)$ no operator exists with fewer than about $1970$ unknowns at any order up to $40$
-($2001$ coefficients, two geometries, two primes);\ the constant components alone carry seven
-distinct operators of orders $6$ to $13$ (records
+($2001$ coefficients, two geometries, two primes;\ records
 \texttt{docs/predictions/2026-10-28\_nuclear\_attraction\_angle\_operator.md},
 \texttt{docs/predictions/2026-10-28\_bottom\_up\_angle\_operator.md},
 \texttt{docs/predictions/2026-10-28\_two\_electron\_angle\_operator\_exact.md} and
@@ -1128,7 +1123,7 @@ behaves like the $2p_z$ function:\ the values agree with the Gaussian-fit refere
 referee tolerance of $10^{-10}$ (differences at most $2.3\times10^{-13}$) at two angles per
 geometry, every coefficient from $\ell=1$ to $\ell=1000$ uses the same $21$ constants (modulo two
 primes), and the leading term is $(x^{*}-x)^{7/2}$ (effective exponent $-4.17$ and $-4.14$ at
-$\ell=220$).  The reason, which covers the $2p_z$ case too (derived;\ tested at equal arms, below):\ an $m=0$ harmonic of degree $l$ along B--C at C makes the non-analytic part $|\mathbf{a}|^{7}h_l(\mathbf{a})$, $\mathbf{a}=\mathbf{A}-\mathbf{C}$,
+$\ell=220$).  The reason, which covers the $2p_z$ case too (derived for $l\le2$, argued beyond;\ tested at equal arms, below):\ an $m=0$ harmonic of degree $l$ along B--C at C makes the non-analytic part $|\mathbf{a}|^{7}h_l(\mathbf{a})$, $\mathbf{a}=\mathbf{A}-\mathbf{C}$,
 and $h_l(\mathbf{a})$ does not vanish at $x^{*}$ unless $D_1=D_2$.  The decay alone cannot tell a
 $d$ function from none;\ the values test the $d$ factor (record
 \texttt{docs/predictions/2026-11-15\_aa\_bc\_d\_orbital.md}, registered before computing).
@@ -1299,12 +1294,13 @@ its exact-integer monodromy (Sec.~\ref{sec:obstruction}), so $N(D)$ admits no
 closed form through any factorization of the operator.  The
 question left open here is whether the irreducible connection nonetheless carries
 a \emph{transcendental} closed form, which we do not settle.  As a function of the
-bond angle the integrated object is large:\ its operator in $x$ has more than about $1970$
-unknowns at every order up to $40$, where the one-electron analogue obeys an operator of order $8$,
+bond angle the integrated object is large:\ no operator in $x$ with fewer than about $1970$
+unknowns exists at any order up to $40$ (two geometries, two primes;\ $1s$ functions, the constants assumed
+linearly independent), where the one-electron analogue obeys an operator of order $8$,
 though its Legendre coefficients obey a recurrence in $\ell$ of order $41$ derived from the
-$\ell$-recurrences (Sec.~\ref{sec:scope}).
-The companion (Paper~61) places the radial core as an Eisenstein /
-complex-multiplication Bessel-moment period and, \textbf{[OBSERVATION]}, the integrated value as not a
+$\ell$-recurrences (one geometry, two primes;\ Sec.~\ref{sec:scope}).
+\textbf{[OBSERVATION]} The companion (Paper~61) places the radial core as an Eisenstein /
+complex-multiplication Bessel-moment period and the integrated value as not a
 critical $L$-value of a $\Gamma(2)$ cusp form;\ the master family obeys the quadratic period relations
 $B=\pi\,\Omega$, $\Omega$ the canonical symplectic intersection form,
 preserved by the integral monodromy.
@@ -1314,7 +1310,7 @@ preserved by the integral monodromy.
 \section{Conclusion}
 %% ========================================================================
 
-The radial core of the three-center electron-repulsion integral $(XY|XZ)$, read in momentum space,
+The radial core of the three-center electron-repulsion integral $(XY|XZ)$ over $1s$ orbitals at a common exponent, read in momentum space,
 is a two-scale Bessel
 moment on an elliptic curve whose period is a complete elliptic integral, and its $D_{2}=0$ slice (at fixed Feynman parameters, which the $(s,t)$ integrations can lower in class)
 is an elliptic deformation of the Bessel $K_{0}$ with an explicit fourth-order Picard--Fuchs

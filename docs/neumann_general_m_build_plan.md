@@ -1150,7 +1150,7 @@ chemistry, not a GeoVac-specific wall.
   the basis, but leaves a numerical integral per ERI: forfeits closed form,
   Lindemann decidability, and compiled-evaluation speed.
 - **C. Momentum space / Fourier** — kernel is 4pi/k^2, translation is a phase
-  e^{ik.R}, three centres = three phases. This *is* the Fock projection. Whether
+  e^{ik.R}, three centres = three phases. [retracted 2026-11-23: p59-inventory-overstatements] This *is* the Fock projection. Whether
   the two-body case closes is **genuinely open**; most GeoVac-native route.
   **OPENED + method validated + obstruction IDENTIFIED 2026-08-16 (§10.5): the
   coordinate wall dissolves, the angular Omega_k integral closes to a j0 Bessel
@@ -1302,7 +1302,7 @@ The remaining genuine polyatomic wall is the two-body three-centre ERI
 `T2 = (XY|XZ)` — two two-centre densities sharing centre X on two different axes,
 for which no prolate-spheroidal system exists (§10.4). Route C attacks it in
 momentum space, where the Coulomb kernel is `4pi/k^2`, a translation is a phase
-`e^{ik.R}`, and three centres are three PHASES rather than three foci. Driver
+`e^{ik.R}`, and three centres are three PHASES rather than three foci. [retracted 2026-11-23: p59-inventory-overstatements] Driver
 `debug/routeC_momentum_poc.py`; memo `debug/sprint_routeC_momentum_memo.md`;
 backing `tests/test_routeC_momentum.py`.
 

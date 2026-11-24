@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.12.1] - 2026-11-23
+
+**/qa paper_59 loop run 3 (first under v6.12.0): STOPPED, NOT CONVERGING (no verdict).** Rounds 1, 2, 0, 1
+OWNER-LARGE after the claim inventory; the second rise is the off-ramp.
+
+### Changed
+- **L0b claim inventory.** Four fresh reviewers listed ~330 result sentences of Paper 59 against their backing; ~45
+  were not MATCHES. The PM checked each against its test, proof or record and fixed the overstatements in one pass
+  (51 edits). Examples: "three phases, not three foci" (the bond lengths enter through e^{-D Delta}); the
+  characteristic roots are the branch points of Q, not of eq:curve; "not an elementary subtopology" (one ansatz at
+  one rho); "Only the two hydrogen cusps" (1s scope); "seven three-center integrals" (tests pin two); F12 kernel swap
+  1e-10 for same-centre densities, not 1e-14; one LM test point at 1e-15, the other at its printed digits; derived for
+  l <= 2 only; the Conclusion's 1s scope. Surfaces: period ladder, claim matrix, topic lookup; archive lines marked.
+  C16 `p59-inventory-overstatements` (fired 21, silent after). Record `docs/qa/paper_59.inventory.md`.
+- **L2 BUILD.** `tests/test_paper59_subordination_identity.py`: M(D1, D2) equals the two-parameter integral with
+  constant 1/(2 sqrt(pi)) at three points (1e-8); rejects the constant 1/sqrt(pi), swapped scales and a single scale;
+  reviewed SOUND. The paper's sentence now carries [MEASURED] and the constant.
+- **Round fixes.** R1 (pre-existing): eq:pf was presented in the abstract, Sec. reduction and Sec. literature
+  without the Lesiuk-Moszynski 2012 credit that Sec. F12 and its test establish; credited at all three and in the
+  period ladder (C16 `p59-eqpf-prior-art-credit`). R2 (fix-introduced, both): the Paper 61 placement had its
+  [OBSERVATION] tag on a subordinate clause; the 1970-unknown restatement dropped its independence cap (C16
+  `p59-loop3-round2`). R3: zero. R4 (pre-existing): "seven distinct operators of orders 6 to 13" came from a search
+  that found 26 of 31 components; the later record IC has orders 6 to 20; clause deleted (C16
+  `p59-component-operator-orders`).
+- Gates green (C16 457 entries, C19, C25, C11); Paper 59 and the period ladder compile clean. Coverage unchanged
+  (13/22); no stamps. SMALLs to `docs/qa/paper_59.debt.md`.
+
 ## [v6.12.0] - 2026-11-23
 
 **/qa gains a claim inventory and a check-before-writing rule (PI-directed; MINOR by the standing /qa-change rule).**
