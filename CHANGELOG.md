@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.14.2] - 2026-11-24
+
+**/qa paper_59 loop run 5, L5 FULL certifying run = FAIL (surface only), remediated; RESEARCH-GRADE EARNED.**
+0 OWNER-LARGE in every dimension; PASS not earned (SURFACE-LARGE restatements in other documents). Coverage 4/22 ->
+19/22. Unseeded; standing calibration record (trunk FULL #2 19/21, DELTA #1 9/9, DELTA #2 8/9; 0 FP).
+
+### Changed
+- **Claims (Opus, whole paper): clean.** **Citations (Opus, 48 bibitems, Katz read verbatim): 0 LARGE.**
+  **Code (Opus):** 560 pass + slow tier 61/61; 6 constants re-derived; 9 guards fire-tested. Two tests failed only
+  when another module had lowered mpmath's precision (`test_paper59_contact_amplitudes`, mpf `==`; landau-pinch
+  file, import-time dps); fixed (float comparison; an autouse `workdps(30)` fixture), L3 code loop rounds 1, 0.
+- **C9 (group2/group3 syntheses, period ladder):** 3 SURFACE-LARGE: irreducibility and the Picard-Fuchs equation
+  moved from the D_2 = 0 slice N(D) to the whole radial core. Fixed; C16 `p59-run5-full-c9`.
+- **Completeness critic:** front-door restatements no reviewer had read: slice irreducibility given to the radial
+  core (claims register, topic lookup, seam J3, walls register x3, INDEX); "converge to about 1e-9 by L ~ 12"
+  against the owner's "1e-8 at L = 12" (atlas door 16, seam J6, Paper 57 J6, frozen item 15, re-worded under the
+  standing rule); "two linked densities" without "two-centre" (README x2, seam, Paper 18 l.401). Fixed; C16
+  `p59-run5-full-critic`. Focused C7/C9: field guide (slice) and Paper 60 ("(AA|BB) closed forms ... weight-one
+  {E1, ln, gamma}"; the owner: rational in {1, e^{-lambda R}}) fixed; C16 `p59-run5-full-c7`.
+- **New test** `tests/test_paper59_dlnd.py`: the D ln D [MEASURED] tag had no backing; the coefficient is 1/sqrt(rho)
+  in sqrt(c1) N (two rho; guard review SOUND, derived from the E_2 tail; 6 plants fired). Paper 59 cites it; the
+  untested "confirmed to be the large-order growth constants" clause is replaced by the one-line distance argument
+  for the rho = 1/4 ray switch. Prose follow-up on these edits: 0.
+- C23 inverse citation, a 70-number pass over the (AA|BC) sections, and the focused C7 pass: SMALL only, logged in
+  `docs/qa/paper_59.debt.md`.
+
 ## [v6.14.1] - 2026-11-24
 
 **/qa paper_59 loop run 5 (first under v6.14.0): read>fix CLEAN (rounds 1, 0, 0); L3 clean in one round;

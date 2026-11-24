@@ -396,8 +396,8 @@ e^{-D_{1}^{2}/4s_{1}-s_{1}-D_{2}^{2}/4s_{2}-s_{2}}/\sqrt{s_{1}c_{1}+s_{2}c_{2}}$
 \textbf{[MEASURED]} (the constant is $1/(2\sqrt{\pi})$;\ three parameter points, \texttt{tests/test\_paper59\_subordination\_identity.py}).
 
 $N(D)$ is
-\emph{non-analytic in $D$ at $D=0$}:\ it carries a $D\ln D$ term
-\textbf{[MEASURED]}.  Whether it is the inhomogeneous
+\emph{non-analytic in $D$ at $D=0$}:\ it carries a $D\ln D$ term, with coefficient $1/\sqrt{\rho}$ in $\sqrt{c_{1}}\,N$
+\textbf{[MEASURED]} (two values of $\rho$, \texttt{tests/test\_paper59\_dlnd.py}).  Whether it is the inhomogeneous
 (``regulator'') term of a Picard--Fuchs solution of elliptic-dilogarithm
 type~\cite{blochvanhove2015,adamsbognerweinzierl2014,broedel_sunrise2018} is
 tested in Sec.~\ref{sec:obstruction}.
@@ -551,9 +551,8 @@ data}.  The Borel transform $\psi(\zeta)$ carries only square-root singularities
 so its amplitude at each is algebraic:\ $a_{*}=1$ at $\zeta=-2$, and
 $a_{*}^{2}=-\tfrac12\mp\tfrac{i}{2}\sqrt{\rho/(1-\rho)}$ at
 $\zeta=-1\pm i\sqrt{(1-\rho)/\rho}$ (matched to the closed-form residue to
-$10^{-37}$, and confirmed to be the large-order growth constants by singularity
-analysis; the dominant Stokes ray switches from the real to the complex pair at
-$\rho=\tfrac14$).  These amplitudes \emph{are} the Stokes constants connecting the
+$10^{-37}$;\ the complex pair, at distance $1/\sqrt{\rho}$, is nearer than $\zeta=-2$
+for $\rho>\tfrac14$).  These amplitudes \emph{are} the Stokes constants connecting the
 four exponential sectors, so the entire trans-series of $N(D)$ over
 $\{e^{\pm D},\,e^{\pm i\sqrt{(1-\rho)/\rho}\,D}\}$ has \emph{algebraic} connection
 data.  The one genuinely elliptic ingredient enters only at the boundary:\ at $D=0$

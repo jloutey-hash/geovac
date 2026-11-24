@@ -511,3 +511,35 @@ series ..."); Novosadov volume/issue/pages unverified.
   scope it to the method lineage ("Relative to this method, ...").
 - L5 bibliography check: Trivedi-Steinborn "Feynman's identity" UNREADABLE to that reviewer; CORRECT from the abstract
   per two earlier reviewers this run.
+
+### Run 5 FULL certifying run (2026-11-24): 0 OWNER-LARGE; SURFACE-LARGE fixed and converted
+SMALL / NIT logged, not fixed in-cycle (edit bar):
+- Claims: abstract l.68-69 and conclusion l.1332-1333 give "monodromy admits no invariant coordinate subspace" as a
+  reason without the torus step that makes it sufficient (body l.613-615). Upgrade candidate: eq:besselmoment is
+  classical (Parseval), could be [SYMBOLIC].
+- Code: tolerances looser than printed residuals (true-Slater 1e-6 vs 4.3e-7; eq:reduced 5e-6 vs 1.8e-6; pairwise
+  1e-9 vs 3e-10; Borel-Pade 0.05 absolute vs ~1%; zero contact one case vs four; (AA|BC) sum one geometry to L=60
+  vs two to 240; 21 constants at four L). Default-tier monodromy test checks a hardcoded matrix (numerical one slow).
+  Stokes residue test 1e-30 at rho=1/5 vs prose 1e-37; no test of the rho=1/4 switch (now derived inline). Gevrey-one
+  backed by `test_paper59_resurgence_corner.py`, uncited, no matrix row. Gaussian crossover l* record-only. Matrix
+  row 411 still "1.8e-10" (paper now 1e-12). `test_pairwise_general::test_angle_enters_only_through_legendre` is
+  tautological (no claim rests on it). Upgrades: eq:K0 tested to 1e-35 (prose "6e-18"); L(0,rho)=K(1-rho) exact;
+  D ln D derivable (E_2 tail).
+- Citations: Barnett-Coulson 1951 cited for three-center series (their Parts I-II are the zeta-function method and
+  two-centre integrals; Silverstone JCP 48, 4098 (1968) is a three-centre application); blochvanhove2015 co-cited at
+  l.441 for the unequal-mass variation-of-constants solution (ABW's; BV is equal mass); silverstone1967 "non-analytic
+  family" clause beyond its abstract; McMurchie-Davidson and Loewdin named without bibitems; costin2008 imprint
+  2009; chen2013desing ISSAC; Katz pinpoint (2.10.2).
+- C23 (inverse citation): eq:modpf is the Gauss hypergeometric equation for K (DLMF 15.10.1, 19.5.1); x* and the
+  Legendre-decay locating of singular points are in Matuzas Sec. 1.1 (and Bernstein); the exponent counting rule
+  parallels Matuzas's Fourier-weight power count; "algebraic Stokes data" follows from Watson's lemma (DLMF 2.3(ii));
+  eq:K0 is a table integral (Gradshteyn-Ryzhik 3.961.2, entry unverified); NITs: DLMF 10.32.10, 10.32.8, EqWorld.
+- Numeric pass: l.1043-1044 "each piece alone decays like l^-2" (record: W decays l^-3); l.898-899 "1e-4 at l=60"
+  (record E2: 1.74e-4); l.1105-1106 PA referee 1e-10 not 1.5e-10. Owner l.1027 "over Q" vs Qbar elsewhere.
+- Surfaces (NIT/SMALL): Paper 57 abstract l.69 and J9/J3 caps; Paper 60 l.1652 "two-center integrals close" without
+  "term by term"; Paper 56 l.1732 "the three-center integral reduces"; Avery map l.233, l.331 say nothing of the
+  Fourier-transform route; field guide l.474, l.724, l.741 drop two integrated-class caps; period ladder door-13 row
+  and prior-art list (no Trivedi-Steinborn/Grotendorst-Steinborn; needs bibitems); topic lookup l.407 leading
+  clause unscoped; atlas l.39 "leaves the polylogarithm tower" untagged; INDEX row 44 status stale; Paper 63 l.2249
+  and Avery map l.356 "genus jump" (Paper 63's reading); Paper 32 l.1920 credits Paper 59 for Paper 61 content;
+  test_routeC_momentum.py docstrings (three phases, Fock substitution, Fock scales, shared hypersphere).

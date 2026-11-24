@@ -78,6 +78,13 @@ NAIVE_MIN_ERR = 0.05            # record: 6.5% to 25%
 mp.mp.dps = 30
 
 
+@pytest.fixture(autouse=True)
+def _dps30():
+    """Every test runs at dps 30: another module on the same worker may have lowered the global precision."""
+    with mp.workdps(30):
+        yield
+
+
 def _sig_digits(s: str) -> int:
     mant = s.lower().split('e')[0].replace('.', '').replace('-', '').lstrip('0')
     return len(mant)
@@ -186,9 +193,10 @@ def test_phi_equals_endpoint_value_at_equal_lengths() -> None:
 def test_rodrigues_legendre_coefficients_match_direct_projection() -> None:
     """The direct projection cancels ~16 digits at l = 40 (coefficient ~1e-15 of a function ~10), so the bound is
     1e-14 (measured 4e-18 at dps 30); the extraction needs ~1e-10."""
-    xs = xstar('1.6', '2.2')
-    for a, l in ((BRANCH, 16), (BRANCH + 2, 40)):
-        assert abs(leg_power(xs, a, l) / leg_direct(xs, a, l) - 1) < mp.mpf('1e-14'), (a, l)
+    with mp.workdps(30):  # the module sets dps 30 at import; another module on the same worker may lower it
+        xs = xstar('1.6', '2.2')
+        for a, l in ((BRANCH, 16), (BRANCH + 2, 40)):
+            assert abs(leg_power(xs, a, l) / leg_direct(xs, a, l) - 1) < mp.mpf('1e-14'), (a, l)
 
 
 def test_subset_channel_sum_equals_F_coeffs() -> None:

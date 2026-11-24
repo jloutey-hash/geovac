@@ -11602,6 +11602,70 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-run5-full-c9",
+        # /qa paper_59 run 5, FULL certifying run, C9 (2026-11-24). SURFACE-LARGE (STRONGER): the group2 and group3
+        # syntheses moved the Picard-Fuchs equation and the irreducibility from the D_2 = 0 slice N(D) (at fixed
+        # Feynman parameters; owner abstract and conclusion) to the whole radial core ("Its period ..., it satisfies
+        # ...", "its connection is irreducible", "a concrete, irreducible genus-one period/instance").
+        "pattern": r"radial\s+core\s+of\s+\$\(XY\|XZ\)\$\s+is\s+genus\s+one[^.;]{0,80}its\s+connection\s+is\s+irreducible|Its\s+period\s+is\s+a\s+complete\s+elliptic\s+integral,\s+it\s+satisfies|concrete,\s+irreducible\s+genus-one",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-full-c9"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5 FULL: C9 SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run5-full-critic",
+        # /qa paper_59 run 5, FULL completeness critic (2026-11-24). SURFACE-LARGE front-door restatements no reviewer
+        # had read: irreducibility of the D_2 = 0 slice N(D) restated for the radial core or the integral (claims
+        # register, topic lookup, seam J3, walls register x3, INDEX); "converge to about 1e-9 by L ~ 12" against the
+        # owner's "to 1e-8 at L = 12" (atlas door 16, seam J6, Paper 57 J6); "two linked densities" without "two-centre"
+        # (README x2, seam), which is false for (AA|BC).
+        "pattern": r"its\s+rank-4\s+Picard–Fuchs\s+operator\s+is\s+\*\*irreducible|Picard–Fuchs\s+operator\s+of\s+the\s+three-center\s+integral\s+is\s+IRREDUCIBLE|the\s+radial\s+core\s+\$N\(D\)\$\s+is\s+a\s+period|three-centre\s+radial\s+core\s+has\s+no\s+closed\s+form\s+through\s+any\s+factorization|No\s+factorization\s+closes\s+T2|converge\s+to\s+(?:about\s+|\$\\sim\s*)\$?10\^\{-9\}\$?\s+by\s+\$L\s*\\approx\s*12|radial\s+core\s+(?:that|of)\s+two\s+linked\s+densities|Two\s+linked\s+densities:\s+the\s+elliptic\s+rung|;\s+PF\s+operator\s+\*\*proved\s+irreducible",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-full-critic"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5 FULL: completeness-critic SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run5-full-c7",
+        # /qa paper_59 run 5, FULL focused C7/C9 re-check (2026-11-24). SURFACE-LARGE: the field guide gave the
+        # factorization bar to the whole radial core (owner: the D_2 = 0 slice N(D)); Paper 60 called the (AA|BB)
+        # closed forms "weight-one {E1, ln, gamma}" (owner Paper 59 l.105-110 / Paper 58: a rational combination of
+        # {1, e^{-lambda R}}, decided by Lindemann-Weierstrass; E1, ln, gamma are the cross classes').
+        "pattern": r"bars\s+only\s+closed\s+forms\s+of\s+its\s+radial\s+core\s+by\s+factorization|\(AA\|BB\)\$\s+closed\s+forms\s+themselves\s+are\s+weight-one",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-full-c7"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5 FULL: focused C7/C9 SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.14.1 (November 24, 2026)
+**Version:** v6.14.2 (November 24, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **/qa paper_59 FULL (loop run 5) = FAIL (surface), RESEARCH-GRADE earned (2026-11-24, v6.14.2, PI-invoked):** 0 OWNER-LARGE; ~20 restatements fixed, 3 C16; D ln D test built; coverage 19/22. CHANGELOG v6.14.2.
 - **/qa paper_59 loop run 5: read>fix CLEAN, claim-search DELTA CLEAN (2026-11-24, v6.14.1, PI-invoked):** sources first fixed 8 citations; inventory 9; rounds 1, 0, 0; L3 clean; L5 DELTA clean on owner, surfaces fixed; 3 C16; coverage 4/22. CHANGELOG v6.14.1.
 - **/qa sources first; L3 loops (2026-11-23, v6.14.0, PI-approved, MINOR):** primary sources read before the inventory; code/citation step loops to one clean round; prose follow-up counted separately. CHANGELOG v6.14.0.
 - **/qa paper_59 loop run 4 = NOT CONVERGING, no verdict (2026-11-23, v6.13.1, PI-invoked):** Fock now background link (PI); rounds 0, 0, then citation fixes 1, 1; 5 C16. CHANGELOG v6.13.1.

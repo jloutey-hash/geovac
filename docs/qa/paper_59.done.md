@@ -13,7 +13,13 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-59 scope + deltas + watch-notes.
 
-> **STATUS 2026-11-22: FULL #5 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned.** 8 OWNER-LARGE
+> **STATUS 2026-11-24: FULL run 5 (unseeded, PI-invoked, /qa loop run 5; v6.14.2) = FAIL (surface only), remediated;
+> RESEARCH-GRADE EARNED.** All four dimensions exercised plus the completeness critic; 0 OWNER-LARGE; SURFACE-LARGE
+> restatements in other documents fixed and converted to C16; every deterministic gate green incl. C25; coverage
+> 19/22 (the code unit and two prose units changed in remediation and roll to the next run). PASS not earned.
+> Calibration: unseeded; standing record (trunk FULL #2 2026-09-02, 19/21 seeds, 0/8 FP; DELTA #1 9/9; DELTA #2 8/9).
+>
+> *(superseded)* **STATUS 2026-11-22: FULL #5 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned.** 8 OWNER-LARGE
 > (6 panel, 1 per self-check round), 3 SURFACE-LARGE, all fixed and converted to 10 C16 families; self-check closed
 > with an open owner fix (sec:f12 unstamped); coverage 0/22 -> 12/22; debt `docs/qa/paper_59.debt.md`.
 >
@@ -343,7 +349,8 @@ and what is record-only, so a pass on the item cannot read as more than its back
     contact drops it. Hydrogen p functions keep rho^l l^-4 at unequal lengths. The one-electron three-centre
     integral obeys an order-8 operator in x = cos(gamma) (x* the only non-integer exponent), confirmed by an
     independent order-9 derivation it divides; the (XY|XZ) coefficients obey an order-41 recurrence in l built
-    with no fit, decaying as rho^l l^-4. Water's three-centre ERIs converge to about 1e-9 by L ~ 12 in the
+    with no fit, decaying as rho^l l^-4. Water's three-centre ERIs ~~converge to about 1e-9 by L ~ 12~~ reach their converged values to 1e-8 at L = 12
+    (re-frozen 2026-11-24, PM under the PI's standing rule, copying the owner) in the
     shared-centre expansion. Caps: NA verdict BORDERLINE, B2 BORDERLINE, WA1 STOP as registered; the order-9
     division and the no-operator-below-1970-unknowns bound are record-backed (hours of modular algebra); one
     prime in the guards.
@@ -863,3 +870,17 @@ the real corpus.
   ladder, the group2/group3 syntheses, the Avery map, the atlas); fixed by copying the owner, C16
   `p59-run5-l5-surfaces`. Decision under the standing rule: headline 1 "three phases" re-worded to the owner's "one
   phase and the two bond lengths" (deflation; struck text kept). Next: FULL certifying run.
+  **FULL certifying run (2026-11-24; v6.14.2) = FAIL (surface only), remediated; RESEARCH-GRADE EARNED.** Fresh
+  reviewers, none from L1. Claims (Opus, every line): clean, 0 OWNER-LARGE. Code (Opus): 44 test files + 4 more run
+  (560 pass, 2 precision-leak failures; slow tier 61/61), 6 constants re-derived, 9 guards fire-tested; 0 LARGE; the
+  two failures fixed (float comparison; autouse workdps(30) fixture), reviewed in an L3 code loop (rounds 1, 0).
+  Citations (Opus, 48 bibitems; Katz verbatim): 0 LARGE. C9 (three derived documents): 3 SURFACE-LARGE (irreducibility
+  moved from the D_2 = 0 slice to the whole radial core, group2 x2, group3), fixed, C16 `p59-run5-full-c9`.
+  Completeness critic: ~12 front-door restatements no reviewer had read (slice irreducibility given to the radial
+  core; "converge to about 1e-9" vs the owner's 1e-8 at L = 12; "two linked densities" without "two-centre"), fixed,
+  C16 `p59-run5-full-critic` (which then found Paper 18 l.401, fixed); the D ln D [MEASURED] tag had no test: BUILD
+  `tests/test_paper59_dlnd.py` (coefficient 1/sqrt(rho), two rho; guard-reviewed SOUND, 6 plants fired); the untested
+  Stokes clause replaced by its one-line derivation. Focused C7/C9: field guide (same slice family) and Paper 60
+  ((AA|BB) "weight-one {E1, ln, gamma}") fixed, C16 `p59-run5-full-c7`. Prose follow-up after the owner edits: 0. C23
+  inverse citation and a 70-number pass over the (AA|BC) sections: SMALL only. Decisions under the standing rule:
+  frozen item 15 "about 1e-9 by L ~ 12" re-worded to the owner's "1e-8 at L = 12". Coverage 4/22 -> 19/22.

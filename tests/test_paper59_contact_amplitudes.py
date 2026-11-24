@@ -528,7 +528,8 @@ def test_paper_paragraph_tier_and_counts_agree_with_this_file():
     text = PAPER.read_text(encoding='utf-8')
     assert text[text.index(START) - 40:text.index(START)].rstrip().endswith(r'\textbf{[SYMBOLIC + MEASURED]}')
     assert sum(k == 'F0' for _, k in CLAUSES) == 3 and sum(k == 'D' for _, k in CLAUSES) == 2
-    assert (PAPER_P1, PAPER_P2A, TOL_P1, TOL_P2A) == (mp.mpf('4e-6'), mp.mpf('6e-6'), mp.mpf('1e-3'), mp.mpf('3e-3'))
+    # Compared as floats: mpf literals built here would carry whatever working precision another test module left set.
+    assert tuple(float(v) for v in (PAPER_P1, PAPER_P2A, TOL_P1, TOL_P2A)) == (4e-6, 6e-6, 1e-3, 3e-3)
 
 
 # FIRE-TEST PLANTS (python debug/qa/fire_test.py tests/test_paper59_contact_amplitudes.py --plant "OLD=>NEW" -k <sel>)
