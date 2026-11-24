@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.13.0] - 2026-11-23
+
+**/qa claim inventory gains two whole-paper checks (PI-approved; MINOR by the standing /qa-change rule).**
+
+### Changed
+- `.claude/commands/qa.md` L0b: **absences** (every summary surface restating a credited, tiered or hypothesised
+  result carries the same credit, tag on the claim itself, and hypotheses) and **later records** (a record-backed row
+  is checked against every later record the paper cites on the same object). Both blind spots were measured in run 3
+  on Paper 59 (the Lesiuk-Moszynski credit; "orders 6 to 13" vs record IC). Later runs redo the inventory only for
+  changed sections, plus these two checks.
+
 ## [v6.12.1] - 2026-11-23
 
 **/qa paper_59 loop run 3 (first under v6.12.0): STOPPED, NOT CONVERGING (no verdict).** Rounds 1, 2, 0, 1
