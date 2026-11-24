@@ -99,9 +99,9 @@ Two-center electron-repulsion integrals over exponential-type orbitals close
 in elementary functions together with the exponential integral, the
 logarithm and Euler's constant, term by term in their Neumann expansion:\ a
 genus-zero class, weight one per term, settled by Roothaan and Ruedenberg.  Paper~59~\cite{loutey_paper59} read the genuine
-three-center integral $(XY|XZ)$ in momentum space, where each center is a
-phase and the two two-center densities carry Fock dispersion roots
-$\Delta_i=\sqrt{c_ik^2+1}$ with different scales, and found its radial core
+three-center integral $(XY|XZ)$ in momentum space, where after Feynman parametrization
+each two-center density carries a dispersion root $\Delta_i=\sqrt{c_ik^2+1}$ whose scale is set
+by its own Feynman parameter, the two scales differing, and found its radial core
 on the elliptic curve
 %
 \begin{equation}
@@ -451,8 +451,8 @@ set by the number of distinct two-center densities the kernel couples,
 not by the number of nuclei;\ this is that rule's first instance beyond
 the three-center integral of Paper~59.  Its honest weight is that of a
 corollary of Paper~59's reduction, a calibration rather than a hard
-test.  The momentum form itself is the Averys'
-(Ref.~\cite{avery_avery_4center}, App.~B);\ the genus reading is not in
+test.  The momentum form itself is not new (see, e.g.,
+Ref.~\cite{avery_avery_4center}, App.~B);\ the genus reading is not in
 it.  Guards:\ \texttt{tests/test\_paper63\_four\_centre\_genus.py} (both
 values recomputed against McMurchie--Davidson;\ the kernel derived
 symbolically as the second $z$-derivative of a Yukawa product;\ the
@@ -2235,7 +2235,7 @@ of the ring, the geminal and the Gaussian, and the prospective record.
 \textbf{[PRIOR ART]} On the chemistry side the closest work is the Averys'
 momentum-space Coulomb--Sturmian program, whose monograph~\cite{avery_avery_book2018}
 and papers~\cite{avery2013,avery_avery2015,avery_avery_4center} treat
-exactly these integrals under the same Fock projection.  Their route to a
+exactly these integrals, with the same momentum-space objects.  Their route to a
 multicenter repulsion integral is to expand each two-center density in a
 one-center Coulomb--Sturmian basis of doubled exponent on its two centers,
 solving a linear system whose matrix is the overlap of that basis;\ the

@@ -32,7 +32,7 @@ in elementary functions plus the exponential integral, the logarithm, and
 Euler's~$\gamma$---a genus-zero transcendence class.  Three-center Slater repulsion
 integrals are evaluated by infinite series or low-dimensional numerical quadrature.
 Evaluating the two-electron three-center integral
-$(XY|XZ)$ over $1s$ orbitals in momentum space, by the classical Fourier transform with Feynman
+$(XY|XZ)$ over $1s$ orbitals at a common exponent in momentum space, by the classical Fourier transform with Feynman
 parameters (the route of the quadrature literature;\ not Fock's map itself)---the setting in which, under Fock's projection,
 Coulomb--Sturmians become hyperspherical harmonics, as in the Averys' generalized-Sturmian
 program---the three centers enter through one phase and
@@ -133,10 +133,10 @@ leaves the two-center class, assuming its constants linearly independent over $\
 
 \emph{Lineage and scope.}  The momentum-space route is not new machinery.
 Molecular integrals over exponential-type orbitals have long been evaluated by
-Fourier transformation, molecular orbitals in momentum space going back to
-Shibuya and Wulfman~\cite{shibuya1965}:\ the transform of a two-center orbital
-product is classical~\cite{trivedi_steinborn1983}, its reduction to
-four-dimensional (Fock)
+Fourier transformation, molecular orbitals in Fock's projective momentum space going
+back to Shibuya and Wulfman~\cite{shibuya1965}:\ the transform of a two-center orbital
+product is classical~\cite{trivedi_steinborn1983}, the reduction of the
+transforms of exponential-type atomic orbitals to four-dimensional (Fock)
 hyperspherical harmonics goes back to Niukkanen~\cite{niukkanen1984}, and the
 general one- and two-electron multicenter integrals close, via the
 Fourier-transform method together with Feynman's identity, to low-dimensional
@@ -155,13 +155,13 @@ Coulomb--Sturmians are hyperspherical harmonics under Fock's conformal
 projection~\cite{fock1935}, the framework the Averys built into the
 generalized-Sturmian method~\cite{avery1989,avery2006,avery_avery2015} and
 applied to Coulomb--Sturmian repulsion
-integrals~\cite{avery_avery_4center}.  The closest prior art to the present
-calculation is Avery's momentum-space route~\cite{avery2013}---the same
-momentum-space starting point on the same objects;\ a targeted search finds it, like
+integrals~\cite{avery_avery_4center}.  The calculation below is the
+Fourier-transform method above;\ Avery's Coulomb--Sturmian route~\cite{avery2013} works with
+the same momentum-space objects, and a targeted search finds it, like
 the other prior work found, carrying the evaluation to expansion and numerics without drawing the
 genus reading, though this is a search-negative inferred from the published
 abstracts, not a verified absence.  What this paper adds is the reading: that the residual radial object is a
-specific elliptic Bessel moment.  We work throughout with $1s$ orbitals at a
+specific elliptic Bessel moment.  The radial-core analysis is for $1s$ orbitals at a
 common exponent; the generalization to higher $(n,\ell,m)$ multiplies the
 integrand by solid harmonics and shifts exponents, which leaves the genus of the curve
 unchanged and the integral in the $D$-module of the $1s$ one
@@ -359,10 +359,10 @@ transform of the holomorphic elliptic differential,
 %
 This is a single explicit one-dimensional integral of an elementary
 integrand.  A low-dimensional reduction is the expected output of the
-Fourier-transform method---the same machinery reduces multicenter Slater
-integrals to two- or three-dimensional quadrature~\cite{grotendorst_steinborn1988}
-and three-center integrals to a semi-infinite oscillatory Bessel
-integral~\cite{safouhi2001}.
+Fourier-transform method---the same machinery reduces multicenter integrals
+over exponential-type orbitals to low-dimensional quadrature~\cite{grotendorst_steinborn1988}
+and three-center nuclear-attraction integrals over $B$ functions to a semi-infinite
+oscillatory Bessel integral~\cite{safouhi2001}.
 $N(D)$ is an \emph{elliptic deformation of the Bessel} $K_{0}$: as $\rho\to0$
 (the one-mass limit, one scale decoupling) $\sqrt{c_{1}}\,N\to K_{0}(D)$, and at $D=0$ it is the complete elliptic
 integral $K$ of Eq.~\eqref{eq:period}.
@@ -390,7 +390,7 @@ Pachucki~\cite{pachucki2009} evaluates the \emph{two}-center integral from a
 second-order equation in the internuclear distance, with Bessel
 solutions;\ with a Slater geminal the equation has fourth order, and its operator is Eq.~\eqref{eq:pf}
 rescaled~\cite{lesiuk2012}, Sec.~\ref{sec:f12}.)  A subordination
-identity casts the same object as a two-scale sunrise integral,
+identity casts the same object as a two-scale double integral,
 $\propto\int\!\!\int ds_{1}ds_{2}\,(s_{1}s_{2})^{-1/2}
 e^{-D_{1}^{2}/4s_{1}-s_{1}-D_{2}^{2}/4s_{2}-s_{2}}/\sqrt{s_{1}c_{1}+s_{2}c_{2}}$,
 \textbf{[MEASURED]} (the constant is $1/(2\sqrt{\pi})$;\ three parameter points, \texttt{tests/test\_paper59\_subordination\_identity.py}).
@@ -609,8 +609,8 @@ target.  The endomorphism algebra of the solution space is trivial,
 $E(L)=\mathbb{C}$ \textbf{[computed at $\rho=1/5$; robust across pole windows]}, so
 $L$ is indecomposable; and the symplectic form pairs the exponential solution
 $y_{\lambda}$ at $D=\infty$ with $y_{-\lambda}$.  A non-degenerate invariant
-subspace would split $V=W\oplus W^{\perp}$ and enlarge the eigenring, so every
-invariant subspace is \emph{isotropic}; the exponential torus $T=(\mathbb{C}^{*})^{2}$
+subspace would split $V=W\oplus W^{\perp}$ and enlarge the eigenring, and $W\cap W^{\perp}$ is
+invariant, so every \emph{minimal} invariant subspace is \emph{isotropic}; the exponential torus $T=(\mathbb{C}^{*})^{2}$
 confines invariant subspaces to spans of the four lines
 $\{y_{\pm1},y_{\pm i\omega}\}$, whose two symplectic pairs (the Bessel sectors)
 are non-degenerate.  A one-dimensional isotropic invariant subspace is a
@@ -679,14 +679,12 @@ open~\cite{test_routeC}.
 %% ========================================================================
 
 The object of Eqs.~\eqref{eq:besselmoment}--\eqref{eq:pf} sits inside a
-developed body of mathematics.  Two-mass elliptic Feynman integrals---the sunrise/banana
-family---are evaluated in terms of elliptic dilogarithms as inhomogeneous
-solutions of Picard--Fuchs equations
-\cite{blochvanhove2015,adamsbognerweinzierl2014,blochkerrvanhove2015}; their
-periods are the complete elliptic integrals of Eq.~\eqref{eq:period}, and at
-special (complex-multiplication) scale ratios their values reach critical
-$L$-values of modular
-forms~\cite{broadhurst2016,fresansabbahyu2023,zhou_wick2018,zhou_wronskian2018}.  The
+developed body of mathematics.  Massive sunrise and banana integrals are evaluated as
+inhomogeneous solutions of Picard--Fuchs equations, in elliptic dilogarithms for the
+sunrise~\cite{blochvanhove2015,adamsbognerweinzierl2014} and elliptic trilogarithms for the
+equal-mass three-loop banana~\cite{blochkerrvanhove2015}; the sunrise's periods are the complete elliptic
+integrals of Eq.~\eqref{eq:period}, and single-scale Bessel moments are related to $L$-values
+of modular forms~\cite{broadhurst2016,fresansabbahyu2023,zhou_wick2018}.  The
 operator of Eq.~\eqref{eq:pf} itself is Lesiuk and Moszynski's, after a rescaling of the bond length,
 for the two-center master integral with a Slater geminal~\cite{lesiuk2012} (Sec.~\ref{sec:f12});\ a
 published Bessel-moment analog of Eq.~\eqref{eq:besselmoment} is a doubled-argument
@@ -695,28 +693,28 @@ integrals via a lattice-Green-function contour~\cite{broadhurst2008}.
 
 On the chemistry side, three-center
 Slater repulsion integrals are reduced to infinite series or low-dimensional
-quadrature~\cite{barnett_coulson1951,grotendorst_steinborn1988}, and the Averys'
-momentum-space Coulomb--Sturmian route~\cite{avery_avery_4center,avery2013}, closest in
-spirit to ours, likewise carries the evaluation to expansion and numerics with no
+quadrature~\cite{barnett_coulson1951,grotendorst_steinborn1988}---the second by the
+Fourier-transform method with Feynman's identity~\cite{trivedi_steinborn1983}, which the
+calculation here uses---and the Averys'
+Coulomb--Sturmian route~\cite{avery_avery_4center,avery2013} likewise carries the evaluation to expansion and numerics with no
 genus reading our search could find.  We could find no
 paper drawing the bridge in either direction: no chemistry reference names a
 three-center electron-repulsion integral as a Bessel moment or an elliptic Feynman
 integral, and no amplitudes reference applies the elliptic machinery to a
 molecular integral.  \textbf{[OBSERVATION]} The identification---that the
-radial core of the three-center Slater integral $(XY|XZ)$, read in momentum space, is a two-scale Bessel
+radial core of the three-center Slater integral $(XY|XZ)$ over $1s$ orbitals at a common exponent,
+read in momentum space, is a two-scale Bessel
 moment on the sunrise elliptic curve---appears to be unmade.  This is an
-absence from a targeted search, not a proof of absence; the residual risk is
-an obscure single source.  \textbf{[OBSERVATION]} A second placement datum is
+absence from a targeted search, not a proof of absence.  \textbf{[OBSERVATION]} A second placement datum is
 arithmetic:\ this family carries $\mathbb{Z}[i]$ content (the theta
 series $\theta_{3}^{2}$ of the companion (Paper~61);\ $G=\beta(2)=
 L(2,\chi_{-4})$), and a targeted search of the established Bessel-moment
 corpus~\cite{broadhurst2016,fresansabbahyu2023,zhou_wick2018} and of the twisted
 moments of Lim, Tu and Yu~\cite{lim_tu_yu2026} finds no Catalan-constant
-appearance;\ $\chi_{-4}$ enters $c_{3,0}=\int K_{0}^{3}$
-(Paper~63~\cite{loutey_paper63}) as a twist:\ the form attached to it is the newform of level $12$
-twisted by $\chi_{-4}$, whose complex multiplication stays by
-$\mathbb{Q}(\sqrt{-3})$, not $\mathbb{Q}(i)$~\cite{lmfdb};\ the nearest other $\chi_{-4}$
-appearance is the topological-string sector of the Broadhurst--Dorigoni
+appearance;\ $\chi_{-4}$ does enter their quadratically twisted third moment, whose form is
+the level-$12$ newform twisted by $\chi_{-4}$, with complex multiplication by
+$\mathbb{Q}(\sqrt{-3})$, not $\mathbb{Q}(i)$~\cite{lim_tu_yu2026,lmfdb};\ the other $\chi_{-4}$
+appearance we found is the topological-string sector of the Broadhurst--Dorigoni
 programme~\cite{broadhurst_dorigoni2026}.  (Reconciliation with the value-level searches of
 the companion (Paper~61):\ the conductor-$4$ arithmetic is a property of the \emph{family} and of the
 $D\to0$ shadow;\ the physical integrated value itself shows no measured conductor-$4$
@@ -764,7 +762,7 @@ the Coulomb self-repulsion of a $1s$ density to its exact value $5a/8$
 single-center the radial integrand is rational and the pair integral is genus zero: e.g.\
 $\int_{0}^{\infty}[k^{2}/(k^{2}+\gamma^{2})^{2}]\,j_{0}(kR)\,dk=(\pi/4\gamma)\,e^{-\gamma R}$
 (\texttt{test\_f12\_geminal\_pair\_is\_elementary}).  A \emph{two}-center transition density,
-however, contributes a Fock dispersion factor $\sqrt{c\,k^{2}+1}$
+however, contributes a dispersion factor $\sqrt{c\,k^{2}+1}$
 (Sec.~\ref{sec:reduction}), and two of them build the very curve of Eq.~\eqref{eq:curve},
 $y^{2}=(c_{1}k^{2}+1)(c_{2}k^{2}+1)$, whose period is a complete elliptic integral
 (\texttt{test\_f12\_multicenter\_shares\_eri\_elliptic\_genus}).  A rational kernel---Coulomb
@@ -795,7 +793,7 @@ rescaling of the bond length.  Both have the form $r\,\Delta(d/dr)+\tfrac12\Delt
 for an even quartic $\Delta$, the Laplace image of a maximal cut with exponent $-1/2$.  Here
 $\Delta$ is four times the Gram determinant of the loop momenta of the tetrahedron, with
 every line on shell;\ that tetrahedron is the Laplace transform of the master
-integral~\cite{lesiuk2012}.  The geminal's exponent is the parameter:\ as it goes to zero,
+integral~\cite{pachucki2009,lesiuk2012}.  The geminal's exponent is the parameter:\ as it goes to zero,
 $\rho\to0$ and the operator falls to the Bessel one, as $N\to K_{0}$ above.  Both densities of
 the master lie on one pair of centers, so for this operator the kernel does change the class:\
 the same-pair collapse is a property of the Coulomb kernel.  Symmetric exponent patterns, the
@@ -875,12 +873,12 @@ such term at equal bond lengths is $C\,|Y-Z|^{7}$ with $C=\zeta_{\rm H}^{5}\zeta
 The same local computation, run on the two-center Coulomb integral of two $1s$ densities,
 reproduces the first two odd terms of its closed form, $(2/315)R^{7}+(16/14175)R^{9}$, exactly.
 The term factors into one number per hydrogen.  Call $g_Y$ the coefficient of $|\mathbf{r}-Y|$
-in the density $\chi_X\chi_Y$ at $Y$, its contact;\ Kato's cusp rule sets it to
+in the density $\chi_X\chi_Y$ at $Y$, its contact;\ for a Slater $1s$ function on $Y$ it is
 $-\zeta_{\rm H}\,\chi_X(Y)\chi_Y(Y)$.  Then the term is $(\pi^{2}/630)\,g_Y g_Z\,|Y-Z|^{7}$, and
 $\pi^{2}/630$ is the same for any two densities with a point cusp.  For Slater orbitals the
 $\pi^{2}$, a Fourier-measure factor, cancels against the normalizations, so $C$ is $\pi$-free.
-This is the Coulomb form of Tan's contact relations, in which one short-distance number per
-cusp, times a universal function, fixes a slow tail~\cite{hofmann2013}.
+This parallels the Coulomb analogue of Tan's contact relations, in which the contact value
+times a universal power law fixes the high-momentum tail~\cite{hofmann2013}.
 The small-$R$ series of two-center Coulomb integrals, with a non-analytic family of terms
 beside the even one, is Silverstone's~\cite{silverstone1967}.  For the one-electron
 analogue, the three-center nuclear-attraction integral, Bouferguene and Jones derived the
@@ -1409,7 +1407,7 @@ integration of a lattice Green function,'' arXiv:0801.4813 (2008).
 
 \bibitem{hofmann2013}
 J.~Hofmann, M.~Barth and W.~Zwerger, ``Short-distance properties of Coulomb systems,''
-arXiv:1304.2891 (2013).
+\textit{Phys.\ Rev.\ B} \textbf{87}, 235125 (2013); arXiv:1304.2891.
 
 \bibitem{bouferguene1998}
 A.~Bouferguene and H.~W.~Jones, ``Convergence analysis of the addition theorem of Slater
@@ -1484,7 +1482,7 @@ Lond.\ A}\ \textbf{200}, 542--554 (1950).
 
 \bibitem{harris_michels1967}
 F.~E.~Harris and H.~H.~Michels, ``The evaluation of molecular integrals for
-Slater-type orbitals,'' \textit{Adv.\ Chem.\ Phys.}\ \textbf{13}, 205--265 (1967).
+Slater-type orbitals,'' \textit{Adv.\ Chem.\ Phys.}\ \textbf{13}, 205--266 (1967).
 
 \bibitem{trivedi_steinborn1983}
 H.~P.~Trivedi and E.~O.~Steinborn, ``Fourier transform of a two-center product
@@ -1563,20 +1561,10 @@ The LMFDB Collaboration, ``The $L$-functions and modular forms database,''
 Z.~L.~Lim, F.-T.~Tu and J.-D.~Yu, ``Galois representations and modularity
 for twisted moments of Kloosterman sums,'' arXiv:2609.13576 (2026).
 
-\bibitem{bonisch2021}
-K.~B\"onisch, F.~Fischbach, A.~Klemm, C.~Nega, and R.~Safari, ``Analytic
-structure of all loop banana integrals,'' \textit{J.\ High Energy Phys.}\
-\textbf{05}, 066 (2021); arXiv:2008.10574.
-
 \bibitem{zhou_wick2018}
 Y.~Zhou, ``Wick rotations, Eichler integrals, and multiloop Feynman diagrams,''
 \textit{Commun.\ Number Theory Phys.}\ \textbf{12}, 127--192 (2018);
 arXiv:1706.08308.
-
-\bibitem{zhou_wronskian2018}
-Y.~Zhou, ``Wro\'nskian factorizations and Broadhurst--Mellit determinant
-formulae,'' \textit{Commun.\ Number Theory Phys.}\ \textbf{12}, 355--407 (2018);
-arXiv:1711.01829.
 
 \bibitem{loutey_paper18}
 J.~Loutey, ``Spectral-Geometric Exchange Constants: Projecting Discrete

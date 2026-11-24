@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.14.1] - 2026-11-24
+
+**/qa paper_59 loop run 5 (first under v6.14.0): read>fix CLEAN (rounds 1, 0, 0); L3 clean in one round;
+claim-search DELTA clean on the owner; FULL next.** Coverage 4/22 (stamps are written by the certifying pass).
+
+### Changed
+- **L0a sources first (new).** Two fresh citation reviewers read the primary sources behind 50 external bibitems
+  (metadata 50/50; no fabricated or wrong ID). Fixed: Shibuya-Wulfman credited for "Fock's projective momentum
+  space" (their abstract); Niukkanen's 4-D reduction is of one-center orbitals, not the two-center product;
+  Grotendorst-Steinborn "low-dimensional" (dimension count unconfirmed), Safouhi = three-center nuclear attraction
+  over B functions; banana in trilogarithms (equal-mass), single-scale Bessel moments "related to" L-values (Broadhurst
+  2016 mostly non-critical); Zhou's Wronskian paper dropped from that cite; Lim-Tu-Yu and Pachucki credited where they
+  did the work; Hofmann et al. "analogous to" Tan's relations; two orphan bibitems removed; one page range.
+  Silverstone 1967 PNAS read from the page scans: its credit (Legendre series of (1s_a1s_a|1s_bc), closed-form terms,
+  via the Fourier convolution theorem) is correct.
+- **L0b inventory delta** (65 MATCHES, 9 fixed): Avery is no longer "the closest prior art to the present
+  calculation" (Sec. 1) or "closest in spirit" (literature): the method is the Fourier transform with Feynman's
+  identity, now credited in sec:literature too (Trivedi-Steinborn, Grotendorst-Steinborn); "throughout" scoped to the
+  radial-core analysis; subordination identity no longer called a "sunrise" integral; chi_-4 "enters c_{3,0}"
+  (Paper 63 does not carry it) replaced by the source statement (Lim-Tu-Yu's twisted moment); "a Fock dispersion
+  factor" (sec:f12) and "Fock dispersion roots" (Paper 63) now Feynman-parameter dispersion factors; "Kato's cusp
+  rule" for a Slater exponent; "residual risk is an obscure single source" deleted; abstract and the literature
+  [OBSERVATION] gain "at a common exponent". Avery outreach map: "names your 2013 review as closest prior art" (x3)
+  now "cites your 2013 review". C16 `p59-run5-sources-inventory`, fire-tested.
+- **L1 rounds 1, 0, 0.** Round 1 (pre-existing): the explicit irreducibility leg's "every invariant subspace is
+  isotropic" was false (the symplectic complement of an invariant line is invariant and 3-D); now "every minimal
+  invariant subspace is isotropic" (W cap W-perp is invariant); the iff and the conclusion stand. C16
+  `p59-run5-round1`. Rounds 2 and 3 re-derived the paper's mathematics (reduction, eq:pf, exponents, L* = L,
+  exactform, Borel/Stokes data, M0, FL leg, cusp constant): all hold. SMALLs to `docs/qa/paper_59.debt.md`.
+- **L3 citations:** one fresh reviewer on the nine re-worded sentences: 8 CORRECT, 1 UNREADABLE (Avery 2013 chapter,
+  paywalled; sibling abstracts support it). Stopped at one clean round (v6.14.0 rule).
+- **L5 claim-search DELTA = CLEAN-DELTA on the owner (0 OWNER-LARGE; three fresh reviewers: owner read in full,
+  per-family claim search, bibliography).** The claim search found SURFACE-LARGE restatements of Paper 59's method
+  still in the Fock-projection form the PI retired at v6.13.1, all fixed by copying the owner and converted to C16
+  `p59-run5-l5-surfaces` (fire-tested 16/16, silent on the new text): Paper 34 ("Fock spheres of different radii"),
+  Paper 61 abstract and intro ("read in momentum space under Fock's conformal projection") and "a Fock scale",
+  Papers 56 and the group2/group3 syntheses ("Fock scales"), period ladder ("each center enters as a phase", the
+  Averys "under the same Fock projection", Bloch-Kerr-Vanhove credited for the sunrise), Paper 63 ("under the same
+  Fock projection"; "the momentum form itself is the Averys'" now "is not new"), Papers 18 and 58 ("of a shared
+  sphere", now "rational on the diagonal"), the Avery map's "extends" row (now "independent"), the atlas's BKV credit.
+  Frozen headline 1 re-worded "three phases" -> "one phase and the two bond lengths" (standing rule, copying the
+  owner). Two dated notes in docs/ carry the withdrawal marker.
+
 ## [v6.14.0] - 2026-11-23
 
 **/qa: sources first; the code-and-citation step loops (PI-approved; MINOR by the standing /qa-change rule).**

@@ -11531,6 +11531,77 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p59-run5-sources-inventory",
+        # /qa paper_59 run 5 (2026-11-24), L0a sources + L0b inventory. Retired: Avery named the closest prior art to a
+        # calculation the paper itself places in the Fourier-transform/Feynman quadrature literature (Sec. 1, Sec.
+        # literature, Avery outreach map); "Fock dispersion factor/roots" against the Fock-as-background decision
+        # (sec:f12, Paper 63); chi_-4 "enters c_{3,0}" (Paper 63 does not carry it; Lim-Tu-Yu attach the twist to the
+        # twisted moment); "Kato's cusp rule" for a Slater exponent; "residual risk is an obscure single source";
+        # "the Coulomb form of Tan's contact relations" (Hofmann et al.: "analogous to").
+        "pattern": r"closest\s+prior\s+art\s+to\s+the\s+present\s+calculation\s+is\s+Avery|names\s+your\s+2013\s+review\s+as\s+(?:the\s+)?closest\s+prior\s+art|route~\\cite\{[^}]*\},\s+closest\s+in\s+spirit|Fock\s+dispersion\s+(?:factor|roots?)|\$\\chi_\{-4\}\$\s+enters\s+\$c_\{3,0\}|Kato's\s+cusp\s+rule\s+sets\s+it|residual\s+risk\s+is\s+an\s+obscure\s+single\s+source|Coulomb\s+form\s+of\s+Tan's\s+contact",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-sources-inventory"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5, L0a + L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run5-round1",
+        # /qa paper_59 run 5, L1 round 1 (2026-11-24). OWNER-LARGE (pre-existing): the explicit irreducibility leg said
+        # "every invariant subspace is isotropic", false (the symplectic complement of an invariant line is a 3-D
+        # invariant subspace). True and sufficient: W cap W-perp is invariant, so every MINIMAL invariant subspace is
+        # isotropic; the iff that follows stands.
+        "pattern": r"so\s+every\s+invariant\s+subspace\s+is\s+(?:\\emph\{)?isotropic",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-round1"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5 round 1: 1 OWNER-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p59-run5-l5-surfaces",
+        # /qa paper_59 run 5, L5 claim-search DELTA (2026-11-24). SURFACE-LARGE restatements of Paper 59's method and
+        # credit, left in the Fock-projection form after the PI's Fock-as-background decision (v6.13.1): "Fock spheres
+        # of different radii" (Paper 34), "read in momentum space under Fock's conformal projection" (Paper 61),
+        # "Fock scale(s)" (Papers 56, 61, group2/group3 syntheses), "each center enters as a phase" (period ladder),
+        # "under the same Fock projection" (period ladder, Paper 63), "the momentum form itself is the Averys'"
+        # (Paper 63), "of a shared sphere" (Papers 18, 58), the Avery map's "extends" row; and the Bloch-Kerr-Vanhove
+        # credit mislabelled as the sunrise (period ladder, atlas).
+        "pattern": r"Fock\s+spheres\s+of|read\s+in\s+momentum\s+space\s+under\s+Fock's\s+conformal\s+projection|\bFock\s+scales?\b|each\s+cent(?:er|re)\s+enters\s+as\s+a\s+phase\s+rather|under\s+the\s+same\s+Fock\s+projection|momentum\s+form\s+itself\s+is\s+the\s+Averys'|sunrise\s+as\s+a\s+higher\s+normal\s+function|Bloch–Kerr–Vanhove\s+\(sunrise\)|c_1\s*=\s*c_2\$\s+of\s+a\s+shared\s+sphere|\(cites\s+your\s+2013\s+review\)\s+&\s+extends",
+        "exempt_if_nearby": withdrawal_marker("p59-run5-l5-surfaces"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_59 run 5 L5 DELTA: SURFACE-LARGE).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/walls/*.md",
+            "docs/outreach/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-fingerprint-1s-gloss",
         # The CLAIM (Paper 63 prop:star_attain, prop:tree_reduction l.755): attainment is proved at the FINGERPRINT
         # weights a^3 K_0(ar)/(2 pi^2), the transform of Delta^{-3}. The paper's own 1s weight is Delta^{-1}

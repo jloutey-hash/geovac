@@ -459,3 +459,55 @@ on Kloosterman connections (citation reviewer; deflate to "treated via its perio
 by name with no bibitem (cite or drop "/ Loewdin alpha-function"); l.840 "The infinite series of the standard
 treatments is ... the multipole expansion" also equates Ozdogan's and Silverstone's series with it ("One infinite
 series ..."); Novosadov volume/issue/pages unverified.
+
+### Run 5 L0a + L0b (2026-11-24) SMALL
+- sec:scope "an accurate, geometry-native evaluator" carries no credit that the low-dimensional reduction is the
+  Fourier-transform method's standard output (owner sec:reduction).
+- Open problem: "the rank-four irregular connection eq:pf" without the Lesiuk-Moszynski credit (owner sec:reduction,
+  sec:f12; the conclusion carries it).
+- Conclusion: "an instance of the modern theory of elliptic Feynman integrals" untagged (owner [OBSERVATION]).
+- Abstract and Sec. 1 dictionary sentence drop Paper 63's hypothesis "rational kernels" (names its owner).
+- Open problem "no operator ... fewer than about 1970 unknowns" sits beside the IC record's per-component operators
+  of orders 6-20 (not stated in the paper); narrows, does not contradict.
+- FSY scope at l.574: the moments are periods of Sym^k Kl2, not Kl2 (citation reviewer A).
+- BBBG: the Parseval route to Eq. (19) is theirs; optionally "(derived there by the same Parseval step)" at l.305.
+- Katz pinpoint "(2.10.2)" optional at l.637.
+- l.798 "the same-pair collapse is a property of the Coulomb kernel" leans past the l.802 cap; held by "for this
+  operator".
+
+### Run 5 L1 round 1 (2026-11-24): 1 OWNER-LARGE (pre-existing), fixed
+- FIXED: l.610-613 "every invariant subspace is isotropic" (false: the symplectic complement of an invariant line is
+  invariant and 3-D) -> "W cap W-perp is invariant, so every minimal invariant subspace is isotropic"; the iff
+  stands. C16 `p59-run5-round1`.
+- Dismissed after check: Bouferguene-Jones "logarithmically convergent" (primary text read at L0a; the term is the
+  convergence-acceleration sense, successive-term ratio -> 1, not slow); Gram-determinant sentence l.794 (backed by
+  `test_paper59_h2_geminal_master.py::test_delta_is_four_times_the_on_shell_gram_determinant`).
+- NIT: rho means the modulus ratio, the distance ratio (l.955-957, l.1018) and the densities (l.177); "one-mass
+  limit" (l.367).
+- Upgrade candidates (strengthening = PI call, not applied): subordination identity derivable in three lines
+  ([SYMBOLIC]); Borel transform psi and the Stokes amplitude a_*^2 re-derived exactly; cusp constant exact.
+
+### Run 5 L1 round 2 (2026-11-24): 0 OWNER-LARGE
+- l.761-764 sec:f12 example identity is the point-density case (kernel only); "e.g. for point densities" or delete.
+- l.870-879 cusp paragraph cites no test; guard exists: `tests/test_paper59_water_cusp_term.py` (append it).
+- l.900-901 "what is left falls like l^-4": only relative to the leading term; "relative to the leading term".
+- l.891-892 NIT: "rho^l l^-4, rho = D_</D_>" for "l^-4 times the distance ratio below".
+- l.537-540 NIT: coefficient is a rational times rho^n K_n(D)/D^n; truncation "n ~ 1-3, a few digits" names no
+  (rho, D) and has no backing.
+
+### Run 5 L1 round 3 (2026-11-24): 0 OWNER-LARGE (loop clean: rounds 1, 0, 0)
+- l.614-621 the reducibility "iff" uses two premises established at rho = 1/5 only (base-field scan, E(L) = C) and
+  is applied at rho = 1/3 (l.663-665); conclusion stands by the FL leg and M0. Fix: "Hence, at rho = 1/5, ..." or
+  let M0 exclude invariant lines.
+- l.985, l.1000-1002 the 3/2 exponent at x* and its Poisson mechanism lack the PRIOR ART pointer to Matuzas
+  (credited at l.889-891); append "(the 3/2 power is Matuzas's~\cite{matuzas2026sc})".
+
+### Run 5 L5 claim-search DELTA, owner read (2026-11-24): CLEAN-DELTA, 0 OWNER-LARGE
+- Summary surfaces (abstract l.35-36, Sec. 1 l.134-143, literature l.694-698) credit the Fourier-transform route to
+  Trivedi-Steinborn/Grotendorst-Steinborn but never name Silverstone 1967 PNAS, which used the Fourier convolution
+  theorem analytically on (1s_a1s_a|1s_b1s_c) = (AA|BC) (read from the scans this run); add it to the lineage
+  sentence, scoped to (AA|BC). Extends the logged run-4 item "intro's (AA|BC) history omits Silverstone".
+- l.163 "What this paper adds is the reading" understates the body's proof/obstruction/integrated-class results;
+  scope it to the method lineage ("Relative to this method, ...").
+- L5 bibliography check: Trivedi-Steinborn "Feynman's identity" UNREADABLE to that reviewer; CORRECT from the abstract
+  per two earlier reviewers this run.

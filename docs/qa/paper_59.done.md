@@ -234,8 +234,8 @@ a new number. The reviewers must verify ALL of:
 
 ## C8 headlines (enumerated, with tiers — the frozen goalposts)
 
-1. **Momentum-space reduction [MEASURED].** $(XY|XZ)$ in momentum space (three phases,
-   not three foci; eq:momentum exact) reproduces ground truth $0.204941722$ to
+1. **Momentum-space reduction [MEASURED].** $(XY|XZ)$ in momentum space (~~three phases,~~ one phase and the two bond lengths,
+   not three foci; eq:momentum exact; re-frozen 2026-11-24, PM under the PI's standing rule, copying the owner) reproduces ground truth $0.204941722$ to
    **1.9×10⁻¹⁴** (closed-form Gaussian FT) / **4.3×10⁻⁷** (true Slater transform); angular
    integral → single $j_0$ (eq:angular); reduced eq:reduced to **1.8×10⁻⁶**.
 2. **Genus-one radial core [MEASURED / classical].** *(Re-frozen 2026-11-23, PI-approved: ~~Genus jump~~.)* Single-scale $K_0$ identity eq:K0 (**6×10⁻¹⁸**);
@@ -849,3 +849,17 @@ the real corpus.
   "one-dimensional" quadrature credited to Grotendorst-Steinborn; C16 `p59-run4-round3`), the next 1 (the abstract's
   method uncredited; C16 `p59-run4-round4`). Rounds **0, 0, 1, 1**: two non-zero without a decrease = off-ramp.
   Decisions under the standing rule: none beyond the PI's Fock decision. SMALLs logged; no stamps.
+- **2026-11-24 /qa paper_59 (loop run 5, first under v6.14.0; v6.14.1 checkpoint): read>fix CLEAN; L3 clean.** L0
+  green (14 gates); coverage 4/22. **L0a sources first:** 50 external bibitems, 8 citation slips fixed against the
+  primary text (Shibuya-Wulfman, Niukkanen, Grotendorst-Steinborn/Safouhi, banana trilogarithms and the L-value
+  sentence, Lim-Tu-Yu and Pachucki credit, Hofmann "analogous to", orphans); Silverstone 1967 PNAS read from the
+  scans (credit correct). **L0b delta:** 9 fixed, chiefly Avery no longer "closest prior art" to a calculation the
+  paper places in the Fourier-transform/Feynman literature (C16 `p59-run5-sources-inventory`). **L1 rounds 1, 0, 0**
+  (round 1 pre-existing: a false "every invariant subspace is isotropic" step in the explicit irreducibility leg,
+  fixed to "minimal"; C16 `p59-run5-round1`). **L3:** 9 re-worded citations, 8 CORRECT, 1 UNREADABLE (Avery 2013).
+  Decisions under the standing rule: none. Proceeding to L5 (claim-search DELTA, then FULL).
+  **L5 claim-search DELTA (2026-11-24) = CLEAN-DELTA on the owner (0 OWNER-LARGE).** The per-family search found
+  SURFACE-LARGE restatements still in the retired Fock-projection form (Papers 18, 34, 56, 58, 61, 63, the period
+  ladder, the group2/group3 syntheses, the Avery map, the atlas); fixed by copying the owner, C16
+  `p59-run5-l5-surfaces`. Decision under the standing rule: headline 1 "three phases" re-worded to the owner's "one
+  phase and the two bond lengths" (deflation; struck text kept). Next: FULL certifying run.

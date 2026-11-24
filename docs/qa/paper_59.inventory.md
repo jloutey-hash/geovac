@@ -65,6 +65,57 @@ withdrawal marker. Gate: C16 `p59-inventory-overstatements`.
   that integer exponents are absorbed by the search's polynomial part. The inference is the standard one
   (Cluzeau-van Hoeij, cited). MATCHES.
 
+## Run 5 L0a source notes (2026-11-24, v6.14.0 rules)
+
+Two fresh Opus citation reviewers, 50 external bibitems; metadata resolved 50/50, no fabricated or wrong ID.
+Primary text read for: Ozdogan-Ruiz, Chen et al., BBBG, Bouferguene-Jones, Matuzas, ABW, Sabbah (contents),
+Broadhurst-Dorigoni, FSY, Katz (2.10.2), Hofmann et al., Lesiuk-Moszynski, Pachucki, Lim-Tu-Yu, Zhou (Wronskian),
+Bostan et al., LMFDB. Fixed (PM verified each against the reviewer's quoted source text):
+
+| Line | Was | Source says | Now |
+|---|---|---|---|
+| 137 | MOs in momentum space go back to Shibuya-Wulfman | their abstract: Fock's projective momentum space (Coulson 1941 is earlier for momentum distributions) | "in Fock's projective momentum space" |
+| 138-140 | the two-center product's reduction to 4-D harmonics goes back to Niukkanen | Niukkanen: one-center atomic orbitals | "the transforms of exponential-type atomic orbitals" |
+| 362-365 | GS: multicenter Slater integrals to two- or three-dimensional quadrature; Safouhi: three-center integrals | GS: ETO (B functions), low-dimensional (count not confirmed); Safouhi: nuclear attraction over B functions | "low-dimensional"; "three-center nuclear-attraction integrals over B functions" |
+| 682-689 | two-mass sunrise/banana in elliptic dilogarithms; at CM scale ratios values reach critical L-values (incl. Zhou-Wronskian) | banana (BKV): trilogarithms; Broadhurst 2016 mostly non-critical, single-scale; Zhou-Wronskian: determinants, no L-values | sunrise dilogs / banana trilogs; "single-scale Bessel moments are related to L-values"; Zhou-Wronskian dropped |
+| 718 | chi_-4 twist credited to LMFDB only | Lim-Tu-Yu Rem. 3.2.1 states it | `\cite{lmfdb,lim_tu_yu2026}` |
+| 797-798 | tetrahedron = Laplace transform, credited to LM | LM credit Pachucki for it | `\cite{pachucki2009,lesiuk2012}` |
+| 882-883 | "the Coulomb form of Tan's contact relations" | Hofmann et al.: "analogous to"; high-momentum tails via g(0) | "parallels the Coulomb analogue ... fixes the high-momentum tail"; bibitem gains PRB 87, 235125 |
+| bib | bonisch2021, zhou_wronskian2018 orphaned; Harris-Michels pp. 205-265 | Crossref 205-266 | orphans removed; pages fixed |
+
+UNREADABLE this run (logged, not assumed correct): Novosadov 2025 (mathnet.ru refused; full read on record,
+CHANGELOG, Monkhorst-Jeziorski arc), Silverstone 1967 PNAS (page images only; credits prior art, deflationary),
+Boys 1950, Harris-Michels, Barnett-Coulson (secondary sources agree), Dingle/Costin (textbook K0 Stokes data), the
+Catalan-absence search at l.713.
+
+## Run 5 L0b delta (2026-11-24)
+
+Changed sections (Lineage, reduction, literature, F12 Pachucki/LM, cusp): 65 MATCHES, 9 non-MATCHES; plus the two
+whole-paper checks. Silverstone 1967 PNAS read from the PMC page scans this run (PM): it treats
+I = (1s_a 1s_a | 1s_b 1s_c) by the Fourier convolution theorem, as a Legendre series in cos(Theta) = R.R'/(RR') with
+each term in closed form (E_n functions), Eqs. (4)-(7). l.992-994 and l.1046 MATCH. Fixed (C16
+`p59-run5-sources-inventory`, fired on all nine old forms, silent on the new):
+
+| Line | Was | Backing checked | Now |
+|---|---|---|---|
+| 158-161 | "closest prior art to the present calculation is Avery's momentum-space route" | abstract and l.141-143: the method is the Fourier transform with Feynman's identity (GS 1988) | "The calculation below is the Fourier-transform method above; Avery's ... works with the same momentum-space objects" |
+| 164 | "We work throughout with 1s at a common exponent" | sec:scope and sec:f12 use unequal exponents and p, d | "The radial-core analysis is for ..." |
+| 393 | "two-scale sunrise integral" | subordination test backs the identity only | "two-scale double integral" |
+| 684 | banana in trilogarithms | BKV: equal-mass three-loop | "equal-mass three-loop banana" |
+| 694-698 | Averys "closest in spirit"; method uncredited in sec:literature | Trivedi-Steinborn, GS | GS "by the Fourier-transform method with Feynman's identity [TS], which the calculation here uses" |
+| 703-707 | identification unscoped; "residual risk is an obscure single source" | the paper records a missed Matuzas | "over 1s at a common exponent"; clause deleted |
+| 713-718 | chi_-4 "enters c_{3,0}" (Paper 63) | Paper 63 does not carry it; Lim-Tu-Yu Rem. 3.2.1 attach the twist to their twisted moment | "chi_-4 does enter their quadratically twisted third moment, whose form is the level-12 newform twisted by chi_-4" |
+| 765 | "a Fock dispersion factor" | Fock-as-background Reading l.272-279 | "a dispersion factor" |
+| 876 | "Kato's cusp rule sets it to -zeta_H ..." | test uses the Slater slope | "for a Slater 1s function on Y it is ..." |
+| 35 | abstract "over 1s orbitals" | sec:scope owner: common exponent | "at a common exponent" |
+
+Surfaces: Paper 63 l.103 ("each center is a phase ... Fock dispersion roots") replaced by the Paper 58 wording;
+`docs/outreach/avery_hyperspherical_map.tex` three "names your 2013 review as closest prior art" now "cites your 2013
+review". SMALL to debt: scope "accurate evaluator" without the method credit; open-problem eq:pf without the LM
+credit; conclusion's untagged "instance of the modern theory"; abstract dictionary sentence drops Paper 63's
+"rational kernels"; "about 1970 unknowns" beside the IC per-component orders 6-20 (narrows, does not contradict).
+Raised for the PI: the title (general form against the [OBSERVATION]; no 1s/common-exponent scope).
+
 ## Run 4 delta (2026-11-23, v6.13.0 checks)
 
 Changed sentences since run 3 (54 rows: 49 MATCHES, 3 OVERSTATES, 2 NIT), absences (16 items) and later records (1

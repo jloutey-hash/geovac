@@ -1361,7 +1361,7 @@ elliptic family.
 polylogarithms (`{E1, ln, gamma}`, the two-centre engine) to **genus-1 ELLIPTIC
 transcendentals (elliptic polylogarithms)**. This is the exact momentum-space/Fock
 form of the "no shared hypersphere for three foci" wall — the two densities' Fock
-scales coincide (a *shared* S^3) only on the degenerate diagonal `c1=c2`. It also
+scales [retracted 2026-11-24: p59-run5-l5-surfaces] coincide (a *shared* S^3) only on the degenerate diagonal `c1=c2`. It also
 explains why a dilog/zeta(2) PSLQ never lands: wrong transcendence CLASS (elliptic,
 not polylog). Supporting numerics: the collinear value `0.395355766...` is provably
 NOT a rational combination of `{1, e^-2, e^-4}` (weight-0 PSLQ returns only huge
