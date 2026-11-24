@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.14.0] - 2026-11-23
+
+**/qa: sources first; the code-and-citation step loops (PI-approved; MINOR by the standing /qa-change rule).**
+
+### Changed
+- **L0a Sources first.** Before the claim inventory, a fresh citation reviewer reads the primary source for every
+  external citation and every prior-art sentence and records what each source covers; the PM fixes WRONG and
+  OVERSTATED rows, and the inventory grades prior-art sentences against those notes. Why: run 4 on Paper 59 reached
+  two clean prose rounds, then L3 found four sources misdescribed and the fixes reopened the prose loop.
+- **L3 is a loop.** Fresh reviewer per round on what changed since the last clean review; stops at one clean round
+  (checks are against a source or a test result, not a reading; PI call); off-ramp at two rounds without a decrease or 4.
+- **Prose follow-up has its own count.** Prose edits from L2 or L3 get a short whole-paper check that ends at its
+  first clean round (three without one = off-ramp), instead of continuing L1's history. Why: run 4's post-citation
+  rounds 1, 1 were scored as L1 rounds 3-4 and read as non-convergence of a loop that had converged.
+
 ## [v6.13.1] - 2026-11-23
 
 **/qa paper_59 loop run 4 (first under v6.13.0): STOPPED, NOT CONVERGING (no verdict).** The read>fix phase reached

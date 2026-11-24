@@ -193,6 +193,13 @@ One invocation takes an owner paper from its current state to a certifying verdi
 
 **L0 Setup.** Quote the frozen criteria and proceed. Run `cert_stamps.py --target <t> --plan` and every deterministic gate. A criterion whose wording the paper has outgrown is re-worded under the standing rule for headline and criteria decisions (below) and reported.
 
+**L0a Sources first (added 2026-11-23, PI-approved; runs once per owner paper, before L0b).** *Why:* run 4 on Paper 59 reached two clean prose rounds, then the citation review at L3 found four sources misdescribed (one cited as "the state of the art" for integrals it does not treat); fixing them rewrote the prior-art sentences and reopened the prose loop. A sentence saying who did what cannot be graded until someone has read what they did.
+- One **fresh** Opus `citation-reviewer` (with web) reads the primary source for every external citation and every sentence that characterises prior art (credit, "first", "known", "state of the art", "we add").
+- For each it records what the source actually covers (objects, method, scope, tier) and a verdict: CORRECT, OVERSTATED, WRONG, or UNREADABLE (source not reachable; logged, never assumed correct).
+- The PM verifies every non-CORRECT row against the source, and fixes WRONG and OVERSTATED rows before L0b under the check-before-writing rule.
+- The source notes are written into `docs/qa/<paper>.inventory.md`, and L0b grades prior-art sentences against them.
+- On a later run only citations that are new or whose sentence changed are re-read.
+
 **L0b Claim inventory (added 2026-11-23, PI-directed; runs once per owner paper, before round 1).** *Why:* run 2 on Paper 59 went 1, 1, 1, each round a fresh reviewer finding a *different* pre-existing sentence that claimed more than its backing ("is not" from one failed route; "only symmetric patterns" from a short list; "unequal exponents give genus one" against its own test). A reviewer asked to find problems reports the worst few and stops, so one-per-round is sampling, not convergence. An enumeration is exhaustive where a hunt is not.
 - One **fresh** Opus `claims-reviewer` (chunked by section if long) lists **every sentence that states a result**: abstract, body, theorem and proposition statements, captions, table cells, conclusion.
 - For each sentence it records the **backing** it rests on (equation, proof, test or citation, with its locus) and one verdict: **MATCHES**; **OVERSTATES** (its quantifier, scope or tier goes beyond the backing); **UNBACKED**; or **CONTRADICTS** (its backing or another sentence of the paper).
@@ -247,9 +254,14 @@ One invocation takes an owner paper from its current state to a certifying verdi
 - A fresh reviewer asks *what wrong answer would this accept?*
 - `fire_test.py` plants the named wrong answer, and the test must reject it.
 - Add the row to `docs/claim_test_matrix.md`.
-- A test that exceeds its budget falls back to TIER or DELETE. The resulting edit gets one more fresh L1 round, which uses the same stop rule.
+- A test that exceeds its budget falls back to TIER or DELETE. The resulting edit goes through the prose follow-up below.
 
-**L3 Code and citations.** Run these only under the DELTA scope rule: a code reviewer if `tests/` or `geovac/` changed beyond L2's already-reviewed tests, and a citation reviewer if a bibliography changed. A WRONG citation is fixed by deletion or correction, and the fix gets one fresh L1 round.
+**L3 Code and citations (a loop, revised 2026-11-23, PI-approved).** Run under the DELTA scope rule: a code reviewer if `tests/` or `geovac/` changed beyond L2's already-reviewed tests, and a citation reviewer for citations added or re-worded since L0a. Each round:
+- A **fresh** reviewer reviews the units changed since the last clean review (the first round: everything in scope).
+- The PM verifies each finding. A WRONG citation or a failing/weak test is fixed (deletion or correction; check-before-writing).
+- **Stop:** one round with zero verified findings. (One zero suffices here: these checks are against a source or a test result, not a reading.) **Off-ramp:** two consecutive rounds without a decrease, or 4 rounds.
+
+**Prose follow-up (after L2 or L3 edits the prose).** A separate short check with its own count, not a continuation of L1's history: a fresh whole-paper claims reviewer, the edited loci weighted. It ends at the first round with zero verified OWNER-LARGE; three rounds without a zero is an off-ramp. *Why:* in run 4 the two rounds after the citation fixes were scored as L1 rounds 3 and 4, so a 1 then a 1 read as non-convergence of a loop that had already converged.
 
 **L4 Checkpoint.** One commit and tag, with CHANGELOG, CLAUDE.md, the debt file and the done-file log. **Never push.**
 
