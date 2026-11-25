@@ -808,7 +808,7 @@ def test_paper60_interacting_h2_binds():
 # sec:manyelectron [OPEN, obstruction] -- the collective isoenergetic scale is the
 # ROOT-sum-of-squares, = Z R_nu on a single center (the diagonal T0 of the atomic
 # secular matrix); a naive sum-of-scales doubles the non-interacting energy.
-# This is why the diagonal-T0 structure is single-center-specific in the configuration-scaled form.
+# The diagonal T0 is checked here for a single centre only (the multi-centre form is sec:manyelectron, OPEN).
 # --------------------------------------------------------------------------
 def test_paper60_collective_scale_is_root_sum_of_squares():
     # He 1s^2: k_p = Z/n = 2 for each 1s; the bare (no-ee) collective scale = Z R_nu.

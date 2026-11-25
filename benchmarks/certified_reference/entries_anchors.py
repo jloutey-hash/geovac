@@ -72,7 +72,7 @@ def build(mode: str = "full") -> List[Dict[str, Any]]:
             CLAIM,
             "In the Shibuya-Wulfman two-centre metric the largest cross-centre "
             "singular value obeys the band-limited concentration law "
-            "1 - sigma_max = (kR)^2 pi^2 / (24 n^2), so the rescaled quantity "
+            "1 - sigma_max ~= (kR)^2 pi^2 / (24 n^2), so the rescaled quantity "
             "(1 - sigma_max)(n/kR)^2 tends to pi^2/24 as the per-centre basis "
             "size n grows.  At leading order this reads the conditioning exponent as 2, "
             "and reveals the previously fitted exponents 1.85 and 1.97 as "

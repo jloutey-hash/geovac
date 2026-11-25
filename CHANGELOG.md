@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.17.0] - 2026-11-24
+
+**/qa docstring-only code changes get a scoped docstring check (PI-directed; MINOR by the standing /qa-change
+rule); /qa paper_60 L5 claim-search DELTA #2 = DEFECTS (surface only), RESEARCH-GRADE EARNED.**
+
+### Changed (/qa skill)
+- When the only `tests/`/`geovac/` changes since the last clean code review are docstrings or comments, the code
+  dimension is a scoped docstring check: one fresh reviewer reads each changed docstring against the assertions or
+  code it describes. No test re-run. Why: a docstring is the test's stated claim and can drift from the assertion,
+  but re-auditing unchanged executable code adds nothing.
+
+### Changed (Paper 60)
+- New C25 claim `p60-molecular-posing` (discrimination-tested; 45 claims).
+- DELTA #2 owner full read (fresh): 0 OWNER-LARGE. Claim search: the Avery map's "For molecules, the cost moves into
+  the Shibuya--Wulfman metric" (STALE) and two nearby unscoped forms fixed to the atom-centred (fixed-R) posing; C16
+  `p60-molecular-metric-returns` widened, fired on the old line and silent after.
+- Scoped docstring check, two rounds: round 1 found 3 minor mismatches in this run's docstring rewrites and an "="
+  in the certified pi^2/24 entry (generator, md, json -> "~="); round 2 found two newly added pointers wrong; both
+  deleted, leaving only text round 2 verified (no third round; PM call, recorded in the debt file).
+- RESEARCH-GRADE earned: 0 OWNER-LARGE, every SURFACE-LARGE fixed and converted to C16, gates 14/14 incl. C25,
+  touched tests pass (25 passed, 14 skipped). Stamped in the done file and the INDEX QA row. The FULL certifying run
+  has not been fired. Coverage 2/12 (stamps follow a FULL).
+
 ## [v6.16.0] - 2026-11-24
 
 **/qa clean rule widened (PI-directed; MINOR by the standing /qa-change rule); /qa paper_60 loop run 2: L5

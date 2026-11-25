@@ -1,8 +1,7 @@
 """Paper 60 sec:atomic -- the full-shell growth rule, which had NO backing.
 
 The paper calls this "the substantive finding" of its atomic section: the
-STRENGTH of the sublinearity depends on the BASIS-GROWTH RULE (the isoenergetic
-posing is what makes it sublinear).  Grown the other way -- full hydrogenic shells, l_max = n_max - 1
+STRENGTH of the sublinearity depends on the BASIS-GROWTH RULE.  Grown the other way -- full hydrogenic shells, l_max = n_max - 1
 -- the same construction gives a SUPERLINEAR ||T'||_1 while the total exponent
 rises toward 1 without reaching it.
 

@@ -12048,7 +12048,10 @@ REGISTRY = [
                    r"|\\emph\{Molecules:\}\s+the\s+metric\s+returns"
                    # widened L1 return round 1 (2026-11-24): Conclusion scoped to "fixed-R" without "atom-centred"
                    # (Avery's molecular-Sturmian identity form is also fixed-geometry and has no metric)
-                   r"|For\s+molecules\}?,\s+in\s+the\s+fixed-\$R\$\s+posing,",
+                   r"|For\s+molecules\}?,\s+in\s+the\s+fixed-\$R\$\s+posing,"
+                   # widened L5 DELTA #2 (2026-11-24): the Avery map's general "for molecules the cost moves into
+                   # the SW metric"
+                   r"|For\s+molecules,\s+the\s+cost\s+moves\s+into\s+the\s+Shibuya",
         "exempt_if_nearby": withdrawal_marker("p60-molecular-metric-returns"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

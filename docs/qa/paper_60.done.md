@@ -13,11 +13,12 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0-v6.16.0, PI-directed) = L1 clean, L2 nothing to build, L3 clean,
-> prose follow-up clean; L5 claim-search DELTA #1 = DEFECTS (1 OWNER-LARGE: molecular "metric returns" unscoped,
-> the body has a metric-free fixed-S posing; ~25 SURFACE-LARGE), all fixed; return to L1 = 2, 0, 1, 1, 0, CLEAN
-> under the PI's widened rule (v6.16.0). Checkpointed before L5 #2 (a second L5 failure is an off-ramp).
-> RESEARCH-GRADE pending. Criteria items 3, 8, 11, 17, 26, 27 re-frozen 2026-11-24
+> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0-v6.17.0, PI-directed): RESEARCH-GRADE EARNED at L5 claim-search
+> DELTA #2** (0 OWNER-LARGE; 1 SURFACE-LARGE, the Avery map's unscoped "for molecules the cost moves into the SW
+> metric", fixed and converted to C16; gates 14/14 incl. C25). Path: L1 clean, L2 nothing to build, L3 clean, prose
+> follow-up clean; DELTA #1 = DEFECTS (1 OWNER-LARGE: molecular "metric returns" unscoped; ~25 SURFACE-LARGE), all
+> fixed; return to L1 = 2, 0, 1, 1, 0, clean under the PI's widened rule (v6.16.0); DELTA #2 owner clean. The FULL
+> certifying run (the only shape that can PASS) has not been fired. Criteria items 3, 8, 11, 17, 26, 27 re-frozen 2026-11-24
 > under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
 
 > **RUN 2026-09-11 — DELTA verification, unseeded: DEFECTS, remediated. NOT certified.**

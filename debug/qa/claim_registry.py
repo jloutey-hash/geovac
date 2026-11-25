@@ -707,6 +707,20 @@ CLAIMS = {
         overclaim=r"(non-collinear|generic|any|every)\s+(\$?M\s*=\s*3|polyatomic|triatomic)|"
                   r"established\s+for\s+(polyatomics|\$?M\s*=\s*3)|reaches\s+the\s+polyatomic\s+case",
         load_bearing=False, changed="2026-11-24"),
+    "p60-molecular-posing": dict(
+        statement="For molecules the Shibuya-Wulfman metric returns, and the one-electron isoenergetic problem "
+                  "is again generalized, in the fixed-R atom-centred posing; a fixed-S (S = kR) posing is a "
+                  "standard, metric-free eigenproblem but converges orders of magnitude worse (H2+, one sigma "
+                  "basis), and Avery's molecular-Sturmian identity form is also metric-free. GeoVac inverts "
+                  "because the block-encoding wants a standard problem AND the fixed-R posing is chosen for accuracy.",
+        owner=P60, owner_anchor=r"For molecules, in the fixed-\$R\$ atom-centred posing",
+        owner_tier=r"\[MEASURED\]", tier="MEASURED", owner_window=1,
+        mention=r"(Shibuya|SW)[^|]{0,60}metric\s+returns|metric\s+returns[^|]{0,40}molecul|"
+                r"molecul[^.;|]{0,60}again\s+generali[sz]ed|fixed-\$?S\$?\s+posing",
+        qualifier=r"fixed-\$?R|fixed-R|atom-cent",
+        overclaim=r"molecul[^.;|]{0,40}(always|necessarily|must|unavoidabl)[^.;|]{0,30}(metric|generali)|"
+                  r"no\s+metric-free\s+(molecular\s+)?posing|encoding\s+requirement\s+alone",
+        load_bearing=True, changed="2026-11-24"),
 }
 
 TIER_TAGS = ["SYMBOLIC PROOF", "MEASURED", "PANEL-VERIFIED", "INTERNAL THEOREM", "CONDITIONAL",

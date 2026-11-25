@@ -518,6 +518,19 @@ linear polyatomics) as "the structural reason" (scope kept by l.~1379 / l.~1409)
 on a graded mesh" (record names no mesh; check the 2026-09-07 driver); abstract canonical-orthogonalization clause
 drops "the threshold must fall with the basis"; NITs l.~1552 two tiers, Conclusion "no tested preconditioner helps"
 vs "constant factors at most".
+
+### L5 claim-search DELTA #2 (2026-11-24): owner CLEAN (0 OWNER-LARGE); 1 SURFACE-LARGE fixed.
+New C25 claim `p60-molecular-posing` (discrimination-tested). Owner full read: 0 LARGE. Claim search: Avery map
+l.262 "For molecules, the cost moves into the Shibuya--Wulfman metric" (STALE, unscoped) fixed to the atom-centred
+(fixed-R) posing + l.243 and the section heading; C16 `p60-molecular-metric-returns` widened (fired on l.262,
+silent after). Code dimension = scoped docstring check (new v6.17.0 rule; docstring-only diff): round 1 found 3
+minor mismatches in my own docstring rewrites + the certified entry's "=" (fixed); round 2 found my two NEW
+pointers wrong (test_sturmian_secular is a nested-l_max ladder; test_paper60_preconditioner tests a lever that
+helps on the s-sector) -> both deleted; what remains is the text round 2 verified OK, so no third round (PM call,
+recorded here; the PI may overrule).
+SMALL logged: owner l.~1528 "directly-encoded ... O(1)" (resource-model tier carried two lines later); l.~301
+fixed-S accuracy mechanism unbacked; abstract l.~28 "the same basis" (same family); l.~284 "fixed-R posing we use
+for its accuracy" compared on the sigma basis only; Avery map heading/§7 l.243 UNSCOPED forms fixed in-unit.
 SMALL logged: Conclusion gerade sentence lacks an inline "s-sector"; "flat in basis size" for cond(G) (2.096 ->
 2.229) and water (38.45 -> 44.06), same shape as the gerade LARGE but criterion 15 freezes "FLAT in n" (a criteria
 wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".

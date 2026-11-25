@@ -1,5 +1,6 @@
 """Paper 60, sec:molecular, "[DERIVED + MEASURED] On the sigma basis none of the
 preconditioners tested helps, and center-block-diagonal ones provably cannot".
+This file checks the centre-block-diagonal class and canonical orthogonalisation only.
 
 Backs the claims that, on the full sigma basis (n <= N, l < n, m = 0 per centre):
 
