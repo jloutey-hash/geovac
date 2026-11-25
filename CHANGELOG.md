@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.18.1] - 2026-11-25
+
+**/qa paper_63 loop (round count restarted, PI-directed; v6.18.0 rules): L1 prose loop CLEAN (3, 2, 2, 0, 0), L3 code
+and citations CLEAN, prose follow-up CLEAN. Checkpoint before certification (L5).**
+
+### Changed
+- L1 fixes, each family-closed across Paper 63, both syntheses and the atlas, with a two-way-tested C16 entry:
+  - the v6.18.0 strengthening overran: at gamma = 3 the correlated triangle's order-nine annihilator was never
+    searched for minimality, so it sits on the K3 rung at gamma = 1/2, 1, 3/2, 2 (minimality by bounded searches) and
+    only carries the K3 piece at gamma = 3; the body's mechanism paragraph and the gamma = 1 "equal-mass degeneration"
+    now rest on the kite level (the kite keeps order six) and are "read as" for Y; done-file headline 6 re-frozen
+    under the standing rule;
+  - abstract: novelty sentence scoped to exponential-type orbitals with Coulomb or Slater-geminal kernels; caps carry
+    "degree at most two";
+  - novelty claims say "what this paper adds", with the one documented search (for the route) stated; the ring
+    operator was not searched.
+- L3 code: tests/test_paper63_dictionary_weights.py gained a full 3-D check of lem:orbital (literal centre
+  derivatives, two harmonics each at l = 2, 3, j <= 3), closing a plant (a shifted Hobson power) the radial check
+  accepted; 49 checks, 24 s.
+- L3 citations (three rounds): the per-term closure credited to Paper 59, Roothaan/Ruedenberg/RRJ to the integrals
+  and the exchange Neumann scheme; PKP's differential equation is Pachucki's (credit removed, "uses such an
+  equation"); the geminal's squared lines are inside PKP's integer-index family (removed from the novelty); s_3 as
+  the massless-rung limit marked "as checked here"; Molpro "weighted fit to Gaussians, six by default" per its manual.
+- About 90 SMALL items and five strengthening candidates in docs/qa/paper_63.debt.md for one sweep.
+
+Gates 14/14; Paper 63, both syntheses and the Avery map compile clean. Next: L5 claim-search DELTA, then FULL.
+
 ## [v6.18.0] - 2026-11-25
 
 **/qa: a steady run of 1s no longer stops the loop; body-backed strengthenings are the PM's call (PI-directed,

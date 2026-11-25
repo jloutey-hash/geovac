@@ -467,8 +467,9 @@ CLAIMS = {
                   "density) sits with the three-density chain on the K3 rung exactly at gamma = 1 "
                   "(annihilator R3 o R1, R3 equivalent to F_3's operator) [SYMBOLIC + MEASURED]; at "
                   "gamma = 3/2 it reaches the K3 rung by local data mod p plus Levelt rigidity, and no piece above K3 occurs; "
-                  "at gamma = 2, 1/2 and 3 the order-nine annihilator carries the K3 piece too (exact maps; series "
-                  "fits on the records), so it sits on the K3 rung at all five geminal exponents computed. "
+                  "at gamma = 2 and 1/2 the order-nine annihilator is minimal (bounded searches) and carries the K3 "
+                  "piece, so it sits on the K3 rung at gamma = 1/2, 1, 3/2, 2; at gamma = 3 the order-nine "
+                  "annihilator carries the K3 piece but its minimality was not searched (record MG2). "
                   "The cusp-correct shape r e^(-gamma r) brings no new type at gamma = 3/2 and 2 (Paper 63). "
                   "The registered elliptic prediction (QG2) was falsified.",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",

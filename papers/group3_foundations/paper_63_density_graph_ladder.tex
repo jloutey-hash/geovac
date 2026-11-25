@@ -64,7 +64,7 @@ Coulomb ring of three densities does not climb on the slice with scales $(1,1,t)
 the three-dimensional uniqueness relation and it sits on the elliptic rung,
 below the chain of three;\ the correlated triangle of explicitly correlated
 methods, with exponential geminals on two edges, sits with the chain on the
-K3 rung at $\gamma=1/2$, $1$, $3/2$, $2$ and $3$, its geminal acting on the elliptic piece as an imaginary external momentum, and
+K3 rung at $\gamma=1/2$, $1$, $3/2$ and $2$ (minimality by bounded searches), and at $\gamma=3$ its order-nine annihilator carries the K3 piece (minimality not searched), its geminal acting on the elliptic piece as an imaginary external momentum, and
 integration by parts on the kite and the tetrahedron, the latter after
 Pachucki, Puchalski and Remiddi, gives its operators where it was run.  A Gaussian geminal leaves the ladder for exponential periods, as one
 function and, at $\gamma=1$, on the full triangle (irreducibility by bounded
@@ -79,7 +79,7 @@ in any basis tried;\ rings are ordered by uniqueness, not by count;\ and the
 integrated value sits at or below its fibre.  The caps are stated:\ the
 three-dimensional fibre of a Coulomb tree at the fingerprint weights on the slice $(t;1,\dots,1)$ has
 composition factors of order at most $n$ for every $n$, and reaches rung $n$
-where computed ($n=3,4$), for every tree of three to eight $s$-type densities at the fingerprint weights on the slice with one free scale, and for center-derivative trees with $\Pi\neq0$, $3\le n\le8$, and one with $\Pi=0$;\ the
+where computed ($n=3,4$), for every tree of three to eight $s$-type densities at the fingerprint weights on the slice with one free scale, and for center-derivative trees of degree at most two with $\Pi\neq0$, $3\le n\le8$, and one with $\Pi=0$;\ the
 dictionary's rung bound only for $s$-type trees on the one-scale slice, the
 only ring tested is the triangle (the Coulomb one at the fibre on one slice), and the generic fibre's content is
 evidence.
@@ -89,9 +89,10 @@ multicenter repulsion integrals re-expands every two-center density in
 one-center functions on its two centers, with coefficient matrices that
 are not sparse;\ \textbf{[OBSERVATION]} in our reading this reaches the
 genus-zero class only through an infinite series.
-What is new, as far as a targeted search found, is the route from molecular integrals to the ladder, the
-dictionary that places every orbital integral whose momentum integrand
-converges absolutely in the $D$-module of its graph's $1s$ integral, and the prospective records in which most rungs were registered before they were
+What this paper adds is the route from molecular integrals to the ladder,
+which a targeted search did not find in prior work, the
+dictionary that places every exponential-type-orbital integral with Coulomb or Slater-geminal kernels
+whose momentum integrand converges absolutely in the $D$-module of its graph's $1s$ integral, and the prospective records in which most rungs were registered before they were
 computed.
 \end{abstract}
 
@@ -102,11 +103,12 @@ computed.
 \label{sec:intro}
 %% ========================================================================
 
-Two-center electron-repulsion integrals over exponential-type orbitals close
-in elementary functions together with the exponential integral, the
-logarithm and Euler's constant, term by term in their Neumann
-expansion~\cite{roothaan1951,ruedenberg1951,rrj1956}:\ in the terms of this
-paper, a genus-zero class of weight one per term.  Paper~59~\cite{loutey_paper59} read the genuine
+Two-center integrals over exponential-type orbitals were worked out by
+Roothaan, Ruedenberg and co-workers~\cite{roothaan1951,ruedenberg1951,rrj1956},
+the exchange ones through the Neumann expansion of $1/r_{12}$;\ term by term
+in that expansion each electron-repulsion integral closes in elementary functions together with the exponential integral,
+the logarithm and Euler's constant (Paper~59~\cite{loutey_paper59}):\ in the
+terms of this paper, a genus-zero class of weight one per term.  Paper~59~\cite{loutey_paper59} read the genuine
 three-center integral $(XY|XZ)$ in momentum space, where after Feynman parametrization
 each two-center density carries a dispersion root $\Delta_i=\sqrt{c_ik^2+1}$ whose scale is set
 by its own Feynman parameter, the two scales differing, and found its radial core
@@ -151,7 +153,7 @@ $n=2,\dots,5$ are, under one exact Hadamard product, the operators of the
 equal-mass banana Feynman integrals;\ for those $n$ the $n$-density rung is
 that of the banana carrying a Calabi--Yau $(n-1)$-fold~\cite{bonisch2021}.
 Every $s$-type general-orbital case computed sits on the same rung;\ three $\ell>0$ shapes reach its branch at $t=-2$, one with a $d$ root and one whose cancelling root moves the branch exponent by one, and the fibre of each reaches the rung.  The Coulomb ring of three does not climb on the one slice computed,
-the correlated triangle sits with the chain at all five geminal exponents computed, and a Gaussian geminal leaves the ladder, as one function and on the full triangle at $\gamma=1$.
+the correlated triangle sits with the chain at four of the five geminal exponents computed, and at the fifth its annihilator carries the K3 piece, and a Gaussian geminal leaves the ladder, as one function and on the full triangle at $\gamma=1$.
 
 The reading that organizes these facts is a Feynman-graph one
 (Sec.~\ref{sec:conjecture}):\ densities and kernels are lines, exponents and
@@ -231,7 +233,8 @@ in the nuclear coordinates is standard~\cite{weniger2005}, and the
 $\zeta$-derivative is the device Paper~59 already uses to restore a Slater
 orbital from a Yukawa.  Guard:\ \texttt{tests/test\_paper63\_dictionary.py}
 (the $\ell=1$ inversion and the $\ell=2$ triangular system in exact
-arithmetic;\ the explicit identity for $\ell\le4$, $j\le3$ in
+arithmetic;\ the explicit identity for $\ell\le4$, $j\le3$, and in full
+three dimensions at $\ell=2,3$, in
 \texttt{tests/test\_paper63\_dictionary\_weights.py};\ the rational momentum-space form for $(n,\ell)$ up to $(4,3)$).
 
 \begin{lemma}[integral level]
@@ -330,7 +333,7 @@ $a$- and $b$-derivatives to total order four odd in $\Delta^{-1}$;\ a
 $1s\cdot2s$-type density end to end).
 
 \emph{What the dictionary does and does not say.}  It places every
-general-orbital integral whose momentum integrand converges absolutely in the $D$-module of the $1s$ integral of its graph.
+general-orbital integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely in the $D$-module of the $1s$ integral of its graph.
 That alone does not bound the rung:\ the rung is read on a one-parameter fibre
 at special values of the other parameters, coincident centers and fixed
 scales, where derivatives in those parameters need not stay in the
@@ -1713,16 +1716,18 @@ $t=2$, $2\gamma$, $1+\gamma$, $|1-\gamma|$ fall onto $2$ and $0$.  Two
 readings were registered and separated before computing:\ equal masses,
 or merely colliding thresholds.  At $\gamma=3$ the pseudo-threshold
 $|1-\gamma|$ falls on the density-pair threshold $t=2$ with unequal
-masses.  There the annihilator of $Y$ keeps order nine and the series
-$1,1,1,1,2,3$, the elliptic piece is present, mapped exactly from the
+masses.  There the annihilator of $Y$ found keeps order nine and the series
+$1,1,1,1,2,3$ (its minimality was not searched), the elliptic piece is present, mapped exactly from the
 Legendre operator with $z=(t^2-8)/(2t)$, and the genuine singular points
 are exactly $t=2,4,6$;\ at $t=2$ the K3 piece's half-integer exponents and
-the elliptic piece's $I_2$ fibre sit together, and no factor is lost.  At
+the elliptic piece's $I_2$ fibre sit together, and no factor of that
+annihilator is lost.  At
 $\gamma=1/2$, before the branch point crosses the contour, the order is
-nine as well, with the Legendre map at $z=(t^2+3/4)/(2t)$, singular
+nine as well, minimal by a bounded search, with the Legendre map at $z=(t^2+3/4)/(2t)$, singular
 points at $t=1/2,1,3/2,2$, and the order-three piece mapped exactly from
-$F_3$'s operator twisted by $t$, so the K3 piece is present at both values.  So at $\gamma=3$ colliding thresholds remove nothing, and
-the drop at $\gamma=1$ is the equal-mass degeneration, as in the equal-mass
+$F_3$'s operator twisted by $t$, so the K3 piece is present at both values, in $Y$'s minimal operator at $\gamma=1/2$ and in the annihilator found at $\gamma=3$.  So at $\gamma=3$ colliding thresholds remove nothing from the kite's operator,
+which keeps order six there (next sentence), nor from the annihilator found
+for $Y$, and the drop at $\gamma=1$ is read as the equal-mass degeneration, as in the equal-mass
 sunrise of Bloch and Vanhove~\cite{blochvanhove2015}.  The kite's operator in $z$ has order
 six at $\gamma=1/2$, $3/2$, $2$ and $3$, with genuine singular points
 exactly at minus the squared pair masses and at $0$ and $\infty$, and
@@ -1964,11 +1969,10 @@ too small at the left end, and is withdrawn (records
 \textbf{[PRIOR ART]} Integration by parts on
 this tetrahedron in momentum space is Pachucki, Puchalski and
 Remiddi's~\cite{ppr2004}, extended to the three-electron Slater integral
-with integer indices, and reduced to a differential equation, by Puchalski,
-K\c{e}dziera and Pachucki~\cite{pkp2009}.  What
-is added here is the family with half-integer density lines and the
-geminal's squared lines, and the check against operators found
-independently.  Guards:\ \texttt{tests/test\_paper63\_ib\_kite.py} and
+with integer indices by Puchalski, K\c{e}dziera and Pachucki~\cite{pkp2009}.
+What is added here is the family with half-integer density lines (the
+geminal's squared lines are integer indices, already inside that family),
+and the check against operators found independently.  Guards:\ \texttt{tests/test\_paper63\_ib\_kite.py} and
 \texttt{tests/test\_paper63\_y\_minimal\_order.py}.
 
 \textbf{[MEASURED]} The operators are also evaluators.  The kite's operator,
@@ -2014,8 +2018,8 @@ for chemistry it is a statement about structure, not a shortcut (record
 parameter set, one machine).  \textbf{[PRIOR ART]} Evaluating Feynman integrals by solving
 their differential equations in series is standard in particle
 physics~\cite{moriello2020,hidding2021,liu_ma2023}, and
-Ref.~\cite{pkp2009} reduces the integer-index three-electron integral to such
-an equation.  What is added is the measured cost on this family.
+Ref.~\cite{pkp2009} uses such an equation, in one mass, for the integer-index
+three-electron integral.  What is added is the measured cost on this family.
 
 \textbf{[MEASURED]} Most of such an operator's singular points can be read
 off before it is derived, but not all of them.  At a second set of rates,
@@ -2048,7 +2052,7 @@ it, with $s=-z$, as the point $s_3$ at which the two-particle cuts of the kite
 are evaluated when its rung becomes massless with unequal adjacent masses
 (Ref.~\cite{broadhurst2022kites}, Eqs.~(24)--(25)), without naming it.  The
 triangles' leading Landau singularities $s_\pm$ are also his (Eq.~(9) there),
-and $s_3$ is the massless-rung limit of one of them, for the triangle formed
+and, as checked here, $s_3$ is the massless-rung limit of one of them, for the triangle formed
 by the two lines of one cut and the rung, the other two lines on shell.  \textbf{[MEASURED]} A registered
 test confirms that this is the mechanism here.  With all five lines on shell
 and the loop momenta in one plane, eliminating the equations in components
@@ -2105,8 +2109,9 @@ masters, not the cost of a table (record
 before computing;\ guard \texttt{tests/test\_paper63\_master\_count.py}).
 
 \textbf{[MEASURED]} Production explicitly correlated codes do not use a
-single Gaussian geminal:\ Molpro's, by its manual, replaces $e^{-\gamma r}$ by
-a least-squares fit, six Gaussians by default.  The off-slice triangle above,
+single Gaussian geminal:\ Molpro's, by its manual (``Explicitly correlated
+methods''), replaces $e^{-\gamma r}$ by a weighted fit to Gaussians, six by
+default.  The off-slice triangle above,
 known to about fifty digits, measures that replacement.  With the fit in the
 plain norm $\int_0^\infty r^2(\cdot)^2\,dr$, which at three and six terms gives
 the STO-3G and STO-6G exponents~\cite{hehre1969}, the six-term fit makes $Y$ too small by a relative
@@ -2197,7 +2202,7 @@ Feynman parameters has class at most that of its fibre.
 part (i) is proved at the level of the holomorphic period for all $n$
 (Eq.~\eqref{eq:tree}), with the operator identified as the Hadamard product
 for $n=2$ to $5$ (Sec.~\ref{sec:four_density});\ for every other exponential
-orbital Sec.~\ref{sec:dictionary} places the integral, when its momentum
+orbital Sec.~\ref{sec:dictionary} places the integral, with Coulomb or Slater-geminal kernels and when its momentum
 integrand converges absolutely, in the same $D$-module,
 and for $s$-type densities on the one-scale slice
 Proposition~\ref{prop:tree_bound} proves the holomorphic period sits at or
@@ -2278,11 +2283,13 @@ tetrahedron is Pachucki, Puchalski and Remiddi's and Puchalski, K\c{e}dziera
 and Pachucki's~\cite{ppr2004,pkp2009}, and
 the location of the kite's ninth singular point is
 Broadhurst's~\cite{broadhurst2022kites}.
-What is new here is the route from molecular integrals to these objects, the
+What this paper adds is the route from molecular integrals to these
+objects, which a targeted search did not find in prior work, the
 tree identity that makes the holomorphic period of $1s$ densities depend on
-$n$ alone, the
-dictionary that places every orbital integral whose momentum integrand converges absolutely in its graph's $1s$ module, the readings
-of the ring, the geminal and the Gaussian, and the prospective record.
+$n$ and the scales, not on the tree's shape, the
+dictionary that places every orbital integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely in its graph's $1s$ module, the readings
+of the ring (no search was made for its operator~\eqref{eq:ring_op}), the
+geminal and the Gaussian, and the prospective record.
 
 \textbf{[PRIOR ART]} On the chemistry side the closest work is the Averys'
 momentum-space Coulomb--Sturmian program, whose monograph~\cite{avery_avery_book2018}
@@ -2362,12 +2369,12 @@ nothing new at five.  \textbf{[OBSERVATION]} The integrals of a molecular Hamilt
 densities and, over $s$-type orbitals, stay elliptic at the fibre for every
 molecule;\ the class
 climbs only in correlated integrals that link more.  A Coulomb ring of three
-does not climb on the slice computed and the correlated triangle sits with the chain at the geminal exponents computed;\ the difference is read as uniqueness.  A Slater geminal
+does not climb on the slice computed and the correlated triangle sits with the chain at four of the five geminal exponents computed;\ the difference is read as uniqueness.  A Slater geminal
 acts on the elliptic piece of the correlated triangle as an imaginary external
 momentum, and a Gaussian one leaves the ladder, as one function and on the
 full triangle at $\gamma=1$.  The operators of the ladder for two to five densities are known;\ the route from chemistry to them, the tree
-identity, the dictionary and the prospective record are what this paper adds,
-as far as a targeted search found,
+identity, the dictionary and the prospective record are what this paper adds
+(a targeted search found no prior source for the route),
 and the conjecture that organizes them is stated with the case that tests
 it:\ the rung names an operator, not a number, and the generic three-electron
 fibre is where that must be decided.

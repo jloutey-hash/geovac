@@ -120,3 +120,54 @@ def test_orbital_identity_every_l(ell: int, j: int) -> None:
 def test_orbital_identity_rejects_wrong_powers() -> None:
     assert not _orbital_radial_identity_holds(2, 1, zeta_power=-1)
     assert not _orbital_radial_identity_holds(2, 1, extra=0)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# lem:orbital in full 3-D (added after the L3 review, 2026-11-25): the radial check above assumes Hobson's step,
+# that a degree-l solid harmonic pairs with exactly l factors of s^-1 d_s. Here Y(-nabla_A) is applied literally as
+# derivatives in the centre coordinates and compared with Y(r - A) s^j e^{-zeta s} at an exact rational point.
+# Rejects a shifted Hobson power ((zeta^-1 d_zeta)^(l+1) paired with (s^-1 d_s)^(l+1)), which the radial test accepts.
+# ---------------------------------------------------------------------------------------------------------------
+def _orbital_identity_3d(poly, ell: int, j: int, zeta_power: int = 0) -> bool:
+    x, y, z, ax, ay, az = sp.symbols("x y z A_x A_y A_z", real=True)
+    zeta, s = sp.symbols("zeta s", positive=True)
+    f = sp.exp(-zeta * s) / s
+    for _ in range(ell + zeta_power):
+        f = sp.diff(f, zeta) / zeta
+    f = (-1) ** (j + 1) * sp.diff(f, zeta, j + 1)
+    dist = sp.sqrt((x - ax) ** 2 + (y - ay) ** 2 + (z - az) ** 2)
+    F = f.subs(s, dist)
+    lhs = 0
+    for (i, k, m), coeff in sp.Poly(poly(x, y, z), x, y, z).terms():
+        t = F
+        if i:
+            t = sp.diff(t, ax, i)
+        if k:
+            t = sp.diff(t, ay, k)
+        if m:
+            t = sp.diff(t, az, m)
+        lhs += coeff * (-1) ** (i + k + m) * t
+    rhs = poly(x - ax, y - ay, z - az) * dist ** j * sp.exp(-zeta * dist)
+    pt = {x: sp.Rational(3, 7), y: sp.Rational(-2, 5), z: sp.Rational(5, 3),
+          ax: sp.Rational(1, 4), ay: sp.Rational(2, 9), az: sp.Rational(-1, 2), zeta: sp.Rational(6, 5)}
+    return abs(sp.N((lhs - rhs).subs(pt), 40)) < sp.Float("1e-30")
+
+
+_HARMONICS = [
+    (lambda x, y, z: 2 * z ** 2 - x ** 2 - y ** 2, 2),
+    (lambda x, y, z: x * y, 2),
+    (lambda x, y, z: x * y * z, 3),
+    (lambda x, y, z: 2 * z ** 3 - 3 * z * (x ** 2 + y ** 2), 3),
+]
+
+
+@pytest.mark.parametrize("idx", [0, 1, 2, 3])
+@pytest.mark.parametrize("j", [0, 1, 2, 3])
+def test_orbital_identity_full_3d(idx: int, j: int) -> None:
+    poly, ell = _HARMONICS[idx]
+    assert _orbital_identity_3d(poly, ell, j)
+
+
+def test_orbital_identity_3d_rejects_shifted_hobson_power() -> None:
+    poly, ell = _HARMONICS[0]
+    assert not _orbital_identity_3d(poly, ell, 0, zeta_power=1)

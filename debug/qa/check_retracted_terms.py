@@ -12067,6 +12067,109 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-mechanism-unconditional",
+        # /qa paper_63 (restarted) round 3 (2026-11-25), OWNER-LARGE (family of the gamma = 3 fix): "the drop at
+        # gamma = 1 is the equal-mass degeneration" rested on Y's gamma = 3 annihilator, whose minimality was never
+        # searched; the mechanism is pinned at the kite level and read, not derived, for Y.
+        "pattern": r"drop\s+at\s+\$\\gamma\s*=\s*1\$\s+is\s+the\s+equal-mass\s+degeneration"
+                   r"|drop\s+to\s+order\s+four\s+at\s+\$\\gamma\s*=\s*1\$\s+is\s+the\s+equal-mass"
+                   r"|merely\s+coincide,\s+nothing\s+is\s+lost"
+                   r"|it\s+is\s+the\s+equal-mass\s+degeneration\s+of\s+the\s+two\s+bubbles",
+        "exempt_if_nearby": withdrawal_marker("p63-mechanism-unconditional"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 restarted round 3: mechanism pinned at the kite level only).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-novelty-search-scope",
+        # /qa paper_63 (restarted) round 3 (2026-11-25), OWNER-LARGE: "what is new, as far as a targeted search found"
+        # implied searches for every listed item; the only search documented is for the route (sec:four_density).
+        "pattern": r"What\s+is\s+new,?\s+(here,?\s+)?as\s+far\s+as\s+a\s+targeted\s+search\s+found"
+                   r"|what\s+this\s+paper\s+adds,\s+as\s+far\s+as\s+a\s+targeted\s+search\s+found",
+        "exempt_if_nearby": withdrawal_marker("p63-novelty-search-scope"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 restarted round 3: only the route was searched).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-gamma3-body-uncapped",
+        # /qa paper_63 (restarted) round 2 (2026-11-25), OWNER-LARGE (family of round 1's gamma = 3 fix): the body's
+        # mechanism paragraph treated the gamma = 3 order-nine annihilator as Y's minimal operator ("no factor is
+        # lost"; "colliding thresholds remove nothing"); its minimality was never searched (record MG2).
+        "pattern": r"There\s+the\s+annihilator\s+of\s+\$Y\$\s+keeps\s+order\s+nine"
+                   r"|colliding\s+thresholds\s+remove\s+nothing,\s+and",
+        "exempt_if_nearby": withdrawal_marker("p63-gamma3-body-uncapped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 restarted round 2: gamma = 3 minimality not searched).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-placement-novelty-unhedged",
+        # /qa paper_63 (restarted) round 2 (2026-11-25), OWNER-LARGE (pre-existing): Placement claimed the ring,
+        # geminal and Gaussian readings as new with no search qualifier; the body says no search was made for
+        # eq:ring_op.
+        "pattern": r"What\s+is\s+new\s+here\s+is\s+the\s+route\s+from\s+molecular\s+integrals\s+to\s+these",
+        "exempt_if_nearby": withdrawal_marker("p63-placement-novelty-unhedged"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 restarted round 2: novelty needs the search hedge).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-abstract-caps-degree",
+        # /qa paper_63 (restarted) round 1 (2026-11-25), OWNER-LARGE (pre-existing): the abstract's caps sentence gave
+        # attainment for "center-derivative trees with Pi != 0" without prop:tree_attain_hom's degree <= 2.
+        "pattern": r"center-derivative\s+trees\s+with\s+\$\\Pi\\neq0\$",
+        "exempt_if_nearby": withdrawal_marker("p63-abstract-caps-degree"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 restarted round 1: attainment needs degree <= 2).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-gaussian-one-function-only",
         # 2026-11-25 STRENGTHENING (PM, under the PI's standing rule of the same date): the Gaussian geminal leaves
         # the Picard-Fuchs ladder as one function AND on the full triangle at gamma = 1 (minimal annihilator of order
@@ -12092,7 +12195,10 @@ REGISTRY = [
         "id": "p63-triangle-k3-three-gammas",
         # 2026-11-25 STRENGTHENING (PM, standing rule): the correlated triangle sits on the K3 rung at all five
         # geminal exponents computed (1/2, 1, 3/2, 2, 3), not only 1, 3/2, 2; C25 p59-correlated-triangle-k3 updated.
-        "pattern": r"K3\s+rung\s+at\s+\$\\gamma=1\$,\s+\$3/2\$\s+and\s+\$2\$"
+        # 2026-11-25 round 1 (restarted): retargeted. gamma = 3 minimality was never searched (record MG2), so "all
+        # five" overstated; the guard now blocks the five-gamma K3-rung claim and the false "three" count.
+        "pattern": r"K3\s+rung\s+at\s+\$\\gamma=1/2\$,\s+\$1\$,\s+\$3/2\$,\s+\$2\$\s+and\s+\$3\$\}?[,.]"
+                   r"|at\s+all\s+five\s+geminal\s+exponents"
                    r"|at\s+the\s+three\s+geminal\s+exponents\s+computed",
         "exempt_if_nearby": withdrawal_marker("p63-triangle-k3-three-gammas"),
         "severity": "fail",
@@ -12236,7 +12342,9 @@ REGISTRY = [
         "id": "p63-conclusion-kernel-scope",
         # /qa paper_63 loop run 2 L1 round 2 (2026-11-25), OWNER-LARGE (pre-existing): the Conclusion's dictionary
         # sentence dropped "with Coulomb or Slater-geminal kernels"; Gaussian geminals are outside lem:integral.
-        "pattern": r"every\s+molecular\s+integral\s+over\s+such\s+orbitals\s+(whose|is\s+a\s+derivative)",
+        "pattern": r"every\s+molecular\s+integral\s+over\s+such\s+orbitals\s+(whose|is\s+a\s+derivative)"
+                   r"|places\s+every\s+(orbital|general-orbital)\s+integral\s+whose\s+momentum"
+                   r"|places\s+the\s+integral,\s+when\s+its\s+momentum",
         "exempt_if_nearby": withdrawal_marker("p63-conclusion-kernel-scope"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
