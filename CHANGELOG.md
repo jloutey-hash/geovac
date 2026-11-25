@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.17.2] - 2026-11-25
+
+**/qa paper_63 loop run 1 (PI-invoked; the PI chose the full loop over a short re-check) = STOPPED AT OFF-RAMP 1
+(mathematics), no verdict.** Paper 63 earned RESEARCH-GRADE (v6.8.8) before the loop's sources-first and
+claim-inventory steps existed; this run did both.
+
+### Changed
+- **L0a sources first.** Two fresh Opus citation reviewers read the primary sources for all 49 external bibitems.
+  The PM checked the Avery sentences against the Averys' monograph source (molecular-integrals chapter): the route
+  description (2k Sturmians on both centres, overlap linear system, series, "not sparse", ill-conditioning by
+  overcompleteness, eigenvalue phase-out credited to Avery 2013) holds verbatim. Fixed: "treat exactly these
+  integrals" -> the multicenter repulsion integrals (two linked densities); the abstract's genus-zero reading tagged
+  [OBSERVATION]; the unconfirmable "App. B" pointer repointed to the monograph chapter; the genus-jump cause of the
+  Averys' short-range difficulty deleted (unbacked). Credits narrowed or completed: Broadhurst 2009 (walk links,
+  periods checked here), Padhy 2017 (five integrals, unlinked r_ij), Bloch–Vanhove (the equal-mass case), Chen et
+  al. ("dedicated", a different object), PPR 2004 priority for momentum-space IBP on the tetrahedron, Roothaan 1951 /
+  Ruedenberg 1951 / Ruedenberg–Roothaan–Jaunzemis 1956 now cited (Crossref-verified). Titles fixed:
+  Monkhorst–Jeziorski, Bourjaily et al., Bönisch et al. Two reviewer findings rejected at source: Lim–Tu–Yu App. A.3
+  eqs. (43)-(44) carry exactly the credited L-value forms; "not sparse" is verbatim in the book.
+- **L0b claim inventory** (four fresh Opus reviewers; `docs/qa/paper_63.inventory.md`). One pre-existing
+  OWNER-LARGE: the kite's ninth singular point. The paper credited itself with identifying Broadhurst's s_3 as the
+  massless-rung limit of his triangle singularity and said the kite's Landau equations had no solution there; the
+  later record says the U = 0 pinch is his anomalous threshold and the null holds only with U != 0. Fixed in Paper
+  63, the group3 synthesis, the atlas and the claim matrix. About 45 further sentences now carry their body's
+  qualifiers: degree at most two (attainment), 1s densities (tree period), the four-centre radial core over 1s,
+  Coulomb or Slater-geminal kernels (dictionary), one function / one gamma (Gaussian geminal), [OBSERVATION]
+  (Hamiltonian stays elliptic), MUM in the Sp4/SL4 step, "product-rule identities", the one-ray family, Molpro's
+  manual, two missing open items.
+- C16 +2: `p63-kite-ninth-point-reading-ours`, `p63-avery-exactly-these-integrals` (discrimination-tested both ways).
+
+### Open (PI)
+- Off-ramp 1. lem:integral's [SYMBOLIC PROOF] does not establish the lemma as written: one centre per nucleus while
+  each operator differentiates its own line's centre, and "derivatives of every order are dominated" is false from
+  order two (an s^-3 term). prop:rung asserts, without derivation, that an s-type density's fibre weight has the
+  form P(L^2) Delta^-(2m+1), deg P <= m, on which prop:tree_bound rests. Both statements are plausibly true.
+  Recommendation: a short proof-repair sprint (momentum-space proof with a centre per line; derive the s-type weight
+  form with a test) before the loop resumes.
+
+Gates 14/14 green; Paper 63 compiles clean. L1 not started. Coverage 9/15 -> 4/15.
+
 ## [v6.17.1] - 2026-11-25
 
 **Paper 60 strengthened (PI-approved): every-n compression bounds, [SYMBOLIC].**

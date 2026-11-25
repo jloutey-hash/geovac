@@ -309,3 +309,28 @@ Tracking and tests:
 - docs/claim_test_matrix.md:909 "n <= 8" lacks 3 <=.
 - docs/predictions/2026-11-17_paper63_attainment_l2.md l.144, 196-198: "attained" in the branch sense (frozen
   record; chronicle, leave or add an erratum line, PM/PI call).
+
+## Loop run 1 (2026-11-25, PI-invoked) — L0a/L0b, stopped at off-ramp 1 (mathematics)
+
+**OFF-RAMP 1 (PI items, not fixed):**
+- **lem:integral proof gap (SYMBOLIC PROOF, C8 headline 1).** (a) `I^(1s)` carries one center per nucleus while each `D_e` differentiates its own line's center; two lines on one nucleus need a center per line, then restriction. (b) The 1s integral is not smooth where per-line centers coincide (one-center Yukawa overlap ~ (e^{-bR}-e^{-aR})/R, odd powers of R). (c) "Derivatives of every order dominated by integrable functions" is false from order two: d_i d_j (e^{-zs}/s) carries x_i x_j / s^5 ~ s^-3 terms (PM-verified). Statement plausibly true (momentum-space route); proof as written does not establish it for l >= 2 or shared nuclei.
+- **prop:rung fibre clause / prop:tree_bound premise.** "A density built from s-type orbitals enters through its dispersion root alone", hence a weight P(L^2) Delta^-(2m+1) with deg P <= m, is asserted, not derived (PM reconstruction: zeta-derivatives act on Delta^-1 through c, each d_c adding L^2 Delta^-2; not checked). tree_bound's "s-type transforms are combinations of K0 and xK1" rests on it.
+
+**SMALL sweep list (not fixed this run):**
+- Bib: weniger2005 journal ref; nickel1978 title; vanhove2014 and brown2015coaction published versions.
+- UNREADABLE sources logged: Beukers–Heckman (Levelt content), Braess 1995 (weighted-norm bound), Kutzelnigg 1994 ("the cusp sets" the law), Bailey 1936 (via BBBG), cydb (via Gegelia–van Straten); avery2013 / avery_avery2015 / avery_avery_4center bodies.
+- D12: part (iv) restatement drops Paper 59's MEASURED tier, two geometries, 1s, "over Q-bar"; the neighbouring exchange-class clause drops its OBSERVATION tag.
+- D13: Conclusion "a Calabi–Yau threefold at four" (body: rung / operator entry).
+- D14 and A: novelty lists include "the dictionary" while lem:orbital is PRIOR ART ("the assembled integral-level statement").
+- A11: intro Paper 59 sentence drops "1s at a common exponent"; "the two scales differing" generic only.
+- A13: intro Hadamard/banana identification credits only Bönisch at the claim (Almkvist–Zudilin, Vanhove).
+- A14: intro "second coordinate ... dimension of the Calabi–Yau variety" unbacked; tension with n = 5 "no new type".
+- A17/A18: abstract OBSERVATION tag lacks PRIOR ART; "imaginary external momentum" is a reading inside a SYMBOLIC + MEASURED span.
+- A19: "holonomic" asserted without argument; A20: lem:orbital triangular cancellation shown only for l <= 2 (classical via Weniger); A21: l.346 drops prop:tree_rung_l's slice/weights scope.
+- B4: l.861 drops the slice; l.937 drops 3 <= n <= 8 and degree <= 2.
+- B7: MUM, conifold exponents and mirror-map integrality unguarded (prior art for AESZ #58; attach the citation at l.660).
+- B8: "the momentum form" could read as the Feynman-parametrized form; B9: tree-identity guard 1e-5 vs prose 4e-9..2e-7.
+- C2 (fixed by deletion of "which equals the number of masters"; 18 vs 22 convention still unexplained in the record).
+- C10: "differ at most good primes" — test asserts only some good prime; C13: six residues — test drops poles, not each residue.
+- Precision NITs: l.1397 (1.2e-12 vs test 1e-8), l.1410 (2e-21 vs 1e-12..1e-15), l.1443 (18 digits vs 1e-9), l.1592 (3e-14 vs 1e-8), l.1544 (q > 5 guarded from t = 7/2, not 3.42); l.1546 amplitude untested.
+- Placement: Davydychev–Delbourgo and Remiddi/Fromm–Hill absent from the prior-art list (not exhaustive; NIT); "either program" ambiguous.

@@ -12067,6 +12067,53 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-kite-ninth-point-reading-ours",
+        # /qa paper_63 loop run 1 L0b (2026-11-25), OWNER-LARGE (pre-existing). Paper 63 credited itself with
+        # identifying Broadhurst's s_3 as the massless-rung limit of one of his triangle singularities s_+-, and
+        # said the kite's leading Landau equations "have no solution" / "do not contain" it. The later record
+        # (2026-10-27_kite_ninth_point_origin.md) says the U = 0 coplanar pinch IS his triangle anomalous threshold,
+        # "not a new location or mechanism", and the Landau statement holds only with U != 0.
+        "pattern": r"what\s+is\s+ours\s+is\s+the\s+identification\s+of\s+\$s_3\$"
+                   r"|reading\s+as\s+the\s+massless-rung\s+limit\s+of\s+one\s+of\s+his\s+triangle\s+singularities\s+is\s+Paper"
+                   r"|limit\s+of\s+one\s+of\s+them\s+is\s+Paper\s*63'?s"
+                   r"|leading\s+Landau\s+equations\s+of\s+the\s+kite\s+and\s+of\s+its\s+contractions\s+have\s+no\s+solution\s+there\."
+                   r"|kite'?s\s+own\s+leading\s+Landau\s+equations\s+do\s+not\s+contain",
+        "exempt_if_nearby": withdrawal_marker("p63-kite-ninth-point-reading-ours"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 loop run 1 L0b: mechanism credit is Broadhurst's; Landau null needs U != 0).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-avery-exactly-these-integrals",
+        # /qa paper_63 loop run 1 L0a (2026-11-25), OWNER-LARGE (Avery-facing). The Averys' program treats the
+        # multicenter repulsion integrals (two linked densities), not Paper 63's three- and four-density trees,
+        # rings or geminal integrals; verified against their monograph's molecular-integrals chapter.
+        "pattern": r"treat\s+exactly\s+these\s+integrals"
+                   r"|Averys'?\s+momentum-space\s+treatment\s+of\s+these\s+same\s+integrals",
+        "exempt_if_nearby": withdrawal_marker("p63-avery-exactly-these-integrals"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 loop run 1 L0a: Avery scope is two-density repulsion integrals).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p60-encoding-requirement-alone",
         # /qa paper_60 L1 return round 1 (2026-11-24), OWNER-LARGE (pre-existing). The bold resolution said the
         # block-encoding requirement alone ("not the basis, and not the metric") converts the benign degeneracy into a
