@@ -230,10 +230,11 @@ One invocation takes an owner paper from its current state to a certifying verdi
 **Stop rule.**
 - **Clean:** two rounds with zero verified OWNER-LARGE, with no round between them counting more than 1. Go to L2. A round of 2 or more after a zero resets the count. (Rule widened 2026-11-24, PI-directed: a 1 between two zeros is a fluctuation and does not break their consecutiveness. *Why:* Paper 60's return to L1 went 2, 0, 1, 1, each 1 a single residual in one sentence; at that level a fresh reviewer's 1 is noise around zero, not a trend.)
 - **Near-clean tail (same date):** once a round has scored 0, later rounds of count 0 or 1 do not trip the "no decrease" or "fix-introduced majority" off-ramps below; a round of 2 or more ends the tail and those off-ramps apply again from it.
+- **Steady ones (added 2026-11-25, PI-directed):** a run of rounds scoring 1 never trips the "no decrease" off-ramp, before or after a zero; the loop continues until it is clean or reaches the cap. *Why:* Paper 63's run 2 went 2, 4, 2, 1, 1, 1 and stopped, though each 1 was a single residual, mostly a summary that had not yet carried an earlier fix; a steady 1 is the tail of a draining pool, not a stall.
 - **Converging:** continue while each round's count is at most the previous round's plus 2. One upward wobble per loop is allowed.
 - **Fluctuation (added 2026-11-24, PI-directed):** a rise of exactly 1 over the previous round is a fluctuation, not a rise. It does not count toward "a second rise". *Why:* run 1 of Paper 60 (rounds 3, 4, 2, 3) stopped on two +1 steps while the pre-existing defect pool was visibly draining; at counts this small, +1 is reviewer-to-reviewer noise.
 - **Not converging (off-ramp):** any one of
-  - two consecutive round-to-round steps with no decrease (e.g. 3, 3, 3 or 2, 3, 3; a fluctuation counts as no decrease here);
+  - two consecutive round-to-round steps with no decrease (e.g. 3, 3, 3 or 2, 3, 3; a fluctuation counts as no decrease here; a step between two rounds that both score 1 or less is not counted, see "Steady ones");
   - a second rise (a step of +2; fluctuations excluded);
   - fix-introduced findings forming the majority of two consecutive rounds (the loop is reading its own edits).
 - **Cap:** 8 rounds. Reaching it is an off-ramp.
@@ -275,14 +276,15 @@ One invocation takes an owner paper from its current state to a certifying verdi
 
 **Off-ramps.** Stop, checkpoint the work so far without claiming a verdict, and report to the PI:
 1. **Mathematics or code.** A proof step, a computation or a test result disagrees with the paper, or a finding can only be settled by computation the test-or-tier rule does not cover.
-2. **Strengthening.** A fix would make the title, the abstract's lead result or a frozen criterion claim *more* than it did. Strengthening always needs the PI.
+2. **Unbacked strengthening.** A fix or an upgrade would make a claim *more* than the body's own proof, test assertion or record backs. (Since 2026-11-25, PI-directed, a strengthening the body already backs is the PM's call under the standing rule below; only one that would need a new proof or computation beyond the test-or-tier BUILD budget stops here.)
 3. **Non-convergence or cap** (above).
 4. **Hard prohibitions.** A fix would touch one (CLAUDE.md §13.5).
 
-**Headline and criteria decisions: do the recommended thing (2026-11-23, PI-directed).** When a fix would narrow, re-tier down, re-word or withdraw the title's claim or the abstract's lead result, or would need a frozen done-file criterion re-worded, the PM does **not** stop. It writes the decision the way it would put it to the PI (the question, its recommendation, and why), applies the recommendation, and continues the loop. Four conditions:
-- **Deflation only.** The recommendation must move the text toward what the body proves: copying the body's wording, its tier or its caps. Anything that strengthens is off-ramp 2.
-- **Criteria follow the paper, never the reverse.** A criterion may be re-worded only to match the paper as it now stands after a deflating fix, or to correct a stale description. A criterion is never dropped, loosened or narrowed so that a defect passes. Each re-worded criterion is marked `(re-frozen <date>, PM under the PI's standing rule)` and keeps its old text struck through beside it.
-- **One recommendation, no menu.** If two options both deflate and the PM cannot rank them, it takes the one closer to the body's wording.
+**Headline and criteria decisions: do the recommended thing (2026-11-23, PI-directed; strengthenings added 2026-11-25, PI-directed).** When a fix would narrow, re-tier down, re-word or withdraw the title's claim or the abstract's lead result, or would need a frozen done-file criterion re-worded, the PM does **not** stop. Since 2026-11-25 the same holds for a **strengthening**: an understated claim (a summary below its body, a tag below its proof, a scope narrower than what was computed) is raised to what the body backs. The PM writes the decision the way it would put it to the PI (the question, its recommendation, and why), applies the recommendation, and continues the loop. Five conditions:
+- **The body is the ceiling.** The recommendation must move the text toward what the body proves: copying the body's wording, its tier or its caps, in either direction. A strengthening carries the body's own caps with it, and goes in only after the check-before-writing rule confirms the proof, test assertion or record backs it at the new level. Anything stronger than the body is off-ramp 2.
+- **Registry first for a strengthening.** The claim's C25 entry (or its claim-matrix row) is updated before the text, and every restatement C25 `--mentions` and an idea-level search return is raised with it, so no summary is left at the old weaker form (the mirror of the families rule).
+- **Criteria follow the paper, never the reverse.** A criterion may be re-worded only to match the paper as it now stands after a fix, or to correct a stale description. A criterion is never dropped, loosened or narrowed so that a defect passes. Each re-worded criterion is marked `(re-frozen <date>, PM under the PI's standing rule)` and keeps its old text struck through beside it.
+- **One recommendation, no menu.** If two options both fit the body and the PM cannot rank them, it takes the one closer to the body's wording.
 - **Reported, not hidden.** Every such decision goes in the run line and in a "Decisions made under the standing rule" block of the report, so the PI can reverse any of them after the fact.
 
 Everything else is the PM's call, recorded in the run line. That includes ordinary downgrades.

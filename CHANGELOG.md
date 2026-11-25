@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.18.0] - 2026-11-25
+
+**/qa: a steady run of 1s no longer stops the loop; body-backed strengthenings are the PM's call (PI-directed,
+MINOR).** Paper 63: two strengthenings applied under the new rule.
+
+### Changed
+- `.claude/commands/qa.md`, Loop mode:
+  - "Steady ones": a run of rounds scoring 1 never trips the "no decrease" off-ramp, before or after a zero; the loop
+    continues until clean or the cap. Why: Paper 63's run 2 went 2, 4, 2, 1, 1, 1 and stopped, though each 1 was a
+    single residual, mostly a summary not yet carrying an earlier fix.
+  - Strengthenings: a claim the body's own proof, test assertion or record already backs is raised to that level
+    by the PM, with the body's caps, the C25 entry (or matrix row) updated first and every restatement raised.
+    Off-ramp 2 now covers only an unbacked strengthening (one needing a new proof or computation beyond the BUILD
+    budget). Reported in the "Decisions made under the standing rule" block, like deflations.
+- Memory rule feedback_decisions_with_recommendations widened to match.
+
+### Decisions made under the standing rule (Paper 63, strengthenings)
+- The correlated triangle sits on the K3 rung at all five geminal exponents computed (1/2, 1, 3/2, 2, 3), not
+  three: the body has the order-nine annihilator with the K3 piece mapped exactly at 1/2 and 3. C25
+  p59-correlated-triangle-k3 updated first; abstract, introduction (whose "three" was wrong), group3 synthesis and
+  period ladder raised; C16 p63-triangle-k3-three-gammas guards the old form.
+- A Gaussian geminal leaves the ladder as one function AND on the full triangle at gamma = 1 (minimal annihilator of
+  order nine, both pieces irregular at infinity; caps: bounded searches, one constant assumed irrational). Abstract,
+  introduction, dictionary caps, conjecture section, conclusion and period ladder raised; the atlas already said
+  so. C16 p63-gaussian-one-function-only guards the old form.
+
 ## [v6.17.3] - 2026-11-25
 
 **Paper 63 dictionary proofs repaired (PI-approved); /qa paper_63 loop run 2 (PI-directed restart) = STOPPED AT

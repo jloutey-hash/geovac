@@ -12067,6 +12067,48 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-gaussian-one-function-only",
+        # 2026-11-25 STRENGTHENING (PM, under the PI's standing rule of the same date): the Gaussian geminal leaves
+        # the Picard-Fuchs ladder as one function AND on the full triangle at gamma = 1 (minimal annihilator of order
+        # nine, both pieces irregular at infinity; caps: bounded searches, one constant assumed irrational). Summaries
+        # that kept "at the level of one function" understated the body.
+        "pattern": r"at\s+the\s+level\s+of\s+one\s+function,?\s+(a\s+)?Gaussian"
+                   r"|Gaussian[^.]{0,60}?at\s+the\s+level\s+of\s+one\s+function",
+        "exempt_if_nearby": withdrawal_marker("p63-gaussian-one-function-only"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (strengthening: Gaussian full triangle at gamma = 1 also leaves the ladder).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-triangle-k3-three-gammas",
+        # 2026-11-25 STRENGTHENING (PM, standing rule): the correlated triangle sits on the K3 rung at all five
+        # geminal exponents computed (1/2, 1, 3/2, 2, 3), not only 1, 3/2, 2; C25 p59-correlated-triangle-k3 updated.
+        "pattern": r"K3\s+rung\s+at\s+\$\\gamma=1\$,\s+\$3/2\$\s+and\s+\$2\$"
+                   r"|at\s+the\s+three\s+geminal\s+exponents\s+computed",
+        "exempt_if_nearby": withdrawal_marker("p63-triangle-k3-three-gammas"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (strengthening: K3 rung at all five geminal exponents computed).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-ladder-operators-known-all-n",
         # /qa paper_63 loop run 2 L1 round 5 (2026-11-25), OWNER-LARGE (pre-existing): "the operators of the ladder are
         # known" credited prior art for every n; the credits (Almkvist-Zudilin / AESZ #58, #39; Vanhove) and the
