@@ -614,8 +614,11 @@ registered rather than guessed.
     MEASURED].** The ill-conditioning is a zero of known order and location, so a
     band-Toeplitz preconditioner in Serra's sense removes it; the matching polynomial is
     EXACTLY tridiagonal (its Hankel part vanishes identically) and DST-I diagonalizable in
-    closed form; `cond(G)` is FLAT in `n` against the raw `n^2` growth. Backing
-    `tests/test_paper60_preconditioner.py`. **Legitimacy leg, which must stay attached:**
+    closed form; `cond(G)` is FLAT in `n` against the raw `n^2` growth. **Upgrade
+    (2026-11-24, PI-approved strengthening):** `cond(G) <= sup r / inf r` at EVERY `n`
+    [SYMBOLIC] (both `I - C` and `P` are compressions to the same sine span; 2.230 at
+    `kR = 2`); claiming the bound beyond `s`-sector shared-scale bases = MATERIAL. Backing
+    `tests/test_paper60_preconditioner.py`, `tests/test_paper60_compression_bounds.py`. **Legitimacy leg, which must stay attached:**
     any `X` with `X^T S X = I` preserves the generalized spectrum, so this is not a change
     of problem. **Scope that must stay attached:** `s`-sector shared-scale, `M = 2, 3`; and
     it does NOT recover `l`-selection — the block-diagonal congruence result
@@ -672,7 +675,11 @@ registered rather than guessed.
     former caveat "motivating completeness is ATOMIC, not molecular" is withdrawn with it.
 21. **`eq:sigma_law` is Kac-Murdock-Szego [PRIOR ART].** Not derived here; the corpus claims
     only the IDENTIFICATION of the metric as such a finite section, Toeplitz minus Hankel
-    with the stated symbol. Re-claiming the asymptotic = MATERIAL. Backing
+    with the stated symbol. Re-claiming the asymptotic = MATERIAL. **Upgrade (2026-11-24,
+    PI-approved strengthening):** the EXPONENT is proved at every `n` [SYMBOLIC], by the
+    two-sided bound `(inf r) lmin(P) <= 1 - sigma_max <= (sup r) lmin(P)`; the CONSTANT
+    `(kR)^2 pi^2/24` stays a leading-order reading of the prior-art law; presenting the
+    constant as proved = MATERIAL. Backing `tests/test_paper60_compression_bounds.py`. Backing
     `tests/test_paper60_kms_attribution.py`. **Residue leg (2026-09-12):** the ~1% figure is
     DOMINATED by the `n -> n+1` grid convention, with a genuine `O(1/n)` term surviving both
     conventions; calling it purely an asymptotic tail = MATERIAL-SMALL.

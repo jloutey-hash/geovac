@@ -678,7 +678,9 @@ CLAIMS = {
         statement="The SW metric's s-sector conditioning law 1 - sigma_max ~ (kR)^2 pi^2/(24 n^2) has the form "
                   "of the Kac-Murdock-Szego asymptotic (prior art); the paper claims only the identification of "
                   "the metric as such a finite section, and since the matrix is Toeplitz minus Hankel the law is "
-                  "a leading-order reading confirmed by measurement, not a derivation.",
+                  "a leading-order reading confirmed by measurement. Upgrade 2026-11-24 (PI-approved): the "
+                  "EXPONENT holds at every n by a two-sided compression bound [SYMBOLIC]; the CONSTANT stays a "
+                  "reading.",
         owner=P60, owner_anchor=r"we claim only the identification",
         owner_tier=r"\[PRIOR ART\]", tier="PRIOR ART (identification ours; leading-order reading)", owner_window=3,
         mention=r"(Shibuya|SW metric|Sturmian)[^|]{0,120}(N\^\{?2\b|N\^\{?1\.8|Kac|KMS|sigma_law|σ)",

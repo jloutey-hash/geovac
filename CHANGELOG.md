@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.17.1] - 2026-11-25
+
+**Paper 60 strengthened (PI-approved): every-n compression bounds, [SYMBOLIC].**
+
+### Added
+- In the sine basis, I - C, I + C and the band preconditioner P = tri(1,2,1) are compressions to one span of
+  multiplication by 1 - j0, 1 + j0 and 2 + 2 cos chi. So, at every basis size n: the pencil (I - C, P) lies in
+  [inf r, sup r] (r the ratio symbol eq:ratio_symbol), cond(G) <= sup r / inf r (2.230 at kR = 2);
+  (inf r) lmin(P) <= 1 - sigma_max <= (sup r) lmin(P), so the ORDER n^-2 of eq:sigma_law holds at every n (the
+  constant stays a leading-order reading of the prior-art law); and cond(I + C) <= 2/(1 + min j0) = 2.555041. The
+  argument is the Rayleigh-quotient one behind Serra's theorem, applied to this Toeplitz-minus-Hankel compression.
+- `tests/test_paper60_compression_bounds.py` (12 tests; kR = 0.5, 2, 4; n = 10, 40, 80; cancellation-safe ratio
+  symbol; 2.2298 pinned; an independent adaptive-quadrature check of the cross block's entries). Fresh code review:
+  proof re-derived sound, 12 of 13 plants fired (the survivor, a coarser quadrature, violates no bound); the two new
+  guards fire-tested.
+
+### Changed
+- Paper 60: four new [SYMBOLIC] statements (abstract; after eq:sigma_law; gerade paragraph; sec:resource) and ~12
+  sentences that now understated the result aligned ("its constant is a leading-order reading"; "N^2 up to
+  constants at every n"; "||G|| <= ||ratio||_inf"; the third-lever tags). A fresh prose review: 0 OWNER-LARGE.
+- Criteria items 15 and 21 upgraded (PI-approved strengthening); C25 `p60-sigma-law-reading` statement updated;
+  claim matrix row added.
+- Correction to the session record: the first numerical check's "inf r slightly below 1/6 at kR = 2" was
+  cancellation noise near chi = pi; inf r = 1/6 exactly there (bound 2.229792).
+
 ## [v6.17.0] - 2026-11-24
 
 **/qa docstring-only code changes get a scoped docstring check (PI-directed; MINOR by the standing /qa-change

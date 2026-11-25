@@ -531,6 +531,23 @@ recorded here; the PI may overrule).
 SMALL logged: owner l.~1528 "directly-encoded ... O(1)" (resource-model tier carried two lines later); l.~301
 fixed-S accuracy mechanism unbacked; abstract l.~28 "the same basis" (same family); l.~284 "fixed-R posing we use
 for its accuracy" compared on the sigma basis only; Avery map heading/§7 l.243 UNSCOPED forms fixed in-unit.
+
+### Strengthening (2026-11-24/25, v6.17.1, PI-approved): every-n compression bounds DONE.
+The upgrade candidates logged in rounds 5-8 and the DELTAs (cond(G) <= sup r/inf r; cond(I+C) <= 2.555; the order
+of eq:sigma_law two-sided at every n) are now [SYMBOLIC] in the paper (abstract, after eq:sigma_law, gerade
+paragraph, sec:resource preconditioner paragraph), backed by tests/test_paper60_compression_bounds.py (12 tests,
+fresh code review: proof sound, 12/13 plants fired, survivor benign; cancellation-safe r; 2.2298 pinned;
+independent quadrature check of C). Criteria items 15 and 21 upgraded (PI-approved strengthening). A fresh prose
+review found 0 OWNER-LARGE and ~12 sentences now understating the result, aligned. Correction: the PM's first
+numerical check reported inf r slightly below 1/6 at kR = 2; that was cancellation noise near chi = pi; inf r = 1/6
+exactly there (bound 2.229792), while at kR = 3, 4 the infimum is interior.
+Further upgrade candidates (PI): cond(G) and cond(I+C) are non-decreasing in n (nested sine spans, Cauchy
+interlacing), which would make "approaching from below" and the 2.555 limit [SYMBOLIC]; where inf r = (kR)^2/24
+(kR <= ~2) the lower bound gives a one-sided bound on the KMS constant, (1 - sigma_max)((n+1)/kR)^2 >= pi^2/24 *
+[sinc(pi/2(n+1))]^2.
+SMALL logged: credit R. H. Chan (IMA J. Numer. Anal. 1991) for the f/g band-preconditioner bound (unverified, PM to
+read before citing); the finite-section spectrum-inside-the-symbol-range fact is uncredited (Grenander-Szego type);
+Scope l.~1555 and Conclusion "structural and measured" do not separate proved M = 2 from measured water.
 SMALL logged: Conclusion gerade sentence lacks an inline "s-sector"; "flat in basis size" for cond(G) (2.096 ->
 2.229) and water (38.45 -> 44.06), same shape as the gerade LARGE but criterion 15 freezes "FLAT in n" (a criteria
 wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".

@@ -101,7 +101,7 @@ its conditioning and find it, on the $s$-sector, better than the $L^2$ overlap a
 intra-center block is exactly the identity---and markedly better at larger
 internuclear separation, but still growing with basis size through the
 inter-center coupling.  \textbf{[MEASURED]} Every conditioning law below is
-measured on the $s$-sector shared-scale basis;\ on a full $\sigma$
+measured (and, where stated, bounded at every $n$) on the $s$-sector shared-scale basis;\ on a full $\sigma$
 basis ($\ell>0$) the growth is exponential in the number of shells, in the
 gerade sector too, and the one-center set approaches completeness in the
 molecular metric, so the gerade, preconditioner and one-direction levers do not
@@ -112,11 +112,14 @@ the price of a classical eigendecomposition of the one-electron metric.  \textbf
 $s$-sector the growth law is not new:\ the band-limited
 concentration rate $1-\sigma_{\max}\propto(kR)^2/n^2$, asymptotic exponent
 $2$, has the form of the Kac--Murdock--Szeg\H{o} asymptotic (stated there for
-Toeplitz sections, while our matrix is Toeplitz minus Hankel, so here it is a
+Toeplitz sections, while our matrix is Toeplitz minus Hankel, so here its constant is a
 leading-order reading confirmed by measurement), and what is ours is the
 \emph{identification} of the Shibuya--Wulfman metric as such a finite section
 (the fitted window exponents $1.85$/$1.97$ are pre-asymptotic readings).
-\textbf{[MEASURED]} The same
+\textbf{[SYMBOLIC]} Two-sided bounds hold at every basis size:\ $1-\sigma_{\max}$
+lies between two constant multiples of $n^{-2}$, and the condition numbers of the gerade
+block and of the two-center ($M=2$) preconditioned metric are bounded by ratios of symbol
+extrema ($2.555$ and, at $kR=2$, $2.23$).  \textbf{[MEASURED]} The same
 cross-center singular spectrum carries the composition-wall commutator, whose
 norm saturates at $\tfrac12$.  \textbf{[RESOURCE MODEL]} Turning this into a
 block-encoding count for $\mathrm{H}_2^+$ (validated to bind, $1.3\%$ $s$-only), the
@@ -128,7 +131,7 @@ penalty stays bounded as the basis grows---a ${\sim}60\times$ reduction versus t
 metric and $10^3$--$10^4\times$ smaller than a standard Gaussian metric for the same problem (a metric-versus-metric ratio that scales with the Gaussian exponent spread, hence illustrative rather than a fixed factor),
 at ${\sim}30$ qubits.  \textbf{[SYMBOLIC]} Configurations of Shibuya--Wulfman-orthonormal orbitals are
 orthonormal at every electron number in the product metric;\ the step from there to the
-$V_0$-weighted many-electron metric is not made here.  \textbf{[MEASURED]} A third lever removes the growth of the conditioning
+$V_0$-weighted many-electron metric is not made here.  \textbf{[SYMBOLIC at $M=2$; MEASURED on water]} A third lever removes the growth of the conditioning
 where it applies, though not the amplitude floor:\ the ill-conditioning is a symbol zero of known order and
 location, so a band-Toeplitz preconditioner bounds $\mathrm{cond}$ flat in basis
 size, and---unlike the gerade lever---it does not require equivalent centers,
@@ -856,7 +859,8 @@ modest at bonding distance.  All three cross-check across a $2$D position-space
 grid, the closed-form momentum-space quadrature, and a direct three-dimensional
 momentum integral (agreement to $\sim\!10^{-10}$).
 
-\textbf{[SYMBOLIC + MEASURED]} The conditioning law is a leading-order reading rather than a fit
+\textbf{[SYMBOLIC + MEASURED]} The conditioning law's constant is a leading-order reading rather than a fit
+(its order is bounded at every $n$ below)
 (its form is prior art --- see the \textbf{[PRIOR ART]} paragraph below ---
 and what we claim is the identification), and the fitted exponent is a window
 reading.  Because the intra-center block is
@@ -881,17 +885,23 @@ quadratic symbol maximum gives
 \label{eq:sigma_law}
 \end{equation}
 ($n$ orbitals per center), i.e.\ the conditioning exponent reads $2$
-asymptotically, with the single-parameter collapse
+asymptotically.  \textbf{[SYMBOLIC]} The order holds at every $n$:\
+the compression argument of Sec.~\ref{sec:resource} gives
+$(\inf r)\,\lambda_{\min}(P)\le 1-\sigma_{\max}\le(\sup r)\,\lambda_{\min}(P)$
+with $\lambda_{\min}(P)=4\sin^2\!\bigl(\pi/(2(n+1))\bigr)$, a two-sided $n^{-2}$
+bound (for $\sigma_{\max}=\lambda_{\max}(C)$;\ were it $-\lambda_{\min}(C)$ the
+lower bound would hold a fortiori, as $1+\min j_0>\tfrac12\ge(\inf r)\lambda_{\min}(P)$) (\texttt{tests/test\_paper60\_compression\_bounds.py});\ what stays a
+reading is the constant, with the single-parameter collapse
 $(1-\sigma_{\max})\,(n/kR)^2\to\pi^2/24$ (confirmed to $\sim\!1\%$ at $n=160$;\
-the law is a leading-order reading, and its remainder is measured, not
-bounded).  The fitted $N^{1.85}$ above---and the $N^{1.81}$ of the same
+the constant is a leading-order reading, and the remainder inside those
+bounds is measured, not bounded).  The fitted $N^{1.85}$ above---and the $N^{1.81}$ of the same
 quantity at $R=2$ in the sprint record---are pre-asymptotic slopes of this one
 law read on different windows.
 
 \textbf{[PRIOR ART]} Eq.~\eqref{eq:sigma_law} is not new \emph{as an
 asymptotic law}, and we claim only the identification (our matrix is
-Toeplitz minus Hankel --- see below --- so here the law is a
-leading-order reading confirmed by measurement).  It is the
+Toeplitz minus Hankel --- see below --- so here its constant is a
+leading-order reading confirmed by measurement, its order being bounded at every $n$).  It is the
 Kac--Murdock--Szeg\H{o} extreme-eigenvalue
 asymptotic~\cite{kac_murdock_szego1953}, stated there for Toeplitz sections:\ writing the relevant symbol in the
 normal form $|1-t|^{2\alpha}b(t)$ used by B\"ottcher and
@@ -1143,10 +1153,14 @@ reduction in the homonuclear case.  The gerade limit is itself derived:\ for
 equivalent centers the blocks are exactly $I\pm C$, and the near-dependent
 direction has symbol value $+1$, so it lives entirely in $I-C$ (ungerade) while
 $\mathrm{cond}(I+C)\to 2/(1+\min_x j_0(x))=2.555041\ldots$, an exact constant of
-the sinc symbol independent of $R$ and of basis size --- an instance of the
-classical fact that a self-adjoint Toeplitz operator's spectrum is the convex
-hull of its symbol's essential range~\cite{hartman_wintner1954}, so that
-$\mathrm{cond}(I+T(a))=(1+\max a)/(1+\min a)$
+the sinc symbol independent of $R$ and of basis size.  \textbf{[SYMBOLIC]} The
+constant is also a bound at every $n$:\ $I+C$ is the compression of
+multiplication by $1+j_0$ to the sine span, so its spectrum lies in
+$[1+\min j_0,\,2]$ and $\mathrm{cond}(I+C)\le 2/(1+\min_x j_0(x))$
+(\texttt{tests/test\_paper60\_compression\_bounds.py});\ the limit is the
+multiplication-operator analogue of the classical fact that a self-adjoint
+Toeplitz operator's spectrum is the convex hull of its symbol's essential
+range~\cite{hartman_wintner1954}, $\mathrm{cond}(I+T(a))=(1+\max a)/(1+\min a)$
 (\texttt{tests/test\_paper60\_sigma\_law.py});\ the ``$\kappa\approx2$'' rows
 below are values at small $n$, below this limit.
 
@@ -1290,14 +1304,14 @@ ratio-$1.6$ set (approaching completeness) blows up as $\mathrm{cond}\sim N^{6}$
 coverage gaps and still carries ${\sim}4\times$ the SW prefactor.  This is the classic Gaussian
 coverage-versus-linear-dependence trade-off; the Coulomb--Sturmians soften it on the
 $s$-sector rather than escaping it --- the $s$-sector metric is polynomially conditioned
-($\mathrm{cond}(S)\sim N^{1.85}$ on this window;\ leading-order asymptote $N^2$,
-Eq.~\eqref{eq:sigma_law}) with a small prefactor --- and with $\ell>0$ they
+($\mathrm{cond}(S)\sim N^{1.85}$ on this window;\ $N^2$ up to constants at every $n$, by the two-sided
+bound after Eq.~\eqref{eq:sigma_law}) with a small prefactor --- and with $\ell>0$ they
 meet the same trade in full, since the $\sigma$-basis metric's conditioning is
 exponential in the number of shells (Sec.~\ref{sec:molecular}).  Production Gaussian simulation of course absorbs the overlap
 classically in a prior mean-field step; the metric penalty priced here is precisely the cost of
 the on-device angular generation that motivated the Sturmian encoding in the first place.
 
-\textbf{[MEASURED]} A third conditioning lever exists;\ it is stronger than
+\textbf{[SYMBOLIC + MEASURED]} A third conditioning lever exists;\ it is stronger than
 either of the two above \emph{in coverage and on the conditioning axis}, and
 ---unlike the gerade lever---it does not require equivalent centers.  It is not
 uniformly cheaper end to end:\ where the gerade lever applies its
@@ -1312,9 +1326,18 @@ $\chi=\pi$ exactly where $1-\sigma$'s does;\ in this basis its Hankel part
 vanishes identically ($n+m\ge2$ while $g_j=0$ for $j\ge2$), so the
 preconditioner is \emph{exactly} the tridiagonal $\mathrm{tri}(1,2,1)$, which
 the discrete sine transform diagonalizes in closed form (verified against the
-closed-form eigenpairs to $9\times10^{-15}$).  Writing
-$G=P^{-1/2}(I-C)P^{-1/2}$, the ungerade conditioning collapses and
-\emph{stops growing}:
+closed-form eigenpairs to $9\times10^{-15}$).  \textbf{[SYMBOLIC]} Here the
+bound is explicit.  $I-C$ and $P$ are the compressions, to the same span of the
+first $n$ sine functions, of multiplication by $f=1-j_0(kR\cot(\chi/2))$ and by
+$g$, so for every vector $u$ of that span the quotient $u^{\top}(I-C)u/u^{\top}Pu$
+is an average of $r=f/g$ and lies in $[\inf r,\sup r]$;\ $r$ is the ratio symbol
+of Eq.~\eqref{eq:ratio_symbol}.  Every eigenvalue of the pencil $(I-C,P)$
+therefore lies in that interval, and $G=P^{-1/2}(I-C)P^{-1/2}$ obeys
+$\mathrm{cond}(G)\le\sup r/\inf r$ at every $n$ --- $2.230$ at $kR=2$ --- which is
+the Rayleigh-quotient argument behind Serra's theorem, applied to this
+Toeplitz-minus-Hankel compression (\texttt{tests/test\_paper60\_compression\_bounds.py},
+$kR=0.5$, $2$, $4$).  The ungerade conditioning collapses and \emph{stops
+growing}, approaching that bound from below:
 \begin{center}
 \begin{tabular}{crrr}
 \toprule
@@ -1328,7 +1351,7 @@ $160$ & $2.554$ & $19126.5$ & $\mathbf{2.229}$\\
 \end{center}
 The whitening is unaffected in substance:\ any $X$ with $X^\dagger SX=I$ leaves
 the generalized spectrum invariant, and $X=P^{-1/2}G^{-1/2}$ is such an $X$, so
-the QSVT degree is set by $\mathrm{cond}(G)\to2.23$ rather than by
+the QSVT degree is set by $\mathrm{cond}(G)\le2.23$ rather than by
 $\mathrm{cond}(S)$.  On the resource model of Table~\ref{tab:resource} that is
 $d_{\rm inv}\approx16$, \emph{flat in basis size}, against $3\times10^{5}$ at
 $n=160$ untreated.  This escapes the $\Theta(\kappa)$ degree floor for QSVT matrix inversion
@@ -1496,10 +1519,10 @@ tends to $(kR)^2/24$ there, and at $\chi\to0$ it tends to $\tfrac14$;\ in the
 variable $s=kR\cot(\chi/2)$,
 \begin{equation}
 \mathrm{ratio}(s)=\bigl(1-j_0(s)\bigr)\frac{s^{2}+(kR)^{2}}{4s^{2}},
-\qquad \|\mathrm{ratio}\|_\infty=0.3716=\|G\|
+\qquad \|\mathrm{ratio}\|_\infty=0.3716\ge\|G\|
 \label{eq:ratio_symbol}
 \end{equation}
----the sup coincides with $\|G\|$, so a circulant-embedded encoding of the
+---the sup bounds $\|G\|$ at every $n$, with equality in the limit, so a circulant-embedded encoding of the
 Toeplitz-minus-Hankel matrix $B$ built from this symbol's own cosine
 coefficients carries $\alpha=0.372$ rather than the composed $3196$.  That
 recovers exactly the factor the composition wasted.
