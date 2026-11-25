@@ -500,9 +500,13 @@ CLAIMS = {
         load_bearing=True, changed="2026-10-17"),
     "p63-dictionary-module": dict(
         statement="Every exponential-type orbital is a polynomial differential operator in its exponent and "
-                  "centre applied to the 1s Yukawa function, so every rational-kernel multi-density integral is "
-                  "that operator applied to the 1s integral of its density graph and lies in that integral's "
-                  "D-module M [SYMBOLIC PROOF + PRIOR ART]. For a tree of s-type densities on the one-scale slice "
+                  "centre applied to the 1s Yukawa function, so every multi-density integral with Coulomb or "
+                  "Slater-geminal kernels whose momentum integrand converges absolutely (the trees and the "
+                  "triangle computed) is that operator applied to the 1s integral of its density graph, with a "
+                  "centre per orbital line, and lies in that integral's D-module M, as a distribution in the "
+                  "centres; for s-type orbitals as a function (exponent derivatives only) [SYMBOLIC PROOF + "
+                  "PRIOR ART; lem:integral repaired 2026-11-25]. An s-type fibre weight is an odd polynomial in "
+                  "1/Delta (derived from the Feynman form; tests/test_paper63_dictionary_weights.py). For a tree of s-type densities on the one-scale slice "
                   "the holomorphic period is E F_n, at or below rung n (prop:tree_bound, SYMBOLIC PROOF + MEASURED, "
                   "record RB 2026-11-06), and ON rung n for n <= 8 when the period is not identically zero (F_n's "
                   "operator irreducible for n = 2..8). For the fibre on the slice (t;1,...,1) with Coulomb kernels the "
@@ -519,13 +523,14 @@ CLAIMS = {
                 r"graph-set|derivative of the \$?1s\$? (Yukawa|integral)|"
                 r"keeps\s+climbing,\s+one\s+step\s+for\s+each\s+electron\s+cloud",
         qualifier=r"D-module|module|not proved|observed|every (computed )?case computed|computed case|"
+                  r"converges? absolutely|convergent|as a distribution|"
                   r"round,? \$?s\$?-type clouds",
         overclaim=r"holds for all of them|does not change the genus|"
                   r"(?<!cannot )\bdepend on the orbitals|rung is graph-set|"
                   r"proves the ladder orbital-independent|(rung|ladder)( below)? is (therefore )?a property of the graph|"
                   r"rung (is )?at most (the|that of)|cannot climb above|no (other )?(exponential-type )?orbital climbs|"
                   r"bounds every (exponential-type )?orbital",
-        load_bearing=True, changed="2026-11-06"),
+        load_bearing=True, changed="2026-11-25"),
     "p63-cancelling-root": dict(
         statement="One tree with Pi = 0 reaches the rung: the chain of three with a p_z leaf, a p_z middle density "
                   "and the cancelling root (nabla^2 - 5/2 h_2) t^3 K0/(2 pi^2), on the slice (t;1,1) with Coulomb "

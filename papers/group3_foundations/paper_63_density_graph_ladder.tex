@@ -41,9 +41,12 @@ on a center is a polynomial differential operator in its exponent and its
 center coordinate, with coefficients rational in the exponent, applied to
 the $1s$ Yukawa function on that center;\ at the fibre, for $s$-type
 densities, every density weight is a polynomial in $c$, $c^{-1}$ and the
-Euler operators $c\,\partial_c$ applied to the $1s$ weight.  So every multi-density integral with Coulomb or Slater-geminal kernels is that
-operator applied to the $1s$ integral of the same density graph and lies in
-that integral's $D$-module.  For a tree of $s$-type densities on its
+Euler operators $c\,\partial_c$ applied to the $1s$ weight, with coefficients
+depending on the exponents and the Feynman parameter.  So every multi-density
+integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely is that operator applied to the
+$1s$ integral of the same density graph, with a center for each orbital,
+and lies in that integral's $D$-module (as a distribution in the centers,
+and as a function for $s$-type orbitals).  For a tree of $s$-type densities on its
 one-scale slice the holomorphic period is a differential operator applied to
 the $1s$ one, so it sits at or below the $1s$ rung, and for $n\le8$, when it
 is not identically zero, on it.  \textbf{[MEASURED]} In every $s$-type case computed a general-orbital integral sits on that rung, and three $\ell>0$ shapes reach its branch at $t=-2$.  \textbf{[SYMBOLIC PROOF]} For densities differentiated at most twice in their center, at the fingerprint weights with Coulomb kernels, and for $s$-type densities at their Slater weights, on the slice $(t;1,\dots,1)$, every factor of the fibre has order at most $n$, and for center derivatives with a nonzero leading coefficient $\Pi$ (homogeneous ones: a nonzero angular integral), $3\le n\le8$, on the slice with one free scale, the fibre reaches the rung ($F_n$ lies in its $D$-module);\ so does the fibre of each of the three $\ell>0$ shapes, the one with $\Pi=0$ through the next term of the same argument.  \textbf{[SYMBOLIC + MEASURED]} On the graph the
@@ -61,14 +64,14 @@ Coulomb ring of three densities does not climb on the slice with scales $(1,1,t)
 the three-dimensional uniqueness relation and it sits on the elliptic rung,
 below the chain of three;\ the correlated triangle of explicitly correlated
 methods, with exponential geminals on two edges, sits with the chain on the
-K3 rung at $\gamma=1$, $3/2$ and $2$, its geminal acting as an imaginary external momentum, and its
-operators follow from integration by parts on the kite and the tetrahedron,
-the latter after Pachucki, Puchalski and Remiddi.  At the level of one
+K3 rung at $\gamma=1$, $3/2$ and $2$, its geminal acting on the elliptic piece as an imaginary external momentum, and
+integration by parts on the kite and the tetrahedron, the latter after
+Pachucki, Puchalski and Remiddi, gives its operators where it was run.  At the level of one
 function a Gaussian geminal leaves the ladder for exponential periods.
 \textbf{[OBSERVATION]} Read as a Feynman graph, every instance fits one
 pattern:\ the class is set by the shape of the density graph and the masses
-on its lines.  We state it as a bounded conjecture.  Trees sit at rung
-$n$;\ the rung names an operator and not a finite set of numbers, since on
+on its lines.  We state it as a bounded conjecture.  Trees whose fibre is
+not identically zero sit at rung $n$;\ the rung names an operator and not a finite set of numbers, since on
 every slice tested the three-electron fibre is a K3 function integrated
 once and at generic scales it has no relation to the K3 and elliptic periods
 in any basis tried;\ rings are ordered by uniqueness, not by count;\ and the
@@ -79,15 +82,15 @@ where computed ($n=3,4$), for every tree of three to eight $s$-type densities at
 dictionary's rung bound only for $s$-type trees on the one-scale slice, the
 only ring tested is the triangle (the Coulomb one at the fibre on one slice), and the generic fibre's content is
 evidence.
-\textbf{[PRIOR ART]} The operators are known in the mathematics of Bessel
-moments and banana integrals;\ the Averys' momentum-space treatment of the
+\textbf{[PRIOR ART]} The operators for two to five densities are known in
+the mathematics of Bessel moments and banana integrals;\ the Averys' momentum-space treatment of the
 multicenter repulsion integrals re-expands every two-center density in
 one-center functions on its two centers, with coefficient matrices that
 are not sparse;\ \textbf{[OBSERVATION]} in our reading this reaches the
 genus-zero class only through an infinite series.
 What is new, as far as a targeted search found, is the route from molecular integrals to the ladder, the
-dictionary that places every orbital's integral in the $D$-module of its
-graph's $1s$ integral, and the prospective records in which most rungs were registered before they were
+dictionary that places every orbital integral whose momentum integrand
+converges absolutely in the $D$-module of its graph's $1s$ integral, and the prospective records in which most rungs were registered before they were
 computed.
 \end{abstract}
 
@@ -130,10 +133,11 @@ The answer to the second question is, in part, a dictionary
 (Sec.~\ref{sec:dictionary}), and it is classical in its parts.  Every
 exponential-type orbital is a derivative of the $1s$ Yukawa function in its
 exponent and its center;\ so every integral over such orbitals with
-Coulomb or Slater-geminal kernels is a derivative of the $1s$ integral of
-the same \emph{density graph}, the graph
-whose lines are the orbitals and the kernels and whose vertices are the
-electrons and the nuclei.  Derivatives in the parameters of a period stay in
+Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely is a derivative of the $1s$ integral of
+the same \emph{density graph}, with a center for each orbital, as a
+distribution in the centers and, for $s$-type orbitals, as a function;\ the graph
+has the orbitals and the kernels as lines and the electrons and the nuclei
+as vertices.  Derivatives in the parameters of a period stay in
 its $D$-module.  Every such integral therefore lies in the $D$-module of its
 graph's $1s$ integral, and on the one-scale slice of a tree of $s$-type
 densities its holomorphic period is a differential operator applied to the
@@ -186,8 +190,9 @@ mass $\zeta$ from a nucleus to an electron for every orbital, and a line
 between two electrons for every kernel:\ massless for the Coulomb kernel,
 mass $\gamma$ for a Slater geminal $e^{-\gamma r_{12}}$, which is itself
 $-\partial_\gamma$ of the Yukawa line.  The \emph{$1s$ integral of $\Gamma$},
-$I^{(1s)}_\Gamma(\zeta_e;\bm X_v)$, is the integral with every orbital line
-the Yukawa $g_{\zeta_e}$.
+$I^{(1s)}_\Gamma(\zeta_e;\bm A_e)$, is the integral with every orbital line $e$
+the Yukawa $g_{\zeta_e}$ on its own center $\bm A_e$;\ the molecule sits at
+$\bm A_e=\bm X_v$, the nucleus the line leaves.
 
 \begin{lemma}[orbital level; prior art]
 \label{lem:orbital}
@@ -204,11 +209,14 @@ $\mathcal{Y}_{\ell m}(\nabla)F(s)=\mathcal{Y}_{\ell m}(\bm r-\bm A)\,(s^{-1}d/ds
 for any radial $F$, and $\nabla=-\nabla_{\!\bm A}$ on a function of
 $\bm r-\bm A$.  Applied to $F=s^{m-1}e^{-\zeta s}$ this gives
 $\mathcal{Y}_{\ell m}(\bm r-\bm A)\,e^{-\zeta s}\sum_{i=0}^{\ell}a_i(m,\ell)\,\zeta^{\,i}\,s^{m-1-2\ell+i}$
-with $a_\ell=(-1)^\ell$;\ the system in $m$ is triangular in the power of $s$
-with leading coefficient $(-\zeta)^{\ell}\neq0$, so every
-$\mathcal{Y}_{\ell m}(\bm r-\bm A)\,s^{j}e^{-\zeta s}$ is a combination of the
+with $a_\ell=(-1)^\ell$.  For every $\ell$ the inversion is explicit:\
+$s^{-1}\partial_s$ and $\zeta^{-1}\partial_\zeta$ commute and
+$(s^{-1}\partial_s)(\zeta^{-1}\partial_\zeta)g_\zeta=g_\zeta$, so Hobson's
+theorem gives
+$\mathcal{Y}_{\ell m}(\bm r-\bm A)\,s^{j}e^{-\zeta s}=\mathcal{Y}_{\ell m}(-\nabla_{\!\bm A})\,(-\partial_\zeta)^{j+1}(\zeta^{-1}\partial_\zeta)^{\ell}g_\zeta$,
+a combination of the
 $\mathcal{Y}_{\ell m}(-\nabla_{\!\bm A})(-\partial_\zeta)^{m}g_\zeta$ with
-coefficients in $\mathbb{Q}[\zeta,\zeta^{-1}]$.  (For $\ell=1$:\
+coefficients in $\mathbb{Q}[\zeta^{-1}]$.  (For $\ell=1$:\
 $\mathcal{Y}_{1m}e^{-\zeta s}=-\zeta^{-1}[\,T_2+\zeta^{-1}T_1\,]$ with
 $T_m=\mathcal{Y}_{1m}(-\nabla_{\!\bm A})(-\partial_\zeta)^{m}g_\zeta$.)
 In momentum space the same statement reads:\ the transform of every
@@ -222,38 +230,59 @@ in the nuclear coordinates is standard~\cite{weniger2005}, and the
 $\zeta$-derivative is the device Paper~59 already uses to restore a Slater
 orbital from a Yukawa.  Guard:\ \texttt{tests/test\_paper63\_dictionary.py}
 (the $\ell=1$ inversion and the $\ell=2$ triangular system in exact
-arithmetic;\ the rational momentum-space form for $(n,\ell)$ up to $(4,3)$).
+arithmetic;\ the explicit identity for $\ell\le4$, $j\le3$ in
+\texttt{tests/test\_paper63\_dictionary\_weights.py};\ the rational momentum-space form for $(n,\ell)$ up to $(4,3)$).
 
 \begin{lemma}[integral level]
 \label{lem:integral}
 Let $I_\Gamma$ be a multi-density integral over exponential-type orbitals
 with Coulomb or Slater-geminal kernels.  Then
-$I_\Gamma=\prod_e\mathcal{D}_e\;I^{(1s)}_\Gamma$, the operators acting on the
-exponents and centers of the $1s$ integral of the same graph.
+$I_\Gamma=\prod_e\mathcal{D}_e\;I^{(1s)}_\Gamma$, the operator $\mathcal{D}_e$
+acting on $\zeta_e$ and $\bm A_e$, as tempered distributions in the centers,
+whenever the momentum integrand of $I_\Gamma$ converges absolutely.  For
+$s$-type orbitals, with no such hypothesis, the $\mathcal{D}_e$ act on the
+exponents alone and the identity holds pointwise, at every placement of the
+centers.
 \end{lemma}
 
 \textbf{[SYMBOLIC PROOF]} Insert Lemma~\ref{lem:orbital} for each orbital.
-The $1s$ integrand is bounded by a product of exponentials in the
-$|\bm r_i-\bm X_v|$ times integrable Coulomb singularities, uniformly for
-exponents in a compact subset of $(0,\infty)$ and centers in a compact set, as
-are its derivatives of every order in those parameters;\ dominated convergence
-moves the $\mathcal{D}_e$ outside the integral.  The same holds for the
-momentum form, where the orbital lines are rational and the exponential decay
-of position space becomes the polynomial decay of the integrand in momentum.
+For $s$-type orbitals only $\zeta$-derivatives occur, and
+$\partial_\zeta^kg_\zeta=(-s)^kg_\zeta$:\ for exponents in a compact subset of
+$(0,\infty)$ the differentiated integrand is bounded by powers of $s$ times
+exponentials times the integrable Coulomb singularities, so dominated
+convergence moves the $\mathcal{D}_e$ outside the integral, at any placement
+of the centers.  Center derivatives cannot be moved inside term by term:\ two
+of them on a Yukawa leave a term of order $s^{-3}$, not integrable in three
+dimensions, and at coincident centers the $1s$ integral is not smooth (the
+overlap of two Yukawas falls off as $(e^{-bR}-e^{-aR})/R$ in the separation
+$R$).  So read the identity in momentum space.  There
+$I^{(1s)}_\Gamma$ is the Fourier transform, in the centers $\bm A_e$, of the
+product of the line transforms $4\pi/(p_e^2+\zeta_e^2)$, the kernel
+transforms and the momentum-conservation constraints, a measure of polynomial
+growth, since the kernel momenta are free coordinates on the constraints and
+$1/q^2$ is locally integrable in three dimensions;\ $\nabla_{\!\bm A_e}$ is multiplication by $-i\bm p_e$, the
+$\zeta_e$-derivatives are dominated, and by Lemma~\ref{lem:orbital} in its
+momentum form $\mathcal{D}_e$ turns each line transform into the orbital's
+transform exactly.  So $\prod_e\mathcal{D}_e I^{(1s)}_\Gamma$ is the Fourier
+transform of the integrand of $I_\Gamma$, as a tempered distribution.  That
+integrand is integrable by hypothesis, so by Fubini its Fourier transform is
+the function $I_\Gamma$ itself, continuous in the centers.
 
 \begin{proposition}[every orbital lies in the $1s$ module]
 \label{prop:rung}
-Let $\mathcal{M}$ be the holonomic $D$-module generated by $I^{(1s)}_\Gamma$
-over the exponents $\zeta>0$ and the centers.  Every $I_\Gamma$ over
-exponential-type orbitals lies in $\mathcal{M}$.  At
-the fibre, where the centers coincide, a density built from $s$-type orbitals
+Let $\mathcal{M}$ be the $D$-module generated by $I^{(1s)}_\Gamma$
+over the exponents $\zeta_e>0$ and the line centers $\bm A_e$.  Every $I_\Gamma$ over
+exponential-type orbitals whose momentum integrand converges absolutely lies in $\mathcal{M}$, as a
+distribution in the centers, and every $I_\Gamma$ over $s$-type orbitals lies
+in it as a function, with $\mathcal{D}_e$ in the exponents alone.  At
+the fibre, where the centers coincide, and at fixed Feynman parameter, a density built from $s$-type orbitals
 enters through its dispersion root $\Delta_v=\sqrt{c_vL_v^2+1}$ alone, and
 every such weight $P(L_v^2)\,\Delta_v^{-(2m+1)}$ with $\deg P\le m$ is a
 polynomial in $c_v$,
 $c_v^{-1}$ and the Euler operator $c_v\partial_{c_v}$ applied to
 $\Delta_v^{-1}$ (for $\ell>0$ the center derivatives of
-Lemma~\ref{lem:orbital} leave polynomial momentum factors at the fibre, which
-only the module statement covers):
+Lemma~\ref{lem:orbital} leave polynomial momentum factors, which the module
+statement covers only as a distribution in the centers, not at the fibre):
 %
 \begin{equation}
   \Delta^{-(2m+1)}=\Bigl(1+\tfrac{2}{2m-1}\,c\,\partial_c\Bigr)\Delta^{-(2m-1)},
@@ -264,8 +293,16 @@ only the module statement covers):
 \end{proposition}
 
 \textbf{[SYMBOLIC PROOF]} The first statement is
-Lemma~\ref{lem:integral} read in $\mathcal{M}$:\ a section of a holonomic
-module and its derivatives generate a submodule.  For the fibre identities,
+Lemma~\ref{lem:integral} read in $\mathcal{M}$.  For the form of an $s$-type
+weight, Feynman-parametrize the two Yukawa transforms of a $1s$ density on
+lines of exponents $a$ and $b$:\ at coincident centers and fixed parameter
+$u$ its weight is $2\pi M^{-1}\Delta^{-1}$, with $M^2=(1-u)a^2+ub^2$ and
+$c=u(1-u)/M^2$.  By Lemma~\ref{lem:orbital} an $s$-type density's weight is
+$a$- and $b$-derivatives of this, and each derivative either acts on a
+prefactor or brings $\partial_c$, with
+$\partial_c\bigl(L^{2k}\Delta^{-(2m+1)}\bigr)=-\bigl(m+\tfrac12\bigr)L^{2k+2}\Delta^{-(2m+3)}$,
+which keeps $k\le m$;\ so the weight is a sum of $P(L^2)\Delta^{-(2m+1)}$
+with $\deg P\le m$, an odd polynomial in $\Delta^{-1}$.  For the fibre identities,
 $\partial_c\Delta^{-1}=-\tfrac12L^2\Delta^{-3}$ and $L^2=(\Delta^2-1)/c$ give
 $c\,\partial_c\Delta^{-1}=-\tfrac12(\Delta^{-1}-\Delta^{-3})$, which is the
 case $m=1$;\ induction on $m$ gives the rest, and the second identity is
@@ -285,11 +322,14 @@ fingerprint integral of the chain of three, with $\Delta^{-3}$ or
 $\Delta^{-5}$ on every density, equals $\pi^{-1}\!\int_0^\infty\prod_v w_v(x)\,dx$
 with those weights to $2\times10^{-9}$ at three scale triples, the precision of
 the two-dimensional quadrature;\ the $1s$ weight in place of $w_v$ misses by
-more than a percent.  Guard:\ \texttt{tests/test\_paper63\_dictionary.py}
-(29 checks, fire-tested).
+more than a percent.  Guards:\ \texttt{tests/test\_paper63\_dictionary.py}
+(29 checks, fire-tested) and \texttt{tests/test\_paper63\_dictionary\_weights.py}
+(the Feynman form of the $1s$ weight against its direct Fourier transform;\
+$a$- and $b$-derivatives to total order four odd in $\Delta^{-1}$;\ a
+$1s\cdot2s$-type density end to end).
 
 \emph{What the dictionary does and does not say.}  It places every
-general-orbital integral in the $D$-module of the $1s$ integral of its graph.
+general-orbital integral whose momentum integrand converges absolutely in the $D$-module of the $1s$ integral of its graph.
 That alone does not bound the rung:\ the rung is read on a one-parameter fibre
 at special values of the other parameters, coincident centers and fixed
 scales, where derivatives in those parameters need not stay in the
@@ -403,10 +443,10 @@ weights has the same composition factors as the chain at the fingerprint
 weights (Sec.~\ref{sec:density_ring}).  Two caps:\ the rung is read on the fibre and its
 holomorphic period, and the integrated value, over the Feynman parameters
 and separations, may sit lower;\ and the real three-dimensional integral of
-every tree reduces to one-dimensional Bessel integrals
+every tree of $s$-type densities reduces to one-dimensional Bessel integrals
 (Proposition~\ref{prop:tree_reduction}), which the dictionary does not
-supply, and with Coulomb kernels at the fingerprint weights its
-composition factors have order at most $n$
+supply, and with Coulomb kernels at the fingerprint weights on the slice
+$(t;1,\dots,1)$ its composition factors have order at most $n$
 (Proposition~\ref{prop:tree_rung}), while that it reaches the rung is computed
 below for the chain of three and the two trees of four and proved for trees of three to eight $s$-type densities at the fingerprint weights (Proposition~\ref{prop:star_attain}).  Gaussian orbitals and Gaussian geminals are outside
 the lemma:\ $e^{-\alpha r^2}$ is no derivative of a Yukawa, its transform is
@@ -2128,15 +2168,15 @@ integral whose operator does not lose order at an equal-mass value of its expone
 
 
 The pattern is conjectured for every exponential-type orbital;\ the
-dictionary of Sec.~\ref{sec:dictionary} places each in its graph's $1s$
-module, and the conjecture is bounded.
+dictionary of Sec.~\ref{sec:dictionary} places each integral whose momentum integrand converges absolutely in its graph's $1s$
+module, as a distribution in the orbital centers, and the conjecture is bounded.
 
 \begin{conjecture}[the density-graph ladder]
 \label{conj:ladder}
 Let $\Gamma$ be a connected density graph over exponential-type orbitals with
 Coulomb or Slater-geminal kernels, and let its fibre be the integral with
 all centers coincident.  Then:\ (i) if $\Gamma$ is a tree of $n$ two-center
-densities, the minimal annihilator of the fibre's one-scale family has, among
+densities whose fibre is not identically zero, the minimal annihilator of the fibre's one-scale family has, among
 its composition factors, the operator of $F_n$ of
 Sec.~\ref{sec:four_density}---for $n\le5$ the Hadamard product of the
 Legendre operator with the equal-mass banana with $n-1$ propagators---and
@@ -2154,15 +2194,17 @@ Feynman parameters has class at most that of its fibre.
 part (i) is proved at the level of the holomorphic period for all $n$
 (Eq.~\eqref{eq:tree}), with the operator identified as the Hadamard product
 for $n=2$ to $5$ (Sec.~\ref{sec:four_density});\ for every other exponential
-orbital Sec.~\ref{sec:dictionary} places the integral in the same $D$-module,
+orbital Sec.~\ref{sec:dictionary} places the integral, when its momentum
+integrand converges absolutely, in the same $D$-module,
 and for $s$-type densities on the one-scale slice
 Proposition~\ref{prop:tree_bound} proves the holomorphic period sits at or
 below rung $n$, and on it for $n\le8$ when it is not identically zero;\ for every $n$ the
 real three-dimensional integral of a tree of $s$-type densities reduces to
 one-dimensional Bessel integrals
 (Proposition~\ref{prop:tree_reduction}), and the reduced integral's operator
-has the composition factors of part (i) at $n=3$, derived on the
-Slater slice under the Mellin contour shift (on $(t;1,2)$ the analogous
+has the composition factors of part (i) at $n=3$ on the Slater slice, its
+annihilation derived under the Mellin contour shift and the presence of the
+K3 piece measured (on $(t;1,2)$ the analogous
 factor, the three-scale moment's operator, shown by numerical annihilation
 and a search modulo a prime), and at $n=4$ by
 numerical annihilation and bounded searches;\ for every $n$, at the
@@ -2188,10 +2230,12 @@ withdrawn;\ a relation that needs a new period type would move the chain off
 rung three.  The record is \texttt{docs/predictions/2026-10-19\_p3e2\_widened.md}.
 Part (iii) rests on one ring, the triangle (its Coulomb fibre on one slice), in which the Coulomb loop drops
 and the geminal loop does not (Sec.~\ref{sec:density_ring});\ the ring of
-four was not computed.  Part (iv) is consistent with every instance:\ the two-center
-exchange class builds the elliptic fibre and closes at genus zero, and the
-integrated three-center value leaves the two-center class as a function of
-the bond angle, assuming its constants linearly independent (Paper~59).  The conjecture fails on a Coulomb-only integral
+four was not computed.  Part (iv) is consistent with the two-center
+exchange class, which builds the elliptic fibre and closes at genus zero;\
+the integrated three-center value leaves the two-center class as a function
+of the bond angle, assuming its constants linearly independent (Paper~59),
+and whether it stays at or below the class of its elliptic fibre is not
+shown, so that instance is an open test of part (iv).  The conjecture fails on a Coulomb-only integral
 whose class depends on anything but the density graph, on a tree whose
 real three-dimensional reduction brings a piece above $F_n$ (one of order above
 $n$ is excluded for Coulomb trees at the fingerprint weights by
@@ -2212,7 +2256,7 @@ $\Gamma$ with the Yukawa masses on its lines, which we have not attempted.
 \label{sec:placement}
 %% ========================================================================
 
-\textbf{[PRIOR ART]} The operators of the ladder are known.  The Hadamard
+\textbf{[PRIOR ART]} The operators of the ladder for $n=2$ to $5$ are known.  The Hadamard
 construction and the tables that place $F_4$ and $F_5$ at entries \#58 and
 \#39 are Almkvist and Zudilin's~\cite{almkvist_zudilin2007,aesz2005};\ the
 equal-mass banana operators are Vanhove's~\cite{vanhove2014}, their
@@ -2234,7 +2278,7 @@ Broadhurst's~\cite{broadhurst2022kites}.
 What is new here is the route from molecular integrals to these objects, the
 tree identity that makes the holomorphic period of $1s$ densities depend on
 $n$ alone, the
-dictionary that places every orbital in its graph's $1s$ module, the readings
+dictionary that places every orbital integral whose momentum integrand converges absolutely in its graph's $1s$ module, the readings
 of the ring, the geminal and the Gaussian, and the prospective record.
 
 \textbf{[PRIOR ART]} On the chemistry side the closest work is the Averys'
@@ -2298,8 +2342,10 @@ problem and Paper~61's subject, not this paper's.
 
 Every exponential-type orbital is a derivative of the $1s$ Yukawa function
 in its exponent and its center, so every molecular integral over such
-orbitals is a derivative of the $1s$ integral of its density graph and lies
-in that integral's $D$-module;\ for $s$-type trees on the one-scale slice its
+orbitals with Coulomb or Slater-geminal kernels whose momentum integrand
+converges absolutely is a derivative of the $1s$ integral of its density graph, with a
+center for each orbital, and lies in that integral's $D$-module, as a
+distribution in the centers;\ for $s$-type trees on the one-scale slice its
 holomorphic period sits at or below that integral's rung, and on it for
 $n\le8$ when not identically zero;\ in every $s$-type case computed the
 integral sits on it, and three $\ell>0$ shapes reach its branch at $t=-2$, the
@@ -2313,10 +2359,12 @@ nothing new at five.  \textbf{[OBSERVATION]} The integrals of a molecular Hamilt
 densities and, over $s$-type orbitals, stay elliptic at the fibre for every
 molecule;\ the class
 climbs only in correlated integrals that link more.  A Coulomb ring of three
-does not climb on the slice computed and the correlated triangle sits with the chain;\ the difference is read as uniqueness.  A Slater geminal
-acts as an imaginary external momentum on this ladder, and a Gaussian one,
-at the level of one function, leaves it.  The operators are known;\ the route from chemistry to them, the tree
+does not climb on the slice computed and the correlated triangle sits with the chain at the geminal exponents computed;\ the difference is read as uniqueness.  A Slater geminal
+acts on the elliptic piece of the correlated triangle as an imaginary external
+momentum, and a Gaussian one,
+at the level of one function, leaves the ladder.  The operators of the ladder for two to five densities are known;\ the route from chemistry to them, the tree
 identity, the dictionary and the prospective record are what this paper adds,
+as far as a targeted search found,
 and the conjecture that organizes them is stated with the case that tests
 it:\ the rung names an operator, not a number, and the generic three-electron
 fibre is where that must be decided.

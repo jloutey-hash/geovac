@@ -12067,6 +12067,195 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-ladder-operators-known-all-n",
+        # /qa paper_63 loop run 2 L1 round 5 (2026-11-25), OWNER-LARGE (pre-existing): "the operators of the ladder are
+        # known" credited prior art for every n; the credits (Almkvist-Zudilin / AESZ #58, #39; Vanhove) and the
+        # Hadamard/banana identification cover n = 2..5 only; F_n's operator for n >= 6 is built here.
+        "pattern": r"operators\s+of\s+the\s+ladder\s+are\s+known"
+                   r"|\[PRIOR\s+ART\]\}?\s+The\s+operators\s+are\s+known\s+in\s+the\s+mathematics",
+        "exempt_if_nearby": withdrawal_marker("p63-ladder-operators-known-all-n"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 5: known operators are n = 2..5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-absolutely-convergent-swap",
+        # /qa paper_63 loop run 2 L1 round 4 (2026-11-25), OWNER-LARGE (fix-introduced in round 1): restatements said
+        # "every absolutely convergent (orbital) integral", which reads as position-space convergence (true of every
+        # orbital integral); lem:integral's hypothesis is that the MOMENTUM integrand converges absolutely.
+        "pattern": r"every\s+absolutely\s+convergent\s+(orbital\s+)?integral",
+        "exempt_if_nearby": withdrawal_marker("p63-absolutely-convergent-swap"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 4: the hypothesis is momentum-space convergence).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-part-i-nonzero-fibre",
+        # /qa paper_63 loop run 2 L1 round 3 (2026-11-25), OWNER-LARGE (pre-existing): conjecture part (i) asserted an
+        # F_n composition factor for every tree, while the paper records a pure-harmonic star whose fibre vanishes
+        # identically; part (i) now requires a fibre that is not identically zero.
+        "pattern": r"tree\s+of\s+\$n\$\s+two-center\s+densities,\s+the\s+minimal\s+annihilator"
+                   r"|conjecture\.\s+Trees\s+sit\s+at\s+rung",
+        "exempt_if_nearby": withdrawal_marker("p63-part-i-nonzero-fibre"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 3: part (i) needs a nonzero fibre).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-slater-slice-derived",
+        # /qa paper_63 loop run 2 L1 round 3 (2026-11-25), OWNER-LARGE (pre-existing): the conjecture's status said the
+        # n = 3 composition factors were "derived" on the Slater slice; the annihilation is derived under the Mellin
+        # contour shift, the K3 piece's presence is measured (R_1(theta+2) G = 191 at t = 0.5).
+        "pattern": r"composition\s+factors\s+of\s+part\s+\(i\)\s+at\s+\$n=3\$,\s+derived\s+on\s+the",
+        "exempt_if_nearby": withdrawal_marker("p63-slater-slice-derived"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 3: K3 presence on the Slater slice is measured).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-convergence-asserted",
+        # /qa paper_63 loop run 2 L1 round 2 (2026-11-25), OWNER-LARGE (fix-introduced in round 1): the lemma and the
+        # abstract asserted the absolute-convergence hypothesis holds "for the trees and the triangle computed here"
+        # with no argument; deleted.
+        "pattern": r"converges\s+absolutely,\s+as\s+it\s+does\s+for\s+the\s+trees"
+                   r"|converges\s+absolutely,\s+the\s+trees\s+and\s+the\s+triangle\s+computed\s+here\s+among\s+them",
+        "exempt_if_nearby": withdrawal_marker("p63-convergence-asserted"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 2: convergence asserted without argument).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-geminal-momentum-whole-ladder",
+        # /qa paper_63 loop run 2 L1 round 2 (2026-11-25), OWNER-LARGE (pre-existing): the Slater geminal acts as an
+        # imaginary external momentum on the correlated triangle's elliptic (order-two) piece only, not "on this ladder"
+        # and not on the triangle as a whole.
+        "pattern": r"imaginary\s+external\s+momentum\s+on\s+this\s+ladder"
+                   r"|the\s+geminal\s+acting\s+as\s+an\s+imaginary\s+external\s+momentum\.",
+        "exempt_if_nearby": withdrawal_marker("p63-geminal-momentum-whole-ladder"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 2: imaginary momentum is the elliptic piece's).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-conclusion-kernel-scope",
+        # /qa paper_63 loop run 2 L1 round 2 (2026-11-25), OWNER-LARGE (pre-existing): the Conclusion's dictionary
+        # sentence dropped "with Coulomb or Slater-geminal kernels"; Gaussian geminals are outside lem:integral.
+        "pattern": r"every\s+molecular\s+integral\s+over\s+such\s+orbitals\s+(whose|is\s+a\s+derivative)",
+        "exempt_if_nearby": withdrawal_marker("p63-conclusion-kernel-scope"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 2: dictionary is for Coulomb or Slater-geminal kernels).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-dictionary-unconditional",
+        # /qa paper_63 loop run 2 L1 round 1 (2026-11-25), OWNER-LARGE (fix-introduced by the proof repair).
+        # lem:integral holds, with a centre per orbital line, as tempered distributions in the centres only when the
+        # momentum integrand of I_Gamma converges absolutely (the trees and the triangle computed); prop:rung and
+        # four restatements said "every" integral lies in the 1s D-module with no hypothesis.
+        "pattern": r"Every\s+\$I_\\Gamma\$\s+over\s+exponential-type\s+orbitals\s+lies\s+in"
+                   r"|So\s+every\s+multi-density\s+integral\s+with\s+Coulomb\s+or\s+Slater-geminal\s+kernels\s+is\s+that"
+                   r"|so\s+every\s+integral\s+lies\s+in\s+the\s+\$D\$-module"
+                   r"|gvc:p63-dictionary-module\s*-->\s*it\s+lies\s+in\s+the\s+1s\s+D-module"
+                   r"|so\s+every\s+integral\s+is\s+a\s+derivative\s+of\s+the\s+\$1s\$\s+integral"
+                   r"|places\s+(every\s+orbital(\'s\s+integral)?|each)\s+in\s+(its|the)\s+(graph\'s\s+\$1s\$|\$D\$-module)",
+        "exempt_if_nearby": withdrawal_marker("p63-dictionary-unconditional"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 1: dictionary needs convergence + centre per line).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-part-iv-every-instance",
+        # /qa paper_63 loop run 2 L1 round 1 (2026-11-25), OWNER-LARGE (pre-existing). Conjecture part (iv) (integrated
+        # value at most its fibre's class) was called "consistent with every instance"; Paper 59 shows only that the
+        # integrated three-centre value leaves the two-centre class, not that it stays at or below the elliptic class.
+        "pattern": r"Part\s+\(iv\)\s+is\s+consistent\s+with\s+every\s+instance",
+        "exempt_if_nearby": withdrawal_marker("p63-part-iv-every-instance"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 run 2 round 1: three-centre instance is an open test of (iv)).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-kite-ninth-point-reading-ours",
         # /qa paper_63 loop run 1 L0b (2026-11-25), OWNER-LARGE (pre-existing). Paper 63 credited itself with
         # identifying Broadhurst's s_3 as the massless-rung limit of one of his triangle singularities s_+-, and

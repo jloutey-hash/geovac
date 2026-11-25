@@ -334,3 +334,113 @@ Tracking and tests:
 - C10: "differ at most good primes" — test asserts only some good prime; C13: six residues — test drops poles, not each residue.
 - Precision NITs: l.1397 (1.2e-12 vs test 1e-8), l.1410 (2e-21 vs 1e-12..1e-15), l.1443 (18 digits vs 1e-9), l.1592 (3e-14 vs 1e-8), l.1544 (q > 5 guarded from t = 7/2, not 3.42); l.1546 amplitude untested.
 - Placement: Davydychev–Delbourgo and Remiddi/Fromm–Hill absent from the prior-art list (not exhaustive; NIT); "either program" ambiguous.
+
+## Proof repair (2026-11-25, PI-approved after the run-1 off-ramp)
+- lem:integral: the 1s integral now has a centre per orbital line; s-type orbitals pointwise (exponent derivatives, dominated); general orbitals as tempered distributions in the centres when the momentum integrand converges absolutely (momentum-space proof). "holonomic" dropped.
+- prop:rung: the s-type weight form derived from the Feynman form 2 pi M^-1 Delta^-1 (odd polynomial in 1/Delta). New guard tests/test_paper63_dictionary_weights.py (15 checks; fire-tested 6/6 after a fresh review found two plants surviving the first version).
+- Fresh review: three derivations re-derived sound; 6 SMALL fixed (two proof steps, one parenthetical, two summaries, the guard).
+
+## Loop run 2 (2026-11-25, PI-directed restart after the repair)
+L0a/L0b carried from run 1; the dictionary section's inventory redone by the repair review.
+
+**Round 1: 2 OWNER-LARGE (1 fix-introduced, 1 pre-existing).**
+- (fix-introduced) prop:rung and four restatements dropped the lemma's convergence hypothesis. Fixed in the lemma (hypothesis restated as absolute convergence of the momentum integrand), prop:rung, abstract, intro, "does and does not say", conclusion; C25 `p63-dictionary-module` updated first, INDEX + Avery map + group3 synthesis swept; C16 `p63-dictionary-unconditional`.
+- (pre-existing) conjecture part (iv) "consistent with every instance": Paper 59 shows only that the integrated three-centre value leaves the two-centre class. Now "an open test of part (iv)". C16 `p63-part-iv-every-instance`.
+- SMALLs fixed in opened units: abstract coefficients "depending on the exponents and the Feynman parameter"; abstract IBP "where it was run"; imaginary momentum "on the elliptic piece"; caps "every tree of s-type densities"; Conclusion "operators of the ladder"; Conclusion novelty hedge.
+- Words: about +260, -120.
+
+**SMALL sweep list (round 1, not in an opened unit):**
+- Sp4/SL4 step: cite the classification of irreducible groups with a regular unipotent; "no invariant quadric" is not what was counted (quadratic relations) and is redundant; l.696 exponents (0,1,1,2) are the conifold's, not the MUM point's; l.714 "the same count shows ... irreducible" is the Fuchs argument.
+- Four-centre: "product-rule" vs "integration-by-parts identities" (one name); "exact" vs "computed modulo two primes".
+- Four-centre tier: paper [SYMBOLIC + MEASURED] vs done-file headline 4 [MEASURED] (criteria record).
+- U3: mirror-map integrality unguarded.
+- Placement: "tree identity that makes the holomorphic period of 1s densities depend on n alone" (n and the scales; independent of shape); Broadhurst mechanism credit (s_pm) missing from the Placement summary.
+- Kite: s_3 description vs record "pole of the two-particle cut as the rung mass goes to 0"; Eq. (24)-(25) vs record Eq. 25.
+- Bloch–Vanhove analogy ("as in the equal-mass sunrise") to verify at source.
+- "The chain's result holds at the physical weights": no-split there is a mod-prime search; "Both annihilations are derived" cap 40 lines later.
+- Molpro: [MEASURED] on a manual reading, no bibitem; "production codes" from two codes.
+- Gaussian-fit paragraph: e^{-b sqrt n} "the cusp sets" vs "set by how far out the fit is trusted, not by the cusp".
+- Avery paragraph: "an elliptic period is not a finite combination of genus-zero terms" holds as functions; numbers are period-conjecture level.
+- Geminal as line mass (conjecture) vs imaginary external momentum (conclusion) not reconciled.
+- "on both one-parameter slices computed": three slices computed.
+- Engine attribution Paper 12 vs Paper 19 (NIT); period_ladder.tex l.409/776 and Paper 59 l.82/167 restate the dictionary without the convergence hypothesis (name their owner; NIT).
+
+**Round 2: 4 OWNER-LARGE (1 fix-introduced, 3 pre-existing; two of those in loop-edited sentences). Step 2 -> 4 is the loop's one allowed rise.**
+- (fix-introduced) lem:integral and the abstract asserted "as it does for the trees and the triangle computed here" with no argument: deleted; the s-type clause now says "with no such hypothesis".
+- (pre-existing) lem:orbital's triangular argument covered only l <= 2. Replaced by the explicit identity Y_lm(r-A) s^j e^{-zeta s} = Y_lm(-nabla_A)(-d_zeta)^{j+1}(zeta^-1 d_zeta)^l g_zeta (s^-1 d_s and zeta^-1 d_zeta commute; (s^-1 d_s)(zeta^-1 d_zeta) g = g; Hobson). Guard: tests/test_paper63_dictionary_weights.py `test_orbital_identity_every_l` (l <= 4, j <= 3) + a rejection control; fire-tested 2/2.
+- (pre-existing, loop-edited sentence) Conclusion dictionary sentence lacked "with Coulomb or Slater-geminal kernels" (Gaussian geminals are outside the lemma).
+- (pre-existing, loop-edited sentence) Conclusion "acts as an imaginary external momentum on this ladder": the body shows it on the correlated triangle's elliptic piece only. Fixed; period_ladder.tex aligned (it copied the abstract's old form).
+- SMALLs fixed in opened units: abstract novelty "absolutely convergent orbital integral"; prop:rung "at fixed Feynman parameter"; caps "on the slice (t;1,...,1)"; Conclusion "at the geminal exponents computed".
+- Words: about +170, -90.
+
+**PI item (strengthening, not applied):** the Gaussian-geminal statement "at the level of one function" understates the body: the full triangle at gamma = 1 has a minimal annihilator of order nine whose two pieces are both irregular at infinity (caps: irreducibility by bounded searches; minimality assumes one constant irrational).
+
+**SMALL sweep list (round 2, not in an opened unit):**
+- Section title "every exponential-orbital integral is a derivative of a 1s Yukawa integral" lacks the convergence hypothesis / distribution sense.
+- l.442 / l.743 "the real three-dimensional integral of every tree ... reduces": prop:tree_reduction is about the fibre.
+- Four-centre "coefficients ... are all positive": no range or guard.
+- Sp4/SL4: "identity component (up to scalars)"; "quotient of a subgroup of a product of SL2's".
+- 1-D transform normalisation 2c^{-1/2}K0 vs K0/(pi sqrt c): conventions unstated.
+- "falls off as (e^{-bR}-e^{-aR})/R" is the exact form, not a fall-off.
+- Abstract "annihilated by an operator ... which is the Hadamard product": it is the operator of g with y = 1/(16t^2).
+- l.1333 Broadhurst "random walks" redundant.
+- "The chain's result holds at the physical weights": one slice (t;1,1); mod-prime no-split.
+- Molpro claim uncited, under [MEASURED].
+- "The operators of the ladder are known" (Placement, Conclusion): n = 2..5 scope.
+- Placement: AESZ tables are four authors (Almkvist, van Enckevort, van Straten, Zudilin).
+- Conjecture status: order bound omits cor:slater_order (an underclaim).
+- l.2144 "lifts Paper 59's same-pair master to genus one": Paper 59 scopes to (AA|BB), (AA|AB) at generic gamma plus one unequal-exponent point; classifies the master's operator only.
+- Falsifier "a Slater-geminal integral whose operator does not lose order at an equal-mass value" tests the pattern paragraph, not parts (i)-(iv).
+- l.1701 drop mechanism tagged [SYMBOLIC + MEASURED] and "is the equal-mass degeneration" vs its cap "not derived" (frozen headline 6).
+- Thresholds t >= 3.42 / 5.32 vs guarded 7/2 / 11/2; "has neither property" wording.
+- Synthesis l.1509 and period_ladder l.778 "places every orbital" without the hypothesis (name their owner; NIT).
+
+**Round 3: 2 OWNER-LARGE (0 fix-introduced, 2 pre-existing). Counts so far 2, 4, 2.**
+- Conjecture part (i) asserted an F_n factor for every tree; the paper records a pure-harmonic star whose fibre vanishes identically. Part (i) now requires "whose fibre is not identically zero" (a narrowing of the conjecture; standing-rule deflation, reported). C16 `p63-part-i-nonzero-fibre`.
+- Status paragraph: "the composition factors of part (i) at n = 3, derived on the Slater slice"; the annihilation is derived, the K3 piece's presence measured. C16 `p63-slater-slice-derived`.
+- SMALL fixed in the opened unit: status paragraph's dictionary restatement carries the convergence hypothesis.
+- Front half: 0 OWNER-LARGE; the new orbital identity, lem:integral's momentum proof, the weight form and the guard all re-derived sound.
+
+**SMALL sweep list (round 3):**
+- Abstract "every absolutely convergent orbital integral": owner says "whose momentum integrand converges absolutely" (loop-written).
+- lem:integral last step: the equality with position-space I_Gamma needs the momentum (Parseval) representation; "Fubini" is the wrong name.
+- Sp4/SL4: "no quadratic relation" measured, not "no invariant quadric" (redundant hypothesis); identity component up to scalars/finite extension; classification uncited.
+- Hobson's theorem uncited.
+- prop:tree_reduction statement lacks the decay hypothesis the Fubini step uses; prop:odd_banana (iii) vacuous at m = 2; abstract centre-derivative clause scope carried from the sentence start.
+- Molpro claim (cite or scope to Molpro and Psi4); kite "complete drop locus" / "exactly ten drop points" modulo one prime; Broadhurst s_3 description vs record ("pole of the two-particle cut"); Conclusion "correlated triangle sits with the chain" lacks "exponential geminals"; "operators of the ladder are known" n = 2..5; "proved at the level of the holomorphic period for all n" vs irreducibility n <= 8; part (ii) "both one-parameter slices" (three computed); Conclusion "the class climbs only" (at the fibre); part (iv) restatement drops Paper 59's "minimal operators not certified"; Scope cap two prop:tree_rung_l weight; "runs to infinity" rests on unrun NM3.
+- PI upgrade candidate: the Conclusion's [OBSERVATION] that s-type Hamiltonian integrals stay elliptic at the fibre: "at most elliptic" may follow at n = 2 from cor:slater_order + prop:tree_rung (presence not proved).
+
+**Round 4: 1 OWNER-LARGE (fix-introduced in round 1; borderline, graded LARGE as the abstract's novelty sentence). Counts 2, 4, 2, 1.**
+- "every absolutely convergent (orbital) integral" (abstract novelty sentence; group3 synthesis; Avery map) read as position-space convergence; the lemma's hypothesis is momentum-space. All three now copy "whose momentum integrand converges absolutely". C16 `p63-absolutely-convergent-swap`.
+- SMALL fixed in the opened unit: abstract IBP "gives its operators where it was run" (off the slice IBP produced the operator).
+- Back half: 0 OWNER-LARGE.
+
+**SMALL sweep list (round 4):**
+- Intro "at the three geminal exponents computed": five were computed (K3 present at all five; loop-written count).
+- Scope cap three understates: for the three l > 0 shapes (n = 3 centre-derivative chains at fingerprint weights) "sits on rung 3" is proved (tree_rung_l + odd_banana(i) + tree_attain_hom / cancelling_root); only the s-type Slater chain's attainment is measured (upgrade candidate).
+- Falsifier "Slater-geminal integral whose operator does not lose order at an equal-mass value" has no matching conjecture part.
+- Conjecture section: "so for Coulomb integrals the density topology alone sets the rung, as Paper 59 states" reads as a deduction; Paper 59 states an instance-level Observation.
+- Placement lists "the readings of the ring" as new while the ring paragraph says no literature search was made for eq:ring_op.
+- Chen: named as the dedicated code to time the slice table against, while called "a different object" elsewhere.
+- Conclusion "it" (Gaussian leaves the elliptic piece?) should be "the ladder"; "the class climbs only" not confined to s-type.
+- Section heading lacks the hypothesis; four-centre lead "depth two" unscoped (2 <= l <= 1500, two geometries), "exact" vs modulo primes; three-electron "on a one-parameter slice" (two computed); prop:tree_bound does not say what is held fixed along t; l.389 drops prop:tree_rung_l's scope; star_attain "nine larger rooted trees" wording; Placement credit "random walks" redundant; l.659 also depends on scales; l.726 "or their derivatives"; l.596 [MEASURED + PRIOR ART] understates (eq:tree at n = 3 is SYMBOLIC).
+- Mirror-map integrality unguarded (prior art AESZ #58).
+
+**Round 5: 1 OWNER-LARGE (pre-existing; the Conclusion locus loop-edited). Counts 2, 4, 2, 1, 1.**
+- "The operators of the ladder are known" (Placement, Conclusion) and the abstract's "[PRIOR ART] The operators are known in the mathematics of Bessel moments ..." credited prior art for every n; the credits cover n = 2..5 (AZ/AESZ #58, #39; Vanhove; the Hadamard/banana identification), and F_n's operator for n >= 6 is built here. Scoped at all three loci. C16 `p63-ladder-operators-known-all-n`. Conclusion "it" -> "the ladder" (SMALL, same sentence).
+- Front half: 0 OWNER-LARGE (all repaired proof steps re-derived).
+
+**SMALL sweep list (round 5):**
+- Intro "at the three geminal exponents computed" is false: five computed (K3 at all five). Upgrade candidate (PI): abstract/intro/criterion 4 could name all five gamma values.
+- Abstract order-bound sentence: "tree" missing; "with Coulomb kernels" attaches to the fingerprint clause only; drops tree_rung_l's "any degree in d_a" (upgrade). Abstract caps "center-derivative trees with Pi != 0" drops degree <= 2.
+- Hobson's theorem and Newton's shell theorem uncited; regular-unipotent classification uncited; "same count shows ... irreducible" is the Fuchs argument; mirror-map integrality uncited/unguarded; "the residual is the fit gap" asserted.
+- Intro "depends only on n" (also the scales); convergence hypothesis attached to the s-type clause in abstract/intro (understatement); lem:orbital momentum sentence for mixed (l,m) is a sum.
+- Status paragraph: part (i) "proved for all n" needs F_n irreducible (n <= 8) or the module reading; n = 4 clause reads as Slater slice (fingerprint); star_attain clause lacks kernels/slice; order-bound list and falsifier omit cor:slater_order (understatement); (t;1,2) annihilation numerical; part (iv) drops "minimal operators not certified", "1s"; "lifts Paper 59's same-pair master to genus one" drops generic-gamma / operator-only; falsifier "class depends on anything but the density graph" needs "at the fibre".
+- Placement "What is new" lacks the search hedge and the convergence scope; abstract/Conclusion "the integral sits on it" (the fibre); gamma = 1 mechanism tier; Molpro uncited; SE planted relation only at T1, 460 digits unnamed; Psi4 three-way cusp ranking unbacked; Scope cap two tree_rung_l weights.
+
+**Round 6: 1 OWNER-LARGE (pre-existing; a propagation miss of round 3's fix). Counts 2, 4, 2, 1, 1, 1 -> OFF-RAMP (two consecutive steps with no decrease).**
+- Abstract "We state it as a bounded conjecture. Trees sit at rung n" kept the unnarrowed part (i); now "Trees whose fibre is not identically zero sit at rung n". C16 `p63-part-i-nonzero-fibre` widened (it matched only the body wording).
+- Family completion of round 1 (not counted as a round-6 finding): four restatements of the dictionary without the momentum-convergence hypothesis (Paper 63 conjecture preamble and Placement; group3 synthesis; period_ladder) fixed; C16 `p63-dictionary-unconditional` widened.
+- Back half: 0 OWNER-LARGE.
+
+**SMALL sweep list (round 6, new):** "holomorphic period" used in two senses (s-type tree with non-1s weights vs the weight-independent one); four-centre "one branch point at each moving contact" (dominant contact, one geometry each); l.555 Legendre-coefficient sentence drops Paper 59's caps; Sturm threshold q >= 5 at t = 3.42 rests on unprinted terms (two-term value 4.74); gamma = 1/2 composition series 1,1,1,1,2,3 (record MG1) not given (understatement); "does not drop" (rung) vs "order drops" (order); Conclusion [OBSERVATION] tag spans ring/triangle sentences whose body tier is SYMBOLIC + MEASURED; "the other runs to infinity" unrun (NM3) or uncited; Kutzelnigg "the cusp sets" vs "not by the cusp" unreconciled.

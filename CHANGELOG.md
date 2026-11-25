@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.17.3] - 2026-11-25
+
+**Paper 63 dictionary proofs repaired (PI-approved); /qa paper_63 loop run 2 (PI-directed restart) = STOPPED AT
+OFF-RAMP 3 (non-convergence), no verdict.**
+
+### Changed
+- **Proof repair (the run-1 off-ramp).** The 1s integral of a density graph now has a centre per orbital line.
+  lem:integral: for s-type orbitals pointwise (exponent derivatives, dominated); for general orbitals as tempered
+  distributions in the centres when the momentum integrand converges absolutely (momentum-space proof: centre
+  derivatives are multiplication by -ip). prop:rung: the s-type fibre weight form derived from the Feynman form
+  2 pi M^-1 Delta^-1 (an odd polynomial in 1/Delta); "holonomic" dropped. lem:orbital: proved for every l by the
+  explicit identity Y(r-A) s^j e^{-zeta s} = Y(-nabla_A)(-d_zeta)^{j+1}(zeta^-1 d_zeta)^l g_zeta (the old triangular
+  argument covered l <= 2). New guard tests/test_paper63_dictionary_weights.py (32 checks, 5 s; fire-tested 8/8,
+  two plants added after a fresh review showed the first version accepted them).
+- **L1 rounds 2, 4, 2, 1, 1, 1 OWNER-LARGE** (3 introduced by the loop's own edits, 8 pre-existing), each fixed
+  and family-closed: the dictionary's convergence hypothesis carried to prop:rung, the abstract, introduction,
+  conclusion, both syntheses and the Avery map; conjecture part (iv) "consistent with every instance" -> an open test
+  at three centres; part (i) narrowed to fibres not identically zero (a pure-harmonic star's fibre vanishes);
+  Slater-slice K3 presence measured, not derived; the geminal as imaginary momentum on the elliptic piece only;
+  the dictionary's kernel restriction in the Conclusion; "operators of the ladder are known" scoped to n = 2..5;
+  the abstract's "absolutely convergent" read as the momentum condition. C16 +9 (p63-dictionary-unconditional,
+  p63-part-iv-every-instance, p63-convergence-asserted, p63-geminal-momentum-whole-ladder,
+  p63-conclusion-kernel-scope, p63-part-i-nonzero-fibre, p63-slater-slice-derived, p63-absolutely-convergent-swap,
+  p63-ladder-operators-known-all-n), each discrimination-tested both ways; C25 p63-dictionary-module restated.
+- From round 3 on every fresh reviewer re-derived the repaired proofs sound.
+
+### Open (PI)
+- Off-ramp 3: rounds 4-6 each found one residual, mostly a propagation of an earlier fix into a summary. Decision on
+  how to continue is the PI's. ~60 SMALL items listed in docs/qa/paper_63.debt.md. Strengthening candidates (PI):
+  Gaussian full triangle leaves the Fuchsian class; the K3 piece at all five geminal exponents.
+
+Gates 14/14; Paper 63, both syntheses and the Avery map compile clean. Coverage 4/15.
+
 ## [v6.17.2] - 2026-11-25
 
 **/qa paper_63 loop run 1 (PI-invoked; the PI chose the full loop over a short re-check) = STOPPED AT OFF-RAMP 1
