@@ -15,9 +15,10 @@ operator, C_ab = <e_a, M_W e_b> with symbol W_s(chi) = j0(s * cot(chi/2)),
 s = k*R.  Since sup|W| = W(pi) = 1, sigma_max -> 1 with the band-limited
 concentration rate
 
-    1 - sigma_max = c_sym * pi^2 / n^2 + o(n^-2),   c_sym = s^2 / 24  (SW),
+    1 - sigma_max ~= c_sym * pi^2 / n^2,   c_sym = s^2 / 24  (SW),
 
-i.e. the conditioning exponent is exactly 2 (asymptotically; finite windows fit
+a leading-order reading (remainder measured, not bounded): the conditioning
+exponent reads 2 (asymptotically; finite windows fit
 lower slopes such as the N^1.85 / N^1.97 reported in Paper 60, which are
 pre-asymptotic readings of this one law).
 

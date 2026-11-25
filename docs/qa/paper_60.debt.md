@@ -452,3 +452,72 @@ SMALL / UNBACKED logged (new):
   numerically", which does not establish non-existence.
 - l.~636 query count "state-independent" (eps_p varies 1.2x); l.~389 lowest-root premise before the inertia proof.
 - Paper 58 l.~1599 "moves only through screening": confirm against Paper 58.
+
+### L5 claim-search DELTA (2026-11-24): DEFECTS. 1 OWNER-LARGE + ~25 SURFACE-LARGE, fixed -> return to L1 once.
+Five fresh reviewers (owner full read; claim search on p60-sublinear-growth-rule, p60-sigma-law-reading,
+p60-gerade-bounded, p60-lever-scope; all four registered in C25 first, discrimination-tested both ways).
+- OWNER-LARGE (pre-existing; logged SMALL in round 7): abstract l.~96, Sec. 5 l.~810 and Conclusion l.~1673 said
+  for molecules the SW metric returns / the problem is again generalized, unscoped; the body (l.~287-307) gives a
+  metric-free fixed-S posing (standard Gram eigenproblem) at an orders-of-magnitude convergence cost. Scoped to
+  the fixed-R atom-centred posing; C16 `p60-molecular-metric-returns` (also INDEX, synthesis, Avery map).
+- SURFACE (STALE/STRONGER), fixed: group2 synthesis x8 (sublinearity "not part of that identity"; KMS "is the";
+  "basis-independent" gerade; "removes the conditioning cost"; direct encoding unscoped; "no preconditioner of
+  that kind exists"; T0 obstruction unscoped; metric returns); Paper 34 l.~189 T0 unscoped; claim matrix rows
+  684, 685, 690, 696, 700, 702, 705, 706, 712, 714; walls register l.103, l.109, l.117 (x2); INDEX row 60;
+  certified_reference_values (md + json + generator entries_anchors.py: "exactly 2", "flat ... is this exact
+  constant"); docstrings geovac/sturmian_sigma_law.py, geovac/sturmian_molecular_lambda.py, tests
+  test_paper60_full_shell_family.py (wrong answer (a) named the owner's thesis), test_paper60_sigma_redundancy.py,
+  test_sturmian_molecular_lambda.py, test_paper60_sigma_law.py, test_paper60_sturmian.py (x2); numeric registry
+  p60_l2_overlap_exponent convention. Owner "flat" residue l.944, 1136, 1147, 1174 fixed under the family rule.
+- C16: 2 new (`p60-molecular-metric-returns`, `p60-no-preconditioner-of-kind`), 9 widened (files lists now cover
+  the tests/, geovac/, benchmarks/ and docs/walls/ loci); fired on 46 old loci, silent after.
+SMALL logged: test name `test_paper60_gerade_sector_flat_conditioning` and its assert message still say "flat";
+claim matrix 674 "carried by the NUCLEAR DIAGONAL" (row already RETIRED-flagged); 688 "IS the KMS" (names owner);
+code_architecture.md:66/69 unscoped; tests/test_paper60_contraction_window.py:9 "any smooth positive radial weight";
+claims_register.md:52 drops "helium"; owner l.1002 "b = 1 case of the same theorem" applies KMS to a T-H matrix;
+l.933 / l.1372 "rank-(M-1)" for water (the A_1 rotation is rank one); l.287 provenance from an unread body;
+l.1077 "predicts ... agrees" cannot fail. Upgrades (PI): cond(G) <= 2.2296 and cond(I+C) <= 2.555 at every n.
+
+### L1 return round 1 (2026-11-24): 2 OWNER-LARGE (one pre-existing: the bold resolution at l.~283 said the
+block-encoding requirement alone converts the degeneracy into a resource multiplier, while the paper's own fixed-S
+posing is a standard eigenproblem that inverts nothing; one fix-introduced: the L5 Conclusion edit wrote "fixed-R"
+without "atom-centred", wider than the body since Avery's molecular-Sturmian identity form is fixed-geometry and
+metric-free). Fixed (the requirement together with the fixed-R posing chosen for accuracy; "atom-centred" added);
+criteria item 27 re-frozen under the standing rule (deflation, old text struck); C16
+`p60-encoding-requirement-alone` new, `p60-molecular-metric-returns` widened.
+SMALL logged: l.~296 "a search is not what distinguishes the two posings" vs the PES case; abstract fixed-S clause
+lacks "H2+, one sigma basis, one-electron"; l.~1143 Hartman-Wintner reason (T-H); abstract l.~148 savings list omits
+canonical orthogonalization; gerade numbers 2-2.6 vs 2.0-2.4 vs 2.3 vs bound 2.555 ("2.6" fixed to 2.55).
+
+### L1 return round 2 (2026-11-24): 0 OWNER-LARGE. No edits this round.
+SMALL logged: l.~284 the rewritten resolution omits "atom-centred" and "not the basis" can be read against
+l.~785 (fix: "atom-centred"; "not the degeneracy itself"); l.~1295 "precisely the cost of the on-device angular
+generation" (add "in the fixed-R posing"); "fixed-S" uses S for kR, undefined in the abstract (S is the metric
+elsewhere); l.~748 "a single figure of merit" vs state preparation; NITs l.~1551 two tiers, l.~1654 lever sections,
+l.~639 "state-independent", l.~669 "below", l.~729 "pure-number M".
+
+### L1 return round 3 (2026-11-24): 1 OWNER-LARGE, fix-introduced (the round-5 TIER of the provenance sentence,
+"The 1-norm values and exponents above ... two independent routes ... every leg", still covered the full-shell,
+Z-scan and s-only legs, which are single-route: test_paper60_full_shell_family.py docstring, CHANGELOG
+"Re-measured (n = 3..10)"). Fixed: scoped to the fixed-l_max family; C16 `p60-all-values-two-routes` widened.
+Return tally: 2, 0, 1 (+1 = fluctuation).
+SMALL logged: l.~705 normalization caveat vs the l.~575 derivation (the open point is that ||M||_1 is not
+similarity-invariant); l.~345 "never present" vs "cancels identically"; l.~834 "within-center disaster";
+l.~886 "the N^1.81 ... in the sprint record" (uncited); l.~1556 Theorem 73 credited for the interpolation family;
+abstract "~60x" without "at N = 16".
+
+### L1 return round 4 (2026-11-24): 1 OWNER-LARGE, fix-introduced (the round-3 scoping "the fixed-l_max 1-norm values
+and exponents above" still covered the Z-scan and the out-of-window ||T'|| local slopes, single-route). Fixed by
+naming the recorded legs (helium exponents of eq:sublinear and eq:sublinear_split on K = 74-164 and 74-340, and the
+||M||_1 local slopes over K = 100-514); C16 widened. Return tally 2, 0, 1, 1: under the old rule OFF-RAMP 3; the PI
+then widened the clean rule (v6.16.0: zeros with only 1s between them count as consecutive; near-clean tail).
+
+### L1 return round 5 (2026-11-24): 0 OWNER-LARGE -> L1 CLEAN (2, 0, 1, 1, 0). No edits this round.
+SMALL logged: bold lever sentence names a necessary condition ("direction geometry-independent", also true for
+linear polyatomics) as "the structural reason" (scope kept by l.~1379 / l.~1409); provenance "converged quadrature
+on a graded mesh" (record names no mesh; check the 2026-09-07 driver); abstract canonical-orthogonalization clause
+drops "the threshold must fall with the basis"; NITs l.~1552 two tiers, Conclusion "no tested preconditioner helps"
+vs "constant factors at most".
+SMALL logged: Conclusion gerade sentence lacks an inline "s-sector"; "flat in basis size" for cond(G) (2.096 ->
+2.229) and water (38.45 -> 44.06), same shape as the gerade LARGE but criterion 15 freezes "FLAT in n" (a criteria
+wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".

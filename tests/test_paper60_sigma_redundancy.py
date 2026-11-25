@@ -1,5 +1,5 @@
-"""Paper 60, sec:molecular, "[DERIVED + MEASURED] On the sigma basis no
-preconditioner of that kind exists".
+"""Paper 60, sec:molecular, "[DERIVED + MEASURED] On the sigma basis none of the
+preconditioners tested helps, and center-block-diagonal ones provably cannot".
 
 Backs the claims that, on the full sigma basis (n <= N, l < n, m = 0 per centre):
 

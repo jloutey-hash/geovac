@@ -218,8 +218,9 @@ MEASURED = {
     "p60_l2_overlap_exponent": dict(
         value=1.71, convention="exponent: log-log fit of cond of the shared-scale "
                                "Coulomb-Sturmian L2 overlap vs N=2,3,5,8 (the "
-                               "3.0/5.83/13.93/32.16 sequence). Comparator to "
-                               "p60_sw_cond_exponent",
+                               "3.0/5.83/13.93/32.16 sequence). One-centre helium; its "
+                               "use as a comparator to the two-centre "
+                               "p60_sw_cond_exponent is withdrawn (2026-11-24)",
         q=None,
         provenance="MEASURED 2026-09-13: 1.7114 on N=2,3,5,8. REGISTERED BECAUSE THE "
                    "PAPER PRINTED 1.70 (an approximate comparator); corrected to the "

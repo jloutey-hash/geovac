@@ -554,9 +554,9 @@ def _gaussian_metric(nmax, R, a0=0.10, ratio=2.0):
 
 
 def test_paper60_gerade_sector_flat_conditioning():
-    """The g/u lever: the gerade sector of the SW metric is flat (cond ~ 2, bounded)
+    """The g/u lever: the gerade sector of the SW metric stays bounded (cond ~ 2)
     while the full metric grows -- so the gerade (sigma_g ground) block-encoding pays a
-    non-growing metric penalty (Table tab:resource)."""
+    bounded metric penalty (Table tab:resource)."""
     R = 2.0
     g_conds, full_conds = [], []
     for nmax in (2, 4, 6, 8):
@@ -806,9 +806,9 @@ def test_paper60_interacting_h2_binds():
 
 # --------------------------------------------------------------------------
 # sec:manyelectron [OPEN, obstruction] -- the collective isoenergetic scale is the
-# ROOT-sum-of-squares, = Z R_nu on a single center (the diagonal T0 that the atomic
-# sublinearity rides on); a naive sum-of-scales doubles the non-interacting energy.
-# This is why the atomic sublinearity is single-center-specific.
+# ROOT-sum-of-squares, = Z R_nu on a single center (the diagonal T0 of the atomic
+# secular matrix); a naive sum-of-scales doubles the non-interacting energy.
+# This is why the diagonal-T0 structure is single-center-specific in the configuration-scaled form.
 # --------------------------------------------------------------------------
 def test_paper60_collective_scale_is_root_sum_of_squares():
     # He 1s^2: k_p = Z/n = 2 for each 1s; the bare (no-ee) collective scale = Z R_nu.

@@ -93,8 +93,9 @@ targeted prior-art search finds no existing quantum algorithm combining a
 Sturmian basis, a quantum eigenvalue routine, and the isoenergetic inversion;
 the two documented cost risks for such an algorithm---metric conditioning and an
 outer energy search---are both \emph{absent} in the atomic case (no metric; the
-eigenvalues $p_\kappa$ give the energies directly, $E=-p_\kappa^2/2$).  \textbf{[MEASURED]} For molecules the
-Shibuya--Wulfman metric returns, the problem is again generalized, and the scale is
+eigenvalues $p_\kappa$ give the energies directly, $E=-p_\kappa^2/2$).  \textbf{[MEASURED]} For molecules, in the fixed-$R$ atom-centred posing, the
+Shibuya--Wulfman metric returns, the problem is again generalized (a fixed-$S$ posing stays metric-free but
+converges orders of magnitude worse), and the scale is
 found by a self-consistency over $k$; we measure
 its conditioning and find it, on the $s$-sector, better than the $L^2$ overlap at every separation measured (one basis size)---its
 intra-center block is exactly the identity---and markedly better at larger
@@ -281,8 +282,10 @@ set, whose smallest generalized eigenvalue does collapse --- so
 the $L^2$ Gram matrix that carries the classical linear-dependence problem never
 enters at all.  \textbf{They do not remove the degeneracy;\ they keep it out of
 the denominator.}  We invert because a block-encoding wants a standard Hermitian
-eigenproblem, and that requirement --- not the basis, and not the metric --- is
-what converts a benign spectral feature into a resource multiplier.
+eigenproblem while the fixed-$R$ posing we use for its accuracy is a generalized
+one (the fixed-$S$ posing below is standard but converges orders of magnitude
+worse);\ that combination --- not the basis --- is what converts a benign
+spectral feature into a resource multiplier.
 
 \emph{Provenance:}\ the 1979 note's bibliographic record and abstract are
 verified at source and its two-page body is unread, but the construction it
@@ -706,8 +709,9 @@ numerical domain, we no longer assert that the normalization would leave it
 fixed;\ that is an open check.
 
 \emph{Provenance of the numbers in this section.}  \textbf{[MEASURED]}  The
-$1$-norm values and exponents above ($\|M\|_1$, $\|T'\|_1$ and their local
-slopes) are computed on a radial domain satisfying $R_{\max}\ge 3n_{\max}^{2}$,
+helium exponents of Eqs.~\eqref{eq:sublinear} and~\eqref{eq:sublinear_split}
+(windows $K=74$--$164$ and $74$--$340$) and the $\|M\|_1$ local slopes over
+$K=100$--$514$ are computed on a radial domain satisfying $R_{\max}\ge 3n_{\max}^{2}$,
 the convergence rule established in Appendix~\ref{app:box}, and were obtained
 by two independent routes --- exact grid-free evaluation of the Slater integrals
 in closed form, and converged quadrature on a graded mesh --- agreeing to four
@@ -807,8 +811,10 @@ Sec.~\ref{sec:manyelectron} has a different source:\ in the Galerkin form
 Eq.~\eqref{eq:sw} they are generalized eigenvectors of the pencil
 $(W,S_{\rm SW})$ at one $k$, hence orthogonal in both $W$ and $S_{\rm SW}$.
 
-The clean atomic result does not fully transfer to molecules.  The multi-center
-one-electron isoenergetic problem is again \emph{generalized},
+The clean atomic result does not fully transfer to molecules.  In the fixed-$R$
+atom-centred posing the multi-center one-electron isoenergetic problem is again
+\emph{generalized} (the metric-free fixed-$S$ posing of Sec.~\ref{sec:obstruction}
+converges orders of magnitude worse),
 \begin{equation}
 \sum_\mu\big[\,W_{\mu'\mu}-k\,S_{\mu'\mu}\,\big]C_\mu=0,
 \label{eq:sw}
@@ -941,7 +947,7 @@ plateau above to $10^{-3}$) the deficit falls without plateau, $0.158$,
 $0.090$, $0.064$, $0.048$, $0.037$ for $N=2$--$6$ at $kR=1$, and the
 near-dependence stops being one direction:\ at $kR=3$ the number of metric
 eigenvalues below $10^{-2}$ is $0,1,3,5,8$ for $N=2$--$6$, with the smallest
-falling faster than geometrically.  The conditioning law, the flat gerade sector and the
+falling faster than geometrically.  The conditioning law, the bounded gerade sector and the
 preconditioner of this section and Sec.~\ref{sec:resource} are therefore
 $s$-sector results;\ the $\sigma$-basis measurements are collected at the end of
 this section.
@@ -1131,9 +1137,9 @@ genuine conditioning levers do exist: at larger separation $\mathrm{cond}(S)\to1
 rapidly while the $L^2$ overlap cannot follow (its intra-center conditioning grows
 with basis regardless); and gerade/ungerade symmetry adaptation exactly
 block-diagonalizes $S$, isolating a gerade sector whose $s$-sector conditioning is bounded
-($\mathrm{cond}\approx2$--$2.6$ in basis size and $R$) and confining all
+($\mathrm{cond}\approx2$--$2.55$ in basis size and $R$) and confining all
 ill-conditioning to the ungerade sector---a free ${\sim}2\times$ effective-cost
-reduction in the homonuclear case.  The gerade flatness is itself derived:\ for
+reduction in the homonuclear case.  The gerade limit is itself derived:\ for
 equivalent centers the blocks are exactly $I\pm C$, and the near-dependent
 direction has symbol value $+1$, so it lives entirely in $I-C$ (ungerade) while
 $\mathrm{cond}(I+C)\to 2/(1+\min_x j_0(x))=2.555041\ldots$, an exact constant of
@@ -1144,7 +1150,7 @@ $\mathrm{cond}(I+T(a))=(1+\max a)/(1+\min a)$
 (\texttt{tests/test\_paper60\_sigma\_law.py});\ the ``$\kappa\approx2$'' rows
 below are values at small $n$, below this limit.
 
-\textbf{[MEASURED]} This lever is a property of \emph{equivalent} centers, not of symmetry as such, and a probe on water ($\mathrm{H}_2\mathrm{O}$, $C_{2v}$: O${}+{}$2H) makes the distinction sharp. For an $s$-only shared-scale basis the only symmetry action is the H${}\leftrightarrow{}$H swap (O sits on the $C_2$ axis, fixed), so the totally-symmetric $A_1$ block---which holds the ground state---contains \emph{both} the O functions and the symmetric H combinations, and with them the O${}\leftrightarrow{}$H coupling between symmetry-\emph{inequivalent} centers that the group cannot remove. Building water's three-center SW metric exactly (every $s$--$s$ block depends only on inter-center distance) and adapting to $C_{2v}$, the $A_1$ ground-state block's conditioning \emph{grows}, $\mathrm{cond}(A_1)\sim N^{1.97}$ ($R^2=1.000$), essentially the raw metric ($19.9\to698$ over $N=6\to36$)---\emph{not} flat like the $\mathrm{H}_2^+$ gerade sector ($\mathrm{cond}\approx2$ throughout). Zeroing only the O${}\leftrightarrow{}$H block collapses it back to $\mathrm{cond}\approx2$, pinning that inequivalent-center coupling as the sole driver. The lever therefore does not transfer to a polyatomic with a symmetry-unique heavy center; it is confined to homonuclear-diatomic (equivalent-center) systems and their close analogs.
+\textbf{[MEASURED]} This lever is a property of \emph{equivalent} centers, not of symmetry as such, and a probe on water ($\mathrm{H}_2\mathrm{O}$, $C_{2v}$: O${}+{}$2H) makes the distinction sharp. For an $s$-only shared-scale basis the only symmetry action is the H${}\leftrightarrow{}$H swap (O sits on the $C_2$ axis, fixed), so the totally-symmetric $A_1$ block---which holds the ground state---contains \emph{both} the O functions and the symmetric H combinations, and with them the O${}\leftrightarrow{}$H coupling between symmetry-\emph{inequivalent} centers that the group cannot remove. Building water's three-center SW metric exactly (every $s$--$s$ block depends only on inter-center distance) and adapting to $C_{2v}$, the $A_1$ ground-state block's conditioning \emph{grows}, $\mathrm{cond}(A_1)\sim N^{1.97}$ ($R^2=1.000$), essentially the raw metric ($19.9\to698$ over $N=6\to36$)---\emph{not} bounded like the $\mathrm{H}_2^+$ gerade sector ($\mathrm{cond}\approx2$--$2.55$). Zeroing only the O${}\leftrightarrow{}$H block collapses it back to $\mathrm{cond}\approx2$, pinning that inequivalent-center coupling as the sole driver. The lever therefore does not transfer to a polyatomic with a symmetry-unique heavy center; it is confined to homonuclear-diatomic (equivalent-center) systems and their close analogs.
 The water block obeys the same law:\ the O${}\leftrightarrow{}$(H${}+{}$H) canonical correlations follow Eq.~\eqref{eq:sigma_law} with symbol curvature $c_{\rm sym}=R_{\rm OH}^2/24-R_{\rm HH}^2/96$ (exponent again $2$;\ the fitted $1.97$ is the same pre-asymptotic reading), and $\mathrm{cond}(A_1)\approx1.12\times(1+\sigma_{\max})/(1-\sigma_{\max})$ with a constant prefactor---the canonical correlation is the whole story.  The structural reason the symmetry cannot help is now exact:\ O and H are not exchanged by any group element, so both $1\pm\sigma$ eigenvector families remain inside $A_1$ and no block absorbs the divergent factor.  A low-rank escape is also closed \emph{structurally}:\ the coupling's singular spectrum discretizes the range of the symbol (its effective rank grows linearly with basis size, participation ratio $\approx7$ at $N=36$), and since $1-\sigma_k\approx c_{\rm sym}(k\pi)^2/n^2$, an exact rank-$r$ (Woodbury) treatment of the top correlations divides the residual $\kappa$ by $(r+1)^2$ only---a useful constant factor ($\approx40$--$75\times$ in $d_{\rm inv}$ terms at $N=12$--$36$) but never a change of exponent;\ flattening would need $r\propto n$, i.e.\ classically diagonalizing the whole coupling, the sparsity-destroying orthogonalization already excluded.
 
 \textbf{[MEASURED]} \emph{The full $\sigma$ basis.}  Everything above in this
@@ -1171,7 +1177,7 @@ statement with a remedy, not a growth law.  The accuracy bought is large:\ the
 same ladder takes the $\mathrm{H}_2^+$ error at $R=2$~bohr from
 $8.5\times10^{-4}$ to $5.4\times10^{-6}$~Ha (Sec.~\ref{sec:obstruction}), where
 the $s$-only basis of Sec.~\ref{sec:resource} is in error by $1.3\%$.  The
-$s$-sector levers --- the flat gerade constant, the tridiagonal preconditioner
+$s$-sector levers --- the gerade bound, the tridiagonal preconditioner
 matched to a single symbol zero, the rank-$(M-1)$ rotation --- rest on the
 one-direction structure that $\ell>0$ removes, and are not established beyond
 the $s$-sector.
@@ -1670,7 +1676,7 @@ $2.6\times$ across the first four roots of the $^{1}S$ ladder.  Read as a ground
 one;\ read as a cheap fixed-accuracy tier it is an operating point.  Two
 questions stay open:\ whether any weighting potential of different radial shape
 preserves the Fock mapping, and whether the \emph{excited-state} operating point
-survives the state-preparation cost.  \emph{For molecules}, the
+survives the state-preparation cost.  \emph{For molecules}, in the fixed-$R$ atom-centred posing, the
 Shibuya--Wulfman metric returns, with a self-consistency over the scale; on the $s$-sector it is better-conditioned than the
 $L^2$ overlap at the basis size measured---its intra-center block is the identity---and much better at large
 separation, but its inter-center coupling still costs conditioning that grows

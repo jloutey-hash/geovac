@@ -11762,7 +11762,12 @@ REGISTRY = [
                    r"|since\s+it\s+belongs\s+to\s+the\s+basis-growth\s+rule"
                    r"|advantage\s+belongs\s+to\s+the\s+\*\*basis-growth\s+rule"
                    r"|advantage\s+belonging\s+to\s+the\s+fixed-l_max\s+growth\s+rule"
-                   r"|belongs\s+to\s+the\s+fixed-\$l_\{\\max\}\$\s+basis-growth\s+rule",
+                   r"|belongs\s+to\s+the\s+fixed-\$l_\{\\max\}\$\s+basis-growth\s+rule"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|sublinearity\s+is\s+not\s+part\s+of\s+that\s+identity"
+                   r"|sublinearity\s+belongs\s+to\s+the\s+BASIS-GROWTH\s+RULE"
+                   r"|property\s+of\s+the\s+rule\s+rather\s+than\s+of\s+the\s+method"
+                   r"|property\s+of\s+the\s+isoenergetic\s+method\"\s+--\s+it\s+is\s+not",
         "exempt_if_nearby": withdrawal_marker("p60-sublinear-not-construction"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11774,6 +11779,7 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "tests/test_paper60_full_shell_family.py",
         ],
         "cited_by": {},
     },
@@ -11817,7 +11823,10 @@ REGISTRY = [
                    r"|M=2\s+and\s+non-collinear\s+M=3"
                    r"|exactly\s+why\s+a\s+fixed\s+rank-\$\(M-1\)\$\s+rotation\s+removes\s+it\."
                    # widened run 2 round 6 (2026-11-24): bold class claim "reaches the polyatomic case"
-                   r"|lever\s+reaches\s+the\s+polyatomic\s+case",
+                   r"|lever\s+reaches\s+the\s+polyatomic\s+case"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|`M\s*=\s*2`\s+and\s+\*\*non-collinear\*\*\s+`M\s*=\s*3`"
+                   r"|fixed\s+rank-`M-1`\s+rotation\s+removes\s+it",
         "exempt_if_nearby": withdrawal_marker("p60-noncollinear-m3-established"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11829,6 +11838,7 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "docs/walls/*.md",
         ],
         "cited_by": {},
     },
@@ -11848,7 +11858,11 @@ REGISTRY = [
                    r"|derived\s+law's\s+exploitability"
                    r"|exponent\s+exactly\s+2;\s+fitted"
                    # widened L1 round 6: abstract presents exponent 2 as the KMS theorem's for this symbol
-                   r"|asymptotic\s+exponent\s+\$2\$,\s+is\s+the\s+Kac",
+                   r"|asymptotic\s+exponent\s+\$2\$,\s+is\s+the\s+Kac"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|conditioning\s+exponent\s+(?:is|at)\s+exactly\s+2"
+                   r"|concentration\s+rate\s+that\s+is\s+the\s+Kac"
+                   r"|\(exponent\s+exactly\s+2;",
         "exempt_if_nearby": withdrawal_marker("p60-sigma-law-exact-derivation"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11860,6 +11874,10 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "geovac/sturmian_sigma_law.py",
+            "tests/test_paper60_sigma_law.py",
+            "benchmarks/certified_reference/certified_reference_values.json",
+            "benchmarks/certified_reference/entries_anchors.py",
         ],
         "cited_by": {},
     },
@@ -11893,7 +11911,9 @@ REGISTRY = [
         # not available in the preconditioning setting". The paper said "known --- in a stronger form" and "confirms
         # a theorem".
         "pattern": r"it\s+is\s+\\emph\{known\}\s+---\s+in\s+a\s+stronger\s+form"
-                   r"|confirms\s+a\s+theorem\s+(?:instead\s+of|rather\s+than)\s+establishing",
+                   r"|confirms\s+a\s+theorem\s+(?:instead\s+of|rather\s+than)\s+establishing"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|KNOWN\s+theorem,\s+in\s+a\s+stronger\s+form",
         "exempt_if_nearby": withdrawal_marker("p60-ahmad-theorem"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11914,7 +11934,13 @@ REGISTRY = [
         # routes ... agreeing to four decimal places on every leg": the two-route record (done.md, 2026-09-07) covers
         # the 1-norm legs only (||M||_1, ||T'||_1, local slopes), not the free-scale, posing-cost, K = 452 or
         # state-preparation numbers added later to the section.
-        "pattern": r"\\textbf\{\[MEASURED\]\}\s+All\s+values\s+above\s+are\s+computed\s+on\s+a\s+radial\s+domain",
+        "pattern": r"\\textbf\{\[MEASURED\]\}\s+All\s+values\s+above\s+are\s+computed\s+on\s+a\s+radial\s+domain"
+                   # widened L1 return round 3 (2026-11-24): the round-5 TIER still said "the 1-norm values and
+                   # exponents above", which includes the single-route full-shell, Z-scan and s-only legs
+                   r"|\\textbf\{\[MEASURED\]\}\s+The\s+\$1\$-norm\s+values\s+and\s+exponents\s+above\s+\("
+                   # widened L1 return round 4: "the fixed-l_max 1-norm values and exponents above" still covered the
+                   # Z-scan and the out-of-window ||T'|| local slopes (single-route)
+                   r"|The\s+fixed-\$l_\{\\max\}\$\s+\$1\$-norm\s+values\s+and\s+exponents\s+above",
         "exempt_if_nearby": withdrawal_marker("p60-all-values-two-routes"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11939,7 +11965,13 @@ REGISTRY = [
                    r"|flat\s+rather\s+than\s+absent"
                    # widened run 2 round 5: the body locus of the same family (tab:resource reading (iii))
                    r"|\\emph\{independent\s+of\s+basis\s+size\}---a"
-                   r"|penalty\s+that\s+\\emph\{does\s+not\s+grow\s+with\s+basis\s+size\}",
+                   r"|penalty\s+that\s+\\emph\{does\s+not\s+grow\s+with\s+basis\s+size\}"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|basis-independent\s+conditioning"
+                   r"|gerade\s+flatness\s+is\s+itself\s+derived"
+                   r"|flat\s+condition\s+number\s+about\s+2"
+                   r"|non-growing\s+metric\s+penalty"
+                   r"|\\emph\{not\}\s+flat\s+like\s+the",
         "exempt_if_nearby": withdrawal_marker("p60-gerade-flat-at-constant"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11951,6 +11983,8 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "tests/test_paper60_sturmian.py",
+            "benchmarks/certified_reference/certified_reference_values.json",
         ],
         "cited_by": {},
     },
@@ -11960,11 +11994,86 @@ REGISTRY = [
         # encoding exists, and the rest of this subsection constructs it" vs the owner Scope: "the circulant embedding
         # of B is standard but not laid out here, so the counts remain a resource model" (criteria item 19).
         "pattern": r"third\s+row\s+is\s+not\s+hypothetical"
-                   r"|direct\s+encoding\s+exists,\s+and\s+the\s+rest\s+of\s+this\s+subsection\s+constructs\s+it",
+                   r"|direct\s+encoding\s+exists,\s+and\s+the\s+rest\s+of\s+this\s+subsection\s+constructs\s+it"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|direct\s+encoding\s+is\s+CONSTRUCTED"
+                   r"|the\s+DIRECT\s+block-encoding\s+exists"
+                   r"|has\s+a\s+DIRECT\s+block-encoding",
         "exempt_if_nearby": withdrawal_marker("p60-direct-encoding-constructed"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
         "note": "Registered 2026-11-24 (/qa paper_60 run 2 round 4: resource model presented as constructed).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-no-preconditioner-of-kind",
+        # /qa paper_60 L5 claim-search DELTA (2026-11-24), SURFACE STALE. "On the sigma basis no preconditioner of that
+        # kind exists": the owner now says "none of the preconditioners tested helps, and center-block-diagonal ones
+        # provably cannot" (a tested-set statement plus one proved class), not a non-existence claim.
+        "pattern": r"no\s+preconditioner\s+of\s+(?:that|the\s+s-sector)\s+kind\s+exists",
+        "exempt_if_nearby": withdrawal_marker("p60-no-preconditioner-of-kind"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L5: non-existence stated for a tested set).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/*.md",
+            "tests/test_paper60_sigma_redundancy.py",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-molecular-metric-returns",
+        # /qa paper_60 L5 claim-search DELTA (2026-11-24), OWNER-LARGE. Abstract, Sec. 5 and Conclusion said that for
+        # molecules the SW metric returns and the problem is again generalized, unscoped; the body (l.~287-307)
+        # gives a fixed-S posing that is a standard (metric-free) eigenproblem, at a convergence cost of orders of
+        # magnitude. The metric returns in the fixed-R atom-centred posing Eq. (sw).
+        "pattern": r"For\s+molecules\}?,?\s+the\s+Shibuya(?:--|–)Wulfman\s+metric\s+returns"
+                   r"|molecules\.\s+The\s+multi-center\s+one-electron\s+isoenergetic\s+problem\s+is\s+again\s+\\emph\{generalized\}"
+                   r"|metric\s+returns\s+for\s+molecules\s+="
+                   r"|\\emph\{Molecules:\}\s+the\s+metric\s+returns"
+                   # widened L1 return round 1 (2026-11-24): Conclusion scoped to "fixed-R" without "atom-centred"
+                   # (Avery's molecular-Sturmian identity form is also fixed-geometry and has no metric)
+                   r"|For\s+molecules\}?,\s+in\s+the\s+fixed-\$R\$\s+posing,",
+        "exempt_if_nearby": withdrawal_marker("p60-molecular-metric-returns"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L5: posing-specific statement made unconditional).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-encoding-requirement-alone",
+        # /qa paper_60 L1 return round 1 (2026-11-24), OWNER-LARGE (pre-existing). The bold resolution said the
+        # block-encoding requirement alone ("not the basis, and not the metric") converts the benign degeneracy into a
+        # resource multiplier; the paper's own fixed-S posing (Sec. 2) is a standard Hermitian eigenproblem that
+        # inverts nothing. Inversion comes from the requirement together with the fixed-R posing chosen for accuracy.
+        "pattern": r"that\s+requirement\s+---\s+not\s+the\s+basis,\s+and\s+not\s+the\s+metric\s+---\s+is\s+what\s+converts",
+        "exempt_if_nearby": withdrawal_marker("p60-encoding-requirement-alone"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 return: cause stated without the posing choice).",
         "files": [
             "papers/group*/*.tex",
             "papers/synthesis/*.tex",
@@ -12128,7 +12237,9 @@ REGISTRY = [
         "id": "p60-removes-conditioning-outright",
         # /qa paper_60 L1 round 2 (2026-11-24), OWNER-LARGE (C8#18). The abstract said the band-Toeplitz lever "removes
         # the conditioning cost outright"; the owner keeps the amplitude floor ||S^{-1/2}|| ~ n (depth only, n^3 -> n).
-        "pattern": r"removes\s+the\s+conditioning\s+cost\s+outright",
+        "pattern": r"removes\s+the\s+conditioning\s+cost\s+outright"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|removes\s+the\s+conditioning\s+cost\s+without\s+requiring",
         "exempt_if_nearby": withdrawal_marker("p60-removes-conditioning-outright"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -12151,7 +12262,14 @@ REGISTRY = [
         # the p_kappa-scaled molecular Goscinskian) is the configuration-scaled form's; Avery and Avery's
         # molecular-Sturmian form keeps T0 diagonal (l.~1572). The abstract carried the scope; the body did not.
         "pattern": r"A\s+faithful\s+molecular\s+\$1\$-norm\s+therefore\s+requires"
-                   r"|diagonal-\$T\^0\$\s+structure\s+of\s+the\s+atomic\s+matrix\s+does\s+not\s+transfer\.",
+                   r"|diagonal-\$T\^0\$\s+structure\s+of\s+the\s+atomic\s+matrix\s+does\s+not\s+transfer\."
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|does\s+not\s+transfer\s+to\s+two\s+centers\."
+                   r"|property;\s+two\s+centres\s+make\s+\$T\^0\$\s+non-diagonal"
+                   r"|is\s+single-center-specific:\s+the\s+collective"
+                   r"|single-center\s+property\s+that\s+does\s+not\s+transfer\s+to\s+molecules"
+                   r"|single-center\s+property\s+and\s+does\s+NOT\s+transfer"
+                   r"|atomic\s+sublinearity\s+is\s+single-center-specific",
         "exempt_if_nearby": withdrawal_marker("p60-t0-obstruction-unscoped"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -12183,6 +12301,9 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "tests/test_sturmian_molecular_lambda.py",
+            "geovac/sturmian_molecular_lambda.py",
+            "tests/test_paper60_sturmian.py",
         ],
         "cited_by": {},
     },
@@ -12217,7 +12338,10 @@ REGISTRY = [
                    # widened run 2 round 6 (2026-11-24): the Conclusion's unscoped form, and the comparator mismatch
                    # (SW two-centre N^1.85 set against the ONE-centre helium L2 overlap's N^1.71)
                    r"|genuinely\s+better-conditioned\s+than\s+the"
-                   r"|essentially\s+the\s+same\s+rate\s+as\s+the\s+\$L\^2\$\s+overlap's",
+                   r"|essentially\s+the\s+same\s+rate\s+as\s+the\s+\$L\^2\$\s+overlap's"
+                   # widened L5 claim-search DELTA (2026-11-24)
+                   r"|better-conditioned\s+than\s+L²\s+at\s+every\s+R,\s+advantage"
+                   r"|\(better\s+than\s+L²,\s+intra-center",
         "exempt_if_nearby": withdrawal_marker("p60-uniformly-better-l2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

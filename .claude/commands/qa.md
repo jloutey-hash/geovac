@@ -228,7 +228,8 @@ One invocation takes an owner paper from its current state to a certifying verdi
 - **(d) Gates.** Run C16, C19, C25 and C11, and compile every touched paper. A red gate is fixed before the next round.
 
 **Stop rule.**
-- **Clean:** two consecutive rounds with zero verified OWNER-LARGE. Go to L2.
+- **Clean:** two rounds with zero verified OWNER-LARGE, with no round between them counting more than 1. Go to L2. A round of 2 or more after a zero resets the count. (Rule widened 2026-11-24, PI-directed: a 1 between two zeros is a fluctuation and does not break their consecutiveness. *Why:* Paper 60's return to L1 went 2, 0, 1, 1, each 1 a single residual in one sentence; at that level a fresh reviewer's 1 is noise around zero, not a trend.)
+- **Near-clean tail (same date):** once a round has scored 0, later rounds of count 0 or 1 do not trip the "no decrease" or "fix-introduced majority" off-ramps below; a round of 2 or more ends the tail and those off-ramps apply again from it.
 - **Converging:** continue while each round's count is at most the previous round's plus 2. One upward wobble per loop is allowed.
 - **Fluctuation (added 2026-11-24, PI-directed):** a rise of exactly 1 over the previous round is a fluctuation, not a rise. It does not count toward "a second rise". *Why:* run 1 of Paper 60 (rounds 3, 4, 2, 3) stopped on two +1 steps while the pre-existing defect pool was visibly draining; at counts this small, +1 is reviewer-to-reviewer noise.
 - **Not converging (off-ramp):** any one of

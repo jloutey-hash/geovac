@@ -8,9 +8,9 @@ test rather than a transient ``debug/`` script.  The STANDARD block-encoding 1-n
     lambda = sum_pq |h_pq| + sum_pqrs |(pq|rs)|
 
 computed in the Loewdin-orthonormalized molecular-Sturmian basis grows POLYNOMIALLY,
-``lambda ~ n_orb^2.2``, with NO sublinear behavior.  The atomic
-isoenergetic-secular-matrix sublinearity of Paper 60 ``eq:sublinear`` is a single-center
-property and does NOT transfer to molecules (``sec:manyelectron``); the standard lambda
+``lambda ~ n_orb^2.2``, with NO sublinear behavior.  Whether the atomic
+isoenergetic-secular-matrix sublinearity of Paper 60 ``eq:sublinear`` transfers to the
+isoenergetic molecular matrix is OPEN (``sec:manyelectron``); the standard lambda
 below is what actually sets qubitization cost and it is measurable.
 
 Imports the tracked two-center integral engine

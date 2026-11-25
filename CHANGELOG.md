@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.16.0] - 2026-11-24
+
+**/qa clean rule widened (PI-directed; MINOR by the standing /qa-change rule); /qa paper_60 loop run 2: L5
+claim-search DELTA = DEFECTS, fixed; return to L1 CLEAN under the new rule (2, 0, 1, 1, 0); checkpoint before
+the second L5.** Continues v6.15.0.
+
+### Changed (/qa skill)
+- **Clean** = two zero rounds with no round between them counting more than 1; a round of 2 or more after a zero
+  resets the count. **Near-clean tail:** after a zero, rounds of 0 or 1 do not trip the "no decrease" or
+  "fix-introduced majority" off-ramps. Why: the return to L1 went 2, 0, 1, 1, each 1 a single residual in one
+  sentence (the provenance rewording); under the old rule that was an off-ramp.
+
+### Changed (Paper 60)
+- **L5 claim-search DELTA** (five fresh Opus reviewers; four Paper 60 claim families registered in C25 first,
+  each overclaim pattern fired on the old wording and silent on the new): DEFECTS.
+  - OWNER-LARGE (pre-existing): the abstract, the molecular section's opening and the Conclusion said that for
+    molecules the Shibuya--Wulfman metric returns and the problem is again generalized, unscoped; Sec. 2 documents
+    a fixed-S posing that is a standard eigenproblem (no metric) at an orders-of-magnitude convergence cost. Now
+    scoped to the fixed-R atom-centred posing (C16 `p60-molecular-metric-returns`).
+  - ~25 SURFACE-LARGE restatements fixed: group2 synthesis Paper 60 block (sublinearity "not part of that
+    identity"; KMS "is the"; gerade "basis-independent"; "removes the conditioning cost"; direct encoding without
+    the resource-model tier; "no preconditioner of that kind exists"; the T0 obstruction without "configuration-
+    scaled form"; metric returns); Paper 34 (T0 obstruction); claim matrix rows 684-714; walls register (no
+    preconditioner of the kind; "non-collinear M = 3"; "DIRECT block-encoding ... not the construction"); INDEX row
+    60; Avery map molecules bullet; certified reference values (generator, .md, .json: "exponent exactly 2", "flat
+    ... is this exact constant"); docstrings in geovac/sturmian_sigma_law.py, geovac/sturmian_molecular_lambda.py
+    and five tests (one test named the owner's current thesis as its "wrong answer (a)"); the numeric registry's
+    p60_l2_overlap_exponent convention.
+- **Return to L1** (once, per the protocol): 2, 0, 1, 1, 0 OWNER-LARGE -> CLEAN under the widened rule.
+  - Round 1: the bold resolution "that requirement --- not the basis, and not the metric --- is what converts"
+    -> the encoding requirement together with the fixed-R posing chosen for accuracy (criteria item 27 re-frozen
+    under the PI's standing rule, a deflation, old text struck); the Conclusion's "fixed-R" gains "atom-centred".
+  - Rounds 3-4: my own round-5 rewording of the provenance sentence ("two independent routes ... every leg") was
+    twice still broader than the two-route record (it covered the single-route full-shell, then the Z-scan and
+    out-of-window legs); it now names the recorded legs. Under the old rule 2, 0, 1, 1 was off-ramp 3; the PI
+    widened the clean rule, and round 5 (fresh reviewer, first review of that fix) scored 0 -> L1 CLEAN.
+- C16: 3 new entries, ~12 widened, 494 entries PASS; C25: 4 Paper 60 claims registered (44 claims) PASS.
+  Gates 14/14; Paper 60, Paper 34, the group2 synthesis and the Avery map compile; the touched tests pass.
+- Not tagged at v6.15.0 (the tree was dirty when that tag step ran); v6.15.0 is tagged on its commit here.
+
 ## [v6.15.0] - 2026-11-24
 
 **/qa off-ramp tolerance raised (PI-directed; MINOR by the standing /qa-change rule) and /qa paper_60 loop

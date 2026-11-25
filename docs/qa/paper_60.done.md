@@ -13,12 +13,12 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0, PI-directed resume under the +1-fluctuation rule) = L1 CLEAN,
-> L2 nothing to build, L3 CLEAN, prose follow-up CLEAN; checkpointed before L5 (claim-search DELTA, then FULL).**
-> Run 1 (v6.14.3) rounds 3, 4, 2, 3 re-read under the new rule as non-rising; run 2 rounds 1, 2, 1, 2, 1, 2, 0, 0
-> (PI: the 8-round cap counts from the restart). L3 fixed the KMS hypothesis reason (Toeplitz minus Hankel) and
-> the Ahmad et al. tier (numerical evidence). RESEARCH-GRADE pending L5. Criteria items 3, 8, 11, 17, 26 re-frozen
-> 2026-11-24 under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
+> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0-v6.16.0, PI-directed) = L1 clean, L2 nothing to build, L3 clean,
+> prose follow-up clean; L5 claim-search DELTA #1 = DEFECTS (1 OWNER-LARGE: molecular "metric returns" unscoped,
+> the body has a metric-free fixed-S posing; ~25 SURFACE-LARGE), all fixed; return to L1 = 2, 0, 1, 1, 0, CLEAN
+> under the PI's widened rule (v6.16.0). Checkpointed before L5 #2 (a second L5 failure is an off-ramp).
+> RESEARCH-GRADE pending. Criteria items 3, 8, 11, 17, 26, 27 re-frozen 2026-11-24
+> under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
 
 > **RUN 2026-09-11 — DELTA verification, unseeded: DEFECTS, remediated. NOT certified.**
 > Five dimensions. Deterministic layer 12/12. Citations CLEAN. **2 LARGE + 25
@@ -725,8 +725,11 @@ registered rather than guessed.
     reading = MATERIAL. **Companion resolution that must stay intact:** Monkhorst-Jeziorski's
     "no linear dependence" and this paper's measured conditioning are the SAME pencil and
     both true — they never INVERT the overlap, and GeoVac inverts because a block-encoding
-    wants a standard Hermitian eigenproblem, so the exposure belongs to the ENCODING
-    REQUIREMENT. **Provenance cap:** that paper's two-page body is UNREAD (closed, no
+    wants a standard Hermitian eigenproblem while the fixed-R posing it uses for accuracy is
+    generalized, so the exposure belongs to the ENCODING REQUIREMENT TOGETHER WITH THE FIXED-R
+    POSING (the fixed-S posing is standard but converges orders of magnitude worse)
+    (re-frozen 2026-11-24, PM under the PI's standing rule; old: ~~"so the exposure belongs to
+    the ENCODING REQUIREMENT"~~). **Provenance cap:** that paper's two-page body is UNREAD (closed, no
     repository copy); the mechanism is reconstructed from the lineage and the paper says so.
     Dropping that cap = MATERIAL-SMALL.
 28. **The full sigma basis: exponential conditioning, and no s-sector-kind preconditioner
@@ -768,6 +771,17 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-24 — **/qa loop run 2, continued (v6.16.0) = L5 DELTA #1 DEFECTS, fixed; return to L1 2, 0, 1, 1, 0 =
+  CLEAN under the PI's widened rule (zeros separated only by 1s count as consecutive; v6.16.0, MINOR).** L5 claim-search DELTA (five fresh reviewers: owner full read + claim search on four
+  families newly registered in C25 and discrimination-tested): DEFECTS. OWNER-LARGE: abstract, Sec. 5 and
+  Conclusion said the SW metric returns for molecules, unscoped, while Sec. 2 documents a metric-free fixed-S
+  posing (orders of magnitude worse convergence) -> scoped to the fixed-R atom-centred posing. ~25 SURFACE-LARGE
+  restatements fixed (group2 synthesis x8, Paper 34, claim matrix x10, walls register x4, INDEX, Avery map,
+  certified reference values md/json/generator, 7 test/geovac docstrings, numeric-registry convention). Return to
+  L1: 2 (the bold "the encoding requirement, not the basis, not the metric" -> the requirement together with the
+  fixed-R posing; item 27 re-frozen; Conclusion "atom-centred"), 0, 1, 1 (the provenance two-routes sentence, my
+  own rewording, twice too broad; now names the recorded legs), 0 (round 5 reviewed that fix). C16 +3 new, ~12
+  widened (494 entries); C25 +4 Paper 60 claims (44). Gates PASS; touched documents compile; 18 tests pass.
 - 2026-11-24 — **/qa loop run 2 (v6.15.0, PI-directed resume, unseeded) = L1 CLEAN (run 2 rounds 1, 2, 1, 2, 1,
   2, 0, 0), L2 nothing to build, L3 citations CLEAN in 2 rounds, prose follow-up CLEAN; checkpointed before L5.**
   The PI raised the off-ramp tolerance (a +1 step is a fluctuation, not a rise; /qa skill change, MINOR) and

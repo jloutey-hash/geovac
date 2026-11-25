@@ -74,7 +74,7 @@ def build(mode: str = "full") -> List[Dict[str, Any]]:
             "singular value obeys the band-limited concentration law "
             "1 - sigma_max = (kR)^2 pi^2 / (24 n^2), so the rescaled quantity "
             "(1 - sigma_max)(n/kR)^2 tends to pi^2/24 as the per-centre basis "
-            "size n grows.  This fixes the conditioning exponent at exactly 2, "
+            "size n grows.  At leading order this reads the conditioning exponent as 2, "
             "and reveals the previously fitted exponents 1.85 and 1.97 as "
             "pre-asymptotic windows of the same law.  PRIOR ART (recorded "
             "2026-09-11): the asymptotic is NOT derived in this corpus -- it is "
@@ -161,9 +161,8 @@ def build(mode: str = "full") -> List[Dict[str, Any]]:
             "which in the sine basis is j0.  Since sup j0 = 1 and "
             "inf j0 = min_x sin(x)/x, the gerade condition number tends to "
             "2/(1 + min j0) -- independent of both the internuclear separation "
-            "and the basis size.  Paper 60's empirical 'flat condition number "
-            "about 2 across N = 4..20' is this exact constant seen at small "
-            "basis size.",
+            "and the basis size.  Paper 60's empirical 'kappa_g about 2 across "
+            "N = 4..20' is the small-basis value below this limit.",
             f"Evaluated at working precision {DPS} from the certified root x*. "
             f"The independent float64 implementation "
             f"geovac.sturmian_sigma_law.gerade_constant() (scipy bounded "

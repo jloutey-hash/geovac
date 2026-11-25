@@ -81,6 +81,7 @@ P7 = "papers/group3_foundations/Paper_7_Dimensionless_Vacuum.tex"
 P0 = "papers/group3_foundations/Paper_0_Geometric_Packing.tex"
 P2 = "papers/group5_qed_gauge/paper_2_alpha.tex"
 P55 = "papers/group3_foundations/paper_55_periods_of_geovac.tex"
+P60 = "papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex"
 
 CLAIMS = {
     "pi-source-case-exhaustion": dict(
@@ -659,6 +660,53 @@ CLAIMS = {
         overclaim=r"(water|hydrogen fluoride|HF)(?:[^.;|]|\.\d){0,60}margins?(?:[^.;|]|\.\d){0,40}"
                   r"(survives?|persists?|holds?)\s+(against\s+)?(every|all|any)\s+Gaussian",
         load_bearing=False, changed="2026-11-11"),
+    # ---- Paper 60, registered 2026-11-24 for the /qa paper_60 loop run 2 claim-search DELTA (gate-first) ----
+    "p60-sublinear-growth-rule": dict(
+        statement="The isoenergetic (Goscinskian) secular matrix's LCU 1-norm is sublinear in the configuration "
+                  "count (K^0.82 for helium at fixed l_max over the fit window); the posing makes it sublinear, "
+                  "and the STRENGTH of the sublinearity depends on the basis-growth rule (full shells: T' alone "
+                  "superlinear, total local slopes still below 1). A configuration-count, not qubit-count, claim.",
+        owner=P60, owner_anchor=r"strength of the sublinearity depends on how the basis is grown",
+        owner_tier=r"\[MEASURED\]", tier="MEASURED", owner_window=2,
+        mention=r"(Sturmian|isoenergetic|secular)[^.;|]{0,80}sublinear|sublinear[^.;|]{0,80}(Sturmian|isoenergetic|secular)|"
+                r"K\^\{?0\.82",
+        qualifier=r"growth|l_?\{?\\?max|l_max|fixed[- ]|helium|window|configuration",
+        overclaim=r"keeps\s+\$?\\?lambda\$?\s+bounded|sublinear[^.;|]{0,40}(regardless of|whatever|for any)[^.;|]{0,30}(basis|growth)|"
+                  r"belongs\s+to\s+the\s+(basis-)?growth\s+rule",
+        load_bearing=True, changed="2026-11-24"),
+    "p60-sigma-law-reading": dict(
+        statement="The SW metric's s-sector conditioning law 1 - sigma_max ~ (kR)^2 pi^2/(24 n^2) has the form "
+                  "of the Kac-Murdock-Szego asymptotic (prior art); the paper claims only the identification of "
+                  "the metric as such a finite section, and since the matrix is Toeplitz minus Hankel the law is "
+                  "a leading-order reading confirmed by measurement, not a derivation.",
+        owner=P60, owner_anchor=r"we claim only the identification",
+        owner_tier=r"\[PRIOR ART\]", tier="PRIOR ART (identification ours; leading-order reading)", owner_window=3,
+        mention=r"(Shibuya|SW metric|Sturmian)[^|]{0,120}(N\^\{?2\b|N\^\{?1\.8|Kac|KMS|sigma_law|σ)",
+        qualifier=r"leading-order|reading|identification|Kac|KMS|prior art|PRIOR ART|pre-asymptotic|measured",
+        overclaim=r"(derived|derivation|proved|proven)[^.;|]{0,40}(N\^\{?2\b|exponent\s+(is\s+)?(exactly\s+)?2)|"
+                  r"exponent\s+exactly\s+2",
+        load_bearing=True, changed="2026-11-24"),
+    "p60-gerade-bounded": dict(
+        statement="On the s-only basis the H2+ gerade sector's SW-metric conditioning stays bounded as the basis "
+                  "grows, tending to the sinc-symbol constant 2/(1+min j0) = 2.555041 (a limit; finite sections "
+                  "2.38 -> 2.55), so the ground-state metric penalty stays bounded; equivalent centres only.",
+        owner=P60, owner_anchor=r"stays bounded as the basis grows",
+        owner_tier=r"\[RESOURCE MODEL", tier="RESOURCE MODEL on the measured kappa", owner_window=10,
+        mention=r"gerade[^.;|]{0,80}(conditioning|metric|2\.55|kappa|κ|cond|penalty)|2\.5550",
+        qualifier=r"bounded|tend|limit|s-sector|\$s\$-sector|s-only",
+        overclaim=r"gerade[^.;|]{0,80}(flat at|does not grow|independent of basis size)",
+        load_bearing=False, changed="2026-11-24"),
+    "p60-lever-scope": dict(
+        statement="The band-Toeplitz (tri(1,2,1)) preconditioner removes the conditioning growth on s-sector "
+                  "shared-scale bases at M = 2 and on water's bent A_1 block; the collinear case is open, and a "
+                  "generic non-collinear M = 3 is predicted by the rank count but not built.",
+        owner=P60, owner_anchor=r"The lever reaches water's bent",
+        owner_tier=r"\[MEASURED\]", tier="MEASURED (M = 2, water A_1)", owner_window=1,
+        mention=r"(band-Toeplitz|tri\(1,2,1\)|preconditioner)[^|]{0,120}(polyatomic|M\s*=\s*3|water|three-cent|triatomic)",
+        qualifier=r"water|A_?1|\$A_1\$|M\s*=\s*2|M=2",
+        overclaim=r"(non-collinear|generic|any|every)\s+(\$?M\s*=\s*3|polyatomic|triatomic)|"
+                  r"established\s+for\s+(polyatomics|\$?M\s*=\s*3)|reaches\s+the\s+polyatomic\s+case",
+        load_bearing=False, changed="2026-11-24"),
 }
 
 TIER_TAGS = ["SYMBOLIC PROOF", "MEASURED", "PANEL-VERIFIED", "INTERNAL THEOREM", "CONDITIONAL",

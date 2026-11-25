@@ -9,7 +9,7 @@ backed here is the identification and the measured spectrum:
      the companion functional max_k sigma_k sqrt(1-sigma_k^2) of the SAME spectrum.
   2. 1 - sigma_max = (s^2/24) pi^2 / n^2 asymptotically: the collapse variable
      x = n/s satisfies (1-sigma_max) x^2 -> pi^2/24, so the conditioning
-     exponent is exactly 2; the fitted N^1.85 window slope is pre-asymptotic.
+     exponent reads 2 at leading order; the fitted N^1.85 window slope is pre-asymptotic.
   3. cond(gerade) -> 2/(1 + min j0) = 2.555041..., R- and N-independent.
   4. The commutator norm saturates at 1/2 (some sigma_k near 1/sqrt2) once the
      spectrum densifies -- it carries no conditioning-severity information.

@@ -1,8 +1,8 @@
 """Paper 60 sec:atomic -- the full-shell growth rule, which had NO backing.
 
 The paper calls this "the substantive finding" of its atomic section: the
-sublinearity belongs to the BASIS-GROWTH RULE, not to the isoenergetic
-construction.  Grown the other way -- full hydrogenic shells, l_max = n_max - 1
+STRENGTH of the sublinearity depends on the BASIS-GROWTH RULE (the isoenergetic
+posing is what makes it sublinear).  Grown the other way -- full hydrogenic shells, l_max = n_max - 1
 -- the same construction gives a SUPERLINEAR ||T'||_1 while the total exponent
 rises toward 1 without reaching it.
 
@@ -20,7 +20,7 @@ MEASURED before the guard was written (box max(80, 5n^2), 12000 pts, n = 3..10):
     220   231.614     0.911        133.893    1.076
 
 WRONG ANSWERS THIS FILE EXCLUDES
-  (a) "the sublinearity is a property of the isoenergetic method" -- it is not;
+  (a) "the sublinearity's strength is fixed by the isoenergetic method alone" -- it is not;
       change only the growth rule and the T' block goes superlinear.
   (b) "the total is superlinear too under this rule" -- the retired reading.
       No measured full-shell point makes the total exceed 1, and the paper
@@ -92,8 +92,8 @@ def ladder():
 def test_full_shell_tprime_block_is_superlinear(ladder):
     """(a) Change ONLY the growth rule and the T' block goes superlinear.
 
-    This is what makes the fixed-l_max sublinearity a property of the rule
-    rather than of the method, so it must be asserted, not narrated.
+    This is what makes the strength of the fixed-l_max sublinearity depend on the
+    growth rule, so it must be asserted, not narrated.
     """
     K, _, tp = ladder
     fit = float(np.polyfit(np.log(K), np.log(tp), 1)[0])

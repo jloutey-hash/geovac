@@ -3,9 +3,9 @@
 Reproduces the paper's honest NEGATIVE resource result (``sec:manyelectron``): the
 STANDARD block-encoding 1-norm ``lambda = sum|h| + sum|(pq|rs)|`` for two-electron H2 in
 the Loewdin-orthonormalized two-center shared-scale Coulomb--Sturmian basis grows
-POLYNOMIALLY, ``lambda ~ n_orb^2.2`` -- there is no sublinear behavior.  The atomic
-isoenergetic-secular-matrix sublinearity (``eq:sublinear``) is a single-center property
-that does not transfer to molecules.
+POLYNOMIALLY, ``lambda ~ n_orb^2.2`` -- there is no sublinear behavior.  Whether the atomic
+isoenergetic-secular-matrix sublinearity (``eq:sublinear``) transfers to the isoenergetic
+molecular matrix is OPEN (Paper 60 sec:manyelectron); this CI construction shows none.
 
 Runs on a deliberately coarse integration grid so the O(N^4) grid-ERI sweep stays fast;
 the measured exponent is stable against grid refinement (see the module defaults, which
