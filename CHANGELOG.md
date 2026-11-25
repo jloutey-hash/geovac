@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.15.0] - 2026-11-24
+
+**/qa off-ramp tolerance raised (PI-directed; MINOR by the standing /qa-change rule) and /qa paper_60 loop
+resumed: L1 CLEAN, L3 CLEAN, prose follow-up CLEAN; checkpoint before L5.** Unseeded; standing calibration record
+(trunk FULL #2 19/21, DELTA #1 9/9, DELTA #2 8/9; 0 FP).
+
+### Changed
+- **`.claude/commands/qa.md` stop rule.** A rise of exactly 1 over the previous round is a fluctuation, not a rise,
+  and does not count toward "a second rise" (a +2 step still does; one +2 wobble per loop). "Two consecutive
+  non-zero rounds with no decrease" is spelled out as two consecutive round-to-round steps with no decrease, a
+  fluctuation counting as no decrease. Why: run 1 on Paper 60 (3, 4, 2, 3) stopped on two +1 steps while the
+  pre-existing defect pool was draining.
+- **Paper 60 loop run 2.** Under the new rule run 1 never rose, so the loop resumed; at the 8-round cap the PI ruled
+  the cap counts from the restart (run 2). Rounds 1, 2, 1, 2, 1, 2, 0, 0 OWNER-LARGE, each fixed gate-first with a
+  C16 entry fired on the old text and silent on the new:
+  - eq:sigma_law no longer "derived" (now "\simeq", "reads 2", a leading-order reading; l.1284, l.1542);
+  - Introduction thesis: "keeps lambda bounded ... depends entirely on how the basis is posed" -> how lambda grows,
+    first on the posing, then (its strength) on the growth rule;
+  - abstract [PRIOR ART]: exponent 2 "has the form of" the KMS asymptotic, a leading-order reading;
+  - scale-lock summary "The sublinearity itself is not [the lock's]" -> its strength is not;
+  - gerade sector "flat at 2.555041 ... does not grow" -> stays bounded, tending to it (table 2.383 -> 2.554;
+    tab:resource charges 2.3), abstract, Conclusion, body l.1133, l.1145, l.1248-1253; claim matrix row 685;
+  - "The third row is not hypothetical: the direct encoding exists ... constructs it" -> the subsection constructs
+    the matrix; the encoding is a resource model (owner Scope);
+  - Conclusion posing-cost ratios (4.3x, 3.0x, 2.6x) no longer called "the error";
+  - provenance "All values above ... two independent routes ... every leg" TIERED to the 1-norm values and
+    exponents (the only legs the 2026-09-07 record covers);
+  - Conclusion "genuinely better-conditioned than the L2 overlap" scoped to the basis size measured; the body's
+    comparison of the two-centre SW N^1.85 with the ONE-centre helium L2 overlap's N^1.71 deleted;
+  - bold "The lever reaches the polyatomic case" -> water's bent A_1 block.
+- **L2:** nothing to build; the earlier "UNBACKED" n_orb^2.2 is backed by `tests/test_sturmian_molecular_lambda.py`.
+- **L3 citations (two rounds, clean on the second):** the reason KMS does not cover eq:sigma_law is the
+  Toeplitz-minus-Hankel structure (KMS Condition B is local at the extremum), not a failed smoothness hypothesis
+  (abstract, l.886; written by the round-6 fix); Ahmad et al. give numerical evidence, not a theorem ("known in a
+  stronger form", "confirms a theorem" withdrawn; claim matrix row 702). Code: no tests/ or geovac/ change.
+- **C16:** 6 new entries (`p60-intro-lambda-bounded`, `p60-gerade-flat-at-constant`,
+  `p60-direct-encoding-constructed`, `p60-all-values-two-routes`, `p60-kms-smoothness-hypothesis`,
+  `p60-ahmad-theorem`), 7 widened; 491 entries, PASS. topic_to_paper_lookup and the inventory follow.
+- Gates C16, C19, C25, C11, C21 PASS; Paper 60 compiles, 0 undefined refs. SMALL debt in `docs/qa/paper_60.debt.md`.
+
 ## [v6.14.3] - 2026-11-24
 
 **/qa paper_60 loop run 1 = STOPPED AT THE NON-CONVERGENCE OFF-RAMP (no verdict).** PI-invoked as the pre-Avery

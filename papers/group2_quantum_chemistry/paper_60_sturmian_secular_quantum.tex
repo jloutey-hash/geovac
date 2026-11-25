@@ -96,7 +96,7 @@ outer energy search---are both \emph{absent} in the atomic case (no metric; the
 eigenvalues $p_\kappa$ give the energies directly, $E=-p_\kappa^2/2$).  \textbf{[MEASURED]} For molecules the
 Shibuya--Wulfman metric returns, the problem is again generalized, and the scale is
 found by a self-consistency over $k$; we measure
-its conditioning and find it, on the $s$-sector, better than the $L^2$ overlap at every separation measured---its
+its conditioning and find it, on the $s$-sector, better than the $L^2$ overlap at every separation measured (one basis size)---its
 intra-center block is exactly the identity---and markedly better at larger
 internuclear separation, but still growing with basis size through the
 inter-center coupling.  \textbf{[MEASURED]} Every conditioning law below is
@@ -110,7 +110,9 @@ $\{0,2\}$), and dropping the redundant directions, Avery and Avery's remedy, is 
 the price of a classical eigendecomposition of the one-electron metric.  \textbf{[PRIOR ART]} On the
 $s$-sector the growth law is not new:\ the band-limited
 concentration rate $1-\sigma_{\max}\propto(kR)^2/n^2$, asymptotic exponent
-$2$, is the Kac--Murdock--Szeg\H{o} asymptotic, and what is ours is the
+$2$, has the form of the Kac--Murdock--Szeg\H{o} asymptotic (stated there for
+Toeplitz sections, while our matrix is Toeplitz minus Hankel, so here it is a
+leading-order reading confirmed by measurement), and what is ours is the
 \emph{identification} of the Shibuya--Wulfman metric as such a finite section
 (the fitted window exponents $1.85$/$1.97$ are pre-asymptotic readings).
 \textbf{[MEASURED]} The same
@@ -118,10 +120,10 @@ cross-center singular spectrum carries the composition-wall commutator, whose
 norm saturates at $\tfrac12$.  \textbf{[RESOURCE MODEL]} Turning this into a
 block-encoding count for $\mathrm{H}_2^+$ (validated to bind, $1.3\%$ $s$-only), the
 payoff is the gerade/ungerade lever: the $\sigma_g$ ground state lives in the gerade
-sector, whose $s$-sector conditioning is \emph{flat}---and flat at an exact constant of the
+sector, whose $s$-sector conditioning stays \emph{bounded}, tending to an exact constant of the
 sinc symbol, $2/(1+\min_x j_0(x))=2.555041\ldots$, independent of $R$ and of basis
 size---so the ground-state metric
-penalty does \emph{not} grow with basis size---a ${\sim}60\times$ reduction versus the full
+penalty stays bounded as the basis grows---a ${\sim}60\times$ reduction versus the full
 metric and $10^3$--$10^4\times$ smaller than a standard Gaussian metric for the same problem (a metric-versus-metric ratio that scales with the Gaussian exponent spread, hence illustrative rather than a fixed factor),
 at ${\sim}30$ qubits.  \textbf{[SYMBOLIC]} Configurations of Shibuya--Wulfman-orthonormal orbitals are
 orthonormal at every electron number in the product metric;\ the step from there to the
@@ -182,11 +184,12 @@ not by the loading count alone but by the \emph{LCU $1$-norm}
 $\lambda=\sum_i|c_i|$ of the encoded Hamiltonian, which sets the query and
 $T$-gate cost of qubitization and
 block-encoding~\cite{lowchuang2019}; plane waves win the I/O yet pay a
-large $\lambda$.  The question this paper addresses is whether a
-Coulomb--Sturmian encoding keeps $\lambda$ bounded.  We find that the answer
-depends entirely on \emph{how the basis is posed}, and that the isoenergetic
-reformulation---the defining move of the generalized-Sturmian method---is
-precisely what makes the atomic problem cheap.
+large $\lambda$.  The question this paper addresses is how $\lambda$ grows
+for a Coulomb--Sturmian encoding.  We find that the answer depends first on
+\emph{how the basis is posed} --- the isoenergetic reformulation, the defining
+move of the generalized-Sturmian method, is what makes the atomic $1$-norm
+sublinear --- and then, for the strength of that sublinearity, on how the basis
+is grown.
 
 The paper is organized as the argument runs.  Section~\ref{sec:obstruction}
 measures the naive obstruction.  Section~\ref{sec:iso} states the isoenergetic
@@ -602,7 +605,7 @@ $H(\lambda^{\ast})$ and $K^{2.75}$ for the whitened $S^{-1/2}HS^{-1/2}$, with
 $\mathrm{cond}(S)\sim K^{0.94}$, the whitened $1$-norm exceeding the locked one by a factor $5\times10^{3}$ at $K=136$.  \emph{Metric-free posing and accuracy floor are
 one fact, not two --- both are the scale lock, and the $1$-norm advantage
 \emph{over the free-scale alternative} is its third consequence.  The
-sublinearity itself is not:\ its strength depends on the growth rule.}
+\emph{strength} of the sublinearity is not:\ it depends on the growth rule.}
 
 \textbf{[ESTABLISHED, from Avery]} \emph{Why the ground state in particular.}
 Helium's ground state needs \emph{in-out} radial correlation, supplied
@@ -702,8 +705,9 @@ count.  Given that the exponent has already moved once under a change of
 numerical domain, we no longer assert that the normalization would leave it
 fixed;\ that is an open check.
 
-\emph{Provenance of the numbers in this section.}  \textbf{[MEASURED]}  All
-values above are computed on a radial domain satisfying $R_{\max}\ge 3n_{\max}^{2}$,
+\emph{Provenance of the numbers in this section.}  \textbf{[MEASURED]}  The
+$1$-norm values and exponents above ($\|M\|_1$, $\|T'\|_1$ and their local
+slopes) are computed on a radial domain satisfying $R_{\max}\ge 3n_{\max}^{2}$,
 the convergence rule established in Appendix~\ref{app:box}, and were obtained
 by two independent routes --- exact grid-free evaluation of the Slater integrals
 in closed form, and converged quadrature on a graded mesh --- agreeing to four
@@ -824,7 +828,7 @@ $\sim\!10^{-16}$ (the $2$D-grid values $\{1,0.999,0.998\}$ are discretization
 error)---where the $L^2$ overlap's intra-center block is merely non-orthogonal
 (cond $5.8$, growing with basis), so the within-center disaster of
 Sec.~\ref{sec:obstruction} is genuinely absent from $S$; (ii) across two centers
-$S$ is better-conditioned than the $L^2$ overlap at every separation measured and markedly better at
+$S$ is better-conditioned than the $L^2$ overlap at every separation measured (basis size $6$) and markedly better at
 larger separation:
 \begin{center}
 \begin{tabular}{cccc}
@@ -838,8 +842,7 @@ $4.0$ & $6$ & $11.1$ & $\mathbf{4.4}$ \\
 \end{tabular}
 \end{center}
 but (iii) $\mathrm{cond}(S)$ still grows with basis size---\emph{polynomially},
-$\mathrm{cond}(S)\sim N^{\gvq{p60_sw_cond_exponent}{1.85}}$, essentially the same rate as the $L^2$ overlap's
-$N^{\gvq{p60_l2_overlap_exponent}{1.71}}$ (decisively power-law, not exponential), with the largest eigenvalue
+$\mathrm{cond}(S)\sim N^{\gvq{p60_sw_cond_exponent}{1.85}}$ (decisively power-law, not exponential), with the largest eigenvalue
 bounded, $\lambda_{\max}<2$, and all the growth in $\lambda_{\min}\to0$ as the
 basis approaches linear dependence---driven by the inter-center coupling
 (off-block magnitude $\sim0.4$--$0.6$), so the improvement over $L^2$ is only
@@ -865,23 +868,23 @@ two-block CBS constant of subspace-correction
 theory~\cite{eijkhout_vassilevski1991}.  In the
 sine basis the cross block is the finite section of a multiplication operator
 with symbol $j_0\!\left(kR\cot(\chi/2)\right)$, whose supremum $1$ is attained
-at $\chi=\pi$;\ the band-limited concentration rate at a quadratic symbol
-maximum gives
+at $\chi=\pi$;\ read at leading order, the band-limited concentration rate at a
+quadratic symbol maximum gives
 \begin{equation}
-1-\sigma_{\max}\;=\;\frac{(kR)^2}{24}\,\frac{\pi^2}{n^2}+o(n^{-2}),
+1-\sigma_{\max}\;\simeq\;\frac{(kR)^2}{24}\,\frac{\pi^2}{n^2},
 \label{eq:sigma_law}
 \end{equation}
-($n$ orbitals per center), i.e.\ the conditioning exponent is $2$
+($n$ orbitals per center), i.e.\ the conditioning exponent reads $2$
 asymptotically, with the single-parameter collapse
 $(1-\sigma_{\max})\,(n/kR)^2\to\pi^2/24$ (confirmed to $\sim\!1\%$ at $n=160$;\
-the leading-order derivation is asymptotic, the remainder is measured, not
+the law is a leading-order reading, and its remainder is measured, not
 bounded).  The fitted $N^{1.85}$ above---and the $N^{1.81}$ of the same
 quantity at $R=2$ in the sprint record---are pre-asymptotic slopes of this one
 law read on different windows.
 
 \textbf{[PRIOR ART]} Eq.~\eqref{eq:sigma_law} is not new \emph{as an
-asymptotic law}, and we claim only the identification (whose smoothness
-hypothesis our symbol does not meet --- see below --- so here the law is a
+asymptotic law}, and we claim only the identification (our matrix is
+Toeplitz minus Hankel --- see below --- so here the law is a
 leading-order reading confirmed by measurement).  It is the
 Kac--Murdock--Szeg\H{o} extreme-eigenvalue
 asymptotic~\cite{kac_murdock_szego1953}, stated there for Toeplitz sections:\ writing the relevant symbol in the
@@ -1037,11 +1040,11 @@ faces of one object is not settled --- our own reading has gone both ways ---
 and this paragraph takes the weaker, measured position.
 
 \textbf{[MEASURED + PRIOR ART]} Reading the symbol as a quotient yields a
-prediction, it survives its own control, and it is \emph{known} --- in a
-stronger form than the one measured here.  Ahmad, Al-Aidarous, Alrehaili,
-Ekstr\"om, Furci and Serra-Capizzano~\cite{ahmad2018} give the eigenvalues of
-the banded-Toeplitz analogue of this preconditioned pencil as an asymptotic
-expansion, and for matrices in the $\tau$ (DST-I) algebra, which the DST-I
+prediction, it survives its own control, and it is anticipated in the
+literature.  Ahmad, Al-Aidarous, Alrehaili,
+Ekstr\"om, Furci and Serra-Capizzano~\cite{ahmad2018} give numerical evidence
+for an asymptotic expansion of the eigenvalues of the banded-Toeplitz analogue
+of this preconditioned pencil, and for matrices in the $\tau$ (DST-I) algebra, which the DST-I
 diagonalizes, the statement is an identity:\ the
 eigenvalues are the ratio symbol sampled on the grid, with the weight
 cancelling identically.  \emph{Our Toeplitz-minus-Hankel form does not put our
@@ -1053,8 +1056,8 @@ genuinely-$\tau$ matrix.  The identity therefore covers the $\tau$
 \emph{idealisation} of this problem rather than the problem, and the gap is
 exactly the residue reported above:\ the grid-sampled $\tau$ prediction
 reproduces $\pi^2/24$ to $9\times10^{-6}$ while the true $\sigma_{\max}$
-departs by $0.26\%$.  So the measurement below confirms a theorem instead of
-establishing one, and the paper claims it as such.  Let the metric be deformed
+departs by $0.26\%$.  So the measurement below is consistent with that expansion
+and with the $\tau$ identity, and is not claimed as a new law.  Let the metric be deformed
 by any smooth positive
 radial weight $W$ on the Fock sphere --- the intra-center block becoming the
 finite section of $W$ and the cross-center block that of $W\,j_0$.  The
@@ -1127,8 +1130,8 @@ an exact, grid-free \emph{evaluation} win, not a conditioning improvement.  Two
 genuine conditioning levers do exist: at larger separation $\mathrm{cond}(S)\to1$
 rapidly while the $L^2$ overlap cannot follow (its intra-center conditioning grows
 with basis regardless); and gerade/ungerade symmetry adaptation exactly
-block-diagonalizes $S$, isolating a gerade sector whose $s$-sector conditioning is flat
-($\mathrm{cond}\approx2$, flat in basis and $R$) and confining all
+block-diagonalizes $S$, isolating a gerade sector whose $s$-sector conditioning is bounded
+($\mathrm{cond}\approx2$--$2.6$ in basis size and $R$) and confining all
 ill-conditioning to the ungerade sector---a free ${\sim}2\times$ effective-cost
 reduction in the homonuclear case.  The gerade flatness is itself derived:\ for
 equivalent centers the blocks are exactly $I\pm C$, and the near-dependent
@@ -1139,7 +1142,7 @@ classical fact that a self-adjoint Toeplitz operator's spectrum is the convex
 hull of its symbol's essential range~\cite{hartman_wintner1954}, so that
 $\mathrm{cond}(I+T(a))=(1+\max a)/(1+\min a)$
 (\texttt{tests/test\_paper60\_sigma\_law.py});\ the ``$\kappa\approx2$'' rows
-below are this constant read at small $n$.
+below are values at small $n$, below this limit.
 
 \textbf{[MEASURED]} This lever is a property of \emph{equivalent} centers, not of symmetry as such, and a probe on water ($\mathrm{H}_2\mathrm{O}$, $C_{2v}$: O${}+{}$2H) makes the distinction sharp. For an $s$-only shared-scale basis the only symmetry action is the H${}\leftrightarrow{}$H swap (O sits on the $C_2$ axis, fixed), so the totally-symmetric $A_1$ block---which holds the ground state---contains \emph{both} the O functions and the symmetric H combinations, and with them the O${}\leftrightarrow{}$H coupling between symmetry-\emph{inequivalent} centers that the group cannot remove. Building water's three-center SW metric exactly (every $s$--$s$ block depends only on inter-center distance) and adapting to $C_{2v}$, the $A_1$ ground-state block's conditioning \emph{grows}, $\mathrm{cond}(A_1)\sim N^{1.97}$ ($R^2=1.000$), essentially the raw metric ($19.9\to698$ over $N=6\to36$)---\emph{not} flat like the $\mathrm{H}_2^+$ gerade sector ($\mathrm{cond}\approx2$ throughout). Zeroing only the O${}\leftrightarrow{}$H block collapses it back to $\mathrm{cond}\approx2$, pinning that inequivalent-center coupling as the sole driver. The lever therefore does not transfer to a polyatomic with a symmetry-unique heavy center; it is confined to homonuclear-diatomic (equivalent-center) systems and their close analogs.
 The water block obeys the same law:\ the O${}\leftrightarrow{}$(H${}+{}$H) canonical correlations follow Eq.~\eqref{eq:sigma_law} with symbol curvature $c_{\rm sym}=R_{\rm OH}^2/24-R_{\rm HH}^2/96$ (exponent again $2$;\ the fitted $1.97$ is the same pre-asymptotic reading), and $\mathrm{cond}(A_1)\approx1.12\times(1+\sigma_{\max})/(1-\sigma_{\max})$ with a constant prefactor---the canonical correlation is the whole story.  The structural reason the symmetry cannot help is now exact:\ O and H are not exchanged by any group element, so both $1\pm\sigma$ eigenvector families remain inside $A_1$ and no block absorbs the divergent factor.  A low-rank escape is also closed \emph{structurally}:\ the coupling's singular spectrum discretizes the range of the symbol (its effective rank grows linearly with basis size, participation ratio $\approx7$ at $N=36$), and since $1-\sigma_k\approx c_{\rm sym}(k\pi)^2/n^2$, an exact rank-$r$ (Woodbury) treatment of the top correlations divides the residual $\kappa$ by $(r+1)^2$ only---a useful constant factor ($\approx40$--$75\times$ in $d_{\rm inv}$ terms at $N=12$--$36$) but never a change of exponent;\ flattening would need $r\propto n$, i.e.\ classically diagonalizing the whole coupling, the sparsity-destroying orthogonalization already excluded.
@@ -1242,12 +1245,12 @@ basis limitation, above the exact value)---and pins $\lambda_{\rm eff}=k_{\max}\
 Three readings: (i) the metric-free atomic case ($\kappa=1$, $d_{\rm inv}=0$) is recovered as the
 zero-penalty limit of the metric column, and needs no loop over $k$; (ii) the full SW metric costs $d_{\rm inv}\sim10^3$ by $N=16$; but
 (iii) the $\mathrm{H}_2^+$ ground state $\sigma_g$ is \emph{gerade}, and on this $s$-only basis the gerade sector's
-conditioning is flat ($\kappa_g\approx2$ across $N=4$--$20$), so the ground-state $S^{-1/2}$
-costs $d_{\rm inv}\approx16$--$18$ \emph{independent of basis size}---a ${\sim}60\times$
+conditioning stays bounded ($\kappa_g\approx2$ across $N=4$--$20$), so the ground-state $S^{-1/2}$
+costs $d_{\rm inv}\approx16$--$18$, \emph{bounded in basis size}---a ${\sim}60\times$
 reduction versus the full metric at $N=16$, on a register halved to
 $\lceil\log_2(N/2)\rceil$ qubits.  The gerade lever is thus not merely the $2\times$ symmetry
 factor of the previous paragraph: it delivers the chemically relevant state at a metric penalty
-that \emph{does not grow with basis size}.  This is the equivalent-center payoff (the ground-state lever for homonuclear diatomics and their close analogs, not for a general polyatomic).
+that \emph{stays bounded as the basis grows}.  This is the equivalent-center payoff (the ground-state lever for homonuclear diatomics and their close analogs, not for a general polyatomic).
 
 \begin{table}
 \caption{Block-encoding resource for the one-electron $\mathrm{H}_2^+$ isoenergetic secular
@@ -1281,7 +1284,7 @@ ratio-$1.6$ set (approaching completeness) blows up as $\mathrm{cond}\sim N^{6}$
 coverage gaps and still carries ${\sim}4\times$ the SW prefactor.  This is the classic Gaussian
 coverage-versus-linear-dependence trade-off; the Coulomb--Sturmians soften it on the
 $s$-sector rather than escaping it --- the $s$-sector metric is polynomially conditioned
-($\mathrm{cond}(S)\sim N^{1.85}$ on this window;\ derived asymptote $N^2$,
+($\mathrm{cond}(S)\sim N^{1.85}$ on this window;\ leading-order asymptote $N^2$,
 Eq.~\eqref{eq:sigma_law}) with a small prefactor --- and with $\ell>0$ they
 meet the same trade in full, since the $\sigma$-basis metric's conditioning is
 exponential in the number of shells (Sec.~\ref{sec:molecular}).  Production Gaussian simulation of course absorbs the overlap
@@ -1358,7 +1361,7 @@ result above, the honest summary on the $s$-sector is that the metric's \emph{co
 is removable at $M=2$ and on water's bent $A_1$ block, its \emph{locality} cost is capped by the chirp, and its
 \emph{$\ell$-block} cost is not a conditioning effect at all.
 
-\textbf{[MEASURED]} \textbf{The lever reaches the polyatomic case the gerade
+\textbf{[MEASURED]} \textbf{The lever reaches water's bent $A_1$ block, a polyatomic case the gerade
 lever cannot}, and the structural reason is that the degeneracy's \emph{direction}
 is geometry-independent, and the degeneracy itself is a known one:\ a kernel
 matrix whose entries all tend to a common value degenerates to a rank-one
@@ -1474,10 +1477,11 @@ honest form:\ untreated $\alpha\sim n$ and $d_{\rm inv}\sim n^{2}$, so the
 product scales as $n^{3}$;\ preconditioned with $G$ obtained by \emph{composing}
 $P^{-1/2}$ with $I-C$, the degree goes flat but $\alpha$ inherits
 $\|P^{-1/2}\|^{2}\sim n^{2}$, giving $n^{2}$;\ with a direct encoding of $G$ at
-the floor it would be $n$.  The third row is not hypothetical:\ the direct
-encoding exists, and the rest of this subsection constructs it.  \textbf{So the
-lever is worth two powers of $n$, taking the metric penalty from $n^{3}$ to
-$n$.}
+the floor it would be $n$.  The rest of this subsection constructs the matrix
+the third row encodes;\ the encoding itself (the circulant embedding) is standard
+but not laid out here, so the row is a resource model.  \textbf{So, in this
+resource model, the lever is worth two powers of $n$, taking the metric penalty
+from $n^{3}$ to $n$.}
 
 \textbf{[SYMBOLIC + MEASURED]} The construction is available because
 $G$'s symbol is a \emph{ratio} of two symbols that vanish to the same order.
@@ -1539,7 +1543,7 @@ $R=1.4\to10$;\ at Table~\ref{tab:resource}'s $N=16$ the $R=1.4$ figure is
 larger still, so the lever is stronger than these numbers suggest), while the Gaussian metric
 stays $\sim\!2\times10^3$---its intra-center linear dependence does not relax with separation.
 
-\textbf{[MEASURED]} Two probes price the derived law's exploitability (resource-model tier;
+\textbf{[MEASURED]} Two probes price the law's exploitability (resource-model tier;
 CHANGELOG v4.105.0).  \emph{Spectrum-aware inversion}---replacing the worst-case interval
 approximation for $S^{-1/2}$ by constrained interpolation on the \emph{known} spectrum
 $\{1\pm\sigma_k\}$ (classically computable by an $O(N^3)$ values-only SVD that touches no
@@ -1660,22 +1664,22 @@ growth, and is paid for by an accuracy floor whose mechanism is
 Eq.~\eqref{eq:scale_lock}:\ the metric-free form exists only at the scale
 $\lambda=p_\kappa$, and that scale is not the variational optimum.  The error is
 largest for the \emph{ground state} --- $6.8$~mHa there at $K=452$, but
-$1.72$~mHa for $2\,^{1}S$ at identical encoding cost, and---on the $s$-only
-ladder at $K=105$---falling by $4.3\times$, $3.0\times$ and $2.6\times$ across
-the first three rungs of the $^{1}S$ ladder.  Read as a ground-state route to chemical accuracy it is not
+$1.72$~mHa for $2\,^{1}S$ at identical encoding cost;\ on the $s$-only
+ladder at $K=105$ the posing cost falls by $4.3\times$, $3.0\times$ and
+$2.6\times$ across the first four roots of the $^{1}S$ ladder.  Read as a ground-state route to chemical accuracy it is not
 one;\ read as a cheap fixed-accuracy tier it is an operating point.  Two
 questions stay open:\ whether any weighting potential of different radial shape
 preserves the Fock mapping, and whether the \emph{excited-state} operating point
 survives the state-preparation cost.  \emph{For molecules}, the
-Shibuya--Wulfman metric returns, with a self-consistency over the scale; on the $s$-sector it is genuinely better-conditioned than the
-$L^2$ overlap---its intra-center block is the identity---and much better at large
+Shibuya--Wulfman metric returns, with a self-consistency over the scale; on the $s$-sector it is better-conditioned than the
+$L^2$ overlap at the basis size measured---its intra-center block is the identity---and much better at large
 separation, but its inter-center coupling still costs conditioning that grows
 with basis size.  Two qualifications lift this from a caveat to a payoff.  The first is
 symmetry:\ because the $\mathrm{H}_2^+$ ground state is gerade and the gerade
-sector's conditioning is \emph{flat} in basis size (at the constant
-$2.555041\ldots$, so flat rather than absent---Table~\ref{tab:resource} still
-charges it), the ground-state block-encoding pays a metric penalty that does not
-grow, and the growth is confined to the excited/ungerade states.  That first
+sector's conditioning stays \emph{bounded} in basis size (tending to the constant
+$2.555041\ldots$;\ bounded, not absent---Table~\ref{tab:resource} still
+charges it), the ground-state block-encoding pays a metric penalty that stays
+bounded, and the growth is confined to the ungerade sector.  That first
 lever is an \emph{equivalent}-center property, and a probe on water ($C_{2v}$)
 shows a symmetry-unique heavy center reinstates the raw growth in the
 ground-state ($A_1$) block (Sec.~\ref{sec:molecular}).  The second qualification

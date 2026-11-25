@@ -277,3 +277,178 @@ SMALL / UNBACKED logged:
   N^1.6 vs tracked 1.54; l.~1478 "constructs it"; l.~1618 why Avery's diagonal-T0 route does not escape is unstated.
 - Conclusion "Two questions stay open" lists atomic questions only (molecular N-electron OPEN and n_orb^2.2 absent).
 - Upgrade (strengthening = PI): Fock rigidity (Paper 23, [PRIOR ART]) may close the [OPEN] V_0-shape question.
+
+### Rule change + loop resumed (2026-11-24, v6.15.0, PI-directed)
+PI: a +1 step is a fluctuation, not a rise. Under it run 1 (3, 4, 2, 3) never rose; the loop resumes at round 5.
+
+### L1 round 5 (2026-11-24): 1 OWNER-LARGE (fix-introduced residue: eq:sigma_law still "derived" at l.869-877,
+l.1284, l.1542, with "+o(n^{-2})" beside "remainder not bounded"), fixed (equation now "\simeq", "reads 2",
+"leading-order reading"); C16 `p60-sigma-law-exact-derivation` widened; topic_to_paper_lookup "exponent exactly 2"
+fixed. Rounds 3, 4, 2, 3, 1.
+SMALL / UNBACKED logged:
+- Abstract l.~121 / Conclusion l.~1676 gerade "flat at" 2.555041: a limit and a bound (table 2.383 -> 2.554; the
+  resource table charges kappa 2.3); "bounded by and tending to".
+- Abstract l.~99 / Conclusion l.~1670 / l.~827 "better than L2 at every separation measured": one basis size (6);
+  SW N^1.85 vs L2 N^1.71, so the margin shrinks with N.
+- l.~1384 "only for a non-collinear M=3 or a non-coplanar M=4" excludes M = 2 (rank 1 = M-1).
+- l.~497 bold "Neither T' grouping is superlinear": off-diagonal local slope > 1 below K ~ 91, inside the K = 74-340
+  window.
+- l.~1477 "the rest of this subsection constructs it" vs l.~1529 "circulant embedding ... not laid out here"; table
+  row "G direct" encodes B != G.
+- l.~1361 bold "The lever reaches the polyatomic case" (water A_1 only; scoped in the next sentence).
+- l.~1420 "reproduces the N^1.97 of the probe above independently": only the exponent; raw series differ (183 vs
+  ~78 at N = 12).
+- l.~230 "the Sturmian basis is the worst" of two bases.
+- l.~1276 / abstract l.~125 ranges "10^2-3x10^2 / 10^3-10^4" fit kappa (217, 8.7e3), not d_inv (314, 1.8e4).
+- l.~912 "switches on exactly when L_max exceeds the bond length" (smooth law; NIT).
+- UNBACKED: l.~705-710 "all values ... two independent routes ... every leg": the criteria record two routes for the
+  2026-09-07 exponent legs only.
+- Upgrades (strengthening = PI): (U1) cond(G) <= sup(f/g)/inf(f/g) = 2.2296 at kR = 2 at every n (both I-C and
+  tri(1,2,1) are sine-space compressions of multiplication operators), and cond(I+C) <= 2.555 at every n; (U2) the
+  exponent 2 is provable from lambda_min(P) = 4 sin^2(pi/2(n+1)) times [inf f/g, sup f/g]; the constant stays measured.
+
+### L1 round 6 (2026-11-24): 2 OWNER-LARGE, both pre-existing (Introduction thesis "keeps lambda bounded" /
+"depends entirely on how the basis is posed", logged SMALL at L0b and round 1, graded LARGE as the paper's stated
+question-and-answer; abstract [PRIOR ART] clause presenting exponent 2 as the KMS asymptotic for this symbol), fixed;
+C16 `p60-intro-lambda-bounded` new, `p60-sigma-law-exact-derivation` widened. Rounds 3, 4, 2, 3, 1, 2 (+1 =
+fluctuation under the v6.15.0 rule).
+SMALL / NIT logged (new beyond round 5's list):
+- Conclusion l.~1670 "genuinely better-conditioned than the L2 overlap" drops "at every separation measured" (one
+  basis size); round 4's LARGE was the "uniformly" form.
+- Conclusion l.~1677 "growth is confined to the excited/ungerade states": the lever is a sector property (ungerade).
+- Abstract l.~140 "Its remaining question": the V_0-weighted N-electron metric question is also open.
+- Scope l.~689 "LCU 1-norm ||M||_1 of a fixed-size ... matrix as K grows": entrywise bound; "fixed atom".
+- l.~432 "102 isoenergetic configurations" cited to avery2006; criteria item 3 locates the wording in averyphd.
+- d_inv "16-18 independent of basis size" (l.~1246) vs rising cond 2.383 -> 2.554.
+- NITs: l.~341 "never present" (present and cancelling); l.~825 "within-center disaster" vs l.~227; l.~633
+  "state-independent through 4 1S" (eps_p varies ~20%); l.~1324 d_inv ~16 vs ~17; l.~1144 "homonuclear-diatomic
+  (equivalent-center)"; abstract "is what works" drops the falling-threshold caveat; l.~1633 Paper 59 scope (XY|XZ).
+
+### L1 round 7 (2026-11-24): 1 OWNER-LARGE, fix-introduced (l.~607 "The sublinearity itself is not [a consequence
+of the lock]: its strength depends on the growth rule", L0b residue, now contradicting the round-6 Introduction
+thesis and the free-scale K^1.95 / K^2.75 data), fixed ("The strength of the sublinearity is not"); C16
+`p60-sublinear-not-construction` widened. Rounds 3, 4, 2, 3, 1, 2, 1.
+SMALL / NIT logged (new beyond rounds 5-6):
+- l.~843 "essentially the same rate as the L2 overlap's N^1.71": 1.71 is the one-centre helium L2 overlap
+  (registry p60_l2_overlap_exponent), 1.85 the two-centre SW metric; feeds "only modest at bonding distance".
+- Conclusion l.~1665 "falling by 4.3x, 3.0x, 2.6x" attached to "the error"; the ratios are of the posing cost.
+- l.~744 "a single figure of merit, the 1-norm" vs l.~637 state preparation as the remaining cost.
+- l.~306 "The metric-free posing exists ... pays ... by orders of magnitude": the fixed-S Monkhorst-Jeziorski posing,
+  not the paper's metric-free sense.
+- NITs: l.~664 "comparisons below" (above); l.~1251 "previous paragraph" (sec:molecular l.~1135).
+
+PI decision (2026-11-24): rounds 5-7 are counted as rounds 1-3 of loop run 2 (started under the +1 rule), so the
+8-round cap counts from the restart. Run 2 tally so far: 1, 2, 1.
+
+### Loop run 2, round 4 (2026-11-24): 2 OWNER-LARGE, both pre-existing and logged SMALL in rounds 5-7 (regraded:
+abstract/Conclusion "flat at 2.555041 ... does not grow" states the limit as the value, table rises 2.383 -> 2.554,
+tab:resource charges 2.3; "The third row is not hypothetical: the direct encoding exists ... constructs it" vs the
+Scope's "not laid out here"), fixed (bounded, tending to; resource model) + body restatements l.~1133, l.~1145;
+Conclusion "excited/ungerade states" -> "ungerade sector" (in the opened unit); claim matrix row 685 reworded;
+C16 `p60-gerade-flat-at-constant`, `p60-direct-encoding-constructed` new. Run 2: 1, 2, 1, 2 (+1 fluctuations).
+SMALL logged (new beyond rounds 5-7):
+- l.~702-706 normalization open check (L2-normalized vs potential-weighted) vs l.~576 derivation; the abstract and
+  Conclusion omit this open item on the headline exponent.
+- l.~617 "it is free" vs state-preparation cost l.~637.
+- l.~972 "The constant nevertheless holds" (measured; "is confirmed numerically").
+- l.~402 / l.~614 "for any weighting potential" justified for separable V_0 only.
+- l.~1660 "strongest under the fixed-l_max rule" (two rules measured); l.~1545 [MEASURED] on a resource-model
+  sentence; water "not flat like the H2+ gerade sector (cond~2 throughout)".
+
+### Loop run 2, round 5 (2026-11-24): 1 OWNER-LARGE, fix-introduced (Conclusion attaches the K = 105 posing-cost
+ratios 4.3x / 3.0x / 2.6x to "the error"; logged SMALL in round 7, regraded), fixed ("the posing cost falls ...
+across the first four roots"); C16 `p60-conclusion-floor-at-k452` widened. UNBACKED -> TIER: l.~708 "All values
+above ... two independent routes ... every leg" narrowed to the 1-norm values and exponents (the only legs the
+2026-09-07 two-route record covers); C16 `p60-all-values-two-routes` new. Run 2: 1, 2, 1, 2, 1.
+SMALL logged (new beyond earlier rounds):
+- l.~1248-1253 "independent of basis size" / "does not grow with basis size": same family as the round-4 LARGE,
+  so FIXED under the families rule ("bounded in basis size", "stays bounded as the basis grows"); C16
+  `p60-gerade-flat-at-constant` widened, fired on l.1250 and l.1253 before the fix.
+- l.~1124 "mitigated, not dissolved ... cannot simply be transformed away" vs l.~1335 "too pessimistic on the
+  conditioning axis" (later revised in place, earlier sentence left).
+- Abstract l.~64-71 Q^3.3 vs Q^1.2 drops the "controlled s-sector helium construction" scope (again).
+- NITs: l.~1238 "The algorithm binds" (classical solve); abstract l.~53 "first three rungs" (four roots).
+
+### Loop run 2, round 6 (2026-11-24): 2 OWNER-LARGE, pre-existing (Conclusion "genuinely better-conditioned than
+the L2 overlap" on one basis size, with the body setting the two-centre SW N^1.85 against the ONE-centre helium L2
+overlap's N^1.71 (registry p60_l2_overlap_exponent convention); bold "The lever reaches the polyatomic case the
+gerade lever cannot" vs "established for M = 2 and water's bent A_1; the collinear case is open"), fixed (scoped to
+the basis size measured; the mismatched comparator deleted; "reaches water's bent A_1 block"); C16
+`p60-uniformly-better-l2` and `p60-noncollinear-m3-established` widened. Run 2: 1, 2, 1, 2, 1, 2.
+Owed (not done; test-or-tier would BUILD): the two-centre cond(L2) growth at R = 2 for N = 12-16 is never
+measured, so whether SW stays better past N = 6 is open.
+SMALL logged (new beyond earlier rounds):
+- l.~1497 "alpha = 0.372 rather than the composed 3196. That recovers exactly the factor": the table's direct alpha
+  is 125.5 (factor ~25), 0.372 is B's subnormalization alone.
+- l.~443 "The machinery is correct, including the higher-l angular correlation": no backing named.
+- l.~473 "Every exponent in this paper is quoted for helium" (molecular exponents are H2+, H2, water).
+- Conclusion gerade sentence lacks an inline s-sector qualifier (criteria item 7 form).
+- NITs: abstract l.~134 raw N^1.97 vs grid N^1.96; l.~1143 Hartman-Wintner cited for a Toeplitz-minus-Hankel C;
+  abstract l.~48 "because" explains equal cost, not which state is largest.
+
+### Loop run 2, round 7 (2026-11-24): 0 OWNER-LARGE. Run 2: 1, 2, 1, 2, 1, 2, 0. No edits this round.
+SMALL logged (new beyond earlier rounds; the rest repeat):
+- l.~1042 / l.~1059 "confirms a theorem instead of establishing one" understates: the W-invariance is measured on
+  the actual (non-tau) problem (upgrade direction, PI).
+- Abstract l.~147 / l.~1649 "measured molecular savings are the metric levers (...)" omits dropping redundant
+  directions (measured l.~1206-1211).
+- Conclusion "Two questions stay open" omits the atomic normalization open check (l.~704); abstract K^0.82 lacks it.
+- Acknowledgments' own-results list omits the finite-section identification, the l-block specialization and the
+  symbol-point realization (understatement).
+- l.~306 the fixed-S molecular posing called "metric-free"; l.~1546 two tiers on one sentence.
+- NITs: l.~1383 collinear formula assumes equal spacing; abstract l.~137 [OPEN] tag on a non-open sentence.
+
+### Loop run 2, round 8 (2026-11-24): 0 OWNER-LARGE. Run 2: 1, 2, 1, 2, 1, 2, 0, 0 -> L1 CLEAN.
+SMALL logged (new beyond earlier rounds):
+- l.~619 "only the delivered accuracy differs" vs l.~637 state-preparation cost (self-contradiction).
+- Abstract l.~112 smoothness hypothesis attributed to KMS; the body (l.~950) says it is Boettcher-Widom's (written
+  by the round-6 fix; sent to the L3 citation lane).
+- Abstract l.~109 "Avery and Avery's remedy" (body: their remedy for the density expansion, applied to the metric).
+- l.~1541 "the R = 1.4 figure is larger still, so the lever is stronger" (no N = 16 values given).
+- l.~1669 "Read as a ground-state route to chemical accuracy it is not one" invites an excited-state upgrade.
+- NITs: l.~85 "over the computed range K=74-164" (fit window; computed to 514); l.~1476 d_inv ~ n^2 (n^2 log n);
+  l.~1551 "8-10x" vs 7.7x chain; l.~1147 "homonuclear-diatomic" narrower than the equivalent-center argument.
+
+### L2 (2026-11-24): nothing to build. The n_orb^2.2 "UNBACKED" (rounds 1, 3) was wrong:
+tests/test_sturmian_molecular_lambda.py fits it over n_orb = 2, 4, 6, 8. Other UNBACKED rows were tiered in-loop
+(the provenance sentence) or are not load-bearing (SMALL debt).
+
+### L3 citation round 1 (2026-11-24): 2 verified (1 WRONG, 1 OVERSTATED), fixed. Code unit: no tests/ or geovac/
+change beyond a docstring (run 1), no code reviewer dispatched.
+- WRONG: abstract + l.~886 gave "our symbol does not meet [KMS's] smoothness hypothesis" as the reason KMS does not
+  cover eq:sigma_law. KMS 1953 Condition B (p.785) is local at the extremum (the symbol appears to meet it); the gap
+  is Toeplitz minus Hankel vs Toeplitz sections (owner l.~1050). Fixed by that owner wording; C16
+  `p60-kms-smoothness-hypothesis`. Written by the round-6 fix.
+- OVERSTATED: Ahmad et al. give NUMERICAL EVIDENCE (abstract, PM-verified; arXiv 2203.11338: "such a theory is not
+  available in the preconditioning setting"); "known --- in a stronger form" / "as an asymptotic expansion" /
+  "confirms a theorem" fixed; claim matrix row 702 likewise; C16 `p60-ahmad-theorem`.
+SMALL logged:
+- l.~969-971 "what diverges is sum_j j|c_j|, which is the hypothesis Boettcher-Widom state": BW's condition is
+  sum |k||b_k| on the cofactor b = a/|1-t|^2, not on the symbol's c_j (presumably also violated; not shown). l.~950
+  "our symbol does not satisfy the smoothness hypothesis under which [BW] state the constant" rests on it.
+- l.~436: also cite averyphd for the -2.90250 figure (quoted wording and number are printed there, p.12).
+- avery2017 (Acknowledgments credit) UNREADABLE this round; Hartman-Wintner primary paywalled (secondary agrees).
+
+### L3 citation round 2 (2026-11-24): 0 verified -> L3 CLEAN. KMS (full scan, Ch. III Toeplitz forms; Hankel term
+absent from both its matrix classes) and Ahmad et al. (open-access PDF: eq. (1) stated experimentally; Appendix
+Thm 1 proves order zero; eqs. (20), (22) give the tau identity) support the rewritten sentences.
+SMALL logged:
+- l.~1051 "tau membership requires the coefficient sequence to terminate, which the matching polynomial's does":
+  per Ahmad et al. eq. (20), T_n = tau_n + H_n with Hankel corners at both ends; a sine section c_{i-j} - c_{i+j}
+  removes only one, so termination is necessary, not sufficient. Check how the matching-polynomial and "genuinely
+  tau" control matrices are built in code before rewording.
+- Optional: cite Bini-Capovani 1983 for the tau algebra; Ahmad et al. prove the order-zero case (paper understates).
+
+### Prose follow-up round 1 (2026-11-24): 0 OWNER-LARGE -> prose follow-up CLEAN.
+SMALL / UNBACKED logged (new):
+- l.~1076 "not by any momentum-space weight multiplying it" vs the paper's own control W = 1 + cos chi (0.828);
+  "any smooth positive" weight, and two of four tested weights are not smooth at the poles.
+- UNBACKED l.~1078 "the L2 overlap degrades with the same exponent but a constant larger by ~1.4, which is what a
+  non-multiplication metric is expected to look like".
+- Abstract / l.~886 name only the Toeplitz-minus-Hankel reason; l.~950 adds the BW hypothesis (and l.~979 leaves a
+  weaker hypothesis open). Possible UNDERCLAIM: "the growth law is not new" (no cited theorem covers this class).
+- l.~1141 Hartman-Wintner applied to a T-H matrix without the caveat (true as a compression of a multiplication op).
+- l.~797 "[ESTABLISHED, from Avery] Molecularly there is no closed-form counterpart": Avery give weights "found
+  numerically", which does not establish non-existence.
+- l.~636 query count "state-independent" (eps_p varies 1.2x); l.~389 lowest-root premise before the inertia proof.
+- Paper 58 l.~1599 "moves only through screening": confirm against Paper 58.

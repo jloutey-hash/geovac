@@ -11757,6 +11757,8 @@ REGISTRY = [
                    r"|not\s+of\s+the\s+isoenergetic\s+construction"
                    r"|advantage\s+belongs\s+to\s+that\s+rule\s+rather\s+than\s+to\s+the\s+method"
                    r"|sublinearity\s+itself\s+is\s+not:\\?\s*that\s+belongs\s+to\s+the\s+growth\s+rule"
+                   # widened L1 round 7 (2026-11-24): residue "The sublinearity itself is not: its strength depends"
+                   r"|sublinearity\s+itself\s+is\s+not:\\?\s*its\s+strength"
                    r"|since\s+it\s+belongs\s+to\s+the\s+basis-growth\s+rule"
                    r"|advantage\s+belongs\s+to\s+the\s+\*\*basis-growth\s+rule"
                    r"|advantage\s+belonging\s+to\s+the\s+fixed-l_max\s+growth\s+rule"
@@ -11813,7 +11815,9 @@ REGISTRY = [
         # reduction); for a generic triangle the rank count predicts it but it was not built.
         "pattern": r"\$?M\s*=\s*2\$?,?\s+and\s+(?:for\s+)?(?:\\emph\{)?non-collinear\}?\s*\$?M\s*=\s*3"
                    r"|M=2\s+and\s+non-collinear\s+M=3"
-                   r"|exactly\s+why\s+a\s+fixed\s+rank-\$\(M-1\)\$\s+rotation\s+removes\s+it\.",
+                   r"|exactly\s+why\s+a\s+fixed\s+rank-\$\(M-1\)\$\s+rotation\s+removes\s+it\."
+                   # widened run 2 round 6 (2026-11-24): bold class claim "reaches the polyatomic case"
+                   r"|lever\s+reaches\s+the\s+polyatomic\s+case",
         "exempt_if_nearby": withdrawal_marker("p60-noncollinear-m3-established"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11837,11 +11841,152 @@ REGISTRY = [
                    r"|conditioning\s+exponent\s+is\s+exactly\s+\$2\$\s+asymptotically"
                    r"|conditioning\s+law\s+has\s+a\s+leading-order\s+derivation"
                    r"|exponent\s+again\s+exactly\s+\$2\$"
-                   r"|obeys\s+the\s+same\s+exact\s+law",
+                   r"|obeys\s+the\s+same\s+exact\s+law"
+                   # widened L1 round 5 (2026-11-24): the "derivation"/"derived" residue at eq:sigma_law
+                   r"|leading-order\s+derivation\s+is\s+asymptotic"
+                   r"|derived\s+asymptote\s+\$N\^2\$"
+                   r"|derived\s+law's\s+exploitability"
+                   r"|exponent\s+exactly\s+2;\s+fitted"
+                   # widened L1 round 6: abstract presents exponent 2 as the KMS theorem's for this symbol
+                   r"|asymptotic\s+exponent\s+\$2\$,\s+is\s+the\s+Kac",
         "exempt_if_nearby": withdrawal_marker("p60-sigma-law-exact-derivation"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
         "note": "Registered 2026-11-24 (/qa paper_60 L0b: tier above its backing).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-kms-smoothness-hypothesis",
+        # /qa paper_60 loop run 2, L3 citation round 1 (2026-11-24), WRONG. The abstract and l.~886 gave as the
+        # reason KMS does not cover eq:sigma_law that "our symbol does not meet [its] smoothness hypothesis". KMS 1953
+        # Condition B (p.785) is local at the extremum, which the symbol appears to meet; the gap is that the matrix
+        # is Toeplitz minus Hankel while KMS treat Toeplitz sections (the paper's own l.~1050).
+        "pattern": r"Szeg\\H\{o\}\s+asymptotic\s+\(whose\s+smoothness\s+hypothesis"
+                   r"|identification\s+\(whose\s+smoothness\s+hypothesis",
+        "exempt_if_nearby": withdrawal_marker("p60-kms-smoothness-hypothesis"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L3: KMS hypothesis misattributed).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-ahmad-theorem",
+        # /qa paper_60 loop run 2, L3 citation round 1 (2026-11-24), OVERSTATED. Ahmad et al. (Numer. Algorithms,
+        # 2017/18) "provide numerical evidence" that the Bogoya-Boettcher-Grudsky-Maximenko expansion extends to
+        # preconditioned banded Toeplitz matrices (abstract; title is a question); arXiv 2203.11338: "such a theory is
+        # not available in the preconditioning setting". The paper said "known --- in a stronger form" and "confirms
+        # a theorem".
+        "pattern": r"it\s+is\s+\\emph\{known\}\s+---\s+in\s+a\s+stronger\s+form"
+                   r"|confirms\s+a\s+theorem\s+(?:instead\s+of|rather\s+than)\s+establishing",
+        "exempt_if_nearby": withdrawal_marker("p60-ahmad-theorem"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L3: numerical evidence presented as a theorem).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-all-values-two-routes",
+        # /qa paper_60 loop run 2, round 5 (2026-11-24), UNBACKED -> TIER. "All values above ... two independent
+        # routes ... agreeing to four decimal places on every leg": the two-route record (done.md, 2026-09-07) covers
+        # the 1-norm legs only (||M||_1, ||T'||_1, local slopes), not the free-scale, posing-cost, K = 452 or
+        # state-preparation numbers added later to the section.
+        "pattern": r"\\textbf\{\[MEASURED\]\}\s+All\s+values\s+above\s+are\s+computed\s+on\s+a\s+radial\s+domain",
+        "exempt_if_nearby": withdrawal_marker("p60-all-values-two-routes"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 run 2 round 5: provenance wider than its record).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-gerade-flat-at-constant",
+        # /qa paper_60 loop run 2, round 4 (2026-11-24), OWNER-LARGE. Abstract/Conclusion: gerade conditioning "flat at"
+        # 2.555041 and "does not grow"; the owner derives cond(I+C) -> 2.555 as a LIMIT, its table rises 2.383 ->
+        # 2.537 -> 2.554 (n = 10, 40, 160), and tab:resource charges kappa = 2.3. Owner now: bounded, tending to it.
+        "pattern": r"flat\s+at\s+an\s+exact\s+constant\s+of\s+the\s+sinc"
+                   r"|flat\}?\s+in\s+basis\s+size\s+\(at\s+the\s+constant"
+                   r"|flat\s+rather\s+than\s+absent"
+                   # widened run 2 round 5: the body locus of the same family (tab:resource reading (iii))
+                   r"|\\emph\{independent\s+of\s+basis\s+size\}---a"
+                   r"|penalty\s+that\s+\\emph\{does\s+not\s+grow\s+with\s+basis\s+size\}",
+        "exempt_if_nearby": withdrawal_marker("p60-gerade-flat-at-constant"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 run 2 round 4: limit stated as the measured value).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-direct-encoding-constructed",
+        # /qa paper_60 loop run 2, round 4 (2026-11-24), OWNER-LARGE. "The third row is not hypothetical: the direct
+        # encoding exists, and the rest of this subsection constructs it" vs the owner Scope: "the circulant embedding
+        # of B is standard but not laid out here, so the counts remain a resource model" (criteria item 19).
+        "pattern": r"third\s+row\s+is\s+not\s+hypothetical"
+                   r"|direct\s+encoding\s+exists,\s+and\s+the\s+rest\s+of\s+this\s+subsection\s+constructs\s+it",
+        "exempt_if_nearby": withdrawal_marker("p60-direct-encoding-constructed"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 run 2 round 4: resource model presented as constructed).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-intro-lambda-bounded",
+        # /qa paper_60 L1 round 6 (2026-11-24), OWNER-LARGE. The Introduction's thesis asked whether the encoding
+        # "keeps lambda bounded" and answered that it "depends entirely on how the basis is posed". The body proves
+        # ||T0||_1 ~ Z sqrt(2K) ln(K/2) (unbounded), lambda ~ K^0.82, and the strength of the sublinearity depends on
+        # the growth rule.
+        "pattern": r"encoding\s+keeps\s+\$\\lambda\$\s+bounded"
+                   r"|depends\s+entirely\s+on\s+\\emph\{how\s+the\s+basis\s+is\s+posed\}",
+        "exempt_if_nearby": withdrawal_marker("p60-intro-lambda-bounded"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-24 (/qa paper_60 L1 round 6: Introduction thesis stronger than the body).",
         "files": [
             "papers/group*/*.tex",
             "papers/synthesis/*.tex",
@@ -12068,7 +12213,11 @@ REGISTRY = [
         # /qa paper_60 L1 round 4 (2026-11-24), OWNER-LARGE. "S is uniformly better-conditioned than the L2 overlap":
         # backed at one basis size (6) and three R; the fitted exponents (S N^1.85 vs L2 N^1.71) leave uniformity in
         # N unbacked.
-        "pattern": r"uniformly\s+better(?:-conditioned)?\s+than\s+the\s+\$L\^2\$",
+        "pattern": r"uniformly\s+better(?:-conditioned)?\s+than\s+the\s+\$L\^2\$"
+                   # widened run 2 round 6 (2026-11-24): the Conclusion's unscoped form, and the comparator mismatch
+                   # (SW two-centre N^1.85 set against the ONE-centre helium L2 overlap's N^1.71)
+                   r"|genuinely\s+better-conditioned\s+than\s+the"
+                   r"|essentially\s+the\s+same\s+rate\s+as\s+the\s+\$L\^2\$\s+overlap's",
         "exempt_if_nearby": withdrawal_marker("p60-uniformly-better-l2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -12088,7 +12237,9 @@ REGISTRY = [
         # /qa paper_60 L1 round 4 (2026-11-24), OWNER-LARGE (fix-introduced in round 1). The Conclusion labelled the
         # K = 452 errors (6.8 / 1.72 mHa) "the floor"; the owner says the 2^1S saturation is a model-selection reading
         # and quotes floors only as brackets.
-        "pattern": r"floor\s+is\s+largest\s+for\s+the\s+\\emph\{ground\s+state\}\s+---\s+\$6\.8\$",
+        "pattern": r"floor\s+is\s+largest\s+for\s+the\s+\\emph\{ground\s+state\}\s+---\s+\$6\.8\$"
+                   # widened run 2 round 5 (2026-11-24): posing-cost ratios (4.3x, 3.0x, 2.6x) attributed to "the error"
+                   r"|ladder\s+at\s+\$K=105\$---falling\s+by\s+\$4\.3",
         "exempt_if_nearby": withdrawal_marker("p60-conclusion-floor-at-k452"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

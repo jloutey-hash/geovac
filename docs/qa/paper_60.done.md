@@ -13,12 +13,12 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **STATUS (2026-11-24): /qa loop run 1 (v6.14.3, PI-invoked, unseeded) = STOPPED AT THE NON-CONVERGENCE
-> OFF-RAMP (no verdict).** L0a sources first fixed 16 citation/attribution rows (Avery's own text: the -2.90250 Ha
-> figure is "102 isoenergetic configurations" in a non-Goscinskian basis, not an "ordinary variational CI");
-> L0b inventory 5 OWNER-LARGE families; L1 rounds 3, 4, 2, 3 OWNER-LARGE (a second rise). Every verified LARGE fixed
-> with a C16 entry; the round-4 fixes are unreviewed. RESEARCH-GRADE not earned. Criteria items 3, 8, 11, 17, 26
-> re-frozen 2026-11-24 under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
+> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0, PI-directed resume under the +1-fluctuation rule) = L1 CLEAN,
+> L2 nothing to build, L3 CLEAN, prose follow-up CLEAN; checkpointed before L5 (claim-search DELTA, then FULL).**
+> Run 1 (v6.14.3) rounds 3, 4, 2, 3 re-read under the new rule as non-rising; run 2 rounds 1, 2, 1, 2, 1, 2, 0, 0
+> (PI: the 8-round cap counts from the restart). L3 fixed the KMS hypothesis reason (Toeplitz minus Hankel) and
+> the Ahmad et al. tier (numerical evidence). RESEARCH-GRADE pending L5. Criteria items 3, 8, 11, 17, 26 re-frozen
+> 2026-11-24 under the PI's standing rule (deflations). Previous: FULL #3 (2026-11-22, v6.8.9) = FAIL.**
 
 > **RUN 2026-09-11 — DELTA verification, unseeded: DEFECTS, remediated. NOT certified.**
 > Five dimensions. Deterministic layer 12/12. Citations CLEAN. **2 LARGE + 25
@@ -768,6 +768,17 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-24 — **/qa loop run 2 (v6.15.0, PI-directed resume, unseeded) = L1 CLEAN (run 2 rounds 1, 2, 1, 2, 1,
+  2, 0, 0), L2 nothing to build, L3 citations CLEAN in 2 rounds, prose follow-up CLEAN; checkpointed before L5.**
+  The PI raised the off-ramp tolerance (a +1 step is a fluctuation, not a rise; /qa skill change, MINOR) and
+  directed the loop to continue; at the round cap the PI ruled the cap counts from the restart. 11 OWNER-LARGE
+  fixed across the rounds, each gate-first and fire-tested both ways (eq:sigma_law "derived" residue; Introduction
+  thesis "keeps lambda bounded"; abstract KMS clause; scale-lock summary "sublinearity itself is not"; gerade "flat
+  at 2.555" (a limit; table rises); "the direct encoding ... constructs it" (resource model); Conclusion posing-cost
+  ratios called "the error"; Conclusion "genuinely better-conditioned than L2" and the one-centre 1.71 comparator;
+  bold "reaches the polyatomic case"); provenance "All values ... two routes" TIERED to the 1-norm legs. L3: KMS
+  reason corrected to Toeplitz minus Hankel (KMS Condition B is local); Ahmad et al. = numerical evidence. C16: 6
+  new entries, 7 widened. No criterion re-frozen this run.
 - 2026-11-24 — **/qa loop run 1 (v6.14.3, PI-invoked, unseeded; criteria quoted and confirmed) = STOPPED,
   NOT CONVERGING (off-ramp 3: a second rise). No verdict; RESEARCH-GRADE not earned.** L0 gates 14/14 PASS;
   coverage before 6/13. **L0a sources first** (two Opus citation reviewers, 49 external bibitems; Avery's PhD thesis

@@ -230,9 +230,10 @@ One invocation takes an owner paper from its current state to a certifying verdi
 **Stop rule.**
 - **Clean:** two consecutive rounds with zero verified OWNER-LARGE. Go to L2.
 - **Converging:** continue while each round's count is at most the previous round's plus 2. One upward wobble per loop is allowed.
+- **Fluctuation (added 2026-11-24, PI-directed):** a rise of exactly 1 over the previous round is a fluctuation, not a rise. It does not count toward "a second rise". *Why:* run 1 of Paper 60 (rounds 3, 4, 2, 3) stopped on two +1 steps while the pre-existing defect pool was visibly draining; at counts this small, +1 is reviewer-to-reviewer noise.
 - **Not converging (off-ramp):** any one of
-  - two consecutive non-zero rounds with no decrease;
-  - a second rise;
+  - two consecutive round-to-round steps with no decrease (e.g. 3, 3, 3 or 2, 3, 3; a fluctuation counts as no decrease here);
+  - a second rise (a step of +2; fluctuations excluded);
   - fix-introduced findings forming the majority of two consecutive rounds (the loop is reading its own edits).
 - **Cap:** 8 rounds. Reaching it is an off-ramp.
 - **Record per round:** OWNER-LARGE count (fix-introduced / pre-existing), SURFACE entries converted, and words added and removed.
