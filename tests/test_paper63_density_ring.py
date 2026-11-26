@@ -948,8 +948,7 @@ def _apply_Q_num(Q, thY, tv):
     return abs(sum(terms)) / max(abs(x) for x in terms)
 
 
-@pytest.mark.slow
-def test_correlated_triangle_sits_on_the_k3_rung():
+def test_correlated_triangle_sits_on_the_k3_rung():  # default tier (1.5 s): backs the gamma = 1 falsifier
     """Rejects 'the correlated triangle sits on the elliptic rung or lower' (registered QG2) and
     'Y is algebraic': on Y itself, from an independent evaluation of the kite, the order-four
     annihilator vanishes to 1e-10 of its largest term at three t, a 1e-4 change in one coefficient

@@ -272,6 +272,7 @@ One invocation takes an owner paper from its current state to a certifying verdi
 - Run a claim-search DELTA.
 - If it is CLEAN-DELTA, fire the FULL certifying run in the same invocation (only a FULL can PASS).
 - If either pass finds an OWNER-LARGE, return to L1 **once**. A second L5 failure is an off-ramp.
+- **A guard gap is the PM's to fix, not an off-ramp (added 2026-11-25, PI-directed).** When an L5 code LARGE is only that a claim's test is missing, too weak, or cannot fail on its named wrong answer, and the claim itself checks out, the PM builds or strengthens the guard without asking: as its own step after any fix, fire-tested against the wrong answer, and reviewed by asking what wrong answer it would still accept. Any part a test cannot back is disclosed in the paper as record-only (a deflation the PM applies). Then re-run the code dimension only with a fresh reviewer; the other dimensions keep their verdicts unless the fix edited their units. *Why:* Paper 63's FULL #6 stopped at the off-ramp on a kite guard that compared stored data with itself; the PI's answer was to build the test, and "we should feel free to write tests without asking me". A test that backs a claim already made changes no claim.
 - Each pass gets its own ordinary run line.
 
 **Off-ramps.** Stop, checkpoint the work so far without claiming a verdict, and report to the PI:

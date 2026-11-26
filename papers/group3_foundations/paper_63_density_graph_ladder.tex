@@ -1731,15 +1731,17 @@ points at $t=1/2,1,3/2,2$, and the order-three piece mapped exactly from
 $F_3$'s operator twisted by $t$, so the K3 piece is present at both values, in $Y$'s minimal operator at $\gamma=1/2$ and in the annihilator found at $\gamma=3$.  So at $\gamma=3$ colliding thresholds remove nothing from the kite's operator,
 which keeps order six there (next sentence), nor from the annihilator found
 for $Y$, and the drop at $\gamma=1$ is read as the equal-mass degeneration, as in the equal-mass
-sunrise of Bloch and Vanhove~\cite{blochvanhove2015}.  The kite's operator in $z$ has order
-six at $\gamma=1/2$, $3/2$, $2$ and $3$, with genuine singular points
+sunrise of Bloch and Vanhove~\cite{blochvanhove2015}.  The kite's operator in $z$ has order six at $\gamma=1/2$ and $3$ (no
+operator of order five, by a search modulo a prime) and an annihilator of
+order six at $\gamma=3/2$ and $2$, with genuine singular points
 exactly at minus the squared pair masses and at $0$ and $\infty$, and
 order two at $\gamma=1$.  The annihilators are checked on $Y$ to
 $6\times10^{-27}$ at $\gamma=1/2$ and $3\times10^{-24}$ at $\gamma=3$,
 and the maps are exact (record
 \texttt{docs/predictions/2026-10-23\_gamma1\_mechanism.md};\ guard
-\texttt{tests/test\_paper63\_mg\_mechanism.py} for the order-two pieces,
-the order-nine annihilators and the K3 maps on the record only).  Cap:\ the
+\texttt{tests/test\_paper63\_mg\_mechanism.py} for the order-two pieces, and
+\texttt{tests/test\_paper63\_kite\_order\_drop.py} for the kite's operators applied to the kite at all
+five $\gamma$;\ the order-nine annihilators, the K3 maps and the kite's minimality on the record only).  Cap:\ the
 mechanism is read from the integrand and tested by its consequences at
 two values of $\gamma$;\ no symbolic derivation of the drop from $N=M$ is
 given.
@@ -2174,9 +2176,9 @@ conjecture with an affine form proved~\cite{brown2015coaction};\ the lines
 here carry special masses in three dimensions, outside both hypotheses.  It is
 a pattern across the tested instances, not a derivation.  It would fail on a Coulomb-only
 integral whose nonzero fibre has a class depending on anything but the density topology and the density masses, or if the correlated triangle's or its kite's operator kept its order at $\gamma=1$, where the
-geminal's mass equals that of a density pair (guards
+geminal's mass equals that of a density pair (the orders away from $\gamma=1$ on record; guards
 \texttt{tests/test\_paper63\_density\_ring.py},
-\texttt{tests/test\_paper63\_mg\_mechanism.py}).
+\texttt{tests/test\_paper63\_kite\_order\_drop.py}).
 
 
 The pattern is conjectured for every exponential-type orbital;\ the

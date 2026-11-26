@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.19.0] - 2026-11-25
+
+**/qa paper_63 loop run 3 closes: FULL #6, every dimension 0 OWNER-LARGE after one test gap was fixed; RESEARCH-GRADE
+earned (not PASS: SMALL sweep open). /qa: a guard gap is the PM's to fix, not an off-ramp (PI-directed, MINOR).**
+
+### Changed
+- /qa skill (`.claude/commands/qa.md`, L5): when an L5 code LARGE is only that a claim's test is missing, too weak or
+  cannot fail on its named wrong answer, and the claim checks out, the PM builds or strengthens the guard without
+  asking (its own step, fire-tested), discloses any untestable part as record-only, and re-runs the code dimension
+  only. PI: "we should feel free to write tests without asking me". Memory rule
+  feedback_write_tests_without_asking.
+- Paper 63 L5, second pass: claim-search DELTA #2 = DEFECTS (surface only): "climbs only" in the period ladder
+  (its guard missed ")}." from a \gvc span; widened), the count-only rung rule in the field guide and atlas (now with
+  density masses, nonzero fibre, Coulomb kernels), the atlas star/path sentence; README row "degree at most two";
+  claim matrix Hamiltonian wording. C16 p63-count-rule-no-masses.
+- FULL #6 panel: claims (two halves) 0 OWNER-LARGE, criteria 1-6 and headlines met; citations 0 LARGE (49 bibitems
+  against primary sources); synthesis 2 SURFACE-LARGE + 1 borderline fixed (INDEX dictionary row: kernels and
+  momentum integrand, C25 statement first; walls: the gamma = 1 degeneration confined to the correlated triangle;
+  period-ladder tree clause: masses); code 1 LARGE: the Slater falsifier's guard (test_paper63_mg_mechanism) compared
+  the stored kite operator with itself.
+- New guard tests/test_paper63_kite_order_drop.py (7 fast): the stored kite operators applied to the independently
+  evaluated kite at gamma = 1/2, 1, 3/2, 2, 3, theta-derivatives exact by Taylor jets; < 1e-9, a 1/200 change > 1e-6;
+  fire-tested 5/5. A float64 order-two search at gamma != 1 found a fake near-null vector (record-AO failure) and was
+  dropped. tests/test_paper63_density_ring.py::test_correlated_triangle_sits_on_the_k3_rung moved to the default tier.
+- Paper 63: the kite has order six at gamma = 1/2 and 3 (no order five, a search modulo a prime) and an annihilator of
+  order six at 3/2 and 2; its minimality is record-only; the falsifier says the orders away from gamma = 1 are on
+  record and cites the new guard. Code dimension re-reviewed: 0 LARGE.
+- Criteria record: headline 7 "seven algebraic pieces" corrected to five for the order-13 operator (seven is the
+  order-15 count); nothing added or relaxed.
+- RESEARCH-GRADE is recorded on the composite run (every dimension at 0 OWNER-LARGE after the guard-gap fix, the rule
+  L5 now carries); a stricter reading would count the code LARGE against FULL #6 and wait for the next run.
+- About 70 further SMALL items logged in docs/qa/paper_63.debt.md for the sweep.
+
+Gates 14/14; tests 544 passed, 0 failed (default tier), 38 slow passed; edited papers compile clean.
+
 ## [v6.18.2] - 2026-11-25
 
 **/qa paper_63 loop: L5 claim-search DELTA = DEFECTS (1 OWNER-LARGE, Hamiltonian ERIs), loop returned to L1 once;

@@ -504,8 +504,7 @@ CLAIMS = {
     "p63-dictionary-module": dict(
         statement="Every exponential-type orbital is a polynomial differential operator in its exponent and "
                   "centre applied to the 1s Yukawa function, so every multi-density integral with Coulomb or "
-                  "Slater-geminal kernels whose momentum integrand converges absolutely (the trees and the "
-                  "triangle computed) is that operator applied to the 1s integral of its density graph, with a "
+                  "Slater-geminal kernels whose momentum integrand converges absolutely is that operator applied to the 1s integral of its density graph, with a "
                   "centre per orbital line, and lies in that integral's D-module M, as a distribution in the "
                   "centres; for s-type orbitals as a function (exponent derivatives only) [SYMBOLIC PROOF + "
                   "PRIOR ART; lem:integral repaired 2026-11-25]. An s-type fibre weight is an odd polynomial in "

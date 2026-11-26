@@ -535,3 +535,30 @@ Dimensions: owner read (2 halves), claim search x3 (dictionary + Hamiltonian; co
 
 ### L1 return, round 8: 0 OWNER-LARGE (both halves). Return counts 3, 2, 2, 1, 1, 0, 1, 0 -> CLEAN (two zeros, a 1 between).
 **SMALL (round 8, new):** l.2016 "cannot run below 60 digits" (only 20/25/30/40/60 run; cause not diagnosed); l.1953 M13 minimality needs the Ore step from the order-15 right factor; Conclusion "four of the five" add "(at gamma = 3, minimality not searched)"; abstract l.68 imaginary-momentum clause hangs on gamma = 3 (NIT); status n = 4 factors understated (upgrade NIT); l.908 "none comes from an odd moment" (unbacked; odd-lambda order-one factors arise: say "no factor of order above one"); l.987 attainment for l>0 drops 3 <= n <= 8; intro l.157 and l.457 Gaussian clause drops "(irreducibility by bounded searches)".
+
+### L5 #2 claim-search DELTA: 0 OWNER-LARGE; 3 SURFACE families (5 loci), fixed.
+- "climbs only" unscoped in period ladder (l.481, l.45) -> "over s-type orbitals"; C16 p63-climbs-only-unscoped missed it (")}." from the \gvc span), pattern widened, re-tested re.I.
+- Count-only rung rule (field guide x2, atlas l.19 and row 19) -> Coulomb kernels, nonzero fibre, density masses; atlas l.75 star/path -> fingerprint weights, one-scale slice. C16 p63-count-rule-no-masses (re.I two-way).
+- Also: claim matrix l.179 Hamiltonian consequence -> order at most two; README Paper 63 row degree at most two; field guide "so" non-sequitur -> semicolon.
+**SMALL (DELTA #2):** owner l.500 count-only form (hedged); Paper 59 l.810 pattern without nonzero fibre / kernel scope (names owner).
+
+### FULL #6 (final pass), synthesis dimension: 2 SURFACE-LARGE + 1 borderline, fixed.
+- INDEX row 63 dictionary: kernel scope and "momentum integrand" added (C25 registry statement first: deleted "(the trees and the triangle computed)").
+- Walls l.372: the gamma = 1 degeneration confined to the three-electron correlated triangle; same-pair master "at a generic exponent".
+- Period ladder tree clause: Coulomb kernels + density masses. Group3 synthesis "so" -> via the corollary at Slater weights. All under C16 p63-count-rule-no-masses (re.I two-way, 0 live).
+**SMALL (FULL synthesis):** "depends only on how many densities" (group3 synth l.1519, period ladder l.317); tree reduction without "s-type" (group3 synth l.1525, atlas l.68); README l.7 headline unscoped to trees/1s; period ladder Gaussian clause without its cap (l.462); period ladder abstract climb sentence lacks [OBSERVATION]/"at the fibre".
+
+### FULL #6, claims (both halves) and citations: 0 OWNER-LARGE, 0 citation LARGE.
+- Criteria record corrected: done-file headline 7 "seven algebraic pieces" -> five for the order-13 operator (seven is the order-15 count); flagged to PI.
+**SMALL (FULL claims):** intro l.157 "four of the five" drops "(minimality by bounded searches)"; l.649 "accounts for the null" -> "is consistent with"; l.665 "depends only on how many densities" (body locus); l.1350 "symplectic for n even" vs l.730 "Sp4 or SL4"; section title "A ring of three densities" drops the computed slice (1,1,t); broadhurst2009walks preprint has no identifier.
+**SMALL (FULL citations):** Hobson's theorem has no bibitem (add Hobson 1892 or cite weniger2005 at l.211); Molpro manual has no bibitem; AESZ #58/#39 credited to Almkvist-Zudilin alone at l.1343/l.2271 (cite aesz2005); PKP 2009: the ODE is in one exponent, solved by quadrature and recursions, previously derived in their Ref. 16; Brown 2009 minor-monotonicity paraphrase direction and its scope (any graph, not only primitive phi^4); l.1328 "what is new here" unhedged; weniger2005 journal, nickel1978 title, vanhove2014 and brown2015coaction published versions.
+
+### FULL #6 verdict: FAIL on one owner code LARGE -> OFF-RAMP (second L5 failure), no verdict; PI decision.
+- Panel: claims front 0, claims back 0, citations 0 LARGE, synthesis 2+1 SURFACE (fixed), code 1 LARGE.
+- Code LARGE: the Slater falsifier ("if the correlated triangle's or its kite's operator kept its order at gamma = 1") is a cross-gamma comparison whose guards cannot fail on its named wrong answer: mg_mechanism reads the kite order as the stored polynomial degree (data vs itself) and never applies the operator; kite order 6 at gamma != 1 and Y's higher order at gamma != 1 are unguarded (record MG: kite order six at gamma = 3/2 and 3, no order five; Y order nine at gamma = 1/2, no order 6-8). Y order 4 at gamma = 1 is exactly guarded but slow-only. The claim holds (reviewer: stored kite_Q annihilates the kite at gamma = 1 to 5e-32 / 4e-31).
+- Tests: 544 passed, 71 skipped (slow), 0 failed (261 s); slow tier 38 passed.
+**SMALL (FULL code):** prose precision tighter than guards (Y 2.3e-26 at four t vs 1e-10 at three; massive loop five triples 3e-14 vs two at 1e-8); nine larger trees: 3 live by default; slater_order text-presence test tautological; mpmath dps leaks (dictionary_weights:29, density_ring massive loop); odd-polynomial check at one rational point; gamma = 1 kite apparent points 20, -12 and its Legendre map unasserted.
+
+### PI decision (2026-11-25): build the tests. Done.
+- New guard tests/test_paper63_kite_order_drop.py (7 fast): stored kite operators annihilate the independently evaluated kite at all five gamma (theta-derivatives exact via Taylor jets on the nodes; < 1e-9; 1/200 perturbation > 1e-6); the gamma = 1 order-two operator annihilates the kite, so order <= 2 there. Fire-tested 5/5. A float64 bounded order-two search at gamma != 1 was tried and dropped (near-null vector 5e-17 at gamma = 1/2: the record-AO fake-fit failure); minimality at gamma != 1 stays on record MG3 (exact, mod p), and the paper now says so ("no operator of order five, by a search modulo a prime at gamma = 1/2 and 3") and lists the kite's minimality as record-only.
+- test_correlated_triangle_sits_on_the_k3_rung moved to the default tier (1.5 s). Falsifier guard list: density_ring + kite_order_drop.

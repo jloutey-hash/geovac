@@ -12067,6 +12067,32 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-count-rule-no-masses",
+        # /qa paper_63 second L5 DELTA (2026-11-25), SURFACE-LARGE: summaries kept the count-only rung rule ("the class is
+        # set by the number of distinct two-centre densities a kernel couples") without the density masses or nonzero
+        # fibre (equal scales collapse the fibre); and the atlas star/path sentence without its weight.
+        "pattern": r"Along\s+a\s+tree\s+of\s+densities,\s+the\s+class\s+is\s+set\s+by\s+the\s+number"
+                   r"|the\s+fibre's\s+rung\s+is\s+set\s+by\s+the\s+number\s+of\s+two-centre\s+densities"
+                   r"|star\s+and\s+path\s+both\s+reducing\s+onto\s+it,\s+and\s+five"
+                   r"|along\s+a\s+tree\s+it\s+is\s+set\s+by\s+the\s+number"
+                   r"|integral\s+is\s+a\s+derivative\s+of\s+the\s+1s\s+Yukawa\s+integral\s+of\s+its\s+graph\s+\(<!--\s*gvc:p63-dictionary-module\s*-->when\s+it\s+converges"
+                   r"|it\s+degenerates\s+when\s+its\s+mass\s+equals\s+a\s+density\s+pair",
+        "exempt_if_nearby": withdrawal_marker("p63-count-rule-no-masses"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 second L5 DELTA: count rule needs masses + nonzero fibre).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-star-path-weight-unscoped",
         # /qa paper_63 L1 return round 7 (2026-11-25), OWNER-LARGE: the abstract said "The real three-dimensional star
         # and path of four densities reduce onto that operator with no K3 piece" right after a sentence on 1s
@@ -12184,7 +12210,7 @@ REGISTRY = [
         "id": "p63-climbs-only-unscoped",
         # /qa paper_63 L1 return round 1 (2026-11-25), OWNER-LARGE: "The class climbs only in correlated integrals" was
         # not confined to s-type orbitals, contradicting "(for l > 0 this is not shown)" one clause earlier.
-        "pattern": r"not\s+shown\)\.\s+The\s+class\s+climbs\s+only"
+        "pattern": r"not\s+shown\)\}?\.\s+The\s+class\s+climbs\s+only"
                    r"|for\s+every\s+molecule;\\?\s*the\s+class\s+climbs\s+only",
         "exempt_if_nearby": withdrawal_marker("p63-climbs-only-unscoped"),
         "severity": "fail",

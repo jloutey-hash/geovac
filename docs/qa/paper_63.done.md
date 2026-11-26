@@ -8,17 +8,12 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-63 scope + deltas + watch-notes.
 
-> **STATUS (2026-11-22): latest run claim-search DELTA #3 (v6.8.8) = DEFECTS (surface only), remediated;
-> RESEARCH-GRADE EARNED (0 OWNER-LARGE; 3 SURFACE-LARGE fixed and converted); coverage 15/15. Not PASS (a DELTA
-> cannot PASS; the next certifying run is a FULL). Criteria as frozen 2026-11-21 ("Update it"), confirmed unchanged.**
-> Earlier, RESEARCH-GRADE was earned by FULL #2 (2026-11-06, v6.4.4): primary verdict FAIL on two
-> SURFACE-LARGE (fixed, C16 `p63-stale-owed-and-rung-rule-home`) and SMALLs (debt file); 0
-> OWNER-LARGE; every dimension exercised; gates green incl. C25; coverage 14/14. Not PASS.
-> History: FULL #1 FAIL (v6.4.1), RB sprint (v6.4.2), claim-search DELTA DEFECTS (v6.4.3).
-> Paper 63 was created 2026-11-06 (v6.4.0). Its moved content was last exercised by `/qa paper_59` on the
-> 2026-11-02 approval of Paper 59's items 10-15 (`docs/qa/paper_59.done.md`), under
-> Paper 59's goalposts; those items now describe Paper 63's sections and are
-> superseded here, not re-certified.
+> **STATUS (2026-11-25): latest run FULL #6 (loop run 3, v6.19.0). Every dimension 0 OWNER-LARGE after one
+> code guard gap was fixed under the L5 guard-gap rule (PI 2026-11-25) and the code dimension re-reviewed clean;
+> RESEARCH-GRADE EARNED, on that reading (see the change log); coverage 15/15. Not PASS: the SMALL sweep in
+> `docs/qa/paper_63.debt.md` is open.**
+>
+> **RESEARCH-GRADE:** 2026-11-25 @ v6.19.0 (FULL #6, loop run 3)
 
 **Scope (single-paper + synthesis footprint):**
 - **Paper 63** — `papers/group3_foundations/paper_63_density_graph_ladder.tex`
@@ -237,7 +232,8 @@ verify ALL of:
    point's location].** IBP reproduces the series-guessed kite operators at five $\gamma$;
    off the slice the kite has order 11 and the triangle's minimal operator order 13, with
    the K3 piece $R_V$ (irreducible, orthogonal), two crossed Legendre pullbacks and
-   seven algebraic pieces by exact maps; the ninth singular point $z_9$ has a closed form
+   five algebraic pieces by exact maps (seven in the order-15 operator; record corrected
+   2026-11-25, FULL #6: the count had been carried from the order-15 operator); the ninth singular point $z_9$ has a closed form
    in the squared rates (Broadhurst's triangle threshold). Guards
    `tests/test_paper63_{ib_kite,y_minimal_order,kite_ninth_point,master_count}.py`.
 8. **Pricing [MEASURED].** The kite's operator rebuilds the grid behind Y at about a
@@ -351,6 +347,23 @@ the correlated triangle's K3 rung at $\gamma = 1$; prop:tree_bound's scope (s-ty
 one-scale slice).
 
 ## Change log
+- 2026-11-25 (/qa loop run 3, PI-invoked; criteria confirmed unchanged) — L1 restart (3,2,2,0,0), L3 clean, checkpoint
+  v6.18.1; **L5 claim-search DELTA #1 = DEFECTS, 1 OWNER-LARGE** (Hamiltonian ERIs "at or below elliptic": only the
+  order is bounded) -> return to L1 once: rounds 3,2,2,1,1,0,1,0 = clean; checkpoint v6.18.2. **L5 claim-search DELTA
+  #2 = DEFECTS (surface only)**, 3 families fixed (C16 p63-count-rule-no-masses; p63-climbs-only-unscoped widened).
+  **FULL #6:** claims front 0 / back 0 OWNER-LARGE (criteria 1-6, H1-H18, W3/W7/W9/W10/W12 met); citations 0 LARGE
+  (49 bibitems, primary sources read); synthesis 2 SURFACE-LARGE + 1 borderline, fixed (INDEX dictionary kernel and
+  momentum-integrand scope; walls gamma = 1 degeneration confined to the triangle; period-ladder tree clause masses);
+  code 1 LARGE: the Slater falsifier's guards could not fail (mg_mechanism compared the stored kite operator with
+  itself). PI: build the tests, and "feel free to write tests without asking". New guard
+  tests/test_paper63_kite_order_drop.py (stored kite operators applied to the kite at all five gamma; fire-tested
+  5/5); the gamma = 1 correlated-triangle check moved to the default tier; the paper now states the kite's order-six
+  minimality as a search modulo a prime at gamma = 1/2 and 3 (an annihilator of order six at 3/2 and 2), record-only.
+  Code dimension re-reviewed by a fresh reviewer: 0 LARGE. **Verdict: RESEARCH-GRADE earned on the composite run**
+  (every dimension at 0 OWNER-LARGE after the guard-gap fix, the rule /qa L5 now carries); a stricter reading counts
+  the code LARGE against FULL #6 itself and would withhold it until the next run. Not PASS (SMALL debt open).
+  Criteria record corrected: headline 7 "seven algebraic pieces" -> five for the order-13 operator (seven is the
+  order-15 count); nothing added or relaxed. Gates 14/14. Tests: 544 passed, 0 failed (default); 38 slow passed.
 - 2026-11-22 (claim-search DELTA #3, unseeded, PI-invoked; criteria confirmed unchanged) — **DEFECTS (surface only),
   remediated (v6.8.8). RESEARCH-GRADE EARNED.** Gates 15/15 incl. C25. Dispatched: owner read in full (0 LARGE,
   8 SMALL/NIT), claim search x2 (attainment scope; Pi = 0, C25 p63-cancelling-root registered first), code (111
