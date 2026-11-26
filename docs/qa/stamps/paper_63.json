@@ -2,79 +2,79 @@
  "target": "paper_63",
  "units": {
   "cite:papers/group3_foundations/paper_63_density_graph_ladder.tex": {
-   "date": "2026-11-22",
-   "hash": "58960e9995132a98",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "b1c7b95651b7731d",
+   "run": "FULL #6 (loop run 3)"
   },
   "code:papers/group3_foundations/paper_63_density_graph_ladder.tex": {
-   "date": "2026-11-22",
-   "hash": "b6ad6e532e3254b7",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "0b0ddb68a059919a",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Acknowledgments": {
-   "date": "2026-11-22",
+   "date": "2026-11-25",
    "hash": "929c58b4ce0ecbd3",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Conclusion": {
-   "date": "2026-11-22",
-   "hash": "0ad0f39835c4cf3d",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "5127154084cecb93",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Introduction": {
-   "date": "2026-11-22",
-   "hash": "b15209b5d0d4e347",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "6538bbd7edd10154",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Placement in the literature": {
-   "date": "2026-11-22",
-   "hash": "4f4964fea961630f",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "bddc031f4949d67c",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::Scope, and what is open": {
-   "date": "2026-11-22",
-   "hash": "501529334412e371",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "ef5275b73cb01177",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The dictionary: every exponential-orbital integral is a derivative of ": {
-   "date": "2026-11-22",
-   "hash": "1334144858957296",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "af3a139655d9bc0d",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The graph reading, as a bounded conjecture": {
-   "date": "2026-11-22",
-   "hash": "679b3eadfbc3a109",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "dc11514a0109f547",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The rungs: a fourth center, a three-electron chain, four linked densit": {
-   "date": "2026-11-22",
+   "date": "2026-11-25",
    "hash": "1c8fa357eb6fd173",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The rungs: a fourth center, a three-electron chain, four linked densit / A fourth distinct center adds no genus": {
-   "date": "2026-11-22",
-   "hash": "cf408668f739c5c5",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "5f033b984193a880",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The rungs: a fourth center, a three-electron chain, four linked densit / A ring of three densities: the loop does not climb": {
-   "date": "2026-11-22",
-   "hash": "eb54e1b681fe9bcf",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "fb2bcd25e34ab296",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The rungs: a fourth center, a three-electron chain, four linked densit / A three-electron chain lives on a K3 surface": {
-   "date": "2026-11-22",
+   "date": "2026-11-25",
    "hash": "e7c4dd4429239286",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::The rungs: a fourth center, a three-electron chain, four linked densit / Four linked densities: the first rung beyond elliptic": {
-   "date": "2026-11-22",
-   "hash": "ce90e90983e90bf9",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "25c5bba8c2453e80",
+   "run": "FULL #6 (loop run 3)"
   },
   "prose:papers/group3_foundations/paper_63_density_graph_ladder.tex::front": {
-   "date": "2026-11-22",
-   "hash": "5aaf9cbcde15e3c0",
-   "run": "claim-search DELTA #3 2026-11-22"
+   "date": "2026-11-25",
+   "hash": "02ddf6d5b88695b4",
+   "run": "FULL #6 (loop run 3)"
   }
  }
 }
