@@ -49,7 +49,7 @@ and lies in that integral's $D$-module (as a distribution in the centers,
 and as a function for $s$-type orbitals).  For a tree of $s$-type densities on its
 one-scale slice the holomorphic period is a differential operator applied to
 the $1s$ one, so it sits at or below the $1s$ rung, and for $n\le8$, when it
-is not identically zero, on it.  \textbf{[MEASURED]} In every $s$-type case computed a general-orbital integral sits on that rung, and three $\ell>0$ shapes reach its branch at $t=-2$.  \textbf{[SYMBOLIC PROOF]} For densities differentiated at most twice in their center, at the fingerprint weights with Coulomb kernels, and for $s$-type densities at their Slater weights, on the slice $(t;1,\dots,1)$, every factor of the fibre has order at most $n$, and for center derivatives with a nonzero leading coefficient $\Pi$ (homogeneous ones: a nonzero angular integral), $3\le n\le8$, on the slice with one free scale, the fibre reaches the rung ($F_n$ lies in its $D$-module);\ so does the fibre of each of the three $\ell>0$ shapes, the one with $\Pi=0$ through the next term of the same argument.  \textbf{[SYMBOLIC + MEASURED]} On the graph the
+is not identically zero, on it.  \textbf{[MEASURED]} In every $s$-type case computed a general-orbital integral sits on that rung, and three $\ell>0$ shapes reach its branch at $t=-2$.  \textbf{[SYMBOLIC PROOF]} For densities differentiated at most twice in their center, at the fingerprint weights with Coulomb kernels, and for $s$-type densities at their Slater weights, on the slice $(t;1,\dots,1)$, every factor of the fibre of a Coulomb tree of $n$ densities has order at most $n$, and for trees of center derivatives of degree at most two with a nonzero leading coefficient $\Pi$ (homogeneous ones: a nonzero angular integral), $3\le n\le8$, on the slice with one free scale, the fibre reaches the rung ($F_n$ lies in its $D$-module);\ so does the fibre of each of the three $\ell>0$ shapes, the one with $\Pi=0$ through the next term of the same argument.  \textbf{[SYMBOLIC + MEASURED]} On the graph the
 rung is read off the holomorphic period.  Any tree of $n$ linked
 two-center $1s$ densities has the same period, a Bessel moment in $n$ scales;\
 its one-scale family is annihilated by an operator of order $n$, which for
@@ -57,8 +57,9 @@ $n=2$ to $5$ is the Hadamard product of the Legendre operator with the operator 
 banana integral with $n-1$ propagators:\ $n=2$ is Legendre's $K$, $n=3$
 Clausen's elliptic square (a K3 surface), $n=4$ entry \#58 of the
 Calabi--Yau tables, the first period not built from elliptic ones, and $n=5$
-brings no new type.  The real three-dimensional star and path of four
-densities reduce onto that operator with no K3 piece.  A fourth distinct
+brings no new type.  At the fingerprint weights, on a slice with one free
+scale, the real three-dimensional star and path of four densities reduce onto
+that operator with no K3 piece.  A fourth distinct
 center adds no genus to the radial core over $1s$ orbitals \textbf{[SYMBOLIC + MEASURED]}.  \textbf{[SYMBOLIC + MEASURED]} A
 Coulomb ring of three densities does not climb on the slice with scales $(1,1,t)$:\ its loop integrates out by
 the three-dimensional uniqueness relation and it sits on the elliptic rung,
@@ -69,9 +70,9 @@ integration by parts on the kite and the tetrahedron, the latter after
 Pachucki, Puchalski and Remiddi, gives its operators where it was run.  A Gaussian geminal leaves the ladder for exponential periods, as one
 function and, at $\gamma=1$, on the full triangle (irreducibility by bounded
 searches).
-\textbf{[OBSERVATION]} Read as a Feynman graph, every instance fits one
-pattern:\ the class is set by the shape of the density graph and the masses
-on its lines.  We state it as a bounded conjecture.  Trees whose fibre is
+\textbf{[OBSERVATION]} Read as a Feynman graph, every instance with Coulomb or
+Slater-geminal kernels fits one pattern:\ the class of a nonzero fibre is set
+by the shape of the density graph and the masses on its lines.  We state it as a bounded conjecture.  Trees whose fibre is
 not identically zero sit at rung $n$;\ the rung names an operator and not a finite set of numbers, since on
 every slice tested the three-electron fibre is a K3 function integrated
 once and at generic scales it has no relation to the K3 and elliptic periods
@@ -91,7 +92,7 @@ are not sparse;\ \textbf{[OBSERVATION]} in our reading this reaches the
 genus-zero class only through an infinite series.
 What this paper adds is the route from molecular integrals to the ladder,
 which a targeted search did not find in prior work, the
-dictionary that places every exponential-type-orbital integral with Coulomb or Slater-geminal kernels
+dictionary (classical in its parts) that places every exponential-type-orbital integral with Coulomb or Slater-geminal kernels
 whose momentum integrand converges absolutely in the $D$-module of its graph's $1s$ integral, and the prospective records in which most rungs were registered before they were
 computed.
 \end{abstract}
@@ -742,8 +743,10 @@ that of four, in a different family.
 
 \textbf{[OBSERVATION]} Every electron-repulsion integral couples exactly
 two densities, so over $s$-type orbitals the integrals of a molecular
-Hamiltonian stay on the elliptic rung however large the molecule (for
-$\ell>0$ this is not shown).  The class climbs only in
+Hamiltonian have composition factors of order at most two at the fibre however large the
+molecule, since any two scales rescale onto the slice $(t;1)$ where
+Corollary~\ref{cor:slater_order} applies (for $\ell>0$ this is not shown).  Over
+$s$-type orbitals the class climbs only in
 correlated integrals that link more densities, such as the four-electron
 bridge integrals of explicitly correlated methods taken over two-center
 densities.  Two caps apply.  These are statements about the fibre and
@@ -2149,16 +2152,19 @@ registered before computing;\ guard \texttt{tests/test\_paper63\_production\_gem
 \textbf{[OBSERVATION + PRIOR ART]} Read as a Feynman graph, the cases of Paper~59's geminal section and of
 Sec.~\ref{sec:density_ring} fit one pattern.  The densities and the kernels are the lines;\ a
 Slater geminal is a line whose mass is its exponent $\gamma$, and the Coulomb kernel is a line
-with no mass.  On every instance tested the class is set by the shape of the graph together
-with the masses on its lines.  A massless Coulomb line adds no threshold, so for Coulomb
-integrals the density topology alone sets the rung, as Paper~59 states.  A Slater geminal keeps
-the curve the densities build, but it lifts Paper~59's same-pair master to genus one, and the
-correlated triangle's operator drops order where the geminal's mass equals that of a density
+with no mass.  On every instance tested with these kernels the class of a nonzero fibre is set
+by the shape of the graph together with the masses on its lines.  A massless Coulomb line adds no
+threshold, so for Coulomb integrals the density topology and the density masses set the rung of
+a nonzero fibre, as Paper~59 records for its two-density instances.  In the two-electron
+integrals tested a Slater geminal keeps the curve the densities build at the fibre, though it lifts
+the operator of Paper~59's same-pair master in the bond length to genus one at a generic exponent;
+in the three-electron correlated triangle the operator drops order where the geminal's mass equals that of a density
 pair, $\gamma=1$.  A Gaussian geminal is not a propagator of this kind, and it leaves the
 Picard--Fuchs ladder, as one function and on the full triangle at $\gamma=1$
 (Sec.~\ref{sec:density_ring}).  That the internal masses set the
 geometry of a Feynman integral is standard:\ the sunset graph with massless lines evaluates in
-Gamma functions, and with massive lines it is elliptic~\cite{blochvanhove2015,vanhove2014}.
+Gamma functions, and with massive lines it is
+elliptic~\cite{blochvanhove2015,vanhove2014}.
 What is recorded here is only that these molecular integrals follow the same dictionary.  The
 nearest theorem in shape is Brown's:\ for massless primitive $\phi^{4}$ graphs in four
 dimensions the set of periods is minor monotone, so a minor-closed class of graphs bounds the
@@ -2167,23 +2173,21 @@ question to generic masses and momenta in even dimension, where it is a
 conjecture with an affine form proved~\cite{brown2015coaction};\ the lines
 here carry special masses in three dimensions, outside both hypotheses.  It is
 a pattern across the tested instances, not a derivation.  It would fail on a Coulomb-only
-integral whose class depends on anything but the density topology, or on a Slater-geminal
-integral whose operator does not lose order at an equal-mass value of its exponent (guards
-\texttt{tests/test\_paper59\_h2\_geminal\_master.py},
-\texttt{tests/test\_paper63\_geminal\_shapes.py},
-\texttt{tests/test\_paper63\_gy\_gaussian.py},
+integral whose nonzero fibre has a class depending on anything but the density topology and the density masses, or if the correlated triangle's or its kite's operator kept its order at $\gamma=1$, where the
+geminal's mass equals that of a density pair (guards
+\texttt{tests/test\_paper63\_density\_ring.py},
 \texttt{tests/test\_paper63\_mg\_mechanism.py}).
 
 
 The pattern is conjectured for every exponential-type orbital;\ the
-dictionary of Sec.~\ref{sec:dictionary} places each integral whose momentum integrand converges absolutely in its graph's $1s$
+dictionary of Sec.~\ref{sec:dictionary} places each integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely in its graph's $1s$
 module, as a distribution in the orbital centers, and the conjecture is bounded.
 
 \begin{conjecture}[the density-graph ladder]
 \label{conj:ladder}
 Let $\Gamma$ be a connected density graph over exponential-type orbitals with
 Coulomb or Slater-geminal kernels, and let its fibre be the integral with
-all centers coincident.  Then:\ (i) if $\Gamma$ is a tree of $n$ two-center
+all centers coincident and at fixed Feynman parameters.  Then:\ (i) if $\Gamma$ is a tree of $n$ two-center
 densities whose fibre is not identically zero, the minimal annihilator of the fibre's one-scale family has, among
 its composition factors, the operator of $F_n$ of
 Sec.~\ref{sec:four_density}---for $n\le5$ the Hadamard product of the
@@ -2244,13 +2248,12 @@ the integrated three-center value leaves the two-center class as a function
 of the bond angle, assuming its constants linearly independent (Paper~59),
 and whether it stays at or below the class of its elliptic fibre is not
 shown, so that instance is an open test of part (iv).  The conjecture fails on a Coulomb-only integral
-whose class depends on anything but the density graph, on a tree whose
+whose nonzero fibre has a class depending on anything but the density graph and the masses on
+its lines, on a tree whose
 real three-dimensional reduction brings a piece above $F_n$ (one of order above
 $n$ is excluded for Coulomb trees at the fingerprint weights by
 Proposition~\ref{prop:tree_rung}), on a
-general-orbital fibre with a factor above its graph's $1s$ rung, or on a
-Slater-geminal integral whose operator does not lose order at an equal-mass value
-of its exponent.  The nearest results in shape remain
+general-orbital fibre with a factor above its graph's $1s$ rung.  The nearest results in shape remain
 Brown's, a theorem for massless graphs~\cite{brown2009periods} and a
 conjecture for generic masses in even dimension~\cite{brown2015coaction};\
 here the masses are special and the dimension is three.  For Coulomb trees
@@ -2287,7 +2290,7 @@ What this paper adds is the route from molecular integrals to these
 objects, which a targeted search did not find in prior work, the
 tree identity that makes the holomorphic period of $1s$ densities depend on
 $n$ and the scales, not on the tree's shape, the
-dictionary that places every orbital integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely in its graph's $1s$ module, the readings
+dictionary (classical in its parts) that places every exponential-type-orbital integral with Coulomb or Slater-geminal kernels whose momentum integrand converges absolutely in its graph's $1s$ module, the readings
 of the ring (no search was made for its operator~\eqref{eq:ring_op}), the
 geminal and the Gaussian, and the prospective record.
 
@@ -2366,14 +2369,14 @@ operator, for $n=2$ to $5$, is the Legendre operator Hadamard the equal-mass
 banana with $n-1$ propagators:\
 elliptic at two densities, a K3 at three, a Calabi--Yau threefold at four, and
 nothing new at five.  \textbf{[OBSERVATION]} The integrals of a molecular Hamiltonian link two
-densities and, over $s$-type orbitals, stay elliptic at the fibre for every
-molecule;\ the class
+densities and, over $s$-type orbitals, have composition factors of order at most two at
+the fibre for every molecule;\ over such orbitals the class
 climbs only in correlated integrals that link more.  A Coulomb ring of three
 does not climb on the slice computed and the correlated triangle sits with the chain at four of the five geminal exponents computed;\ the difference is read as uniqueness.  A Slater geminal
 acts on the elliptic piece of the correlated triangle as an imaginary external
 momentum, and a Gaussian one leaves the ladder, as one function and on the
 full triangle at $\gamma=1$.  The operators of the ladder for two to five densities are known;\ the route from chemistry to them, the tree
-identity, the dictionary and the prospective record are what this paper adds
+identity, the dictionary (classical in its parts) and the prospective record are what this paper adds
 (a targeted search found no prior source for the route),
 and the conjecture that organizes them is stated with the case that tests
 it:\ the rung names an operator, not a number, and the generic three-electron

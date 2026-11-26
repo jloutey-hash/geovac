@@ -465,7 +465,7 @@ CLAIMS = {
     "p59-correlated-triangle-k3": dict(
         statement="The correlated triangle (exponential geminals e^(-gamma r) on the two edges at one "
                   "density) sits with the three-density chain on the K3 rung exactly at gamma = 1 "
-                  "(annihilator R3 o R1, R3 equivalent to F_3's operator) [SYMBOLIC + MEASURED]; at "
+                  "(annihilator R3~ o R1~, R3~ equivalent to F_3's operator) [SYMBOLIC + MEASURED]; at "
                   "gamma = 3/2 it reaches the K3 rung by local data mod p plus Levelt rigidity, and no piece above K3 occurs; "
                   "at gamma = 2 and 1/2 the order-nine annihilator is minimal (bounded searches) and carries the K3 "
                   "piece, so it sits on the K3 rung at gamma = 1/2, 1, 3/2, 2; at gamma = 3 the order-nine "
@@ -515,7 +515,7 @@ CLAIMS = {
                   "operator irreducible for n = 2..8). For the fibre on the slice (t;1,...,1) with Coulomb kernels the "
                   "order bound is proved (prop:tree_rung; l > 0 to degree 2, prop:tree_rung_l) and attainment for "
                   "3 <= n <= 8 at the fingerprint weights (prop:star_attain) and for centre "
-                  "derivatives with Pi != 0 (prop:tree_attain_hom); rings and other slices are "
+                  "derivatives of degree at most two with Pi != 0 (prop:tree_attain_hom); rings and other slices are "
                   "not shown, and that every computed general-orbital fibre sits on the 1s rung is observed. "
                   "The fibre Euler-operator weight identities hold for s-type densities only.",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
@@ -551,8 +551,10 @@ CLAIMS = {
         load_bearing=True, changed="2026-11-21"),
     "p63-hamiltonian-elliptic-stype": dict(
         statement="Every electron-repulsion integral couples two densities, so over s-type orbitals the integrals "
-                  "of a molecular Hamiltonian stay on the elliptic rung at the fibre however large the molecule "
-                  "[OBSERVATION; the s-type case follows from prop:tree_bound at n = 2]; for l > 0 it is not shown.",
+                  "of a molecular Hamiltonian have composition factors of ORDER AT MOST TWO at the fibre however large "
+                  "the molecule [OBSERVATION; any two scales rescale to the slice (t;1), where cor:slater_order applies; "
+                  "that the factors are at or below the elliptic rung is not shown at Slater weights]; over s-type "
+                  "orbitals the class climbs only with more linked densities; for l > 0 it is not shown.",
         owner="papers/group3_foundations/paper_63_density_graph_ladder.tex",
         owner_anchor=r"Every electron-repulsion integral couples exactly", owner_tier=r"\[OBSERVATION\]",
         tier="OBSERVATION (s-type)", owner_window=1,
@@ -561,7 +563,7 @@ CLAIMS = {
         qualifier=r"\$?s\$?-type|1s|\\ell>0|l > 0",
         overclaim=r"Hamiltonian ERIs stay elliptic for (any|every) (orbital|basis)|"
                   r"for (every|all) (orbitals|exponential-type orbitals)[^.;]{0,40}stay elliptic",
-        changed="2026-11-06"),
+        changed="2026-11-25"),
     "p59-tree-banana-hadamard": dict(
         statement="The tree ladder's operators are the Hadamard products of the Legendre operator with "
                   "the equal-mass banana operators with n-1 propagators, in y = 1/(16 t^2), checked in "

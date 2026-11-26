@@ -12067,6 +12067,241 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p63-star-path-weight-unscoped",
+        # /qa paper_63 L1 return round 7 (2026-11-25), OWNER-LARGE: the abstract said "The real three-dimensional star
+        # and path of four densities reduce onto that operator with no K3 piece" right after a sentence on 1s
+        # densities; computed only at the fingerprint weights on one-scale slices.
+        "pattern": r"new\s+type\.\s+The\s+real\s+three-dimensional\s+star\s+and\s+path"
+                   r"|\(F\)\.\s+The\s+real\s+three-dimensional\s+star\s+and\s+path"
+                   r"|real\s+three-dimensional\s+star\s+and\s+path\s+of\s+four\s+densities\s+both\s+reduce,\s+with"
+                   r"|integral\s+into\s+the\s+one-dimensional\s+moment\s+family\s+is\s+shown\s+for\s+both\s+trees",
+        "exempt_if_nearby": withdrawal_marker("p63-star-path-weight-unscoped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return round 7: star/path at fingerprint weights only).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-slater-falsifier-general",
+        # /qa paper_63 L1 return round 5 (2026-11-25), OWNER-LARGE: the Slater falsifier generalized the equal-mass order
+        # drop to every Slater-geminal (density-graph) integral; Paper 59's same-pair master keeps order four at the
+        # equal-mass values (test_paper59_h2_geminal_master), so it was already met. Drop recorded only for triangle/kite.
+        "pattern": r"Slater[- ]geminal\s+integral\s+whose\s+operator\s+does\s+not\s+lose\s+order"
+                   r"|Slater\s+geminal\s+is\s+a\s+massive\s+line\s+and\s+whose\s+operator\s+does\s+not\s+lose\s+order",
+        "exempt_if_nearby": withdrawal_marker("p63-slater-falsifier-general"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return round 5: equal-mass drop recorded for the triangle and kite only).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-conjecture-fibre-no-feynman",
+        # /qa paper_63 L1 return round 4 (2026-11-25), OWNER-LARGE: the conjecture defined the fibre as "the integral with
+        # all centers coincident", dropping "at fixed Feynman parameter" (l.282); read literally that is the one-center
+        # limit, rational for the chain and dilogarithmic for the ring, against parts (i) and (iii).
+        "pattern": r"let\s+its\s+fibre\s+be\s+the\s+integral\s+with\s+all\s+centers\s+coincident\."
+                   r"|\{fibre\}\s+of\s+an\s+integral\s+is\s+the\s+integral\s+with\s+all\s+centers\s+coincident;",
+        "exempt_if_nearby": withdrawal_marker("p63-conjecture-fibre-no-feynman"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return round 4: the fibre is at fixed Feynman parameters).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-topology-alone-sets-rung",
+        # /qa paper_63 L1 return round 2 (2026-11-25), OWNER-LARGE: "for Coulomb integrals the density topology alone
+        # sets the rung" and the failure item "fibre class depends on anything but the density graph" ignore the density
+        # masses (equal scales collapse the fibre: elementary at n = 2, K3 periods and pi^3 at n = 3) and zero fibres.
+        "pattern": r"density\s+topology\s+alone\s+sets\s+the\s+rung"
+                   r"|fibre\s+class\s+depends\s+on\s+anything\s+but\s+the\s+density\s+graph,"
+                   r"|whose\s+class\s+depends\s+on\s+anything\s+but\s+the\s+density\s+topology,"
+                   r"|fibre\s+class\s+depends\s+on\s+anything\s+but\s+the\s+density\s+topology"
+                   r"|every\s+instance\s+fits\s+one\s+pattern"
+                   r"|On\s+every\s+instance\s+tested\s+the\s+class\s+is\s+set",
+        "exempt_if_nearby": withdrawal_marker("p63-topology-alone-sets-rung"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return round 2: masses and nonzero fibres).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-abstract-fibre-not-tree",
+        # /qa paper_63 L1 return round 2 (2026-11-25), OWNER-LARGE: the abstract's [SYMBOLIC PROOF] sentence on factor
+        # orders and attainment omitted "tree"; read literally the Coulomb ring of three met it, against the ring sentence.
+        "pattern": r"every\s+factor\s+of\s+the\s+fibre\s+has\s+order\s+at\s+most\s+\$n\$,\s+and\s+for\s+center\s+derivatives",
+        "exempt_if_nearby": withdrawal_marker("p63-abstract-fibre-not-tree"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return round 2: the order bound and attainment are for trees).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-climbs-only-unscoped",
+        # /qa paper_63 L1 return round 1 (2026-11-25), OWNER-LARGE: "The class climbs only in correlated integrals" was
+        # not confined to s-type orbitals, contradicting "(for l > 0 this is not shown)" one clause earlier.
+        "pattern": r"not\s+shown\)\.\s+The\s+class\s+climbs\s+only"
+                   r"|for\s+every\s+molecule;\\?\s*the\s+class\s+climbs\s+only",
+        "exempt_if_nearby": withdrawal_marker("p63-climbs-only-unscoped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L1 return: 'climbs only' is an s-type statement).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-hamiltonian-stays-on-elliptic",
+        # /qa paper_63 L5 (2026-11-25), OWNER-LARGE: Conclusion 'stay elliptic at the fibre for every molecule' vs Scope 'open even for s-type trees'; both now match cor:slater_order: at or below the elliptic rung; open off the one-scale slice.
+        "pattern": r"stay\s+on\s+the\s+elliptic\s+rung\s+however\s+large"
+                   r"|stay\s+elliptic\s+at\s+the\s+fibre\s+for\s+(every|any)"
+                   r"|stay\s+at\s+or\s+below\s+the\s+elliptic\s+rung\s+at\s+the\s+fibre"
+                   r"|at\s+or\s+below\s+the\s+elliptic\s+rung\s+at\s+the\s+fibre\s+for",
+        "exempt_if_nearby": withdrawal_marker("p63-hamiltonian-stays-on-elliptic"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L5: s-type Hamiltonian ERIs at or below elliptic; open off the slice).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-kite-limit-credited-to-broadhurst",
+        # /qa paper_63 L5 (2026-11-25), SURFACE-LARGE: s_3 as the massless-rung limit of a triangle singularity is checked in Paper 63; Broadhurst gives the location and s_pm but does not state the limit.
+        "pattern": r"reading\s+as\s+the\s+massless-rung\s+limit\s+of\s+one\s+of\s+his\s+triangle\s+singularities\s+are\s+prior\s+art"
+                   r"|with\s+s3\s+the\s+massless-rung\s+limit",
+        "exempt_if_nearby": withdrawal_marker("p63-kite-limit-credited-to-broadhurst"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L5: the limit identification is Paper 63's check).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-avery-genus-jump-short-range",
+        # /qa paper_63 L5 (2026-11-25), SURFACE-LARGE (Avery-facing): the Averys' short-range ill-conditioning was tied to 'the genus jump'; Paper 63 deleted that clause in run 1 (unbacked).
+        "pattern": r"genus\s+jump\s+at\s+short\s+range"
+                   r"|short-range\s+difficulty\s+it\s+meets\s+is\s+where",
+        "exempt_if_nearby": withdrawal_marker("p63-avery-genus-jump-short-range"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L5: no genus-jump cause for the short-range difficulty).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-mechanism-because-equal-mass",
+        # /qa paper_63 L5 (2026-11-25), SURFACE-LARGE: walls register said the order drops at gamma = 1 'because' masses are equal and 'at gamma = 3 it does not'; the reading is not derived and gamma = 3 minimality was not searched.
+        "pattern": r"drops\s+at\s+\u03b3\s*=\s*1\s+because"
+                   r"|order\s+drops\s+at\s+(\$\\gamma\s*=\s*1\$|gamma\s*=\s*1)\s+because",
+        "exempt_if_nearby": withdrawal_marker("p63-mechanism-because-equal-mass"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L5: the gamma = 1 mechanism is read, not derived).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p63-matrix-every-tree-integrable",
+        # /qa paper_63 L5 (2026-11-25), SURFACE-LARGE: the claim matrix asserted the lemma's hypothesis for every tree ('kernel factors locally integrable: every tree'); the owner states it as a hypothesis (momentum integrand converges absolutely).
+        "pattern": r"locally\s+integrable:\s+every\s+tree",
+        "exempt_if_nearby": withdrawal_marker("p63-matrix-every-tree-integrable"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-25 (/qa paper_63 L5: convergence is a hypothesis, not asserted for every tree).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+            "docs/walls/register.md",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p63-mechanism-unconditional",
         # /qa paper_63 (restarted) round 3 (2026-11-25), OWNER-LARGE (family of the gamma = 3 fix): "the drop at
         # gamma = 1 is the equal-mass degeneration" rested on Y's gamma = 3 annihilator, whose minimality was never
@@ -12154,7 +12389,10 @@ REGISTRY = [
         "id": "p63-abstract-caps-degree",
         # /qa paper_63 (restarted) round 1 (2026-11-25), OWNER-LARGE (pre-existing): the abstract's caps sentence gave
         # attainment for "center-derivative trees with Pi != 0" without prop:tree_attain_hom's degree <= 2.
-        "pattern": r"center-derivative\s+trees\s+with\s+\$\\Pi\\neq0\$",
+        "pattern": r"center-derivative\s+trees\s+with\s+\$\\Pi\\neq0\$"
+                   r"|or\s+centre\s+derivatives\s+with\s+Pi\s*!=\s*0"
+                   r"|center-derivative\s+densities\s+with\s+a\s+nonzero\s+leading\s+coefficient"
+                   r"|for\s+center\s+derivatives\s+with\s+a\s+nonzero\s+leading\s+coefficient",
         "exempt_if_nearby": withdrawal_marker("p63-abstract-caps-degree"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -12344,7 +12582,9 @@ REGISTRY = [
         # sentence dropped "with Coulomb or Slater-geminal kernels"; Gaussian geminals are outside lem:integral.
         "pattern": r"every\s+molecular\s+integral\s+over\s+such\s+orbitals\s+(whose|is\s+a\s+derivative)"
                    r"|places\s+every\s+(orbital|general-orbital)\s+integral\s+whose\s+momentum"
-                   r"|places\s+the\s+integral,\s+when\s+its\s+momentum",
+                   r"|places\s+the\s+integral,\s+when\s+its\s+momentum"
+                   r"|places\s+every\s+orbital\s+integral\s+with\s+Coulomb"
+                   r"|places\s+each\s+integral\s+whose\s+momentum",
         "exempt_if_nearby": withdrawal_marker("p63-conclusion-kernel-scope"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

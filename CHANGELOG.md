@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.18.2] - 2026-11-25
+
+**/qa paper_63 loop: L5 claim-search DELTA = DEFECTS (1 OWNER-LARGE, Hamiltonian ERIs), loop returned to L1 once;
+return rounds 3, 2, 2, 1, 1, 0, 1, 0 = CLEAN. Checkpoint before the second L5.**
+
+### Changed
+- L5 OWNER-LARGE: the s-type Hamiltonian-integral sentence said the fibre stays "at or below the elliptic rung";
+  cor:slater_order bounds only the order (identifying order-two pieces as elliptic needs the odd-lambda propositions,
+  stated at the fingerprint weights only). Now "composition factors of order at most two at the fibre" (Sec. four
+  densities, Conclusion, three syntheses); the Scope open item restored to "open even for s-type trees".
+- Return-round fixes, each family-closed with a two-way-tested C16 entry:
+  - "the class climbs only in correlated integrals" scoped to s-type orbitals; abstract l.52 "degree at most two";
+  - the abstract's [SYMBOLIC PROOF] order/attainment sentence now says "tree" (the Coulomb ring met it literally);
+  - "the density topology alone sets the rung" -> topology and density masses, nonzero fibre (equal scales collapse
+    the fibre; zero fibres have no class); pattern sentences scoped to Coulomb or Slater-geminal kernels; claim
+    matrix, walls register (four loci incl. the dispatch rule), period ladder aligned;
+  - Placement and the conjecture preamble: exponential-type orbitals, Coulomb or Slater-geminal kernels; both
+    syntheses aligned;
+  - the conjecture's fibre is "at fixed Feynman parameters" (the one-centre limit, rational for the chain and
+    dilogarithmic for the ring, had read as the fibre); period ladder's definition aligned;
+  - the Slater falsifier confined to the correlated triangle and its kite at gamma = 1 (Paper 59's same-pair master
+    keeps order four at the equal-mass values, per its own guard); guard list repointed; walls aligned;
+  - abstract star and path of four: "at the fingerprint weights, on a slice with one free scale" (followed a 1s
+    sentence; no 1s star is computed); group3 synthesis, atlas, period ladder, Paper 57 J10 aligned.
+- Process slips caught: one round-4 edit failed its match silently inside a background job (found from the gate log,
+  applied, record restored); one new guard was two-way tested case-sensitively while C16 compiles re.I, so it hit a
+  corrected sentence (re-anchored, re-tested with re.I).
+- About 40 further SMALL items logged in docs/qa/paper_63.debt.md for the sweep.
+
+Gates 14/14; Paper 63, Papers 57/59, both syntheses, field guide, period ladder and the Avery map compile clean.
+Next: L5 claim-search DELTA, then FULL; a second L5 OWNER-LARGE is an off-ramp to the PI.
+
 ## [v6.18.1] - 2026-11-25
 
 **/qa paper_63 loop (round count restarted, PI-directed; v6.18.0 rules): L1 prose loop CLEAN (3, 2, 2, 0, 0), L3 code
