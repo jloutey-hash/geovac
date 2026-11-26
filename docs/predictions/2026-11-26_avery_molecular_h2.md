@@ -86,4 +86,37 @@ entrywise 1-norm of T grow more slowly than the number of configurations K, as t
 
 ## Disposition
 
-(appended after scoring)
+Scored 2026-11-26 (computation after commit b84930ae). H2, R = 1.4 bohr, sigma basis N_b = 3, configurations from
+the lowest m = 2..10 sigma orbitals (K = 2, 4, 6, 9, 13, 16, 21, 25, 31).
+
+| m | K | E (hartree) | E - exact (mHa) | ||T||_1 | ||T||_1 / K | T0 off/diag |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 2 | 2 | -1.855659 | 33.10 | 3.399 | 1.699 | 0 (parity) |
+| 3 | 4 | -1.863702 | 25.06 | 6.234 | 1.558 | 0.0067 |
+| 4 | 6 | -1.864609 | 24.15 | 8.749 | 1.458 | 0.0078 |
+| 5 | 9 | -1.865786 | 22.97 | 12.729 | 1.414 | 0.024 |
+| 6 | 13 | -1.867194 | 21.57 | 17.320 | 1.332 | 0.052 |
+| 7 | 16 | -1.867913 | 20.85 | 20.575 | 1.286 | 0.055 |
+| 8 | 21 | -1.868165 | 20.60 | 25.935 | 1.235 | 0.119 |
+| 9 | 25 | -1.868183 | 20.58 | 29.572 | 1.183 | 0.123 |
+| 10 | 31 | -1.868236 | 20.53 | 34.897 | 1.126 | 0.176 |
+
+- **MH1: FAILED (MISS).** Fitted exponent of ||T||_1 against K: 0.855 over K = 2..31 (0.841 over K = 6..31);
+  local slopes 0.875, 0.836, 0.925, 0.838, 0.829, 0.851, 0.753, 0.770, so the top slope is below 1 too. The
+  falsifier outcome held: on this range Avery's molecular form keeps a sublinear 1-norm (T' alone fits 0.925,
+  T^0 alone 0.802). Novelty search repeated at scoring (two web searches, 2026-11-26): no prior 1-norm or growth
+  law for a molecular generalized-Sturmian secular matrix; the observed outcome is NOT FOUND. Scope: one molecule,
+  one geometry, a sigma-only six-function basis, K <= 31; a fit over this range, not a law.
+- **MH2: FAILED (MISS).** max |T^0_offdiag| / min |T^0_diag| grows with K, 0.0067 at K = 4 to 0.176 at K = 31,
+  above the registered 1e-2 from K = 9. In the truncated basis, orbitals built at different beta are not
+  potential-weighted orthogonal, so the metric returns through T^0; the 1-norm above is of the full T, not of
+  Avery's diagonal T^0.
+- **MH3: HELD (CHECK).** The energy is above the near-exact -1.888761 at every K and 20.5 mHa above it at K = 31,
+  plateauing (sigma-only, small basis).
+- **Controls.** C1, C2 as registered. Negative controls: the Sigma_u state (g x u pairs, m = 4) lies at
+  -1.406555, above the Sigma_g ground state; a 1% change in one T' entry moves the energy by 0.15 mHa. Second
+  route for the integrals: (i) a finer grid (nt = 2401/4801) reproduces E to 1e-10 and ||T||_1 to 7e-9 at K = 9
+  and 16; (ii) three mixed-scale two-centre integrals with l up to 2 and unequal exponents on the two centres
+  match the exact closed forms of geovac/two_center_eri.py to 1.6e-10 or better.
+- **Drivers** (scratchpad, to be banked with any paper capture): avery_h2_mh_fast.py, eri_grid.py,
+  mh_controls.py, eri_crosscheck.py; raw rows in mh_fast.jsonl.
