@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.19.1] - 2026-11-26
+
+**Avery's H2+ table is the fixed-R posing; record MH scored: his molecular generalized-Sturmian 1-norm on H2 is
+sublinear on K = 2..31 (pre-registered, PI-approved).**
+
+### Added
+- Paper 60 sec:obstruction [MEASURED]: the H2+ table with three basis functions per centre in Avery and Avery (2017)
+  Ch. 8 is reproduced by the fixed-R posing eq:sw at all eleven R (within one unit in the fourth decimal) and not
+  by the fixed-S posing of the same chapter (misses 4e-3 to 0.15 Ha). Settles the October observation that the
+  book's column could not be reproduced: it was being compared with the wrong posing. Guard
+  tests/test_paper60_avery_h2p_table.py (23 fast, fire-tested 4/4); fresh review: wording softened to "reproduced
+  by ... and not by", upper end of the range guarded. Avery map concordance row updated.
+- Record MH (docs/predictions/2026-11-26_avery_molecular_h2.md), registered before computing (b84930ae), scored
+  after: H2 at R = 1.4, sigma basis six per centre, configurations from 2..10 molecular Sturmian orbitals
+  (K = 2..31), beta from the fixed-energy Sturmian eigenvalues (beta = k / mu). MH1 MISS: ||T||_1 ~ K^0.855,
+  top local slope 0.77 (predicted >= 1). MH2 MISS: Avery's diagonal T^0 fails in the truncated basis
+  (off-diagonal up to 0.18 of the diagonal). MH3 CHECK: energy above exact, 20.5 mHa at K = 31. Controls: grid
+  ERIs vs closed forms 1e-11; mixed-scale l <= 2 ERIs vs geovac/two_center_eri exact to 1.6e-10; finer grid 1e-10;
+  Sigma_u above Sigma_g; 1% perturbation moves E. Novelty search repeated: NOT FOUND. Drivers and raw rows in
+  debug/mh_avery_h2/ and debug/data/mh_avery_h2_ladder.jsonl. Not yet in a paper (PI decision pending).
+
+Gates 14/14; Paper 60 and the map compile clean.
+
 ## [v6.19.0] - 2026-11-25
 
 **/qa paper_63 loop run 3 closes: FULL #6, every dimension 0 OWNER-LARGE after one test gap was fixed; RESEARCH-GRADE
