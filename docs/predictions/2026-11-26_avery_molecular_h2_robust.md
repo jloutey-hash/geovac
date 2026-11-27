@@ -57,4 +57,20 @@ the T^0 off-diagonal ratio, the energy.
 
 ## Disposition
 
-(appended after scoring)
+Scored 2026-11-26 (computation after commit c7c81209). Raw rows: debug/data/mh_rb_A_R2.jsonl,
+debug/data/mh_rb_B_NB4.jsonl; logs debug/mh_avery_h2/rb_A.log, rb_B.log.
+
+| setup | K range | fit (full) | fit (K >= 6) | local slopes | T0 off/diag at top | E - exact at top |
+|:--|:--|:-:|:-:|:--|:-:|:-:|
+| MH: R = 1.4, N_b = 3 | 2..31 | 0.855 | 0.841 | 0.875 .. 0.770 | 0.176 | 20.5 mHa |
+| A: R = 2.0, N_b = 3 | 2..30 | 0.845 | 0.839 | 0.846, 0.845, 0.886, 0.844, 0.781, 0.924, 0.830, 0.774 | 0.084 | 19.1 mHa |
+| B: R = 1.4, N_b = 4 | 2..31 | 0.845 | 0.832 | 0.877, 0.837, 0.904, 0.807, 0.803, 0.830, 0.781, 0.918 | 0.074 | 19.0 mHa |
+
+- **RB1: HELD (FINDING).** Setup A: fit 0.845, top local slope 0.774, both below 1.
+- **RB2: HELD (FINDING).** Setup B: fit 0.845, top local slope 0.918, both below 1. The top slope is the highest
+  of the three runs, so the trend beyond K = 31 is not settled; the claim is a fit over K = 2..31.
+- **RB3: HELD (FINDING).** Both exponents (0.845, 0.845) lie within 0.15 of MH's 0.855 (within 0.01).
+- **RB4: HELD (FINDING).** Setup B's T0 off-diagonal ratio at the top, 0.074, is below MH's 0.176 (it is
+  2e-4 at K = 4 to 6 and 0.022 to 0.024 at K = 13 to 25, against 0.007 to 0.12 at N_b = 3).
+- **Energy check:** above the near-exact value at every K in both setups.
+- **Novelty search:** repeated at MH's scoring the same day (two web searches): nothing found.
