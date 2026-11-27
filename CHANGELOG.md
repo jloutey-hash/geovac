@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.1] - 2026-11-27
+
+**LiH in Avery's molecular-Sturmian form, steps L1 and L2 scored; Paper 8's LiH theorem corrected (unconverged
+grid); the C22 debug/ ratchet paid down from 23 to 2.**
+
+### Records
+- L1 (docs/predictions/2026-11-26_avery_lih_L1.md): heteronuclear one-electron molecular Sturmians. L1a-c HELD
+  (equal charges reproduce H2 bit-for-bit; core weight 4e-5 from the converged prolate value; bonding converges
+  slower but reaches 1e-5 at N_b = 5); L1d MISSED: Paper 8's table moved past its printed precision.
+- L2 (2026-11-27_avery_lih_L2.md): four-electron Avery secular matrix (geovac/avery_molecular_sturmian_n.py;
+  Loewdin cofactor rules, S^2 = 0 spin functions). Controls L2a (1e-14) and L2b (8e-13) HELD; L2c HELD narrowly:
+  1-norm ~ K^0.970 over K = 6..105 (H2 0.855); the diagonal carries 84% and shrinks per configuration while the
+  off-diagonal grows ~K^1.25 at the top, so a longer ladder could reach 1. L2d HELD (monotone). L2e: plateau
+  110-125 mHa above exact, above the HF limit; K 50 -> 105 gains 9 mHa. Guard tests/test_avery_lih_l2.py.
+- Plateau diagnostic pre-registered (2026-11-27_avery_lih_plateau_diag.md): isoenergetic constraint vs orbital
+  space; running.
+
+### Changed (papers)
+- Paper 8 thm:lih_beta: 1sigma 1.033 -> 1.020, 2sigma 1.950 -> 1.941, 1pi 1.976 -> 1.972 (grid-converged,
+  Richardson; the printed 1.033 is the prolate solver's 4800-point value); 3sigma 1.990 added; H2+ check -1.096
+  (0.6%) -> -1.1026 (exact -1.10263; finite-basis route agrees to 3e-5); correction note; Paper 8 corollary
+  beta = 1.950 -> 1.941; FCI-A's restatement aligned (and its p0 = sqrt(10) to Paper 8's 3.168). First backing
+  test tests/test_paper8_lih_beta.py (fires on the old values).
+
+### Changed (code and tests)
+- geovac/sturmian_sigma_basis.build and MolecularSturmianH2 take ZA, ZB (heteronuclear; homonuclear bit-identical).
+- C22 debug/ ratchet 23 -> 2 (two promotion passes; outcomes identical, equivalence probes bit-identical):
+  geovac/entanglement_drivers/ (Papers 26/27, He physical), geovac/multiexp_vee_xtable.py (Paper 12),
+  geovac/prolate_r12_mpf.py + prolate_r12_h2.py + prolate_r12_heh.py (Paper 12 r12/HeH+; import-time
+  mp.dps = 40 replaced by scoped precision), geovac/native_h2_molecule.py (Paper 58 second route),
+  geovac/four_centre_slice/per_key.py (Paper 63 per-key), geovac/lih_r12ci/ci_relaxed_run.py + en_factors_run.py,
+  tests/data/{water_ccsd, pachucki_exchange, l52_contact, op52_exponents, p63l2, fxk_per_key, lih_r12ci}/ with
+  SHA256 manifests. Left: test_paper14_tc_nonhermitian (slow open-p test) and test_paper58_coherence_front
+  (research drivers; both skip if pruned). Roster test and criteria.md / qa.md counts updated.
+- Found on the way: the slow tiers of tests/test_lih_ci_relaxed.py and test_lih_en_factors.py had been dead since
+  v6.8.0 (their driver scripts were swept into debug/archive/); now run from geovac, pinned energies hold.
+
 ## [v6.21.0] - 2026-11-27
 
 **Weave sweeps of tests/ and papers/, and what they turned up: three silent code bugs fixed (screening dropped,

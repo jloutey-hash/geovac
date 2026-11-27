@@ -16,23 +16,15 @@ Claims backed (numeric_registry: p12_r12_err_mha=0.053, p12_r12_de_pct=99.97):
     the exact 0.053 mHa value is registry-recorded (numeric_registry
     provenance), not regression-pinned at n=416.
 
-The prototype engine lives in the sprint tree (debug/); this paper test imports
-it there per the C22 debug-import baseline, and migrates with the engine into
-geovac/ when the higher-power (p>=2) extension closes.
+The engine was promoted verbatim from the sprint tree into geovac/prolate_r12_mpf.py
+(and the H2 basis/solve into geovac/prolate_r12_h2.py) on 2026-11-27; this test no
+longer imports from debug/.
 """
-import os
-import sys
-
 import numpy as np
 import pytest
 
-_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in (_ROOT, os.path.join(_ROOT, "debug")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
-
-import prolate_r12_mpf as engine            # debug/prolate_r12_mpf.py
-from r12ci_first_energy import (            # debug/r12ci_first_energy.py
+from geovac import prolate_r12_mpf as engine
+from geovac.prolate_r12_h2 import (
     build_basis, solve_canonical, NUC, E_EXACT, DE_EXACT,
 )
 

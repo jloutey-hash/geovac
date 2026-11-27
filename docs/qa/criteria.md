@@ -1192,7 +1192,7 @@ class both exist to prevent.
 **A and D ratchet** against `debug/qa/test_claim_backing_baseline.json`
 (the C20 pattern), and **print the baseline size on every run**. A ratchet
 that hides its own size is how debt becomes permanent. Current baseline:
-**0 dangling rows, 23 paper-backing tests depending on `debug/`** (2026-11-27).
+**0 dangling rows, 2 paper-backing tests depending on `debug/`** (2026-11-27; 23 when the widening surfaced them, 21 promoted the same day).
 Clearing those means relocating the imported modules into `geovac/` or
 `tests/` — a real refactor, so the ratchet holds the line meanwhile.
 

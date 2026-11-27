@@ -730,7 +730,8 @@ CRAWFORD_NUC = [(np.array([0.0, -0.143225816552, 0.0]), 8.0),
 
 
 def _basis(name):
-    return os.path.join(ROOT, 'debug', 'data', 'basis', name)
+    # byte-for-byte copies of the Basis Set Exchange files (manifest: tests/data/water_ccsd/SHA256.json)
+    return os.path.join(ROOT, 'tests', 'data', 'water_ccsd', name)
 
 
 def test_ccsd_t_matches_crawford_sto3g_water():

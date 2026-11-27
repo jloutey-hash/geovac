@@ -1,0 +1,15 @@
+{
+  "_note": "Copies, byte-for-byte, of the debug/data/basis/ files tests/test_water_ccsd.py reads, made on 2026-11-27 so the test no longer reads debug/ (C22 check D). sha256 = raw bytes of the copy; sha256_lf = with CRLF folded to LF (the form the tests that fold line endings pin). The source files were not modified.",
+  "files": {
+    "cc-pvdz_H_O.json": {
+      "sha256": "17104771fe76dc6ee14a4616e24df8e3449f0cb67a95a71baf264d750ade4643",
+      "sha256_lf": "17104771fe76dc6ee14a4616e24df8e3449f0cb67a95a71baf264d750ade4643",
+      "source": "debug/data/basis/cc-pvdz_H_O.json"
+    },
+    "sto-3g_H_O.json": {
+      "sha256": "79ae7d95e182cef5790183863c944e5aa8fb98739e779fea80e53e77def1f319",
+      "sha256_lf": "79ae7d95e182cef5790183863c944e5aa8fb98739e779fea80e53e77def1f319",
+      "source": "debug/data/basis/sto-3g_H_O.json"
+    }
+  }
+}

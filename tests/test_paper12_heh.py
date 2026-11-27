@@ -18,16 +18,11 @@ Wrong answers rejected: an engine that gave the wrong HeH+ energy (breaks 1); a
 non-variational result below the BO reference (breaks 1's lower bound); a claim
 that angular is NOT the lever, i.e. (2,3) ~ (2,2) (breaks 2).
 
-The prolate r12 engine is still the sprint prototype (debug/prolate_r12_mpf.py);
-this test imports it there, as baselined for the other debug-importing paper
-tests, until it migrates to geovac/.
+The prolate r12 engine and the HeH+ basis were promoted verbatim from the sprint
+tree into geovac/prolate_r12_mpf.py and geovac/prolate_r12_heh.py on 2026-11-27;
+this test no longer imports from debug/.
 """
-import os
-import sys
 import pytest
-
-_DEBUG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'debug')
-sys.path.insert(0, _DEBUG)
 
 E_BO_REF = -2.978701      # HeH+ X^1Sigma+ BO energy at R_e (Kolos-Peek 1976, verified)
 R_E = 1.4632
@@ -36,9 +31,9 @@ ALPHA = 1.6              # near the (shallow) optimum for HeH+ at R_e
 
 def _heh_energy(j_max, l_max):
     from geovac import prolate_recondition as pr        # noqa: F401 (engine dep)
-    import prolate_r12_mpf as m
-    from heh_probe import build_basis_full, ZA, ZB
-    from r12ci_first_energy import solve_canonical
+    from geovac import prolate_r12_mpf as m
+    from geovac.prolate_r12_heh import build_basis_full, ZA, ZB
+    from geovac.prolate_r12_h2 import solve_canonical
     basis = build_basis_full(j_max, l_max, ALPHA, p_set=(0, 1))
     S, H = m.assemble_hetero(basis, R_E, ALPHA, ZA, ZB, l_neumann=16, dps=30)
     return solve_canonical(S, H)[0] + ZA * ZB / R_E

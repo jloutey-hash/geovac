@@ -40,7 +40,7 @@ import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from debug.archive.misc.energy_entanglement_decoupling import (  # noqa: E402
+from geovac.entanglement_drivers.decoupling import (  # noqa: E402
     part1_isoelectronic_decoupling,
     build_orbital_integrals,
     rotate_integrals,
@@ -251,7 +251,7 @@ def test_paper26_core_valence_decoupling_thresholds():
     core-valence separation).  Consistent with the composed fiber-bundle
     factorization but NOT establishing it at this basis (Paper 26 Sec V
     scope note, 2026-08-28).  Recomputed from the FCI ground state."""
-    from debug.archive.misc.entanglement_first_row import run_atom
+    from geovac.entanglement_drivers.first_row import run_atom
     # run_atom returns (results, MI, s_single, orbitals); results[0] carries I_cv.
     # n_max=2 matches the paper's Table II source (debug/data/entanglement_first_row.json).
     def atom(Z, ne):
@@ -319,7 +319,7 @@ def test_paper26_nof_degeneracy_and_robust_core_closure():
     """
     import warnings
     from geovac.lattice_index import LatticeIndex
-    from debug.archive.misc.entanglement_first_row import (
+    from geovac.entanglement_drivers.first_row import (
         compute_single_orbital_entropies, compute_mutual_information_matrix)
 
     # Dense diagonalization: a Lanczos call asking for fewer states than the
@@ -516,7 +516,7 @@ def test_paper26_nof_degeneracy_and_robust_core_closure():
         # would break subadditivity; assert it holds on the reference pair.
         civ0 = V @ members[0]
         s1_0 = compute_single_orbital_entropies(civ0, li.sd_basis, ns, nso)
-        from debug.archive.misc.entanglement_first_row import (
+        from geovac.entanglement_drivers.first_row import (
             compute_two_orbital_entropy)
         s_ij = compute_two_orbital_entropy(civ0, li.sd_basis, i_m, i_p, nso)
         assert s_ij >= abs(s1_0[i_m] - s1_0[i_p]) - 1e-9, (

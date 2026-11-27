@@ -68,7 +68,7 @@ This is a deliberate, PI-timed certification gate, **not** a routine pass.
      §9 prunes over time -- by import, by `sys.path`, or by any path string
      into it, read through the AST (`debug/qa/` exempt; widened 2026-11-27
      after a debug-promotion pass found two clusters the old two-regex,
-     `test_paper*`-only check could not see; 23 baselined). A and D **ratchet** against
+     `test_paper*`-only check could not see; 23 surfaced, 21 promoted the same day, 2 baselined). A and D **ratchet** against
      `debug/qa/test_claim_backing_baseline.json`, printing the baseline size
      every run — a ratchet that hides its own size is how debt becomes
      permanent. `--selftest` proves all four checks *fire*, against synthetic

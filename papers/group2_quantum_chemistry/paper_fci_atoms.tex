@@ -792,14 +792,18 @@ $A_{\text{ang}}(c, b) + L_{\text{rad}}(c, a(\beta_k)) = 0$.
 
 \paragraph{H$_2^+$ validation.}
 At $R = 2.0$~bohr, the prolate spheroidal solver gives the $1\sigma_g$
-energy $E = -1.096$~Ha (exact: $-1.103$~Ha, 0.6\% error), validating
-the numerical implementation.
+electronic energy $E = -1.1026$~Ha (exact: $-1.10263$~Ha), validating
+the numerical implementation (grid-converged; Paper~8, Theorem
+``Molecular Sturmian $\beta_k$ for LiH'', correction of 2026-11-27: the
+earlier $-1.096$~Ha was an under-resolved radial grid).
 
 \paragraph{LiH results.}
-At $R = 3.015$~bohr with $p_0 = \sqrt{10}$: 10 molecular orbitals
-found.  $1\sigma$: $\beta = 1.033$ (Li $1s$ core);
-$2\sigma$: $\beta = 1.950$ (Li-H bonding);
-$1\pi$: $\beta = 1.976$.  All $n=3$ orbitals have $\beta > 2.3$.
+At $R = 3.015$~bohr with $p_0 = 3.168$: 10 molecular orbitals
+found.  $1\sigma$: $\beta = 1.020$ (Li $1s$ core);
+$2\sigma$: $\beta = 1.941$ (Li-H bonding);
+$1\pi$: $\beta = 1.972$.  All $n=3$ orbitals have $\beta > 2.3$
+(grid-converged values, as corrected in Paper~8 on 2026-11-27; the
+earlier $1.033$, $1.950$, $1.976$ were under-resolved).
 
 
 % ----------------------------------------------------------------------

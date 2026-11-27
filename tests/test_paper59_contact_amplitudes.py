@@ -47,7 +47,7 @@ import pytest
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / 'debug' / 'data'
+DATA = ROOT / 'tests' / 'data' / 'l52_contact'   # copies of the committed record files (SHA256.json)
 PAPER = ROOT / 'papers' / 'group2_quantum_chemistry' / 'paper_59_elliptic_bessel_moment.tex'
 
 # record L52, table "Cases": D1, D2, zB, zC, zA, kappa

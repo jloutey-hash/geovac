@@ -75,7 +75,7 @@ def nine_det(tmp_path_factory) -> dict:
     env = dict(os.environ)
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
         env[k] = "1"
-    run = subprocess.run([sys.executable, str(ROOT / "debug" / "ci_relaxed_run.py"), "1e-2", "--save",
+    run = subprocess.run([sys.executable, "-m", "geovac.lih_r12ci.ci_relaxed_run", "1e-2", "--save",
                           str(out)], cwd=ROOT, env=env, capture_output=True, text=True)
     assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-3000:]
     z = np.load(out, allow_pickle=True)

@@ -572,9 +572,10 @@ if __name__ == '__main__':
             'offdiag_ratio': rdm['offdiag_ratio'],
         }
 
-    # Save diagnostic
+    # Save diagnostic (to the system temp dir: tests do not write into debug/)
     import os
-    os.makedirs('debug/data', exist_ok=True)
-    with open('debug/data/beh2_1rdm_diagnostic.json', 'w') as f:
+    import tempfile
+    out_path = os.path.join(tempfile.gettempdir(), 'beh2_1rdm_diagnostic.json')
+    with open(out_path, 'w') as f:
         json.dump(diag_data, f, indent=2)
-    print("\nDiagnostic saved to debug/data/beh2_1rdm_diagnostic.json")
+    print(f"\nDiagnostic saved to {out_path}")

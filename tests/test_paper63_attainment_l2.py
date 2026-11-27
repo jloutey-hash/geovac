@@ -29,8 +29,8 @@ Claims guarded:
       (smallest-6 fits) within the record's bars; FB3/FB6 checked.
 
 Self-contained: the engine pieces of debug/p63odd_engine.py, p63odd_tail.py, p63l2_run.py and p63l1_engine.py (all
-frozen in the record) are ported, not imported; the only debug/ input is the frozen cache debug/data/p63l2_cache.json
-(slow tier, sha256-checked, read-only).
+frozen in the record) are ported, not imported; the only external input is the frozen cache p63l2_cache.json, read
+from its byte-for-byte copy tests/data/p63l2/ (copied from debug/data/ 2026-11-27; slow tier, sha256-checked).
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ from scipy.integrate import simpson
 from scipy.special import i0e, i1e, ive, k1e, roots_laguerre
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / "debug" / "data" / "p63l2_cache.json"
+CACHE = ROOT / "tests" / "data" / "p63l2" / "p63l2_cache.json"   # copy of the frozen cache (SHA256.json)
 CACHE_SHA = "dc45a5b7be362e7c4e4b13a989dba885ed99b5188288a9a731782e4403fc9faf"
 
 # ----------------------------------------------------------------------------------------- record constants

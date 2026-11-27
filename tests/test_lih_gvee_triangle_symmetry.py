@@ -21,14 +21,14 @@ import sys
 import numpy as np
 import pytest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEBUG = os.path.join(ROOT, "debug")
-DATA = os.path.join(DEBUG, "data")
+# the cache directory geovac.lih_r12ci.pi_m16 itself reads/writes (single source: prolate_allelectron._paths)
+from geovac.prolate_allelectron._paths import DEBUG_DATA as DATA  # noqa: E402
+
 _NEED = ["lih_pi_m16_prim.npz", "lih_pi_m16_fci_pi_canon.npz", "lih_pi_m16_fci_pi_no.npz"]
 
 pytestmark = [pytest.mark.slow,
               pytest.mark.skipif(not all(os.path.exists(os.path.join(DATA, f)) for f in _NEED),
-                                 reason="pi M=16 caches not present (run debug/lih_pi_m16.py g0)")]
+                                 reason="pi M=16 caches not present (run python -m geovac.lih_r12ci.pi_m16 g0)")]
 
 TRUNC = 5e-2
 # the orbit of f_12 f_13 / r_23 under (12), (34), (13)(24): alpha-middle and beta-middle members

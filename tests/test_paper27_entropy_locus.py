@@ -21,10 +21,10 @@ import pytest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from debug.energy_graph_exploration import (  # noqa: E402
+from geovac.entanglement_drivers.energy_graph import (  # noqa: E402
     build_vee_matrix, build_h1_pair_matrix,
 )
-from debug.archive.chemistry_qc_arc.entanglement_molecular import (  # noqa: E402
+from geovac.entanglement_drivers.molecular import (  # noqa: E402
     build_1rdm_from_singlet_ci, compute_entanglement_entropy,
 )
 

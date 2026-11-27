@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.21.0 (November 27, 2026)
+**Version:** v6.21.1 (November 27, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **LiH Avery L1/L2 scored; Paper 8 LiH theorem corrected; C22 ratchet 23 -> 2 (2026-11-27, v6.21.1):** L2 1-norm K^0.97, energy plateaus above HF. CHANGELOG v6.21.1.
 - **Weave sweeps of tests/ + papers/; three silent code bugs; C22 D widened (2026-11-27, v6.21.0, MINOR):** P14 1-norms one convention (3.1x/5.6x); P38 tier carried to 15 loci. CHANGELOG v6.21.0.
 - **Archive moves + log; four Tannakian tests revived (2026-11-26, v6.20.1, PI-approved):** six modules to _archive, shim for dirac_hamiltonian. docs/archived_code.md. CHANGELOG v6.20.1.
 - **Weave second route finds sturmian_solver R^k bug; Paper 8 He table corrected (2026-11-26, v6.20.0, PI MINOR):** energies 40-55 mHa lower, ranking unchanged. CHANGELOG v6.20.0.

@@ -34,7 +34,7 @@ sys.argv = [sys.argv[0]]
 
 from geovac import prolate_recondition as pr                     # noqa: E402
 import lih_r12_coupled as C                                       # noqa: E402
-from heh_probe import build_basis_full                            # noqa: E402
+from geovac.prolate_r12_heh import build_basis_full               # noqa: E402  (promoted from debug/heh_probe.py)
 
 R, ALPHA = 3.015, 1.0
 

@@ -46,9 +46,6 @@ error.  Every test here passes a positive truncation explicitly.
 """
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import mpmath as mp
 import numpy as np
 import pytest
@@ -56,12 +53,11 @@ import pytest
 from geovac import neumann_vee_general_m as ngm
 from geovac import prolate_recondition as pr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "debug"))
-# Hard imports (was pytest.importorskip, /weave tests sweep 2026-11-26): the
-# two modules live in debug/ (prunable); a prune must turn this guard RED, not
-# silently skip it.  Promoting both into geovac/ is owed.
-import multiexp_vee_xtable  # noqa: E402
-import multiexp_overlap_poc  # noqa: E402
+# The functions this guard uses were promoted verbatim from debug/multiexp_vee_xtable.py
+# and debug/multiexp_overlap_poc.py into geovac/multiexp_vee_xtable.py (2026-11-27,
+# C22 check D); the debug drivers remain as the sprint record.
+from geovac import multiexp_vee_xtable  # noqa: E402
+multiexp_overlap_poc = multiexp_vee_xtable  # alpha_of_split lives there too
 
 DPS = 40
 ALPHA = 1.40

@@ -13,11 +13,11 @@ Backs the two composed-architecture claims that had NO test through three
    block gives 0.465 nats and the ratio is ~57).
 
 Driver: debug/archive/chemistry_qc_arc/entanglement_molecular.py (the module
-that wrote debug/data/entanglement_molecular.json; archived without a test).
+that wrote debug/data/entanglement_molecular.json); the functions used here are
+promoted verbatim to geovac/entanglement_drivers/molecular.py.
 """
 from __future__ import annotations
 
-import importlib.util
 import os
 import sys
 
@@ -27,13 +27,8 @@ import pytest
 _ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, _ROOT)
 
-_spec = importlib.util.spec_from_file_location(
-    "entanglement_molecular",
-    os.path.join(_ROOT, "debug", "archive", "chemistry_qc_arc",
-                 "entanglement_molecular.py"),
-)
-_em = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_em)
+# Promoted verbatim from the debug driver (2026-11-27, C22 check D).
+from geovac.entanglement_drivers import molecular as _em  # noqa: E402
 
 _LN2 = float(np.log(2.0))
 

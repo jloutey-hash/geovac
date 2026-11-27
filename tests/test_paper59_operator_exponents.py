@@ -7,7 +7,8 @@ the (AA|BC)-type integral with A's density replaced by mu^2 e^{-mu s} / (4 pi s)
 sec:scope ("[ARGUMENT + MEASURED] A counting rule accounts for these exponents. ... registered before computing)").
 Written 2026-11-18 as a separate step after the paper edit (CLAUDE.md sec. 9, guard-writing rule).
 
-WHAT IS RECOMPUTED AND WHAT IS READ.  The scored run files debug/data/op52_run_<case>_<p>.json store READINGS only
+WHAT IS RECOMPUTED AND WHAT IS READ.  The scored run files op52_run_<case>_<p>.json (read from their byte-for-byte
+copies in tests/data/op52_exponents/, copied from debug/data/ 2026-11-27) store READINGS only
 (orders, degrees, exponent lists); they hold no operator and no sequence.  So this guard carries its own data,
 tests/data/paper59_op52_2026_11_18.json, rebuilt 2026-11-18 from the frozen engine copies in
 tests/paper59_intclass_support/ (nothing is imported from debug/): for each (case, prime) the 21 constant sequences of
@@ -72,7 +73,7 @@ ROOT = HERE.parent
 SUP = HERE / 'paper59_intclass_support'
 EMBED = HERE / 'data' / 'paper59_op52_2026_11_18.json'
 MO_EMBED = HERE / 'data' / 'paper59_mo_2026_11_17.json'
-DATA = ROOT / 'debug' / 'data'
+DATA = ROOT / 'tests' / 'data' / 'op52_exponents'   # copies of the committed record files (SHA256.json)
 PAPER = ROOT / 'papers' / 'group2_quantum_chemistry' / 'paper_59_elliptic_bessel_moment.tex'
 RECORD = ROOT / 'docs' / 'predictions' / '2026-11-18_aa_bc_operator_exponents.md'
 

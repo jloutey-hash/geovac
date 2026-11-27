@@ -36,7 +36,7 @@ import pytest
 # Ensure project root on path (mirrors conftest).
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from debug.archive.misc.energy_entanglement_decoupling import (  # noqa: E402
+from geovac.entanglement_drivers.decoupling import (  # noqa: E402
     build_decomposed_hamiltonians,
     solve_and_entangle,
 )
@@ -238,7 +238,7 @@ def _h1_eigenspace_block_fraction(V, H1, tol=1e-8):
 @pytest.mark.parametrize('n_max', [3, 4])
 def test_paper27_energy_graph_structural_invariants(n_max):
     """Regression-lock the Section V commutator and hot-node numbers."""
-    from debug.energy_graph_exploration import characterize
+    from geovac.entanglement_drivers.energy_graph import characterize
 
     summary, V, H1, _pairs, _orbs = characterize(n_max)
     ref = _ENERGY_GRAPH_REFERENCE[n_max]
@@ -328,7 +328,7 @@ def test_paper27_ep2b_ho_gs_is_not_a_single_determinant():
     Minnesota V_S = -91.85 MeV.
     """
     from geovac.nuclear.ho_two_fermion import build_decomposed_ho_hamiltonians
-    from debug.archive.misc.entanglement_geometry import (
+    from geovac.entanglement_drivers.geometry import (
         build_1rdm_from_singlet_ci,
         compute_entanglement_measures,
     )
@@ -733,7 +733,7 @@ def test_paper27_ep2l_nmax5_below_two():
 def test_paper27_ep2n_be_analytical_degenerate_pt():
     """Be 3x3 analytical degenerate-PT matches: GS dominantly 2s^2,
     occupations (2.000, 1.899, 0.034, 0.034, 0.034), S_full = 0.821 nats."""
-    from debug.archive.misc.ep2N_be_analytical import (
+    from geovac.entanglement_drivers.be_analytical import (
         diag_E_for_pair, two_e_int_singlet_pair,
     )
     Z = 4
@@ -795,7 +795,7 @@ def test_paper26_27_consistency_z_scaling():
 @pytest.mark.slow
 def test_paper27_commutator_saturates_not_vanishes():
     """||[H1, V_ee]|| / ||V_ee|| does not decrease to zero with n_max."""
-    from debug.energy_graph_exploration import characterize
+    from geovac.entanglement_drivers.energy_graph import characterize
 
     r3 = characterize(3)[0]['h1_vs_v']
     r4 = characterize(4)[0]['h1_vs_v']
@@ -822,7 +822,7 @@ def test_paper27_proposition_nondegeneracy_qualifier():
 
     Reproduces debug/data/ep2j_li_be_extension.json.
     """
-    from debug.archive.misc.ep2j_li_be_extension import run_atom
+    from geovac.entanglement_drivers.li_be_extension import run_atom
 
     li = run_atom(Z=3, n_e=3, ms_target=+0.5, ml_target=0,
                   label='Li (test)', n_max=3)

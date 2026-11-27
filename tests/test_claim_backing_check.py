@@ -122,33 +122,14 @@ def test_baseline_is_declared_and_shrinking_is_the_intent():
     assert "_note" in base, "the baseline must say what it is for"
     assert isinstance(base["paper_backing_debug_imports"], list)
     known = {
-        "test_paper26_entanglement.py",
-        "test_paper27_entropy.py",
-        "test_paper27_entropy_locus.py",
-        "test_paper58_headline_numbers.py",   # sys.path route, found 2026-09-07
-        # Case (b), 2026-11-27: check D widened (PI-directed) to every test
-        # that backs a paper by name OR citation, and to path strings read
-        # through the AST.  These 19 were always dependent; the gate now
-        # sees them.  Debt did not grow.
-        "test_1rdm_exchange.py",
-        "test_he_physical_hamiltonian.py",
-        "test_lih_ci_relaxed.py",
-        "test_lih_en_factors.py",
-        "test_lih_gvee_triangle_symmetry.py",
-        "test_lih_r12ci_bridge.py",
-        "test_ov_scaling_rigorous.py",
-        "test_paper12_heh.py",
-        "test_paper12_multiexp_xtable.py",
-        "test_paper12_r12.py",
-        "test_paper14_tc_nonhermitian.py",
-        "test_paper26_molecular_entanglement.py",
-        "test_paper58_coherence_front.py",
-        "test_paper58_pachucki_exchange.py",
-        "test_paper59_contact_amplitudes.py",
-        "test_paper59_operator_exponents.py",
-        "test_paper63_attainment_l2.py",
-        "test_paper63_fxk_per_key.py",
-        "test_water_ccsd.py",
+        # 2026-11-27, debt paid: two promotion passes moved 21 of the 23
+        # paper-backing tests off debug/ (geovac/entanglement_drivers/,
+        # geovac/multiexp_vee_xtable.py, geovac/prolate_r12_*.py,
+        # geovac/native_h2_molecule.py, geovac/lih_r12ci/*_run.py,
+        # geovac/four_centre_slice/per_key.py, tests/data/*).  The two left
+        # load large research drivers and skip cleanly if they are pruned.
+        "test_paper14_tc_nonhermitian.py",      # slow open-p test: xtc p-block engine
+        "test_paper58_coherence_front.py",      # decompactification ladder driver
     }
     got = set(base["paper_backing_debug_imports"])
     assert got == known, (

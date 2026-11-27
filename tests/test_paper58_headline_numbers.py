@@ -9,11 +9,10 @@ that). These two ``@slow`` tests close that gap:
   (AA|BB) decided census  195/195 nonzero, 0 Gaunt-zero, 0 accidental
                           (Z_A=3, Z_B=1, n_max=2, R=3; cf. debug/step2_decided_census.py)
   H2 native FCI energy    -1.106556606091 Ha
-                          (R=1.4, 1s-per-centre; cf. debug/step1_native_molecule.py)
+                          (R=1.4, 1s-per-centre; geovac/native_h2_molecule.py,
+                          promoted 2026-11-27 from debug/step1_native_molecule.py)
 
-The census leg is geovac-only (stable regardless of debug/ pruning). The energy leg
-drives the native two-center pipeline through the N3b census helpers and skips
-gracefully if those exploratory modules are absent.
+Both legs are geovac-only (stable regardless of debug/ pruning).
 
 The third OWED headline number -- the NaH Table II well minimum (R_eq = 3.736 a0,
 D_e = 1.071 eV) -- is pinned in
@@ -161,19 +160,17 @@ def test_paper58_zero_gaunt_zeros_is_forced_not_measured():
 def test_paper58_native_h2_fci_energy():
     """Paper 58 Sec. II compose check: H2 at R=1.4, 1s-per-centre, native S+h+g
     -> FCI + V_NN = -1.106556606091 Ha (the value the Gaussian-fit path converges
-    onto). Skips if the exploratory native-engine drivers are absent.
+    onto).
 
-    NOTE (2026-09-07, C22): the `sys.path` insertion below reaches the
-    PRUNABLE debug/ tree, so this route disappears -- silently, via
-    importorskip -- once debug/ is pruned.  It is a SECOND route to a
-    number whose permanent backing is
+    This is a SECOND route to a number whose permanent backing is
     tests/test_paper58_qfd.py::test_h2_certified_energy_and_tau_termination,
     which pins the same energy from geovac/qfd_assemble.py to 38 digits.
-    Baselined in debug/qa/test_claim_backing_baseline.json on that basis;
-    porting step1_native_molecule into geovac/ is the standing repair.
+    It used to import debug/step1_native_molecule (via a debug/ sys.path
+    insertion, C22, 2026-09-07); that driver and its N3b/Topos-3 helpers
+    were promoted verbatim into geovac/native_h2_molecule.py on 2026-11-27,
+    the standing repair, so the route no longer vanishes if debug/ is pruned.
     """
-    sys.path.insert(0, str(REPO / "debug"))
-    step1 = pytest.importorskip("step1_native_molecule")
+    from geovac import native_h2_molecule as step1
     S, h = step1.build_S_h()
     g = step1.build_g(verbose=False)
     energy = step1.solve(S, h, g)

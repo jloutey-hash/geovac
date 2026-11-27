@@ -319,8 +319,8 @@ if __name__ == "__main__":
     print(report)
 
     # Save report
-    output_dir = os.path.join(os.path.dirname(__file__), '..', 'debug', 'data')
-    os.makedirs(output_dir, exist_ok=True)
+    import tempfile
+    output_dir = tempfile.gettempdir()   # scratch output only (was the repo's transient data dir)
     output_path = os.path.join(output_dir, 'ov_scaling_audit.txt')
     with open(output_path, 'w', encoding='utf-8') as f:
         f.write(report)

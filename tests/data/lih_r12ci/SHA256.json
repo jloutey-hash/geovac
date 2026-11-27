@@ -1,0 +1,10 @@
+{
+  "_note": "Copies, byte-for-byte, of the debug/data/ files tests/test_lih_r12ci_bridge.py reads, made on 2026-11-27 so the test no longer reads debug/ (C22 check D). sha256 = raw bytes of the copy; sha256_lf = with CRLF folded to LF (the form the tests that fold line endings pin). The source files were not modified.",
+  "files": {
+    "lih_marriage_phase1.npz": {
+      "sha256": "dffdaa3d2e1b4626477b4dea9805b3c6027b78b210e67057276fd051eae0dc99",
+      "sha256_lf": "d59be81c9544b81992b823620b3d4ebbff5c5ea9b17bb4bb9d99061e93c28049",
+      "source": "debug/data/lih_marriage_phase1.npz"
+    }
+  }
+}

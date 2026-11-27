@@ -1,0 +1,25 @@
+{
+  "_note": "Copies, byte-for-byte, of the debug/data/ files tests/test_paper58_pachucki_exchange.py reads, made on 2026-11-27 so the test no longer reads debug/ (C22 check D). sha256 = raw bytes of the copy; sha256_lf = with CRLF folded to LF (the form the tests that fold line endings pin). The source files were not modified.",
+  "files": {
+    "exch_run_1_2_33554393_EXS.json": {
+      "sha256": "ee9df82729d7e175271c6e8a90386c3a688b78b50a5ff7f1eb8e3f1ccf2f6f31",
+      "sha256_lf": "8a21085017375f2957d2bf700c9286c492b9ec9929bc47c08052218377d1c96b",
+      "source": "debug/data/exch_run_1_2_33554393_EXS.json"
+    },
+    "exch_run_1_2_67108859_EXS.json": {
+      "sha256": "c8960c885a615312d96e4fe97801a97f242da66479b9dba7883963cac66a5ead",
+      "sha256_lf": "e84e0e89e423bf7fd708912764a447d37d450f6af198abc99185421b3a60414a",
+      "source": "debug/data/exch_run_1_2_67108859_EXS.json"
+    },
+    "exch_run_1_3_2_33554393_EXB.json": {
+      "sha256": "25ffadfe7fed2f55f3e2a5ee9f9901682f35161d15b996e3b5f109d6fd8f3939",
+      "sha256_lf": "72735d32f8ce2041a4df67d6b13b876a1b42ed9b767a8ff938e122698267a8a4",
+      "source": "debug/data/exch_run_1_3_2_33554393_EXB.json"
+    },
+    "exch_run_1_3_2_67108859_EXB.json": {
+      "sha256": "c15447a42eabd2200c7ddbb8b4cfbe4ab08353555997436839f7edaf87fda605",
+      "sha256_lf": "931f996379642a88a33867926c9a7ae927de4f4abfe5d91bcf9911996f8352f7",
+      "source": "debug/data/exch_run_1_3_2_67108859_EXB.json"
+    }
+  }
+}

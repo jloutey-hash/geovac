@@ -48,13 +48,20 @@ flint = pytest.importorskip("flint")
 np = pytest.importorskip("numpy")
 
 ROOT = Path(__file__).resolve().parent.parent
-DEBUG = ROOT / "debug"
-DATA = Path(os.environ.get("GEOVAC_FXK_DATA", DEBUG / "data"))
+# Inputs are byte-for-byte copies of the record files (2026-11-27): FX's sequences in tests/data/fx_four_centre/
+# (manifest SHA256.json there), FXK's scored runs in tests/data/fxk_per_key/ (manifest SHA256.json there).
+# GEOVAC_FXK_DATA, when set, redirects both to one directory (fire tests on temp copies).
+_DATA_ENV = os.environ.get("GEOVAC_FXK_DATA")
+SEQ_DIR = Path(_DATA_ENV) if _DATA_ENV else ROOT / "tests" / "data" / "fx_four_centre"
+RUN_DIR = Path(_DATA_ENV) if _DATA_ENV else ROOT / "tests" / "data" / "fxk_per_key"
 PAPER = Path(os.environ.get("GEOVAC_FXK_PAPER",
                             ROOT / "papers" / "group3_foundations" / "paper_63_density_graph_ladder.tex"))
 RECORD = Path(os.environ.get("GEOVAC_FXK_RECORD",
                              ROOT / "docs" / "predictions" / "2026-11-17_fxk_per_key_recurrence.md"))
-sys.path.insert(0, str(DEBUG))
+# the mod-p instrument (na_modguess, na_modanalyze, intclass_lib): the verbatim, hash-pinned copies in
+# tests/paper59_intclass_support/ (byte-identical to the debug/ originals the record ran)
+sys.path.insert(0, str(Path(__file__).resolve().parent / "paper59_intclass_support"))
+from geovac.four_centre_slice import per_key as PK  # noqa: E402  (promoted fx_run / fxk_run pieces)
 
 # ----------------------------------------------------------------------------------------- record constants
 PRIMES = (1073741441, 1073741381)
@@ -90,7 +97,7 @@ _SEQ: Dict[Tuple[str, int], Dict[str, list]] = {}
 
 
 def _seq_file(case: str, p: int) -> Path:
-    return DATA / f'fx_seq_{case}_{p}.json'
+    return SEQ_DIR / f'fx_seq_{case}_{p}.json'
 
 
 def _sha(fn: Path) -> str:
@@ -109,7 +116,7 @@ def load_seqs(case: str, p: int) -> Dict[str, list]:
 
 
 def load_run(case: str, p: int) -> dict:
-    fn = DATA / f'fxk_run_{case}_{p}.json'
+    fn = RUN_DIR / f'fxk_run_{case}_{p}.json'
     if not fn.exists():
         pytest.skip(f'{fn.name} absent')
     return json.loads(fn.read_text())
@@ -243,16 +250,16 @@ def test_saved_sequence_sha(case, p):
 
 
 def test_seq_sha_equals_fxk_run_pin():
-    import ast
-    tree = ast.parse((DEBUG / 'fxk_run.py').read_text(encoding='utf-8'))
-    found = [ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
-             and any(getattr(t, 'id', None) == 'SEQ_SHA' for t in n.targets)]
-    assert found and found[0] == SEQ_SHA
+    """The pin here equals fxk_run's SEQ_SHA (promoted verbatim into geovac.four_centre_slice.per_key) and the copy
+    manifest written when the sequences were copied out of debug/data."""
+    assert PK.SEQ_SHA == SEQ_SHA
+    man = json.loads((ROOT / 'tests' / 'data' / 'fx_four_centre' / 'SHA256.json').read_text(encoding='utf-8'))
+    assert {(v['case'], v['p']): v['sha256'] for v in man['files'].values()} == SEQ_SHA
 
 
 @pytest.mark.parametrize('case', ['M1', 'M2r'])
 def test_contacts_from_geometry(case):
-    import fx_run as R
+    R = PK
     g = GEOM[case]
     D1 = g['D1']
     xs = {m: (D1 ** 2 + c ** 2) / (2 * D1 * c) for m, c in (('xZ', g['a']), ('xW', g['b']))}
@@ -324,7 +331,7 @@ def test_carrier_identical_on_both_primes(case, m):
 @pytest.mark.parametrize('case,p', [(c, p) for c in ('M1', 'M2r') for p in PRIMES])
 def test_carrier_fingerprint_matches_scored_run(case, p):
     """Cross-check of the recomputation against the scored run (the scored file is not the source of (b))."""
-    import fxk_run as K
+    K = PK
     r = load_run(case, p)
     for m in ('xZ', 'xW'):
         pk = r['per_key'][carrier_key(case, m)]
@@ -424,7 +431,7 @@ def test_record_results_name_the_carriers():
 @pytest.mark.parametrize('case,p', [(c, p) for c in ('M1', 'M2r') for p in PRIMES])
 def test_carrier_minimal_windowed_slow(case, p):
     """FX's own search (R-bisection from R = 1) on the carrier keys: (15, 77), verified on >= 200 held-out rows."""
-    import fx_run as R
+    R = PK
     for m in ('xZ', 'xW'):
         r = R.minimal_windowed(load_seqs(case, p)[carrier_key(case, m)], p, WINDOW, RMAX)
         assert r['found'] and r['verified'] and r['min_held_out'] >= LMAX - WINDOW
@@ -436,7 +443,7 @@ def test_carrier_minimal_windowed_slow(case, p):
 @pytest.mark.parametrize('case,p', [(c, p) for c in ('M1', 'M2r') for p in PRIMES])
 def test_full_per_key_search_slow(case, p):
     """~2000 s each: the whole per-key search reproduces the found set, shapes and fingerprints."""
-    import fxk_run as K
+    K = PK
     seqs = load_seqs(case, p)
     recs, ops = K.per_key(seqs, p, WINDOW, log=lambda *a, **k: None)
     found = {k: (v['order'], v['degree']) for k, v in recs.items() if v.get('found')}

@@ -27,7 +27,7 @@ from geovac.casimir_ci import (  # noqa: E402
     build_graph_native_fci, build_fci_matrix, _build_graph_h1,
 )
 from geovac.lattice import GeometricLattice  # noqa: E402
-from debug.archive.misc.entanglement_geometry import (  # noqa: E402
+from geovac.entanglement_drivers.geometry import (  # noqa: E402
     build_1rdm_from_singlet_ci, compute_entanglement_measures,
 )
 

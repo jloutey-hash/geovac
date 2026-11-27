@@ -7,7 +7,8 @@ evaluated on a REAL non-isotropic pair density from the Phase-0 CI reference by 
 reduction (leaf dressed through the axially-averaged f-kernel, joined by the EXACT prolate-Neumann
 operator) and cross-checked against Monte Carlo.  geovac/lih_r12ci/bridge_gate.py (formerly
 debug/lih_marriage_phase1.py) is the backing driver;
-its artifact debug/data/lih_marriage_phase1.npz freezes the reduction, the dressings, and the MC bars.
+its artifact debug/data/lih_marriage_phase1.npz freezes the reduction, the dressings, and the MC bars (this guard
+reads the byte-for-byte copy tests/data/lih_r12ci/lih_marriage_phase1.npz, made 2026-11-27).
 
 What each guard EXCLUDES (the wrong answer it was fire-tested against, debug/firetest_lih_r12ci_bridge.py):
 
@@ -54,7 +55,8 @@ from geovac.lih_r12ci.hVee import neumann_potential
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "debug", "data", "lih_marriage_phase1.npz")
+# byte-for-byte copy of the driver's frozen artifact (manifest tests/data/lih_r12ci/SHA256.json)
+OUT = os.path.join(ROOT, "tests", "data", "lih_r12ci", "lih_marriage_phase1.npz")
 DRIVER = "geovac.lih_r12ci.bridge_gate"     # promoted from debug/lih_marriage_phase1.py (2026-10-04)
 
 GATE_REL = 1e-3

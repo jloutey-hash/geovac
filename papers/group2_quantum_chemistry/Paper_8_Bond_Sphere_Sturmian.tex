@@ -800,15 +800,27 @@ separation are:
 \begin{tabular}{lcc}
 Orbital & $\beta_k$ & Character \\
 \hline
-$1\sigma$ & 1.033 & Li $1s$ core \\
-$2\sigma$ & 1.950 & Li-H bonding \\
-$1\pi$ & 1.976 & Li-H $\pi$ \\
+$1\sigma$ & 1.020 & Li $1s$ core \\
+$2\sigma$ & 1.941 & Li-H bonding \\
+$1\pi$ & 1.972 & Li-H $\pi$ \\
 \end{tabular}
 \end{center}
-All $n = 3$ orbitals have $\beta_k > 2.3$.  The H$_2^+$ ground-state
-energy computed by this method is $E = -1.096$~Ha (exact: $-1.103$~Ha,
-0.6\% error).
+The remaining $n = 2$ orbital, $3\sigma$, has $\beta_k = 1.990$, and all
+$n = 3$ orbitals have $\beta_k > 2.3$.  The H$_2^+$ ground-state
+electronic energy computed by this method (the isoenergetic condition
+$\beta_{1\sigma} = 1$ at $R = 2$~bohr) is $E = -1.1026$~Ha (exact:
+$-1.10263$~Ha).
 \end{theorem}
+
+\noindent\emph{Correction (2026-11-27).}  The table first printed
+$1.033$, $1.950$ and $1.976$, and an H$_2^+$ energy of $-1.096$~Ha
+($0.6\%$ low).  Those values came from the prolate solver on too coarse a
+radial grid: its grid error is first order, and the printed $1\sigma$
+value equals its 4800-point result.  The values above are grid-converged
+(Richardson over two grids) and agree with an independent route, a finite
+two-centre Coulomb-Sturmian basis, to $10^{-4}$ for the $\sigma$
+weights and $3\times10^{-5}$ for the H$_2^+$ energy
+(\texttt{tests/test\_paper8\_lih\_beta.py}).
 
 \subsection{Why Prolate Spheroidal Coordinates Are Natural}
 
@@ -873,7 +885,7 @@ eigenfunction---which has the correct spatial extent near both centers.
 \begin{corollary}
 For LiH ($Z_A/Z_B = 3$): the binding threshold is
 $\beta > p_0/(2Z_B) = 1.581$.  The $2\sigma$ molecular Sturmian
-achieves $\beta = 1.950$ (Theorem~\ref{thm:lih_beta}), but no
+achieves $\beta = 1.941$ (Theorem~\ref{thm:lih_beta}), but no
 atom-centered approximation reaches this threshold.
 \end{corollary}
 

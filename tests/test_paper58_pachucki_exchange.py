@@ -49,7 +49,7 @@ import sympy as sp
 import _pachucki_exchange as PX
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "debug" / "data"
+DATA = ROOT / "tests" / "data" / "pachucki_exchange"   # copies of the committed record files (SHA256.json)
 
 PAIRS = {"1_2": (Fraction(1), Fraction(2)), "1_3half": (Fraction(1), Fraction(3, 2))}
 

@@ -146,11 +146,10 @@ def test_amp_token_operators_and_laplacians(pts) -> None:
 
 
 def _amp_switches():
-    sys.path.insert(0, str(ROOT / "debug"))
-    import en_factors_stage0_lm as E0
+    from geovac.lih_r12ci.en_factors_run import switch_reference
     from geovac.lih_r12ci import pi_m16 as PM
     from geovac.lih_r12ci.core_switch import CoreSwitch, AmpSwitch
-    T_no, occ, m_no, R = E0.switch_reference()
+    T_no, occ, m_no, R = switch_reference()
     prims = PM.build_primitives(PM.CFG, PM.PRIM_CACHE_PI, verbose=False)['prims']
     return (AmpSwitch.from_reference(prims, T_no, occ, m_no, R),
             CoreSwitch.from_reference(prims, T_no, occ, m_no, R), R)
@@ -202,7 +201,7 @@ def _run(tmp_path_factory, phase2: bool, switch: str = "dens") -> dict:
     env = dict(os.environ)
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
         env[k] = "1"
-    cmd = [sys.executable, str(ROOT / "debug" / "en_factors_run.py"), "1e-2", "--save", str(out),
+    cmd = [sys.executable, "-m", "geovac.lih_r12ci.en_factors_run", "1e-2", "--save", str(out),
            "--switch", switch]
     if phase2:
         cmd.append("--phase2")

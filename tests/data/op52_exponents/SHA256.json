@@ -1,0 +1,75 @@
+{
+  "_note": "Copies, byte-for-byte, of the debug/data/ files tests/test_paper59_operator_exponents.py reads, made on 2026-11-27 so the test no longer reads debug/ (C22 check D). sha256 = raw bytes of the copy; sha256_lf = with CRLF folded to LF (the form the tests that fold line endings pin). The source files were not modified.",
+  "files": {
+    "op52_beta_A1_2000.json": {
+      "sha256": "a6aed83275fae9fd6c172b8904185dce5075d2b67fe387a22ac2313dc59a7e6e",
+      "sha256_lf": "e37d69763c43431ee98460236592fc4c7263c0bfceacb7d299409c223005362a",
+      "source": "debug/data/op52_beta_A1_2000.json"
+    },
+    "op52_beta_A1_2600.json": {
+      "sha256": "14701f1fa6762d5a6e862bc69e6c7395ee714078d2f576232b7f952c7cbb9ab2",
+      "sha256_lf": "3816cd1119bc0e39cc59efe2a75e97f09ccd7d8bb09ad1aa77be6d469485a523",
+      "source": "debug/data/op52_beta_A1_2600.json"
+    },
+    "op52_beta_A4_2000.json": {
+      "sha256": "41fa330e3d2c2fef3ebc86428d02314db58ae5a99ca502640e2066c711e18c95",
+      "sha256_lf": "3476905d9bec48a2f1d21fcaafd435f1f3f8e144b552a81c6145226cc3a5a00b",
+      "source": "debug/data/op52_beta_A4_2000.json"
+    },
+    "op52_beta_A4_2600.json": {
+      "sha256": "93ba9fc24f204a4fbe04d89941413ebffa896422260e93e12e8e611fa46873a4",
+      "sha256_lf": "30baa2d9fb3310ee69a7eaf678e32ad7cf8dbffcfb0f06c764e19875a5199cb8",
+      "source": "debug/data/op52_beta_A4_2600.json"
+    },
+    "op52_na_1073741381.json": {
+      "sha256": "874e1233ca0d512d4520217763a46b45cc18eafd2486e2510766f7556a24a1bc",
+      "sha256_lf": "2c780ef8ece476eb62ec77c80e72474ad5e7dad590726683b689616bf2a1b8b0",
+      "source": "debug/data/op52_na_1073741381.json"
+    },
+    "op52_na_1073741441.json": {
+      "sha256": "5bd15f46076681ed0e52d1eb509d09bd0cdf0696a39c0c271b4a786023f4ab50",
+      "sha256_lf": "d6cdf15e453e3d1e189961fecbe0b956cbe4897f5f5bb911850c9b7280d29577",
+      "source": "debug/data/op52_na_1073741441.json"
+    },
+    "op52_run_A1_1073741381.json": {
+      "sha256": "aaf2e8fd773c4bbc1650287bd396fc86f06a59227ce914373398ee7a400597f7",
+      "sha256_lf": "3e89dd2157a00ba0ce49daf964cb6946baedc0bfe1ef01404f533b0c8caa2c74",
+      "source": "debug/data/op52_run_A1_1073741381.json"
+    },
+    "op52_run_A1_1073741441.json": {
+      "sha256": "2409d76baca8add408b36bfe542ef1c651a3a0e17f06b70db6f045c8391f7970",
+      "sha256_lf": "0c43355ec787e159d9142fcb17aac1507c8a4ab12946a2a1a6c1039f6e00a3c5",
+      "source": "debug/data/op52_run_A1_1073741441.json"
+    },
+    "op52_run_A4_1073741381.json": {
+      "sha256": "2323e0ad06442d16307a874094bade36c805cdb01347c5072ef45ab9f6008b43",
+      "sha256_lf": "05d8d6a0c21bb115bdfae73aae32ee78c054b3f7f85e8fada480bbb294706a40",
+      "source": "debug/data/op52_run_A4_1073741381.json"
+    },
+    "op52_run_A4_1073741441.json": {
+      "sha256": "b31e5676311043fdfd4cd5f4a60d362b9edc3d1dc910a4c5b9bc0d8e1cc0dc4e",
+      "sha256_lf": "cdc26a999c598a13e4137fc917004b8411343294fc2f4b493eaf70f1d00b5c13",
+      "source": "debug/data/op52_run_A4_1073741441.json"
+    },
+    "op52_subsets_A1_1073741381.json": {
+      "sha256": "f9e7be48b7baa536d366b6981b8264992a10aadf7b4037e73baacc0b6a0b1cb8",
+      "sha256_lf": "92155362e852ef5a6d6f7eaa6f314314e024bfdfa3c1d8b044ef30a3a10f1b73",
+      "source": "debug/data/op52_subsets_A1_1073741381.json"
+    },
+    "op52_subsets_A1_1073741441.json": {
+      "sha256": "7c091560389bc20ee362836867b95dcb895b8407e3f257eccd06e16cc5305948",
+      "sha256_lf": "c88a26b5f3db6d14e7b507b9cbe4f77e93329e17b3a34fd3e5f95dfc1d328f8e",
+      "source": "debug/data/op52_subsets_A1_1073741441.json"
+    },
+    "op52_subsets_A2_1073741381.json": {
+      "sha256": "2f2a60082ad2d6b4999d4a60387f05ede8a659bd7d04f341ae9f8baded390d32",
+      "sha256_lf": "14484c6b43c6b528452f6f836e3c62257c5d9b2383afe84d26027dd9b15a36ff",
+      "source": "debug/data/op52_subsets_A2_1073741381.json"
+    },
+    "op52_subsets_A2_1073741441.json": {
+      "sha256": "c57369eb67759eb0d659c6c2f4867996fb19365107f25347960362fd50186091",
+      "sha256_lf": "f9e75b87f48aff3513c29c56448cd2433fed63d130444b6403dbf436f3c278d6",
+      "source": "debug/data/op52_subsets_A2_1073741441.json"
+    }
+  }
+}
