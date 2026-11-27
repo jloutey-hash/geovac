@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.2] - 2026-11-27
+
+**LiH in Avery's molecular-Sturmian form completed (plateau diagnostic, L3) and banked in Paper 60: at matched
+accuracy on the same orbitals the standard Jordan-Wigner Hamiltonian is 50-64x cheaper under the stated cost model.**
+
+### Records
+- Plateau diagnostic (docs/predictions/2026-11-27_avery_lih_plateau_diag.md): SPACE -- standard CI on the same six
+  sigma orbitals lands within 5-10 mHa of Avery's form; the six-orbital truncation costs 65 mHa, the full sigma span
+  (20 functions) is 55 mHa from exact. geovac/sturmian_sigma_ci.py (CANON_TOL 1e-8: 1e-12 let grid error blow up an
+  FCI on a near-singular basis).
+- L3 (2026-11-27_avery_lih_L3.md): STANDARD-CHEAPER, both forms, both k. r = lambda_T p / lambda_H = 13.6, 30.1,
+  50.0, 64.2 at n_orb 3-6, rising; matched accuracy (within 20 mHa) only at n_orb 5-6 (r = 50-64); lambda_T p ~
+  n_orb^4.0, lambda_H ~ n_orb^1.75; Avery's form uses fewer qubits (7 vs 12) and is far more accurate at small
+  n_orb. Controls: JW sector eigenvalue = CI to 4e-15; two-route 1-norm to 7e-16. Faithful exponent note: 4.03.
+
+### Changed
+- Paper 60 sec:manyelectron: two LiH paragraphs (L1/L2/diagnostic; cost against the standard Hamiltonian); the H2
+  sublinearity scoped as a property of the matrix, not a cost comparison; abstract and conclusion one sentence each;
+  group2 synthesis and the Avery map (docs/outreach/avery_hyperspherical_map.tex) restate it.
+- Registries: claim p60-avery-lih-standard-cheaper (qualifiers: matched accuracy, same orbitals, cost model;
+  overclaims fire); p60-molecular-sturmian-sublinear gains a cost-advantage overclaim; five \gvq numbers.
+- geovac/avery_lih_cost.py (L3 code promoted from debug/; Paper 60 cites the test, which C22 caught on first use);
+  tests/data/avery_lih/ (sha-pinned L2/L3 data); tests/test_paper60_avery_lih_headlines.py (record-level derivation
+  of 0.970 and r = 50-64 from stored data; the standard half of r recomputed live; 10/10 plants fire).
+
 ## [v6.21.1] - 2026-11-27
 
 **LiH in Avery's molecular-Sturmian form, steps L1 and L2 scored; Paper 8's LiH theorem corrected (unconverged

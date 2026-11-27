@@ -1,4 +1,4 @@
-"""Guards for record docs/predictions/2026-11-27_avery_lih_L3.md (driver debug/mh_avery_h2/lih_L3.py):
+"""Guards for record docs/predictions/2026-11-27_avery_lih_L3.md (functions in geovac/avery_lih_cost.py):
 Avery's secular-matrix cost lambda_T p against the standard JW Hamiltonian's lambda_H on the same sigma space.
 
 Wrong answers excluded:
@@ -9,14 +9,16 @@ Wrong answers excluded:
   * an r = lambda_T p / lambda_H at n_orb = 3 built with p from the TOTAL energy (12.8, not 13.6), with the
     faithful form's ||T||_1 swapped for ||N^-1 T||_1 in the wrong place, or with a moved lambda_H (pin).
 """
-import sys
+import json
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-sys.path.insert(0, r"C:\Users\jlout\Desktop\Project_Geometric\debug\mh_avery_h2")
-import lih_L3 as L3  # noqa: E402
-from geovac.sturmian_sigma_ci import fci_ms0  # noqa: E402
+import geovac.avery_lih_cost as L3
+from geovac.sturmian_sigma_ci import fci_ms0
+
+L2_JSON = Path(__file__).resolve().parent / "data" / "avery_lih" / "lih_L2.json"   # sha-pinned copy of record L2
 
 
 def _random_integrals(n, seed):
@@ -54,7 +56,7 @@ def test_controls_cheap_random(seed):
 
 @pytest.fixture(scope="module")
 def lih_n3():
-    return L3.standard_side(1.70, n_orbs=(3,))
+    return L3.standard_side(1.70, n_orbs=(3,), verbose=False)
 
 
 def test_lih_controls_n3(lih_n3):
@@ -68,7 +70,7 @@ def test_lih_controls_n3(lih_n3):
 def test_r_pin_n3(lih_n3):
     lam_H = lih_n3["rows"]["3"]["lambda_H"]
     assert abs(lam_H - 6.927093432725) < 1e-8
-    av = L3.avery_side()["3"]
+    av = L3.avery_side(json.loads(L2_JSON.read_text())["ladder"])["3"]
     r_id = av["identity"]["lambda_T_p"] / lam_H
     r_fa = av["faithful"]["lambda_T_p"] / lam_H
     assert abs(r_id - 13.6135589419) < 1e-6

@@ -729,11 +729,39 @@ CLAIMS = {
         owner=P60, owner_anchor=r"Avery and Avery's molecular-Sturmian form, measured",
         owner_tier=r"\[MEASURED\]", tier="MEASURED", owner_window=1,
         mention=r"molecular[- ]Sturmian[^.;|]{0,80}(sublinear|more slowly|K\^)|"
-                r"(sublinear|more slowly)[^.;|]{0,80}molecular[- ]Sturmian",
+                r"(sublinear|more slowly)[^.;|]{0,80}molecular[- ]Sturmian|K\^\{?0\.8(4[1-7]|55?)(?!\d)",
         qualifier=r"H\$?_?2|H_2|K\s*\\?le\s*31|K\s*=\s*2|K\s*<=\s*31|over\s+(this|that)\s+range|not\s+a\s+(growth\s+)?law",
         overclaim=r"molecular[^.;|]{0,60}(always|in general|for every molecule)[^.;|]{0,40}sublinear|"
-                  r"sublinear\s+for\s+(all\s+)?molecules|growth\s+law\s+for\s+molecules",
-        load_bearing=True, changed="2026-11-26"),
+                  r"sublinear\s+for\s+(all\s+)?molecules|growth\s+law\s+for\s+molecules|"
+                  # 2026-11-27 (LiH record L3): K-sublinearity read as a quantum-cost advantage
+                  r"(sublinear|more\s+slowly)[^.;|]{0,80}(is|gives|means|offers|yields|implies)\s+(a\s+)?"
+                  r"(quantum[- ])?(cost|resource)\s+(advantage|saving)",
+        load_bearing=True, changed="2026-11-27"),
+    "p60-avery-lih-standard-cheaper": dict(
+        statement="On LiH (R = 3.015 bohr; sigma orbitals; one N_b = 4 two-centre Sturmian basis) the entrywise "
+                  "1-norm of Avery and Avery's four-electron molecular-Sturmian secular matrix grows as K^0.970 "
+                  "over K = 6..105 (four points; the diagonal carries 84% at K = 105 and falls per configuration, "
+                  "the off-diagonal grows ~K^1.25 at the top). The energy plateau is the orbital space (standard "
+                  "CI on the same six orbitals within 5-10 mHa). At matched accuracy (n_orb = 5-6) Avery's cost "
+                  "figure lambda_T p is 50-64x the identity-excluded JW 1-norm lambda_H of the standard "
+                  "Hamiltonian on the same orbitals, rising with n_orb (fits over n_orb = 3..6: lambda_T p ~ "
+                  "n_orb^4.0, lambda_H ~ n_orb^1.75); Avery's form uses fewer qubits (7 vs 12) and lies far lower "
+                  "in energy at n_orb = 3-4, where accuracy is not matched. Record cost model (LCU on H; sparse "
+                  "access to T on a log2 K register); one geometry, one basis, sigma only; pre-registered "
+                  "decision rule (STANDARD-CHEAPER).",
+        owner=P60, owner_anchor=r"LiH in Avery and Avery's molecular-Sturmian form",
+        owner_tier=r"\[MEASURED", tier="MEASURED (pre-registered decision rule)", owner_window=2,
+        mention=r"(Avery|molecular-Sturmian|secular\s+matrix)[^.;|]{0,120}(\\lambda_H|lambda_H|standard\s+"
+                r"(Jordan|JW|Hamiltonian|posing|second))|"
+                r"standard\s+(Jordan|JW|Hamiltonian|posing)[^.;|]{0,120}(Avery|molecular-Sturmian)|"
+                r"LiH[^.;|_/]{0,80}(Avery|molecular-Sturmian)|(Avery|molecular-Sturmian)[^.;|_/]{0,80}LiH",
+        qualifier=r"matched\s+accuracy|accuracy\s+is\s+matched|same\s+orbitals|one\s+geometry|cost\s+model",
+        overclaim=r"(Avery|molecular-Sturmian|isoenergetic|secular\s+matrix)[^.;|]{0,80}(is\s+cheaper|costs?\s+less|"
+                  r"less\s+costly|lower\s+(quantum\s+)?cost|cost\s+advantage)[^.;|]{0,40}(than|over)\s+(the\s+)?"
+                  r"standard|"
+                  r"standard[^.;|]{0,60}(always|for\s+(all|every)\s+molecules?|in\s+general)[^.;|]{0,40}"
+                  r"(cheaper|costs?\s+less)",
+        load_bearing=True, changed="2026-11-27"),
     "p60-molecular-posing": dict(
         statement="For molecules the Shibuya-Wulfman metric returns, and the one-electron isoenergetic problem "
                   "is again generalized, in the fixed-R atom-centred posing; a fixed-S (S = kR) posing is a "

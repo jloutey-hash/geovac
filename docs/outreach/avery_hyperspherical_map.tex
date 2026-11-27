@@ -257,7 +257,11 @@ configurations), the entrywise 1-norm of the secular matrix grows more slowly th
 $K^{0.85}$, and so does that of its faithful form, whose $V_0$-weighted metric is close to the identity in a
 truncated basis, closer with more functions per centre (condition number at the top $1.26$ at six functions
 per centre, $1.07$ at ten; it rises with $K$ within each). That is a fit over that range, not a law, and it is a count in configurations, polynomial in orbitals;
-no encoding or loading cost is computed (below).
+no encoding or loading cost is computed (below). On LiH (one geometry, one basis, $\sigma$ orbitals) the same
+norm grows as $K^{0.970}$ over $K=6$--$105$, its sublinear part being the diagonal, and at matched accuracy, on
+the same orbitals and under a stated cost model, your form costs $50$--$64\times$ the 1-norm of the standard
+Jordan--Wigner Hamiltonian, the ratio rising with the orbital count, while using fewer qubits;\ there the
+sublinear growth in $K$ is not a cost advantage over the standard posing (Paper~60).
 \end{itemize}
 
 \noindent In short:\ your isoenergetic formulation makes the atomic problem
@@ -330,8 +334,10 @@ $TB=p_\kappa NB$ with a $V_0$-weighted metric $N$;\ we find $N$ close to the ide
 and closer with more functions per centre (condition number at the top $1.26$ at six
 functions per centre, $1.07$ at ten), and $N^{-1}T$ has the same slow growth. Our
 Paper~8 solves your one-electron molecular Sturmian problem exactly, by prolate
-separation;\ here the weights come from the finite basis instead. Still open:\ whether the norm
-stays below linear beyond $K=31$, with $\pi$ orbitals, or for more than two centres.
+separation;\ here the weights come from the finite basis instead. On LiH the norm grows as about
+$K^{0.970}$ up to $K=105$, and on the same orbitals at matched accuracy the standard Hamiltonian costs less
+under the stated cost model (above). Still open:\ whether the norm stays below linear beyond $K=31$ on
+$\mathrm{H}_2$ or $K=105$ on LiH, with $\pi$ orbitals, or for more than two centres.
 \item[A schedule for phasing out eigenvectors.] Phasing out works on the
 $\sigma$ basis. Each fixed threshold tested between $10^{-2}$ and $10^{-4}$
 stalls once the basis grows, while $10^{-6}$ holds through 36 functions per

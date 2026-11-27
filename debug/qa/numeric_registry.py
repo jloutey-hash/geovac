@@ -587,6 +587,57 @@ MEASURED = {
         aliases={1.95: "||H(lambda*)||_1 exponent, same ladder",
                  2.75: "whitened exponent, same ladder",
                  0.94: "cond(S) exponent, same ladder"}),
+    # LiH in Avery and Avery's molecular-Sturmian form (records L2 and L3, 2026-11-27).  One geometry
+    # (R = 3.015 bohr), sigma orbitals, one N_b = 4 two-centre basis; the r values are the record's cost
+    # model (LCU on H; sparse access to T on a log2 K register), not a compiled circuit.
+    "p60_avery_lih_onenorm_exponent": dict(
+        value=0.970, convention="exponent: log-log fit of the entrywise ||T||_1 of Avery's four-electron "
+                                "molecular-Sturmian secular matrix vs the configuration count K, LiH, "
+                                "K = 6, 20, 50, 105 (n_orb = 3..6), identity form; the faithful ||N^-1 T||_1 "
+                                "fits the same 0.970. NOT a growth law: four points",
+        q=None,
+        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L2.md (L2c HELD; "
+                   "local slopes 0.983, 0.975, 0.936; 0.958 over K >= 20). Diagonal carries 84% at K = 105; "
+                   "off-diagonal local exponent ~1.25 at the top. First ladder point pinned in "
+                   "tests/test_avery_lih_l2.py::test_ladder_first_point_pin (slow); the fit itself is "
+                   "record-only (debug data).",
+        aliases={0.958: "fit over K >= 20", 1.25: "off-diagonal local exponent at the top (approx.)"}),
+    "p60_avery_lih_r_matched_low": dict(
+        value=49.95, convention="ratio r = lambda_T p / lambda_H at n_orb = 5 (K = 50), identity form, "
+                                "k = 1.70: the LOW end of the matched-accuracy range (energies within "
+                                "20 mHa). lambda_H = identity-excluded JW 1-norm of the standard "
+                                "Hamiltonian on the same n_orb sigma orbitals; p = sqrt(-2E_electronic)",
+        q=None,
+        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md (STANDARD-CHEAPER, "
+                   "pre-registered decision rule). r at n_orb = 3 pinned in "
+                   "tests/test_avery_lih_l3.py::test_r_pin_n3 (13.61); this point is derived from the sha-pinned "
+                   "stored ladder in tests/test_paper60_avery_lih_headlines.py (lambda_H half live).",
+        aliases={49.74: "same point at k = 1.75", 50.01: "faithful form, n_orb = 5 (accuracy NOT matched)"}),
+    "p60_avery_lih_r_matched_high": dict(
+        value=64.24, convention="ratio r = lambda_T p / lambda_H at n_orb = 6 (K = 105), faithful form "
+                                "(identity 64.20), k = 1.70: the HIGH end of the matched-accuracy range. "
+                                "lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on "
+                                "the same n_orb sigma orbitals; p = sqrt(-2E_electronic)",
+        q=None,
+        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md. Derived from the "
+                   "sha-pinned stored ladder in tests/test_paper60_avery_lih_headlines.py; lambda_H half "
+                   "recomputed live there, the Avery half record-only.",
+        aliases={64.20: "identity form, n_orb = 6", 62.81: "identity form at k = 1.75",
+                 62.84: "faithful form at k = 1.75"}),
+    "p60_avery_lih_lambdaTp_exponent": dict(
+        value=4.02, convention="exponent: log-log fit of lambda_T p vs n_orb over n_orb = 3..6 (both forms), "
+                               "LiH; includes the n_orb = 3, 4 points where accuracy is NOT matched",
+        q=None,
+        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md (K grows as the "
+                   "Weyl dimension, ~n_orb^4). Record-only.",
+        aliases={}),
+    "p60_avery_lih_lambdaH_exponent": dict(
+        value=1.75, convention="exponent: log-log fit of the identity-excluded JW 1-norm lambda_H vs n_orb, "
+                               "n_orb = 3..6, k = 1.70, LiH sigma sub-space (i)",
+        q=None,
+        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md (1.78 at k = "
+                   "1.75; Pauli count ~n_orb^3.96). lambda_H at n_orb = 3 pinned in tests/test_avery_lih_l3.py.",
+        aliases={1.78: "same fit at k = 1.75"}),
     "p60_cond_S_converged": dict(
         value=16.0, convention="constant: condition number of the L2 overlap S at "
                                "N=8 (K=100), helium, CONVERGED radial box",

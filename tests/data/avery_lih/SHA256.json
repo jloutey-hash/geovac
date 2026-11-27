@@ -1,0 +1,7 @@
+{
+  "_note": "Frozen sha256 of the LiH Avery-form records L2 and L3 outputs, copied byte-for-byte from debug/data/ on 2026-11-27 (lih_L3.json as committed in cfaebdc8; lih_L2.json as committed in bbd44729). Records: docs/predictions/2026-11-27_avery_lih_L2.md and docs/predictions/2026-11-27_avery_lih_L3.md. The copies were re-hashed at copy time and match the debug/ originals. tests/test_paper60_avery_lih_headlines.py checks the files against this manifest.",
+  "files": {
+    "lih_L2.json": {"record": "L2", "sha256": "64a847069bad0c96eb97cffb4b0b2c687ad1334b1a8a595f345599bb06187938", "source": "debug/data/lih_L2.json"},
+    "lih_L3.json": {"record": "L3", "sha256": "353f2f49bfba5610ded28cb7ed74eabe2b64af1ef76d5024ab834b68b19b118a", "source": "debug/data/lih_L3.json"}
+  }
+}

@@ -316,6 +316,9 @@ def selftest() -> int:
                                       "the isoenergetic secular matrix is sublinear at fixed l_max for helium, a window fit"),
         "p60-molecular-sturmian-sublinear": ("Avery's molecular-Sturmian form is sublinear for all molecules",
                                              "Avery's molecular-Sturmian form grows more slowly than K on H2, a fit over that range"),
+        "p60-avery-lih-standard-cheaper": ("On LiH Avery's molecular-Sturmian form is cheaper than the standard Hamiltonian",
+                                           "on LiH at matched accuracy Avery's cost figure is 50-64x the standard "
+                                           "Hamiltonian's 1-norm on the same orbitals (one geometry, the record's cost model)"),
         "p62-hring-contrast": ("so the matched-accuracy margin is a property of these two molecules, not of exponential functions",
                                "so the cc-pV matched-accuracy margin is a property of these two molecules, not of exponential functions"),
     }
@@ -348,6 +351,10 @@ def selftest() -> int:
         ("p38-rate-constant", "the Fejér kernel aside, the GH rate is (4/π) log n/n"),
         ("p38-rate-constant", "the rate at which the truncated triples converge (Fejér) carries the transcendental signature"),
         ("m1-gh-rate-reading", "the state-space GH rate sits in the M1 slot (a reading)"),
+        # 2026-11-27 (LiH record L3): scoped on H2 yet read as a cost advantage; and the general form on LiH
+        ("p60-molecular-sturmian-sublinear", "on H2, over that range, the norm grows more slowly than K, which gives a quantum-cost advantage"),
+        ("p60-avery-lih-standard-cheaper", "at matched accuracy on LiH the standard Hamiltonian is in general cheaper, for every molecule"),
+        ("p60-avery-lih-standard-cheaper", "the secular matrix has a cost advantage over the standard posing (same orbitals)"),
     ]
     for cid, bad in escapes:
         if not check_text_span(cid, bad):
