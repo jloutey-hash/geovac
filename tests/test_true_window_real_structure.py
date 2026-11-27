@@ -7,7 +7,7 @@ convergence theorem is about -- the complete Dirac eigenspaces
 |lambda| <= n_max + 1/2 of the round-S^3 spinor Dirac, O = P C(S^3) P --
 rather than on the doubled Fock / Weyl MODEL objects.
 
-Realization (tests/test_p38_true_ch_window.py): L^2(SU(2)) (x) C^2, basis
+Realization (geovac/true_ch_window.py): L^2(SU(2)) (x) C^2, basis
 sqrt(2j+1) D^j_{m m'} (x) e_s, D = 2 sigma.J_R + 3/2.
 Closed-form J = U K,  U e_{j,m,m',s} = (-1)^{m-m'} (i sigma_y)_{s's} e_{j,-m,-m',s'}
 (pointwise complex conjugation of the spinor, twisted by i sigma_y).
@@ -45,7 +45,9 @@ from functools import lru_cache
 import numpy as np
 import pytest
 
-from test_p38_true_ch_window import SX, SY, SZ, _build, _mult_op, _spin_mats
+from geovac.true_ch_window import (PAULI_X as SX, PAULI_Y as SY, PAULI_Z as SZ,
+                                   build_dirac as _build, multiplication_operator as _mult_op,
+                                   spin_matrices as _spin_mats)
 
 ISY = np.array([[0, 1], [-1, 0]], complex)
 TOL = 1e-10

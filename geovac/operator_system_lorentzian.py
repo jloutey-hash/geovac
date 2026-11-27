@@ -162,7 +162,7 @@ References
     geovac/lorentzian_dirac.py                  (L2-C D_L)
     geovac/connes_axiom_audit_31.py             (L2-D BBB audit)
     geovac/modular_hamiltonian_lorentzian.py    (L2-E wedge)
-    debug/l3_scoping_memo.md                    (math architecture)
+    CHANGELOG v2.46.0 (L3 scoping)              (math architecture)
 """
 
 from __future__ import annotations

@@ -291,7 +291,7 @@ def pair_coulomb(oa: dict, ob: dict, oc: dict, od: dict) -> float:
         # here -- it is NEGATED at the call site (gaunt(..., -ma, -q, mc), so
         # the m-arguments sum to -ma - (mc-ma) + mc = 0).  Do NOT "fix" it in
         # a mechanical sweep; flipping it would INTRODUCE the bug this audit
-        # removed elsewhere.  See debug/sprint_eri_evaluator_defects_memo.md.
+        # removed elsewhere.  See CHANGELOG v5.1.12.
         q = mc - ma
         g1 = gaunt(la, k, lc, -ma, -q, mc)
         if g1 == 0.0:
@@ -418,6 +418,8 @@ def solve(config_tuples: List[Tuple[int, int, int]],
     Returns ``(E, one_norm, K, M)`` where ``E = -p_kappa^2 / 2`` for the largest
     root ``p_kappa`` (deepest binding), ``one_norm = ||M||_1`` (entrywise sum of
     ``|M_ij|``), ``K`` the config count, and ``M`` the secular matrix.
+    The 1-norm is over the secular matrix; it has no identity/Pauli term
+    (``docs/one_norm_conventions.md``).
     """
     cfgs = build_configs(config_tuples)
     M = build_M(cfgs, Z)

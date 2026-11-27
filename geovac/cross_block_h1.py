@@ -1,5 +1,8 @@
 """Cross-block h1 architectural extension (Sprint F3, 2026-05-23).
 
+Backs Paper 17 (cross-block h1 passage, ``cross_block_h1`` kwarg) and Paper 19
+(implementation and kwargs passages); also catalogued in Paper 34.
+
 Adds the missing cross-block off-diagonal h1 matrix elements
    h1[a, b] = <psi_a^A | T | psi_b^B> + sum_C <psi_a^A | -Z_C/|r - R_C| | psi_b^B>
 for orbitals on different centers A != B. The existing framework

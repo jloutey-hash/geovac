@@ -13,7 +13,7 @@ in Hylleraas coordinates (r1, r2, r12); volume element 8 pi^2 r1 r2 r12; kinetic
 via the symmetric gradient form (first derivatives only; the corpus 'bounded gradient').
 Hylleraas primitives b(r1,r2,r12) in {1, u=r12, u2, t2=(r1-r2)^2, s=r1+r2, ut2}.
 
-Finding (see debug/sprint_lih_r12_ceiling_diagnostic_memo.md):
+Finding (see CHANGELOG v5.15.18):
   - r12-only {u,u2}      -> ~52% of the core deficit (PLATEAUS; more u-terms do not help)
   - radial-only {t2,s}   -> ~45-51%  (an ORBITAL degree of freedom, NOT a geminal one)
   - both {u,t2}          -> ~74-79%  (near-additive: the two halves are complementary)

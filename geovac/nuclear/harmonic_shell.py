@@ -353,7 +353,7 @@ def _ck_coefficient(la: int, ma: int, lc: int, mc: int, k: int) -> float:
     c^k = (-1)^m sqrt((2l+1)(2l'+1)) * (l k l'; 0 0 0) * (l k l'; -m q m')
 
     q = ma - mc: the 3j bottom row must sum to zero.  (Corrected 2026-08-29;
-    see debug/sprint_eri_evaluator_defects_memo.md.)
+    see CHANGELOG v5.1.12.)
     """
     q = ma - mc
     pre = (-1) ** ma * msqrt((2 * la + 1) * (2 * lc + 1))

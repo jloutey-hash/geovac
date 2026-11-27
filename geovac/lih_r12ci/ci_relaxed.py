@@ -2,7 +2,7 @@ r"""CI coefficients relaxed alongside the geminal -- analytic ansatz (A), RI-fre
 
 Backs (Paper 19): the LiH explicit-r12 "marriage" with the CI coefficients of the truncated M=16 pi
 natural-orbital reference RELAXED together with the geminal (ansatz (A) of the CI-relaxation step-2
-diagnostic, debug/sprint_ci_relax_step2_memo.md, whose VMC linear-method numbers it reproduces
+diagnostic, CHANGELOG v5.20.5 (Step 2), whose VMC linear-method numbers it reproduces
 analytically).  The frozen-coefficient marriage (pi_m16 / gvee_sparse, the {Psi_CI, (F-Fbar) Psi_CI}
 2x2; -8.048141 nine-det, -8.049045 ninety-det, e^{-1.5 r}) is the 2-dimensional restriction of the
 problem solved here.

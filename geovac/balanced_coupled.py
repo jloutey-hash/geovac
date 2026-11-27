@@ -473,7 +473,7 @@ def build_balanced_hamiltonian(
         the screened path auto-detects no core and reverts bit-exactly to
         the bare path. Default False to preserve existing behavior.
 
-        See ``debug/multifocal_b_w1c_diag_memo.md`` for the diagnostic that
+        See CHANGELOG v2.31.0 for the diagnostic that
         motivated this option (Phase B-W1c-diag, May 2026): production
         cross-center V_ne uses bare Z_nuc regardless of frozen core, leading
         to ~10x overattraction for second-row hydrides (NaH, MgH2, HCl, ...).
@@ -523,9 +523,9 @@ def build_balanced_hamiltonian(
         from the multi-zeta registry.
 
         This is the W1c-residual orthogonality closure named in the M-Y
-        bimodule diagnostic (``debug/sprint_modular_propinquity_mY_pinstate_memo.md``
+        bimodule diagnostic (CHANGELOG v2.59.0, modular propinquity arc,
         Path A) and prepared in Sprint alpha-Multi-zeta
-        (``debug/sprint_alpha_2_multizeta_memo.md``).  The hydrogenic
+        (CHANGELOG v2.59.0).  The hydrogenic
         Z_orb=1 basis on the Na valence (mean radius 1.5 bohr for n=3
         hydrogenic) is replaced by the physical screened Na 3s
         (mean radius 4.5 bohr) and Na 3p (mean radius 5.9 bohr).  Default

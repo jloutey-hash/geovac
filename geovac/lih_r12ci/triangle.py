@@ -1,5 +1,5 @@
 """GATE: the two-center 3-body TRIANGLE reduction (the owed piece of g_Vee), validated
-reduced==MC BEFORE any energy assembly (per debug/lih_r12_build_plan.md Step-3 discipline).
+reduced==MC BEFORE any energy assembly (per the LiH R12 build's Step-3 discipline, CHANGELOG v5.15.13).
 
 The triangle is the only non-separable term class in <F^2 V_ee>: two f-geminals sharing a
 vertex, with the Coulomb on the opposite edge of the 3-cycle. Two block-placements:

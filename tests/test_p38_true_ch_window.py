@@ -1,6 +1,8 @@
 """Paper 38 true-window freeze (owed by the 2026-09-28 /qa trunk FULL #9).
 
-Port of debug/p38_true_ch_window.py (an independent build: no geovac import).
+Route A (the Clebsch-Gordan build) now lives in geovac/true_ch_window.py
+(promoted 2026-11-26 from this file, unchanged); Route B below stays here as
+the independent construction it is checked against.
 Paper 38 (papers/group1_operator_algebras/paper_38_su2_propinquity_convergence.tex):
   * lem:band_injectivity proof + Sec. "Substrate: the true window": on the
     true Camporesi-Higuchi window (complete Dirac eigenspaces, |lambda| <=
@@ -40,103 +42,36 @@ ranks N^2 for N <= 2 n_max and 0 above; kernel of [D, .] on O = the scalars;
 and the two routes agree band by band.
 Fire-test plant (Route B only): its window cut n_max + 1/2 -> n_max - 1/2
 -> the Route-B and cross-route tests FIRE while Route A stays green.
+Cross-route agreement is also checked on basis-independent invariants
+(test_routes_a_and_b_agree_on_invariants): the compressed-Dirac spectrum, the
+Frobenius Gram matrix of the compressed multipliers tr(T_i^dag T_k), and the
+Gram matrix of their commutators with D -- so a perturbation of the module's
+CG coefficients, normalisation or Dirac assembly that leaves ranks intact
+still FIRES.
 """
 from __future__ import annotations
 
 import itertools
-from fractions import Fraction
 from functools import lru_cache
-from typing import Dict, List, Tuple
+from typing import Dict
 
 import numpy as np
 import pytest
-from sympy import Rational
-from sympy.physics.wigner import clebsch_gordan
 
-SX = np.array([[0, 1], [1, 0]], complex)
-SY = np.array([[0, -1j], [1j, 0]], complex)
-SZ = np.array([[1, 0], [0, -1]], complex)
+# Route A is the production module (promoted 2026-11-26); Route B below is an
+# independent construction checked against it (test_routes_a_and_b_agree*).
+from geovac.true_ch_window import (
+    PAULI_X as SX,
+    PAULI_Y as SY,
+    PAULI_Z as SZ,
+    build_dirac as _build,
+    clebsch_gordan_float as _cg,
+    multiplication_operator as _mult_op,
+    spin_matrices as _spin_mats,
+    window_operator_system as _window,
+)
 
 DIM_O_PRINTED = {1: 5, 2: 30, 3: 91}
-
-
-@lru_cache(maxsize=None)
-def _cg(j1: Fraction, m1: Fraction, j2: Fraction, m2: Fraction, J: Fraction, M: Fraction) -> float:
-    if m1 + m2 != M:
-        return 0.0
-    R = lambda x: Rational(x.numerator, x.denominator)
-    return float(clebsch_gordan(R(j1), R(j2), R(J), R(m1), R(m2), R(M)))
-
-
-def _spin_mats(j: Fraction):
-    ms = [j - k for k in range(int(2 * j) + 1)]
-    d = len(ms)
-    jz = np.diag([float(m) for m in ms]).astype(complex)
-    jp = np.zeros((d, d), complex)
-    for a, m in enumerate(ms):
-        if a > 0:
-            jp[a - 1, a] = np.sqrt(float(j * (j + 1) - m * (m + 1)))
-    return (jp + jp.conj().T) / 2, (jp - jp.conj().T) / (2j), jz
-
-
-@lru_cache(maxsize=None)
-def _build(n_max: int):
-    js = [Fraction(k, 2) for k in range(0, n_max + 1)]
-    labels: List[Tuple[Fraction, Fraction, Fraction, int]] = []
-    for j in js:
-        ms = [j - k for k in range(int(2 * j) + 1)]
-        for m, mp, s in itertools.product(ms, ms, (0, 1)):
-            labels.append((j, m, mp, s))
-    idx = {lab: i for i, lab in enumerate(labels)}
-    D = np.zeros((len(labels), len(labels)), complex)
-    for j in js:
-        d = int(2 * j) + 1
-        jx, jy, jz = _spin_mats(j)
-        blk_r = 2 * (np.kron(jx, SX) + np.kron(jy, SY) + np.kron(jz, SZ)) + 1.5 * np.eye(2 * d)
-        blk = np.kron(np.eye(d), blk_r)
-        ms = [j - k for k in range(d)]
-        ids = [idx[(j, m, mp, s)] for m in ms for mp in ms for s in (0, 1)]
-        D[np.ix_(ids, ids)] = blk
-    ev, U = np.linalg.eigh(D)
-    return labels, idx, D, ev, U
-
-
-def _mult_op(J: Fraction, M: Fraction, Mp: Fraction, labels, idx) -> np.ndarray:
-    A = np.zeros((len(labels), len(labels)), complex)
-    for (j1, m1, m1p, s) in labels:
-        i1 = idx[(j1, m1, m1p, s)]
-        for (j2, m2, m2p, s2) in labels:
-            if s2 != s or m2 != m1 + M or m2p != m1p + Mp:
-                continue
-            if not (abs(j1 - J) <= j2 <= j1 + J):
-                continue
-            c = _cg(j1, m1, J, M, j2, m2) * _cg(j1, m1p, J, Mp, j2, m2p)
-            if c != 0.0:
-                A[idx[(j2, m2, m2p, s2)], i1] = np.sqrt(float((2 * j1 + 1) / (2 * j2 + 1))) * c
-    return A
-
-
-@lru_cache(maxsize=None)
-def _window(n_max: int):
-    """Band ranks, compressed operators, and the compressed Dirac on the window."""
-    labels, idx, D, ev, U = _build(n_max)
-    keep = np.abs(ev) <= n_max + 0.5 + 1e-9
-    V = U[:, keep]
-    ev_kept = ev[keep]
-    Dc = V.conj().T @ D @ V
-    ranks: Dict[int, int] = {}
-    vecs_all = []
-    for N in range(1, 2 * n_max + 3):
-        J = Fraction(N - 1, 2)
-        Ms = [J - k for k in range(N)]
-        vecs = []
-        for M, Mp in itertools.product(Ms, Ms):
-            A = _mult_op(J, M, Mp, labels, idx)
-            T = V.conj().T @ A @ V
-            vecs.append(T.reshape(-1))
-        ranks[N] = int(np.linalg.matrix_rank(np.array(vecs), tol=1e-9))
-        vecs_all.extend(vecs)
-    return ranks, np.array(vecs_all), Dc, V.shape[1], ev_kept
 
 
 @pytest.mark.parametrize("n_max", [1, 2, 3])
@@ -307,3 +242,25 @@ def test_routes_a_and_b_agree(n_max):
     assert ranks_a == ranks_b, f"n_max={n_max}: band ranks A {ranks_a} vs B {ranks_b}"
     assert (int(np.linalg.matrix_rank(vecs_a, tol=1e-9))
             == int(np.linalg.matrix_rank(allv_b, tol=1e-7)))
+
+
+@pytest.mark.parametrize("n_max", [1, 2])
+def test_routes_a_and_b_agree_on_invariants(n_max):
+    """Module (Route A) vs Route B on unitary-invariant data: the compressed
+    Dirac spectrum, the Gram matrix tr(T_i^dag T_k) of the compressed
+    multipliers (same band/(M, M') order in both routes), and the Gram matrix
+    of their commutators [Dc, T_i].  Measured agreement ~1e-14."""
+    _, vecs_a, Dc_a, d_a, _ = _window(n_max)
+    _, vecs_b, Dc_b, d_b = _route_b(n_max)
+    assert d_a == d_b
+    np.testing.assert_allclose(np.sort(np.linalg.eigvalsh(Dc_a)),
+                               np.sort(np.linalg.eigvalsh(Dc_b)), atol=1e-8)
+    assert vecs_a.shape == vecs_b.shape
+    np.testing.assert_allclose(vecs_a.conj() @ vecs_a.T, vecs_b.conj() @ vecs_b.T, atol=1e-8)
+
+    def comm_gram(v, Dc, d):
+        C = np.array([(Dc @ x.reshape(d, d) - x.reshape(d, d) @ Dc).reshape(-1) for x in v])
+        return C.conj() @ C.T
+
+    np.testing.assert_allclose(comm_gram(vecs_a, Dc_a, d_a), comm_gram(vecs_b, Dc_b, d_b),
+                               atol=1e-8)

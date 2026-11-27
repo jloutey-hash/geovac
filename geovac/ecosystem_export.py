@@ -173,7 +173,12 @@ class GeoVacHamiltonian:
 
     @property
     def one_norm(self) -> float:
-        """Pauli 1-norm of the electronic Hamiltonian (PK excluded)."""
+        """Pauli 1-norm of the electronic Hamiltonian (PK excluded).
+
+        Identity term INCLUDED: the sum runs over every entry of the qubit
+        operator, including the constant ``()`` term when present (see
+        ``docs/one_norm_conventions.md``).
+        """
         if self._cached_one_norm is None:
             self._cached_one_norm = sum(
                 abs(c) for c in self._qubit_op.terms.values()
@@ -184,7 +189,8 @@ class GeoVacHamiltonian:
     def one_norm_full(self) -> float:
         """Pauli 1-norm including PK (for reference).
 
-        Returns the same as ``one_norm`` if no PK is present.
+        Returns the same as ``one_norm`` if no PK is present.  Identity term
+        INCLUDED, as in ``one_norm``.
         """
         if self._qubit_op_full is not None:
             return sum(abs(c) for c in self._qubit_op_full.terms.values())

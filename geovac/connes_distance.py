@@ -1,6 +1,9 @@
 """Connes distance d_{D_{n_max}}(phi, psi) on the GeoVac truncated operator
 system O_{n_max} = P_{n_max} C^infty(S^3) P_{n_max}.
 
+Backs Paper 32 (the Connes-distance subsection naming this module and
+tests/test_connes_distance.py).
+
 This module implements WH1 round-3: the metric step of the Connes-vS
 spectral truncation framework on the Fock-projected S^3, computing the
 Connes distance between pure node-evaluation states phi_v(x) := <v|x|v>

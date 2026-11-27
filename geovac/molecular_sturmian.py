@@ -143,8 +143,14 @@ def compute_molecular_sturmian_betas(
         Grid points for radial FD solver.  First-order convergent, so two
         grids plus Richardson beats one fine grid.
     xi_max : float
-        Outer Dirichlet wall.  Measured NOT to matter (8 -> 20 moves beta by
-        under 2% of its error);  exposed so that can be re-checked, not tuned.
+        Outer Dirichlet wall.  Measured not to matter for H2+ at its own energy
+        (8 -> 20 moves beta by under 2% of its error), but it DOES matter for
+        diffuse orbitals, where c = p0 R / 2 is small: at H2 R = 1.4, p0 = 1
+        (c = 0.7) the default 8 puts the third sigma beta at 1.1930 against
+        1.1440 at xi_max = 20 (and the ground beta 0.5679 against 0.5668),
+        and xi_max = 20 agrees with the finite-basis weights of
+        geovac/avery_molecular_sturmian.py to 0.06% (2026-11-26).  Raise it,
+        with n_grid_radial, when c is small;  exposed so that can be re-checked.
     xi_min_offset : float
         Offset of the inner Neumann boundary from the singular point xi = 1.
         THE dominant systematic:  the error in beta is first order in this,

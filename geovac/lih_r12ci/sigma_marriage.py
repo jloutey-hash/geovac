@@ -6,8 +6,7 @@ Side effects: run_m1 sets geovac.lih_r12ci.kernels.USE_EXACT_NEUMANN; READS debu
 The original docstring follows (its 'Run: python debug/lih_marriage_phase3.py' lines still work through the shim).
 
 ----------------------------------------------------------------------------
-Phase 3 (final) of the LiH "marriage" build (2026-09-23; plan debug/lih_marriage_build_plan.md,
-memo debug/sprint_lih_marriage_memo.md).  Two milestones:
+Phase 3 (final) of the LiH "marriage" build (2026-09-23; record CHANGELOG v5.15.24).  Two milestones:
 
 M1 -- g_Vee productionization + the 74-determinant marriage energy E_R12.
     The Phase-2 machinery (debug/lih_marriage_phase2.py) is G1-validated on the 2-MO reference;
@@ -51,7 +50,7 @@ from geovac.prolate_allelectron._paths import DEBUG_DATA as DATA  # noqa: E402
 REF_EXACT = os.path.join(DATA, "lih_marriage_phase0_ref_exact.npz")
 OUT = os.path.join(DATA, "lih_marriage_phase3.npz")
 
-# frozen G1 (2-MO) exact-path references (debug/sprint_lih_marriage_memo.md Phase 2)
+# frozen G1 (2-MO) exact-path references (CHANGELOG v5.15.24, Phase 2)
 FROZEN_2MO = {"linexp": -7.917198, "exp": -7.943536}
 EXACT_BELOW = -8.0705      # variational floor (frozen falsifier)
 ORB_CEIL = -8.032          # orbital ceiling to beat

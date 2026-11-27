@@ -2,6 +2,9 @@
 MOSturmianFCI — Full CI in molecular Sturmian basis (v0.9.34)
 =============================================================
 
+Backs Paper FCI-A (subsection "Molecular orbital FCI architecture", which
+names solve_mo_fci; a historical v0.9.31-v0.9.34 route, 12-25% errors).
+
 Full Configuration Interaction solver using molecular Sturmian orbitals
 computed from prolate spheroidal coordinate separation. This is a
 fundamentally different architecture from the atom-centered LCAO approach

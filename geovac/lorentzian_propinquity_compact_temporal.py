@@ -120,10 +120,8 @@ References
   Loutey, J. "GeoVac Paper 44: Lorentzian operator-system substrate,"
   Zenodo 2026.
 
-  Sub-sprint A memo: debug/l3b_2_sub_sprint_A_lichnerowicz_memo.md
-  Sub-sprint B memo: debug/l3b_2_sub_sprint_B_cb_norm_memo.md
-  Sub-sprint C memo: debug/l3b_2_sub_sprint_C_berezin_memo.md
-  Sub-sprint D memo: debug/l3b_2_sub_sprint_D_propinquity_memo.md
+  Sub-sprints A-D (Lichnerowicz, cb-norm, Berezin, propinquity):
+  CHANGELOG v2.47.0 (backing test tests/test_lorentzian_propinquity.py)
 """
 
 from __future__ import annotations

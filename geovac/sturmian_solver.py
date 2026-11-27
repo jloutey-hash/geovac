@@ -93,45 +93,47 @@ def _radial_1_over_r(n1: int, l1: int, Z1: float,
 # Two-electron Slater R^k integrals
 # ---------------------------------------------------------------------------
 
+_RK_N_GRID = 6000  # corrected 2026-11-26 (was 500; see _slater_rk_trapezoid)
+
+
+def _slater_rk_trapezoid(n1: int, l1: int, Z1: float,
+                         n2: int, l2: int, Z2: float,
+                         n3: int, l3: int, Z3: float,
+                         n4: int, l4: int, Z4: float,
+                         k: int, n_grid: int = _RK_N_GRID) -> float:
+    """
+    Slater R^k integral with variable Z_eff per orbital, by the trapezoid rule.
+
+    R^k(1234) = int int R_1(r1) R_3(r1) (r_<^k / r_>^{k+1}) R_2(r2) R_4(r2) r1^2 r2^2 dr1 dr2,
+    orbitals 1,3 on electron 1 and 2,4 on electron 2.
+
+    Corrected 2026-11-26 (/weave second-route test, tests/test_weave_second_routes.py): the previous
+    _slater_rk and _slater_rk_fast counted the grid point r_i in both the inner sum below r_i and the one
+    above it, on a 500-point grid, so every R^k came out 3-31% high (e.g. R^0(1s1s;1s1s) at Z = 2 was 1.326
+    against the exact 5Z/8 = 1.25). The inner integrals are now cumulative trapezoids, each point counted once,
+    on a 6000-point grid: R^0(1s1s;1s1s), Z = 2, to ~5e-6 relative. Cross-checked against
+    geovac/hypergeometric_slater (exact) and, for the He CI built on it, against geovac/lattice_index with exact
+    Slater integrals.
+    """
+    from scipy.integrate import cumulative_trapezoid, trapezoid
+    r_max = max(n1 / Z1, n3 / Z3, n2 / Z2, n4 / Z4) * 50.0
+    r = np.linspace(1e-12, r_max, n_grid)
+    f1 = hydrogenic_radial(r, n1, l1, Z1) * hydrogenic_radial(r, n3, l3, Z3) * r ** 2
+    f2 = hydrogenic_radial(r, n2, l2, Z2) * hydrogenic_radial(r, n4, l4, Z4) * r ** 2
+    lo = cumulative_trapezoid(f2 * r ** k, r, initial=0.0)              # int_0^r1 f2 r2^k
+    hi_c = cumulative_trapezoid(f2 / r ** (k + 1), r, initial=0.0)
+    hi = hi_c[-1] - hi_c                                                # int_r1^inf f2 / r2^(k+1)
+    yk = lo / r ** (k + 1) + hi * r ** k
+    return float(trapezoid(f1 * yk, r))
+
+
 def _slater_rk(n1: int, l1: int, Z1: float,
                n2: int, l2: int, Z2: float,
                n3: int, l3: int, Z3: float,
                n4: int, l4: int, Z4: float,
                k: int) -> float:
-    """
-    Slater R^k integral with variable Z_eff per orbital.
-
-    R^k(1234) = ∫∫ R_1(r₁) R_3(r₁) (r_<^k / r_>^{k+1}) R_2(r₂) R_4(r₂) r₁² r₂² dr₁ dr₂
-
-    Orbitals 1,3 share electron 1; orbitals 2,4 share electron 2.
-    """
-    # Use grid-based approach for robustness
-    r_max1 = max(n1 / Z1, n3 / Z3) * 50.0
-    r_max2 = max(n2 / Z2, n4 / Z4) * 50.0
-    r_max = max(r_max1, r_max2)
-
-    n_grid = 500
-    r_grid = np.linspace(1e-12, r_max, n_grid)
-    dr = r_grid[1] - r_grid[0]
-
-    # Tabulate radial products
-    f1 = hydrogenic_radial(r_grid, n1, l1, Z1) * hydrogenic_radial(r_grid, n3, l3, Z3) * r_grid ** 2
-    f2 = hydrogenic_radial(r_grid, n2, l2, Z2) * hydrogenic_radial(r_grid, n4, l4, Z4) * r_grid ** 2
-
-    # Build y_k(r1) = ∫ f2(r2) (r_<^k / r_>^{k+1}) r2² dr2
-    # Split into r2 < r1 and r2 > r1
-    yk = np.zeros(n_grid)
-    for i in range(n_grid):
-        r1 = r_grid[i]
-        if r1 < 1e-30:
-            continue
-        # r2 < r1: r_<^k/r_>^{k+1} = r2^k / r1^{k+1}
-        inner_lo = np.sum(f2[:i+1] * r_grid[:i+1] ** k) * dr / r1 ** (k + 1)
-        # r2 > r1: r_<^k/r_>^{k+1} = r1^k / r2^{k+1}
-        inner_hi = np.sum(f2[i:] / r_grid[i:] ** (k + 1)) * dr * r1 ** k
-        yk[i] = inner_lo + inner_hi
-
-    return float(np.sum(f1 * yk) * dr)
+    """Slater R^k integral with variable Z_eff per orbital (see _slater_rk_trapezoid)."""
+    return _slater_rk_trapezoid(n1, l1, Z1, n2, l2, Z2, n3, l3, Z3, n4, l4, Z4, k)
 
 
 def _slater_rk_fast(n1: int, l1: int, Z1: float,
@@ -139,35 +141,8 @@ def _slater_rk_fast(n1: int, l1: int, Z1: float,
                     n3: int, l3: int, Z3: float,
                     n4: int, l4: int, Z4: float,
                     k: int) -> float:
-    """
-    Fast Slater R^k integral using vectorized cumulative sums.
-
-    Equivalent to _slater_rk but O(n_grid) instead of O(n_grid²),
-    giving ~500x speedup for the generalized Sturmian solver where
-    many more R^k integrals are needed (mixed Z_eff pairs).
-    """
-    r_max1 = max(n1 / Z1, n3 / Z3) * 50.0
-    r_max2 = max(n2 / Z2, n4 / Z4) * 50.0
-    r_max = max(r_max1, r_max2)
-
-    n_grid = 500
-    r_grid = np.linspace(1e-12, r_max, n_grid)
-    dr = r_grid[1] - r_grid[0]
-
-    f1 = (hydrogenic_radial(r_grid, n1, l1, Z1)
-          * hydrogenic_radial(r_grid, n3, l3, Z3) * r_grid ** 2)
-    f2 = (hydrogenic_radial(r_grid, n2, l2, Z2)
-          * hydrogenic_radial(r_grid, n4, l4, Z4) * r_grid ** 2)
-
-    # yk[i] = ∫₀^{r_i} f2(r2) r2^k dr2 / r_i^{k+1}
-    #        + ∫_{r_i}^∞ f2(r2) / r2^{k+1} dr2 × r_i^k
-    cumsum_lo = np.cumsum(f2 * r_grid ** k) * dr
-    cumsum_hi = np.cumsum((f2 / r_grid ** (k + 1))[::-1])[::-1] * dr
-
-    yk = cumsum_lo / r_grid ** (k + 1) + cumsum_hi * r_grid ** k
-    yk[0] = 0.0  # r ≈ 0, skip (matches _slater_rk behavior)
-
-    return float(np.sum(f1 * yk) * dr)
+    """Same as _slater_rk (kept for callers of the fast name; both are O(n_grid) since 2026-11-26)."""
+    return _slater_rk_trapezoid(n1, l1, Z1, n2, l2, Z2, n3, l3, Z3, n4, l4, Z4, k)
 
 
 # ---------------------------------------------------------------------------
@@ -216,7 +191,7 @@ def _ck_coefficient(la: int, ma: int, lc: int, mc: int, k: int) -> float:
 
     q = ma - mc: the 3j bottom row must sum to zero, (-ma) + q + mc = 0.
     (Corrected 2026-08-29; the shipped q = mc - ma dropped every m-changing
-    multipole.  See debug/sprint_eri_evaluator_defects_memo.md.)
+    multipole.  See CHANGELOG v5.1.12.)
     """
     q = ma - mc
     pre = ((-1) ** ma * np.sqrt((2 * la + 1) * (2 * lc + 1)))

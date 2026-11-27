@@ -2,6 +2,9 @@ r"""
 Tannakian-reconstruction substrate on $\mathcal{H}_{\mathrm{GV}}(n_{\max})$
 ==========================================================================
 
+Backs Paper 56 (Tannakian substrate; e.g. the finite-cutoff equality on the
+$SL_2$ factor, TC-2b, which uses ``geovac.tannakian._sl2_sym2_action``).
+
 Implements the category $\mathrm{Rep}_{\mathrm{fin}}(\mathcal{H}_{\mathrm{GV}})$
 of finite-dimensional rational representations of the abelian primitive
 Hopf algebra $\mathcal{H}_{\mathrm{GV}}(n_{\max}) = \mathrm{Sym}_{\mathbb{Q}}(V_{n_{\max}})
@@ -43,9 +46,9 @@ References
 ----------
 - Deligne, P.; Milne, J. S. ``Tannakian categories.'' In *Hodge Cycles,
   Motives, and Shimura Varieties*, LNM 900 (1982), 101--228.
-- v3.61.0 Track A memo ``debug/sprint_q5p_stage2_hopf_memo.md``
+- v3.61.0 Track A (CHANGELOG v3.61.0)
   (abelian primitive Hopf substrate).
-- v3.63.0 L1 memo ``debug/sprint_q5p_levi_synthesis_memo.md``
+- v3.63.0 L1 (CHANGELOG v3.63.0)
   (Levi decomposition $U^* = \mathbb{G}_a^{3 N(n_{\max})} \rtimes SL_2$).
 """
 

@@ -78,7 +78,7 @@ residual ~0.4 mHa at (5,5)+delta is radial completeness plus the true e-e cusp
 correlation (geminals); a *radial* re-basing cannot reach the e-e cusp
 (failed-approaches ledger, 2026-08-23, elliptic-basis row).
 
-Chronicle: CHANGELOG; canonical memo ``debug/sprint_h2_recondition_memo.md``.
+Chronicle: CHANGELOG; see v5.12.9 and v5.13.8.
 Backing test: ``tests/test_paper12_recondition.py``.
 """
 
@@ -632,7 +632,7 @@ def _factored_cob(M: np.ndarray, Nmu: int, Nr: int, Na: int,
 # V_ee is NOT covered here: it still needs the mpf build plus one re-basing.
 #
 # Ground truth / definition of correctness: one_body_mp + _factored_cob above.
-# Derivation and the validation increments: debug/sprint_direct_build_memo.md.
+# Derivation and the validation increments: CHANGELOG v5.13.8.
 #
 # Kept in this module rather than a separate one so the shared mpf polynomial
 # helpers keep a single owner and recondition_energy needs no cross-module
@@ -982,7 +982,7 @@ def recondition_energy(j_max: int, l_max: int, mu_max: int, alpha: float = 1.40,
     different effective range.  So re-optimize alpha for any other truncation
     rather than trusting this default, and read the drift as the standing
     argument for a multi-exponent radial set (memo
-    ``debug/sprint_explicit_correlation_scoping_memo.md`` Sec. 4b).
+    CHANGELOG v5.14.2 Sec. 4b).
     """
     if engine not in ("mpf", "direct"):
         raise ValueError(f"unknown engine {engine!r}; expected 'mpf' or 'direct'")

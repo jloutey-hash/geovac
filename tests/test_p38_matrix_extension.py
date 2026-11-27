@@ -1,6 +1,6 @@
 """Paper 38, Proposition prop:matrix_extension: the true CH window tensored with M_k.
 
-Claims checked on the true Camporesi-Higuchi window (construction reused from test_p38_true_ch_window):
+Claims checked on the true Camporesi-Higuchi window (construction: geovac/true_ch_window.py):
 (a) the seminorm of G = SU(2)_L x SU(2)_R acting by Ad W (x) Ad pi_k(h) has kernel exactly the scalars on
     O_n (x) M_k (pi_k irreducible);
 (c) the Dirac route max(||[D (x) 1, .]||, ||[1 (x) D_F, .]||) with M_k on C^k has kernel of dimension >= k;
@@ -19,20 +19,20 @@ import itertools
 import numpy as np
 import pytest
 
-import test_p38_true_ch_window as W
+import geovac.true_ch_window as W
 
 SIG = [np.array([[0, 1], [1, 0]], complex), np.array([[0, -1j], [1j, 0]], complex),
        np.diag([1, -1]).astype(complex)]
 
 
 def _generators(n_max, spin_slot=True):
-    labels, idx, D, ev, U = W._build(n_max)
+    labels, idx, D, ev, U = W.build_dirac(n_max)
     N = len(labels)
     Lg = [np.zeros((N, N), complex) for _ in range(3)]
     Rg = [np.zeros((N, N), complex) for _ in range(3)]
     for j in sorted({lab[0] for lab in labels}):
         d = int(2 * j) + 1
-        Jm = W._spin_mats(j)
+        Jm = W.spin_matrices(j)
         ms = [j - k for k in range(d)]
         ids = [idx[(j, m, mp, s)] for m in ms for mp in ms for s in (0, 1)]
         I_d, I_2 = np.eye(d), np.eye(2)
@@ -46,7 +46,7 @@ def _generators(n_max, spin_slot=True):
 
 
 def _op_basis(n_max):
-    _, vecs, Dc, dimH, _ = W._window(n_max)
+    _, vecs, Dc, dimH, _ = W.window_operator_system(n_max)
     dim_O = int(np.linalg.matrix_rank(vecs, tol=1e-9))
     _, _, Vh = np.linalg.svd(vecs, full_matrices=False)
     return [b.reshape(dimH, dimH) for b in Vh[:dim_O]], Dc, dimH
@@ -68,7 +68,7 @@ def _kernel_dim(basis, gens):
 
 
 def _irrep(k):
-    return W._spin_mats(Fraction(k - 1, 2))
+    return W.spin_matrices(Fraction(k - 1, 2))
 
 
 def _setup(n_max, k, rep=None):

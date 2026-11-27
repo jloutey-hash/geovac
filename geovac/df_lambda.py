@@ -85,6 +85,9 @@ def df_lambda(h1: np.ndarray, eri: np.ndarray, ecore: float = 0.0, threshold: fl
     reconstruct: build the truncated tensor (for max_abs_eri_error / return_eri); False
     skips the O(L N^4) rebuild and reports max_abs_eri_error as nan.
 
+    The identity / constant (``ecore``) is NOT part of lambda
+    (``docs/one_norm_conventions.md``).
+
     Returns lambda_total, lambda_one_body (lambda_T'), lambda_two_body (lambda_DF),
     n_leaves (L, leaves with at least one kept eigenvector), rank (first-factorization
     rank before truncation), n_eigenvectors (Xi = total kept eigenvectors), max_abs_eri_error

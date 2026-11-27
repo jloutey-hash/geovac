@@ -16,7 +16,7 @@ which uses the bare nuclear charge Z_B regardless of frozen core. For
 second-row hydrides (NaH, MgH2, HCl, ...) the bare-charge cross-center V_ne
 overattracts the H-side orbitals by ~10x at typical bond lengths because
 the [Ne] core is fully internalized at R > 1.5 bohr (Phase B-W1c-diag,
-``debug/multifocal_b_w1c_diag_memo.md``).
+CHANGELOG v2.31.0).
 
 Algebraic decomposition (Phase B-W1c-diag, Section 4):
 

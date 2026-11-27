@@ -1,0 +1,30 @@
+[
+ {
+  "integrals": "corrected",
+  "n_max": 2,
+  "standard": -2.8568800986983476,
+  "coulomb_sturmian": -2.8754410985170598,
+  "generalized": -2.883121560466135
+ },
+ {
+  "integrals": "corrected",
+  "n_max": 3,
+  "standard": -2.8598276798684545,
+  "coulomb_sturmian": -2.8991827880747714,
+  "generalized": -2.89027121555599
+ },
+ {
+  "integrals": "pre-fix",
+  "n_max": 2,
+  "standard": -2.8092198639535466,
+  "coulomb_sturmian": -2.823932837541844,
+  "generalized": -2.8355289778032473
+ },
+ {
+  "integrals": "pre-fix",
+  "n_max": 3,
+  "standard": -2.8195801121476904,
+  "coulomb_sturmian": -2.8601845882701604,
+  "generalized": -2.8457020489069427
+ }
+]

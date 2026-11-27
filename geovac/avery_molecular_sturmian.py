@@ -192,7 +192,10 @@ class MolecularSturmianH2:
 
     def solve(self, n_orb: int, grids: Tuple[ProlateGrid, ProlateGrid], E0: float,
               tol: float = 1e-8, itmax: int = 30) -> Dict[str, object]:
-        """Self-consistent ground state of T B = p B; returns E, ||T||_1 and the T0 off-diagonal ratio."""
+        """Self-consistent ground state of T B = p B; returns E, ||T||_1 and the T0 off-diagonal ratio.
+
+        ``norm1`` is the entrywise secular-matrix 1-norm (no identity/Pauli term;
+        ``docs/one_norm_conventions.md``)."""
         cfgs = self.configs(n_orb)
         E = E0
         for _ in range(itmax):

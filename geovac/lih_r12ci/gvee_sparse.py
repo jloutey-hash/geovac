@@ -8,7 +8,7 @@ The original docstring follows (its 'Run: python debug/lih_gvee_sparse.py' lines
 ----------------------------------------------------------------------------
 O(nnz) rewrite of g_Vee for the LiH many-determinant explicit-r12 "marriage" engine.
 
-Plan: debug/lih_pi_m16_build_plan.md (STATUS 2026-09-25); diagnostic: debug/lih_gvee_diag.py.
+Record: CHANGELOG v5.16.0 (pi/M=16 build, STATUS 2026-09-25); diagnostic: debug/lih_gvee_diag.py.
 
 WHAT IS SPARSIFIED
 ------------------

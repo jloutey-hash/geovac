@@ -2,6 +2,9 @@
 Hylleraas r12 Explicit Correlation for Two-Electron Atoms
 =========================================================
 
+Cited by Paper 34 (Track 1 sprint entries: cusp ratio; does not close the
+residual named there).
+
 Implements the canonical Hylleraas (1929) explicitly correlated
 trial function for two-electron atomic systems in the
 (s, t, u) coordinate system:

@@ -11,7 +11,7 @@ L2-B Krein space (`geovac.krein_space_construction.KreinSpace`).
 Replaces the bounded uniform grid on R_t with a Fourier basis on the
 periodic circle S^1_T of circumference T.
 
-Architectural motivation (debug/l3_scoping_memo.md path-of-least-resistance)
+Architectural motivation (L3 scoping, CHANGELOG v2.46.0, path-of-least-resistance)
 ---------------------------------------------------------------------------
 
 The strong-form L3 deliverable (continuum Lorentzian propinquity on
@@ -101,7 +101,7 @@ References
 
   GeoVac internal:
     geovac/krein_space_construction.py  L2-B substrate
-    debug/l3_scoping_memo.md            path-of-least-resistance
+    CHANGELOG v2.46.0 (L3 scoping)      path-of-least-resistance
     papers/archive/paper_43_lorentzian_extension.tex (retired; docs/retired_papers.md)  L2 closure
 """
 

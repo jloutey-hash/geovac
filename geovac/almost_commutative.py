@@ -11,7 +11,7 @@ Per the PI's Sprint H1 dispatch (post Track 2 closure, post §8 framing):
 
   - Use TRUTHFUL Camporesi-Higuchi Dirac D_GV
     (NOT offdiag CH; offdiag breaks JD = +DJ at residual ~2.0,
-     see debug/real_structure_finite_nmax_memo.md §3D).
+     see CHANGELOG v2.28.0, WH1-Connes Step 2).
   - Internal couplings live on the M_n(C) = A_F factor itself:
     D = D_GV (x) 1_F + gamma_GV (x) D_F
     where gamma_GV is the chirality grading and D_F is a 4x4
@@ -189,10 +189,11 @@ sub-decomposition).
 References
 ==========
 
-Design memo: debug/almost_commutative_scoping_memo.md (2026-05-06)
-Sprint H1 memo: debug/h1_ac_extension_memo.md (this sprint)
+Design scoping (2026-05-06) and Sprint H1 (AC extension, POSITIVE-THIN verdict):
+CHANGELOG v2.28.0.
 
-Track 2 (J at finite n_max): debug/real_structure_finite_nmax_memo.md
+Track 2 (J at finite n_max): CHANGELOG v2.28.0 (backing tests:
+tests/test_real_structure.py).
 
 A. Connes & A. Chamseddine, "The spectral action principle," Comm. Math.
   Phys. 186 (1997) 731-750.

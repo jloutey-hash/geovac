@@ -1,5 +1,8 @@
 """Spinor-lifted truncated operator system on the Weyl sector of S^3.
 
+Backs Paper 32 (the spinor-lift passages naming this module) and Paper 44
+(Lorentzian operator-system substrate, chirality-doubled lift).
+
 Sprint WH1-R3.2: lift the Connes-vS truncated operator system from the
 scalar Fock basis (geovac/operator_system.py) to the Weyl-spinor sector
 of the Camporesi-Higuchi spinor bundle on S^3.

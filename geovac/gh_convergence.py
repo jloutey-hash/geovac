@@ -10,7 +10,7 @@ for metric spectral triples is NOT claimed (dual reach = named gap).  The
 vocabulary "tunneling pair" below is orientation only.
 
 This module realized Lemma L5 (withdrawn) of the WH1 / R2.5 GH-convergence proof shape
-(see ``debug/track_ts_a_gh_convergence_memo.md`` Section 5). It is the
+(see CHANGELOG v2.27.3, Track TS-A, Section 5). It is the
 final lemma of a five-lemma roadmap; the analytical content has been
 supplied by L1' (offdiag CH operator system substrate, R3.5), L2 (central
 spectral Fejer kernel on SU(2)), L3 (Lipschitz comparison constant
@@ -256,15 +256,17 @@ Mem. AMS 168 (2004), 1-65.
 
 GeoVac sprint records (in dependency order):
 - L1' module: ``geovac/full_dirac_operator_system.py``
-- L1' memo:   ``debug/wh1_r35_full_dirac_memo.md``
+- L1' record: CHANGELOG v2.27.3 (WH1-R3.5)
 - L2 module:  ``geovac/central_fejer_su2.py``
-- L2 memo:    ``debug/r25_l2_proof_memo.md``
+- L2 record:  CHANGELOG v2.28.0
 - L3 module:  ``geovac/r25_l3_lipschitz_bound.py``
-- L3 memo:    ``debug/r25_l3_proof_memo.md``
+- L3 record:  CHANGELOG v2.28.0 (backing test: tests/test_r25_l3_lipschitz_bound.py)
 - L4 module:  ``geovac/berezin_reconstruction.py``
-- L4 memo:    ``debug/r25_l4_proof_memo.md``
-- L5 memo:    ``debug/r25_l5_proof_memo.md``  (this sprint)
-- master memo:``debug/track_ts_a_gh_convergence_memo.md``
+- L4 record:  CHANGELOG v2.28.0
+- L5 record:  CHANGELOG v2.28.0 (backing test: tests/test_gh_convergence.py)
+- master sketch: CHANGELOG v2.27.3 (Track TS-A)
+(The ``proof_sketch_ref`` string default below still names the old L5 memo path;
+it is runtime data and is left unchanged.)
 """
 
 from __future__ import annotations
@@ -299,7 +301,7 @@ from geovac.r25_l3_lipschitz_bound import (
 # ---------------------------------------------------------------------------
 
 # C_3 = 1 from L3 (Lipschitz comparison constant on S^3 truthful CH Dirac).
-# Per debug/r25_l3_proof_memo.md Section 1, the bound holds on the natural
+# Per the L3 record (CHANGELOG v2.28.0), the bound holds on the natural
 # Avery test panel at n_max in {2, 3, 4} with theoretical bound
 # (N-1)/sqrt(N^2-1) -> 1^- as n_max -> infinity.
 C_LIPSCHITZ: float = 1.0
@@ -949,7 +951,7 @@ class LimitIdentification:
 class FiveLemmaStatus:
     """The status of the five-lemma GH-convergence roadmap.
 
-    Per debug/track_ts_a_gh_convergence_memo.md Section 8.  Bookkeeping
+    Per the Track TS-A sketch (CHANGELOG v2.27.3) Section 8.  Bookkeeping
     record (string defaults), not a computed verification.
     """
 

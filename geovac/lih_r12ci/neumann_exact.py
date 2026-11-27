@@ -1,7 +1,6 @@
 """Exact ordered-integral prolate-Neumann radial operator on a fixed Gauss-Legendre xi grid.
 
-Phase 0b of the LiH "marriage" build (2026-09-22; plan debug/lih_marriage_build_plan.md,
-memo debug/sprint_lih_marriage_memo.md).  Opt-in: switched on by kernels.USE_EXACT_NEUMANN
+Phase 0b of the LiH "marriage" build (2026-09-22; record CHANGELOG v5.15.24).  Opt-in: switched on by kernels.USE_EXACT_NEUMANN
 (default False keeps the legacy path bit-identical).
 
 THE DEFECT IT REPLACES.  The prolate Neumann expansion of 1/r12 needs, for every target node

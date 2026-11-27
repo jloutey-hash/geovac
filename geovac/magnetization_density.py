@@ -139,11 +139,9 @@ References
 * Bernauer (Mainz) 2014; Lin-Hammer-Meissner 2021 (form-factor parametrization)
 * Krauth et al., Hyperfine Interact. 242, 28 (2021) — full muH HFS theory
   with itemized recoil-mixing line.
-* Phase B-W1b-diag memo (debug/multifocal_b_w1b_diag_memo.md)
-* Phase C-W1a-physics memo (debug/multifocal_phase_c_w1a_physics_memo.md)
-* Phase C-W1b-operator memo (debug/multifocal_phase_c_w1b_operator_memo.md)
-* W1b recoil-mixing extension memo (debug/w1b_recoil_mixing_extension_memo.md,
-  May 2026)
+* Phase B-W1b-diag, Phase C-W1a-physics and Phase C-W1b-operator records
+  (CHANGELOG v2.31.0; backing test tests/test_magnetization_density.py)
+* W1b recoil-mixing extension (May 2026): CHANGELOG v2.32.1
 * Calc Track rZG-Extended diagnostic (debug/calc_track_rZG_extended_memo.md)
 
 Author: GeoVac Development Team (Phase C-W1b-operator + recoil-mixing extension)

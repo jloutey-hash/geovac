@@ -2,6 +2,10 @@
 Coupled Composition — Cross-Block ERI Replacement for PK (Track CB)
 ====================================================================
 
+Cited by Paper 17 (its n_e-projected FCI diagonalization of the coupled
+Hamiltonian is in this module; the cross-block-ERI replacement of PK is a
+CLAUDE.md section-3 negative result).
+
 Builds a "coupled composed" qubit Hamiltonian that keeps the block
 decomposition of the composed architecture but replaces the
 Phillips-Kleinman pseudopotential with explicit cross-block two-electron

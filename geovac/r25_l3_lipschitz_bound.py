@@ -1,7 +1,7 @@
 """SU(2) Lipschitz bound for the Camporesi-Higuchi Dirac (R2.5 Lemma L3).
 
 This module realizes Lemma L3 of the GH-convergence proof shape laid out
-in `debug/track_ts_a_gh_convergence_memo.md` Section 5.3. It checks on a
+in the Track-TS-A sketch (CHANGELOG v2.27.3) Section 5.3. It checks on a
 panel, on the doubled computational model (the proof is the compression
 argument of Paper 38 Lemma L3), a uniform operator-norm bound
 
@@ -134,8 +134,8 @@ R. Camporesi and A. Higuchi, "On the eigenfunctions of the Dirac
 operator on spheres and real hyperbolic spaces," J. Geom. Phys. 20
 (1996) 1-18.
 
-Track-A scoping memo: debug/track_ts_a_gh_convergence_memo.md.
-L2 deliverable: debug/r25_l2_proof_memo.md and
+Track-A scoping: CHANGELOG v2.27.3.
+L2 deliverable: CHANGELOG v2.28.0 and
 geovac/central_fejer_su2.py.
 """
 

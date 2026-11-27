@@ -10,7 +10,7 @@ Fejer kernel on S^1_T.
 Mathematical setup
 ==================
 
-Per Sub-sprint A `debug/l3b_2_sub_sprint_A_lichnerowicz_memo.md`, the
+Per Sub-sprint A (CHANGELOG v2.47.0), the
 compact-temporal operator system is a pure tensor product:
 
     O^L_{n_max, N_t, T} = span_C { M^{spat}_{N, L, M} (x) g_p(omega_k) }
@@ -92,7 +92,7 @@ and U(1) factors:
 K^+ positivity (the L3b foundation structural finding)
 ======================================================
 
-Per `debug/l3b_first_move_memo.md` §3.2 and `geovac/krein_positive_state_space.py`,
+Per the L3b foundation (CHANGELOG v2.46.0) §3.2 and `geovac/krein_positive_state_space.py`,
 the operator-multiplier-level Krein-positive restriction is TRIVIAL on the
 compact-temporal substrate: every chirality-doubled scalar multiplier
 M^{spat} = blkdiag(W, W) commutes with J = J_spatial (x) I_{N_t}, and
@@ -159,10 +159,10 @@ References
   not propinquity), Zenodo 2026; §L4 Berezin
   reconstruction.
 
-  Sub-sprint A memo: debug/l3b_2_sub_sprint_A_lichnerowicz_memo.md
-  Sub-sprint B memo: debug/l3b_2_sub_sprint_B_cb_norm_memo.md
-  L3b foundation:    debug/l3b_first_move_memo.md
-  Paper 38 L4 memo:  debug/r25_l4_proof_memo.md
+  Sub-sprints A, B: CHANGELOG v2.47.0 (backing test
+                     tests/test_joint_berezin_compact_temporal.py)
+  L3b foundation:    CHANGELOG v2.46.0
+  Paper 38 L4 record: CHANGELOG v2.28.0
 """
 
 from __future__ import annotations

@@ -1,5 +1,8 @@
 """Truncated operator system O_{n_max} = P_{n_max} C^infty(S^3) P_{n_max}.
 
+Backs Paper 32 (the operator-system subsection naming this module and
+tests/test_operator_system.py).
+
 This module realizes the Connes & van Suijlekom (CMP 2021, arXiv:2004.14115)
 spectral truncation of the unit-S^3 spectral triple at finite Fock cutoff
 n_max. It implements:

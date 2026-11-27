@@ -6,7 +6,7 @@ Side effects: grid_setup(exact) SETS geovac.lih_r12ci.kernels.USE_EXACT_NEUMANN 
 The original docstring follows (its 'Run: python debug/lih_marriage_phase0.py' lines still work through the shim).
 
 ----------------------------------------------------------------------------
-Phase 0 of the LiH "marriage" build (2026-09-22, PI-directed; plan: debug/lih_marriage_build_plan.md).
+Phase 0 of the LiH "marriage" build (2026-09-22, PI-directed; record CHANGELOG v5.15.24).
 
 Builds the multi-determinant sigma reference, truncates it, builds the pair-index coefficient
 tensor T with its spectator traces, and runs GATE G0: grid <T>, <V_ne>, <V_ee> of the truncated

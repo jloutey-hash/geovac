@@ -2,7 +2,7 @@
 in the prolate two-center geometry, with the validated two-center 4-body reduction
 (lih_r12_4body_integral.py sigma + lih_r12_4body_pi_channel.py pi/delta) living in g.
 
-Ansatz (Be-style, ansatz B of debug/lih_r12_build_plan.md):
+Ansatz (Be-style, ansatz B of the LiH R12 build, CHANGELOG v5.15.13-14):
     Psi = Phi0 + c (F - Fbar) Phi0 ,   G = (F - Fbar) Phi0 ,   F = sum_{i<j} f(r_ij).
 2x2 generalized eigenproblem
     H = [[E0, h],[h, g]] ,  S = [[1, 0],[0, sigma2]] ,

@@ -60,6 +60,9 @@ def pauli_1norm(qubit_op: QubitOperator) -> float:
 
     lambda = sum_i |c_i|  where H = sum_i c_i P_i.
 
+    The identity term, if the operator carries one, IS included (every entry
+    of ``qubit_op.terms`` is summed); see ``docs/one_norm_conventions.md``.
+
     This is the single most important cost metric for quantum simulation.
     It bounds LCU query counts, Trotter step counts, and randomized
     compilation overhead.
@@ -102,6 +105,9 @@ def max_coefficient(qubit_op: QubitOperator) -> float:
 def coefficient_statistics(qubit_op: QubitOperator) -> Dict[str, float]:
     """
     Summary statistics of the Pauli coefficient distribution.
+
+    All entries of ``qubit_op.terms`` are used, so ``one_norm`` INCLUDES the
+    identity term when the operator has one.
 
     Parameters
     ----------
@@ -431,6 +437,10 @@ def pauli_commutator_bound(
 
     Everything is computed in Pauli algebra (binary vectors), with no
     Hilbert-space matrices.
+
+    The identity term, if present, is kept in the coefficient list: it
+    commutes with everything so it adds nothing to the commutator sum, but
+    it IS included in the lambda of the 1-norm bound it is compared to.
 
     Parameters
     ----------

@@ -106,8 +106,8 @@ on spheres and real hyperbolic spaces," J. Geom. Phys. 20 (1996) 1-18.
 
 GeoVac sprint records:
 - Paper 32 §VIII.B (electroweak co-location target)
-- Sprint H1 memo: debug/h1_ac_extension_memo.md
-- R3.5 memo: debug/wh1_r35_full_dirac_memo.md
+- Sprint H1: CHANGELOG v2.28.0
+- R3.5: CHANGELOG v2.27.3
 - Real structure J: geovac/real_structure.py
 - Full Dirac operator system: geovac/full_dirac_operator_system.py
 """

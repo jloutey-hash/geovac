@@ -368,6 +368,8 @@ def build_composed_hamiltonian_relativistic(
       tests that check scalar consistency.
     * The builder returns Pauli counts EXCLUDING the identity (to match
       the scalar ``build_composed_hamiltonian`` ``N_pauli`` convention).
+    * Both 1-norms are returned: ``lambda_total`` INCLUDES the identity term
+      and ``lambda_ni`` EXCLUDES it (``docs/one_norm_conventions.md``).
     * ``include_breit`` defaults to False for backward compatibility.
       The Breit integrals use exact sympy arithmetic (slow but algebraic).
     """

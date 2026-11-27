@@ -204,7 +204,7 @@ def _ck_coefficient(la: int, ma: int, lc: int, mc: int, k: int) -> float:
     Corrected to the exact global-M_L Gaunt rule by PI direction; re-pricing:
     within-molecule Pauli exponent 2.54 -> 3.17, cross-molecule linearity in
     Q survives with coefficient 11.1 -> 27.9.  See
-    debug/sprint_eri_evaluator_defects_memo.md.
+    CHANGELOG v5.1.12.
     """
     q = ma - mc
     pre = ((-1) ** ma * np.sqrt((2 * la + 1) * (2 * lc + 1)))

@@ -62,7 +62,7 @@ No PSLQ. The transition matrices are 0/1 integer matrices.
 References
 ----------
 * Sprint Q5'-Stage1-Prosystem memo, v3.60.0
-  (`debug/sprint_q5p_prosystem_memo.md`).
+  (CHANGELOG v3.60.0).
 * Paper 55 \S\ref{subsec:open_m2_m3} (Q5' Stage 1 construction).
 * Connes, A.; van Suijlekom, W. D. ``Spectral truncations in
   noncommutative geometry and operator systems.'' Comm. Math. Phys.

@@ -134,7 +134,8 @@ def norms(cts: List[Tuple[int, int, int]], Z: float = 2.0) -> Dict[str, float]:
     Diagnostic accounting behind Paper 60 ``eq:sublinear`` (which leg of the
     1-norm carries the sublinear growth); returns the config count ``K``, the
     total / diagonal / off-diagonal 1-norms of ``M`` and ``T'``, the nuclear
-    diagonal ``T0 = Z sum R_nu``, and the resulting energy.
+    diagonal ``T0 = Z sum R_nu``, and the resulting energy.  Entrywise
+    secular-matrix norms; no identity/Pauli term (``docs/one_norm_conventions.md``).
     """
     cfgs = S.build_configs(cts)
     Tp = S.build_Tprime(cfgs)

@@ -358,7 +358,7 @@ class ComposedDiatomicSolver:
         barrier is applied diagonally on the channel-grid index.  When
         ``pk_mode='none'`` the solver passes ``None`` and the call is
         bit-identical to the prior no-PK path.  See
-        ``debug/sprint_lih_binding_fix_memo.md`` for the full regression
+        CHANGELOG v3.56.0 for the full regression
         analysis.
         """
         result = solve_level4_h2_multichannel(

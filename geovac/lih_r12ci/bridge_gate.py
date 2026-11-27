@@ -6,8 +6,7 @@ Side effects: main() ASSERTS geovac.lih_r12ci.kernels.USE_EXACT_NEUMANN is False
 The original docstring follows (its 'Run: python debug/lih_marriage_phase1.py' lines still work through the shim).
 
 ----------------------------------------------------------------------------
-Phase 1 of the LiH "marriage" build (2026-09-23; plan debug/lih_marriage_build_plan.md, memo
-debug/sprint_lih_marriage_memo.md) -- GATE G-LEAF.
+Phase 1 of the LiH "marriage" build (2026-09-23; record CHANGELOG v5.15.24) -- GATE G-LEAF.
 
 The only genuinely 4-body-connected term of the explicit-r12 energy,
 

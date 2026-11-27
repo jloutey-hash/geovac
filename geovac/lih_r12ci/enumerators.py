@@ -6,8 +6,7 @@ Side effects: import builds the gVee phi-kernels (via geovac.lih_r12ci.gVee, ~2 
 The original docstring follows (its 'Run: python debug/lih_marriage_phase2.py' lines still work through the shim).
 
 ----------------------------------------------------------------------------
-Phase 2 of the LiH "marriage" build (2026-09-23; plan debug/lih_marriage_build_plan.md, memo
-debug/sprint_lih_marriage_memo.md) -- the SEVEN enumerator generalisations over the pair-index
+Phase 2 of the LiH "marriage" build (2026-09-23; record CHANGELOG v5.15.24) -- the SEVEN enumerator generalisations over the pair-index
 coefficient tensor T, and GATE G1 (regression on the 2-orbital reference).
 
 The 2-MO assembly (geovac/lih_r12ci/assembly.py) is welded to |Phi0|^2 = D_p(1,2) D_p(3,4)/4 for the

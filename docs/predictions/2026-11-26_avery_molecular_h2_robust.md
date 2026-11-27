@@ -102,3 +102,11 @@ the third by 4%. If the finite-basis problem is a Rayleigh-Ritz bound on beta fr
 should lie at or below it, so the prolate solver is likely not converged in its first-order inner-boundary
 offset. Not settled; not used in the paper. Using the exact molecular Sturmians (where Avery's N is the identity)
 is the natural independent route.
+
+**Cross-check RESOLVED (2026-11-26, later the same day).** The 0.3-4% gap was the prolate solver's outer Dirichlet
+wall: its default xi_max = 8 squeezes diffuse orbitals (c = p0 R / 2 = 0.7 here). At xi_max = 20 (grid 9600, inner
+offset 1e-7) the prolate weights are 0.566771 / 0.914336 / 1.144028 against the finite-basis 0.566453 / 0.914296 /
+1.143569 (ten per centre): agreement to 0.06% or better, so the finite-basis molecular Sturmians behind records MH
+and RB are confirmed by an exact independent route. (xi_max = 40 on the same 9600-point grid drifts up again,
+0.567113, from the coarser grid.) The old module's docstring claim that xi_max "does not matter" held only for
+H2+ at its own energy and is corrected in geovac/molecular_sturmian.py.

@@ -146,7 +146,7 @@ GeoVac sprint records:
 - Paper 32 §IV.4 (Prop. reality)
 - WH1 round-1 mapping: debug/wh1_connes_vs_mapping_memo.md (Gap 4, J)
 - Round-3 R3.1, R3.2: debug/wh1_r3{1,2}_*.md
-- Track-TS-A GH-convergence: debug/track_ts_a_gh_convergence_memo.md
+- Track-TS-A GH-convergence: CHANGELOG v2.27.3
 """
 
 from __future__ import annotations

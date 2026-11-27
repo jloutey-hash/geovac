@@ -129,7 +129,7 @@ def w_kernel(r: np.ndarray, g: float) -> np.ndarray:
 # so their 1/r_12 cancels too.  Result: 8.3e-8 and nx-INDEPENDENT (converged by nx=40,
 # where the x-route is still at 3.6e-4 with nx=1200) -- more accurate and cheaper.
 # Verified by convergence: the old x-quadrature marches monotonically onto these values
-# as nx grows (Li crosses through at nx=3600).  See debug/sprint_r12ci_gamma_transfer_memo.md.
+# as nx grows (Li crosses through at nx=3600).  See CHANGELOG v5.1.3.
 def _u_nodes(r: np.ndarray, nx: int):
     """Per-(r_i, r_j) Gauss-Legendre data for the u = r_12 substitution."""
     R1, R2 = np.meshgrid(r, r, indexing="ij")

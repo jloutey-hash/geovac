@@ -24,7 +24,7 @@ spinor bundle on S^3 and found two obstructions of that model:
         breaks the n-degeneracy, the Connes metric becomes finite but
         is anti-correlated with the Fock-graph distance.
 
-Track-TS-A's GH convergence sketch (debug/track_ts_a_gh_convergence_memo.md
+Track-TS-A's GH convergence sketch (CHANGELOG v2.27.3,
 section 6.2 "Obstruction B") flags R3.5 as a 2-week prerequisite for
 the GH proof on S^3. The hypothesis is that extending to BOTH
 chiralities introduces *native* off-diagonal multiplier structure
@@ -255,7 +255,7 @@ on spheres and real hyperbolic spaces", J. Geom. Phys. 20 (1996) 1-18.
 
 GeoVac sprint records:
 - R3.2 memo: debug/wh1_r32_spinor_lift_memo.md
-- TS-A GH-convergence sketch: debug/track_ts_a_gh_convergence_memo.md
+- TS-A GH-convergence sketch: CHANGELOG v2.27.3 (R3.5 closure also v2.27.3)
 - Paper 32 §3.3: papers/group1_operator_algebras/paper_32_spectral_triple.tex
 - Operator system: geovac/operator_system.py
 - Spinor (Weyl) operator system: geovac/spinor_operator_system.py

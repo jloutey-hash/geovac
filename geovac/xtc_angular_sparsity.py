@@ -29,8 +29,7 @@ Support definitions (identical to the validated debug engine
 the reverse.  Zero of both means the support (hence the Jordan-Wigner Pauli term
 set) is preserved exactly.
 
-Structural result (see memos ``debug/sprint_xtc_pinclusive_memo.md`` and
-``debug/sprint_xtc_pblock_memo.md``):
+Structural result (see CHANGELOG v5.0.4 (p-inclusive) and v5.0.5 (p-block)):
 
   * s-reference (closed/spherical density, multipole {(0,0)}): 0 fill-in at ANY
     basis, bit-exact -- the correlator leg is forced to the L'=0 monopole, so the

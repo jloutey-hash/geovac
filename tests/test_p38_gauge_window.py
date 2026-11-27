@@ -1,7 +1,7 @@
 """Paper 38, Proposition prop:gauge_window: gauge fields (inner fluctuations) on the true CH window.
 
 D_w = D_CH (x) 1 + c(omega) on L^2(S) (x) C^k, truncated A_n = P D_w P (P = window |lambda| <= n + 1/2).
-Construction reused from test_p38_true_ch_window (Clebsch-Gordan multipliers, D = 2 sigma.J_R + 3/2).
+Construction: geovac/true_ch_window.py (Clebsch-Gordan multipliers, D = 2 sigma.J_R + 3/2).
 
 Checked:
 (a) pure gauge u = pi_2 (spin J = 1/2): levels m <= n - 2 are eigenvalues of A_n with EXACTLY their
@@ -25,7 +25,7 @@ import math
 import numpy as np
 import pytest
 
-import test_p38_true_ch_window as W
+import geovac.true_ch_window as W
 
 H = Fraction(1, 2)
 K = 2
@@ -39,7 +39,7 @@ def _herm(Y):
 
 @lru_cache(maxsize=None)
 def _space(nb):
-    labels, idx, D, ev, Uev = W._build(nb)
+    labels, idx, D, ev, Uev = W.build_dirac(nb)
     N = len(labels)
     sig = []
     for a in range(3):
@@ -48,14 +48,14 @@ def _space(nb):
             for t in (0, 1):
                 S[idx[(j, m, mp, t)], i] += SIG[a][t, s]
         sig.append(S)
-    Mf = [_herm(W._mult_op(H, A, B, labels, idx)) for (A, B) in ((H, H), (H, -H), (-H, H))]
+    Mf = [_herm(W.multiplication_operator(H, A, B, labels, idx)) for (A, B) in ((H, H), (H, -H), (-H, H))]
     Ms = [H, -H]
     U = np.zeros((K * N, K * N), complex)
     for a in range(2):
         for b in range(2):
             E = np.zeros((2, 2))
             E[a, b] = 1
-            U += np.kron(W._mult_op(H, Ms[a], Ms[b], labels, idx), E)
+            U += np.kron(W.multiplication_operator(H, Ms[a], Ms[b], labels, idx), E)
     low = np.kron(Uev[:, np.abs(ev) <= 1.5 + 1e-9], np.eye(K))
     U /= np.sqrt(np.real(np.trace(low.conj().T @ U @ U.conj().T @ low)) / low.shape[1])
     return labels, idx, D, ev, Uev, sig, Mf, U
@@ -188,7 +188,7 @@ def _op_basis(n, nb):
         J = Fraction(Nb - 1, 2)
         Ms = [J - q for q in range(Nb)]
         for M, Mp in itertools.product(Ms, Ms):
-            vecs.append((Vs.conj().T @ W._mult_op(J, M, Mp, labels, idx) @ Vs).reshape(-1))
+            vecs.append((Vs.conj().T @ W.multiplication_operator(J, M, Mp, labels, idx) @ Vs).reshape(-1))
     vecs = np.array(vecs)
     r = int(np.linalg.matrix_rank(vecs, tol=1e-9))
     _, _, Vh = np.linalg.svd(vecs, full_matrices=False)

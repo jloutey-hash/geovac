@@ -6,7 +6,7 @@ Side effects: module RNG _RSVD_RNG = default_rng(20260923) is consumed by the ra
 The original docstring follows (its 'Run: python debug/lih_pi_m16.py' lines still work through the shim).
 
 ----------------------------------------------------------------------------
-LiH pi/M=16 marriage (2026-09-23; plan debug/lih_pi_m16_build_plan.md).
+LiH pi/M=16 marriage (2026-09-23; record CHANGELOG v5.16.0).
 
 PHASE A  -- the pi-containing M=16 reference + the m-RESOLVED pair-index coefficient tensor T,
             and GATE G0-pi.
@@ -968,7 +968,7 @@ def tri_wcomb(A: int, sa: int, B: int, sb: int) -> float:
     f(|r1-r3|) = sum_a Fhat_a e^{ia(phi1-phi3)} with Fhat_0 = F_0, Fhat_{+-A} = F_A/2 (A>=1), and likewise
     for f(|r2-r3|); the phi3 integral gives 2 pi delta(a+b = mu_mid).  So w = 2 pi * (1/2 if A>=1) *
     (1/2 if B>=1):  (0,0) -> 2pi, (0,B) and (A,0) -> pi, (A,B) -> pi/2.
-    BUG FIXED 2026-09-26 (debug/sprint_gvee_defect_audit_memo.md): the old weight tested only A==0, so
+    BUG FIXED 2026-09-26 (CHANGELOG v5.16.0): the old weight tested only A==0, so
     the (A>=1, B=0) combos -- which exist only when the middle density carries circulation mu_mid != 0
     -- got pi/2 instead of pi.  It broke the alpha<->beta relabeling symmetry of the triangle class and
     was the whole linexp g_Vee / c offset vs VMC."""

@@ -1,5 +1,8 @@
 """Three-point vertex correction and anomalous magnetic moment on S^3.
 
+Backs Paper 28 (backing tests: tests/test_qed_anomalous_moment.py) and cited
+by Paper 33 for its channel counts.
+
 Extracts the anomalous magnetic moment (g-2)/2 = F_2 from the one-loop
 vertex correction on S^3 using m_j-resolved SO(4) Clebsch-Gordan
 coefficients.

@@ -11,7 +11,7 @@ This module extends the single-factor GH-convergence theorem of Paper 38
 Camporesi-Higuchi spectral triples on S^3 at distinct focal lengths
 lambda_a, lambda_b > 0. It is the keystone deliverable of Phase C-W2b-easy
 of the multi-focal-composition program; per the diagnostic memo
-``debug/multifocal_b_w2b_diag_memo.md`` Section 3.1, it treats a
+the Phase B-W2b-diag record (CHANGELOG v2.31.0) Section 3.1, it treats a
 two-infinite-non-abelian case the published propinquity literature does not
 cover (Latremoliere 2026 / Farsi-Latremoliere 2024-2025 / Aguilar 2019 stay
 inside one-factor flat / finite / abelian regimes) -- at the level of
@@ -271,14 +271,15 @@ multipliers of the Fourier algebra of a locally compact group," Boll.
 Un. Mat. Ital. A 3 (1984) 297-302.
 
 GeoVac sprint records:
-  - Diagnostic:  ``debug/multifocal_b_w2b_diag_memo.md``
+  - Diagnostic:  CHANGELOG v2.31.0 (Phase B-W2b-diag)
   - Single-factor parents:
         ``geovac/gh_convergence.py``
         ``geovac/central_fejer_su2.py``
         ``geovac/berezin_reconstruction.py``
         ``geovac/operator_system.py``
         ``geovac/full_dirac_operator_system.py``
-  - This sprint memo:  ``debug/multifocal_phase_c_w2b_easy_memo.md``
+  - This sprint: CHANGELOG v2.31.0 (Phase C-W2b-easy; backing test
+    tests/test_gh_convergence_tensor.py)
 """
 
 from __future__ import annotations
@@ -1944,9 +1945,8 @@ def tensor_L5_assembly(
 class FiveLemmaStatusTensor:
     """Status of the five-lemma tensor-product extension roadmap.
 
-    Per debug/multifocal_phase_c_w2b_easy_memo.md (first pass) +
-    debug/multifocal_phase_c_w2b_easy_tighten_memo.md (R1+R2 closure,
-    sprint W2b-easy-tighten 2026-05-07).
+    Per CHANGELOG v2.31.0 (Phase C-W2b-easy first pass, and the D-R1R2
+    keystone tightening: R1+R2 closure, sprint W2b-easy-tighten 2026-05-07).
     """
 
     L1prime_T: str = "DONE (tensor_L1prime, factor-by-factor + Kronecker prop)"

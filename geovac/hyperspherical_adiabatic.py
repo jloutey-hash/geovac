@@ -1,6 +1,8 @@
 """
 Adiabatic potential curves for the hyperspherical helium solver.
 
+Cited by Paper 34 (Level 3 entry naming this module).
+
 Computes mu(R) on a grid of hyperradius values. The angular solver
 returns mu(R), eigenvalue of [Lambda^2/2 + R*C(Omega)].
 

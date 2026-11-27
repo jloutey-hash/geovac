@@ -54,7 +54,7 @@ References
 ----------
 - Diagnostic: ``debug/sprint_kappa_parity_diagnostic.py``,
   ``debug/sprint_kappa_parity_mechanism.py``,
-  ``debug/sprint_ch_kappa_parity_z2_memo.md``.
+  CHANGELOG v3.92.0.
 - Companion module: ``geovac.z2_tapering`` (non-relativistic Hopf-U(1)
   ``m_l -> -m_l`` reflection).
 """

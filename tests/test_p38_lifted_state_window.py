@@ -9,7 +9,7 @@
     (Paper 38 Lemma L2(b)).
 
 Window, Dirac and multipliers are the Clebsch-Gordan build of
-test_p38_true_ch_window.py (Route A).  In its basis e^j_{m m' s} =
+geovac/true_ch_window.py (Paper 38's Route A).  In its basis e^j_{m m' s} =
 sqrt(2j+1) D^j_{m m'} (x) e_s the amplitude h is sum_{j, m} e^j_{m m}.
 The right side of (b) is computed from the character triangle rule, not
 from the matrices.
@@ -22,7 +22,7 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from test_p38_true_ch_window import _build, _mult_op
+from geovac.true_ch_window import build_dirac as _build, multiplication_operator as _mult_op
 
 
 def _xi(n_max: int, spinor: np.ndarray) -> np.ndarray:

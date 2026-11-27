@@ -91,6 +91,10 @@ def h2_lambda(nmax: int, R: float = 1.4, zeta: float = 1.2,
 
         lambda = sum_pq |h_pq| + sum_pqrs |(pq|rs)|.
 
+    This is a spatial-orbital sum of integral magnitudes, not a Pauli-coefficient
+    sum, so there is no identity term to include or exclude
+    (``docs/one_norm_conventions.md``).
+
     The grid parameters ``(Lmax, nr, nth, rmax)`` are forwarded to
     :class:`~geovac.sturmian_integrals.GoscinskianIntegrals`.  Defaults reproduce the
     Paper-60 driver; a regression test uses a coarser grid (the exponent is stable).

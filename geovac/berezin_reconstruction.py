@@ -3,7 +3,7 @@
 HISTORICAL NOTE (DELTA #23, 2026-09-30): this module implements the sprint-R2.5 L4 map weighted by the kernel's MASS distribution N/Z over N <= n_max.  Paper 38 shows that map is not unital (B(1) = Z^-1 I) and is not the convolution form P(K*f)P (they are different operators); the corrected Berezin map uses the multiplier symbol sigma(N) over N <= 2 n_max - 1.  The smoothing map has cb-norm 1 (UCP).  The module is kept to reproduce the historical numbers; names containing 'Plancherel symbol' / 'cb_norm' are historical.
 
 This module realizes Lemma L4 of the GH-convergence proof shape laid out in
-`debug/track_ts_a_gh_convergence_memo.md` Section 5.4. It constructs the
+the Track-TS-A sketch (CHANGELOG v2.27.3) Section 5.4. It constructs the
 Berezin-type reconstruction map
 
     B_{n_max} : C(S^3) -> O_{n_max}
@@ -214,9 +214,9 @@ arXiv:2302.07877.
 
 GeoVac sprint records:
 - L2 module: geovac/central_fejer_su2.py
-- L2 memo:   debug/r25_l2_proof_memo.md
+- L2 record: CHANGELOG v2.28.0
 - L3 module: geovac/r25_l3_lipschitz_bound.py
-- L3 memo:   debug/r25_l3_proof_memo.md
+- L3 record: CHANGELOG v2.28.0 (backing test: tests/test_r25_l3_lipschitz_bound.py)
 """
 
 from __future__ import annotations

@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.20.0] - 2026-11-26
+
+**A /weave second-route test found a real bug: geovac/sturmian_solver.py's Slater R^k counted a grid point twice
+(3-31% high). Fixed; Paper 8's He table corrected (energies 40-55 mHa lower, ranking unchanged). MINOR (PI): a
+published table changed. Weave items 3-4 executed by three sub-agents.**
+
+### Fixed
+- geovac/sturmian_solver.py: `_slater_rk` and `_slater_rk_fast` counted the diagonal grid point in both the inner
+  and outer sums on a 500-point grid, so every R^k was 3-31% high (R^0(1s1s;1s1s), Z = 2: 1.326 vs the exact 5Z/8 =
+  1.25). Now one cumulative trapezoid on 6000 points (5e-6). The only previous guard compared the two copies with
+  each other. Cross-checked: the He FCI at fixed Z_eff = 2 now matches geovac/lattice_index with exact Slater
+  integrals to 0.2 mHa (it was 34 mHa off).
+- Paper 8 tab:sturmian_he and its text: corrected values standard 1.61 / 1.51%, Coulomb Sturmian 0.97 / 0.16%,
+  generalized 0.71 / 0.46% (n_max = 2 / 3), against the printed 3.30 / 2.98, 3.17 / 2.06, 2.72 / 2.47. The ranking
+  and the n_max = 3 crossover stand; the Sturmian advantage is larger (39.4 mHa at n_max = 3, not 26.8). beta spread
+  0.85-2.55 (was 0.84-2.52). The pre-fix integrals reproduce the printed table to 1-16 mHa, not exactly, so the
+  original protocol has also drifted; the protocol is now debug/paper8_sturmian_he_table.py. Guard
+  tests/test_paper8_sturmian_he_table.py (fire-tested: reintroducing the double count turns it red). Ledger and
+  CLAUDE.md sec. 3: an append-only RE-INTERPRETATION row for "Sturmian CI"; its 1-norm inflation figures were not
+  re-measured.
+
+### Added
+- tests/test_weave_second_routes.py (weave item 3, sub-agent, fire-tested 10/10): shibuya_wulfman cross-centre V_ne
+  vs the exact two_center_one_electron (5e-16, multi-zeta path included); the TC Coulomb kernel vs exact R^0; the H2
+  exchange integral by Neumann vs exact vs Sugiura's closed form (3e-16); fine structure vs the exact Dirac level
+  (remainder scales as alpha^6); the sturmian_solver R^k vs exact (this test found the bug). Paper 28's F2 has no
+  second route in the code (the candidates compute different objects).
+- geovac/true_ch_window.py (weave item 4, sub-agent): Paper 38's true Camporesi-Higuchi window, moved from
+  tests/test_p38_true_ch_window.py into a module; six test files import it; a new cross-route invariant test (the
+  old rank-only check stayed green under a 0.1% multiplier scaling; the new one does not). 108 -> 110 passed.
+- docs/one_norm_conventions.md: the six quantities called "1-norm" in the code, with file:line and paper uses.
+  Registry check: the LiH composed-vs-STO-3G pair uses one convention; open item: Paper 14's He table compares
+  GeoVac lambdas (identity excluded) with Gaussian baselines whose convention is not recorded.
+
+### Changed
+- ~40 geovac modules, docstrings only (AST verified): debug/ backing pointers replaced by their CHANGELOG entries
+  (those with no confident entry listed and left), "Backs Paper N" lines where a paper demonstrably uses the module,
+  an identity-convention sentence on each 1-norm function.
+- geovac/molecular_sturmian.py docstring: its outer wall xi_max DOES matter for diffuse orbitals (small c = p0 R/2).
+  The open beta cross-check of record RB is RESOLVED: at xi_max = 20 Paper 8's exact prolate weights agree with the
+  finite-basis H2 weights to 0.06% (the default xi_max = 8 had squeezed the diffuse orbitals).
+
+Gates 14/14; 60 edited modules import; regression 442 passed, 19 skipped (touched consumers, S3 proofs).
+
 ## [v6.19.3] - 2026-11-26
 
 **First /weave pass over geovac/ (190 modules), items 1-2 executed; /weave gains a diff mode, wired into

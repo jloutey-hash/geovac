@@ -2,23 +2,18 @@
 
 Record: docs/predictions/2026-10-31_window_gauge_group.md (WG, GO).  Written as a separate step after the
 result (CLAUDE.md Sec. 9, guard-writing rule).  No debug/ import: the Gram construction is restated here, and
-the operator system is the tracked Paper 38 guard's Route A (tests/test_p38_true_ch_window.py).
+the operator system is Paper 38's true window, geovac/true_ch_window.py.
 
 Dong (SIGMA 18 (2022) 060): G(E) = {U unitary : U E U^* = E}.  The Lie algebra of its identity component is
 g = {X anti-Hermitian : [X, E] in E}, the null space of the PSD form G = sum_k L_k^dag (1 - P_E) L_k,
 L_k X = [X, e_k], over an orthonormal basis e_k of E.
 """
-import importlib.util
 import itertools
-import os
 from fractions import Fraction
 
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location('p38_for_wg', os.path.join(HERE, 'test_p38_true_ch_window.py'))
-p38 = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(p38)
+from geovac import true_ch_window as p38  # noqa: E402
 
 
 def onb(mats, tol=1e-9):
@@ -55,7 +50,7 @@ def toeplitz(n):
 
 
 def window(n_max):
-    _, vecs, Dc, dimH, _ = p38._window(n_max)
+    _, vecs, Dc, dimH, _ = p38.window_operator_system(n_max)
     return onb([v.reshape(dimH, dimH) for v in vecs]), Dc
 
 
@@ -88,7 +83,7 @@ def test_window_gauge_algebra_is_a_phase_plus_the_isometries():
         E, Dc = window(n_max)
         d, gap = gauge_algebra_dim(E)
         assert d == 7 and gap > 0.05, (n_max, d, gap)
-    labels, idx, D, ev, U = p38._build(2)
+    labels, idx, D, ev, U = p38.build_dirac(2)
     keep = np.abs(ev) <= 2.5 + 1e-9
     V = U[:, keep]
     E, _ = window(2)
@@ -99,10 +94,10 @@ def test_window_gauge_algebra_is_a_phase_plus_the_isometries():
             R = np.zeros((n, n), complex)
             for j in sorted({lab[0] for lab in labels}):
                 dd = int(2 * j) + 1
-                Jm = p38._spin_mats(j)[a]
+                Jm = p38.spin_matrices(j)[a]
                 ms = [j - k for k in range(dd)]
                 ids = [idx[(j, m, mp, s)] for m in ms for mp in ms for s in (0, 1)]
-                sig = (p38.SX, p38.SY, p38.SZ)[a] / 2 if with_spin else 0 * p38.SX
+                sig = (p38.PAULI_X, p38.PAULI_Y, p38.PAULI_Z)[a] / 2 if with_spin else 0 * p38.PAULI_X
                 R[np.ix_(ids, ids)] = np.kron(np.eye(dd), np.kron(Jm, np.eye(2)) + np.kron(np.eye(dd), sig))
             commutes = bool(np.linalg.norm(R @ D - D @ R) < 1e-12)
             assert commutes is with_spin, (a, with_spin)
@@ -122,7 +117,7 @@ def test_inversion_is_implemented_by_a_unitary_that_anticommutes_with_D():
     commutes with D, and a solution space larger than one (an extra symmetry).
     """
     n_max = 2
-    labels, idx, D, ev, Uev = p38._build(n_max)
+    labels, idx, D, ev, Uev = p38.build_dirac(n_max)
     keep = np.abs(ev) <= n_max + 0.5 + 1e-9
     V = Uev[:, keep]
     Dc = V.conj().T @ D @ V
@@ -131,7 +126,7 @@ def test_inversion_is_implemented_by_a_unitary_that_anticommutes_with_D():
         J = Fraction(N - 1, 2)
         Ms = [J - k for k in range(N)]
         keys += [(J, M, Mp) for M, Mp in itertools.product(Ms, Ms)]
-    comp = {k: V.conj().T @ p38._mult_op(*k, labels, idx) @ V for k in keys}
+    comp = {k: V.conj().T @ p38.multiplication_operator(*k, labels, idx) @ V for k in keys}
     N = V.shape[1]
     I = np.eye(N)
 

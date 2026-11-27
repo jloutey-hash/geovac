@@ -1,6 +1,8 @@
 """
 4-electron mol-frame hyperspherical solver for LiH.
 
+Cited by Paper 34 (projection catalogue, Level 4N entries naming this module).
+
 Track AJ: First PK-free, composition-free GeoVac molecular PES
 for a core-valence system.
 

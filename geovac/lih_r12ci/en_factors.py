@@ -7,7 +7,7 @@ Backs (Paper 19, LiH explicit-r12 marriage): ansatz (A) of ci_relaxed.py -- {chi
 
 and (phase 2, separate entry point) core-weighted geminal columns.  w(r) is the parameter-free core
 switch of core_switch.py (the reference's own core natural-orbital density, w = 1 at the Li nucleus;
-PI ruling 2026-10-05).  Diagnostic origin: debug/sprint_pair_geminal_step3_memo.md (VMC linear
+PI ruling 2026-10-05).  Diagnostic origin: CHANGELOG v5.20.5 (Step 3; VMC linear
 method: with the geminal present the r12-free core columns are worth ~4-5 mHa).
 
 REDUCTION.  Every new matrix element is an expectation / transition value of products of ONE-ELECTRON

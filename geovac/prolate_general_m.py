@@ -63,7 +63,7 @@ VALIDATION
   independent Cartesian-Gaussian full CI.
 
 Backing test: `tests/test_paper12_azimuthal_channels.py`.
-Chronicle: CHANGELOG; canonical memo `debug/sprint_tmr_method_memo.md`.
+Chronicle: CHANGELOG; see v5.11.18.
 """
 
 from __future__ import annotations

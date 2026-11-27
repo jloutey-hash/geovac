@@ -14,7 +14,7 @@ the production cross-register two-body coordinate operator that promotes
 Track NI's classical scalar ``R_PROTON_BOHR`` (Paper 23, Track NI 26-qubit
 deuterium PoC) to an operator-valued ``R_n`` on the nuclear register.
 
-Algebraic backbone (Phase B-W1a-diag, debug/multifocal_b_w1a_diag_memo.md)
+Algebraic backbone (Phase B-W1a-diag, CHANGELOG v2.31.0)
 -------------------------------------------------------------------------
 
 The cross-register matrix element
@@ -72,9 +72,9 @@ References
   Sturmian two-center integral).
 * GeoVac Paper 23 §VI (Track NI 26-qubit composed nuclear-electronic
   Hamiltonian; classical R_PROTON_BOHR baseline this module upgrades).
-* Phase B-W1a-diag memo (debug/multifocal_b_w1a_diag_memo.md) -- the
+* Phase B-W1a-diag record (CHANGELOG v2.31.0) -- the
   algebraic backbone derivation.
-* Phase C-W2b-easy memo (debug/multifocal_phase_c_w2b_easy_memo.md) --
+* Phase C-W2b-easy record (CHANGELOG v2.31.0; tests/test_gh_convergence_tensor.py) --
   the tensor-product NCG framework this operator lives in (Paper 39 proves
   state-space GH convergence; propinquity is not claimed).
 
@@ -1212,7 +1212,7 @@ def bare_coulomb_regression(
 # ---------------------------------------------------------------------------
 #
 # Sprint Phase C-Pachucki (May 2026). Closes the question raised in
-# debug/multifocal_phase_c_w1a_physics_memo.md §8.2:
+# the Phase C-W1a-physics record (CHANGELOG v2.31.0, section 8.2 of its memo):
 #
 #   "[I attribute the 2.86% residual] to the 1/lam_n^3 term in the Roothaan
 #    expansion. Computing this explicitly would either confirm or refine the

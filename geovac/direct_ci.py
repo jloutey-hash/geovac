@@ -2,6 +2,9 @@
 DirectCISolver — Excitation-driven FCI Hamiltonian construction
 ================================================================
 
+Backs Paper FCI-A (subsection "Excitation-driven direct CI") and Paper FCI-M
+(subsection "O(V) Direct Configuration Interaction").
+
 Replaces the O(N^2_SD) pairwise loop in LatticeIndex._assemble_hamiltonian_full
 with excitation-driven sparse matrix construction in O(N_SD x N_connected).
 
