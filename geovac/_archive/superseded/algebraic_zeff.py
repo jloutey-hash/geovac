@@ -1,3 +1,5 @@
+# ARCHIVED 2026-11-26 from geovac/algebraic_zeff.py to geovac/_archive/superseded/algebraic_zeff.py (superseded). Reason: Laguerre-spectral Z_eff screening; its only test was already archived (tests/_archive/superseded/test_algebraic_zeff_superseded.py). No live importers, no paper.
+# Restore: git mv geovac/_archive/superseded/algebraic_zeff.py geovac/algebraic_zeff.py  (and remove any shim at geovac/algebraic_zeff.py). Log: docs/archived_code.md.
 """
 Algebraic Z_eff evaluation via Laguerre spectral expansion.
 

@@ -1,3 +1,4 @@
+# ARCHIVED 2026-11-26 with geovac/algebraic_slater.py (now geovac/_archive/superseded/algebraic_slater.py); restore: git mv tests/_archive/superseded/test_algebraic_exchange.py tests/test_algebraic_exchange.py
 """
 Tests for algebraic Slater integral evaluator (Track O).
 
@@ -16,7 +17,7 @@ Reference: Paper 12 (Neumann expansion strategy), Paper 18 (exchange constants),
 import numpy as np
 import pytest
 
-from geovac.algebraic_slater import (
+from geovac._archive.superseded.algebraic_slater import (
     fit_density_laguerre,
     slater_fk_algebraic,
     slater_f0_algebraic,

@@ -1,3 +1,5 @@
+# ARCHIVED 2026-11-26 from geovac/locked_shell.py to geovac/_archive/superseded/locked_shell.py (superseded). Reason: LockedShellMolecule; its default active_method='lcao' needs the retired MolecularLatticeIndex and raises NotImplementedError. No importers, no tests. (Its prolate path used geovac/prolate_active_space.py, which stays live.)
+# Restore: git mv geovac/_archive/superseded/locked_shell.py geovac/locked_shell.py  (and remove any shim at geovac/locked_shell.py). Log: docs/archived_code.md.
 """
 LockedShellMolecule — Closed-shell-aware molecular solver
 ==========================================================
@@ -147,7 +149,7 @@ class LockedShellMolecule:
         # MolecularLatticeIndex (LCAO molecular FCI) was retired during the
         # natural-geometry migration; CLAUDE.md §3 LCAO entry.
         try:
-            from .lattice_index import MolecularLatticeIndex  # type: ignore[attr-defined]
+            from geovac.lattice_index import MolecularLatticeIndex  # type: ignore[attr-defined]
         except ImportError:
             MolecularLatticeIndex = None  # type: ignore[assignment]
 
@@ -260,7 +262,7 @@ class LockedShellMolecule:
           Z_bare_A = 3, Z_bare_B = 1 (h_eff correction — real charges)
           Active MOs polarize toward H via the penetration correction.
         """
-        from .prolate_active_space import ProlateActiveSpace
+        from geovac.prolate_active_space import ProlateActiveSpace
 
         # Use REAL charges for V_NN
         self.V_NN = self.Z_A * self.Z_B / self.R
@@ -1175,7 +1177,7 @@ class LockedShellMolecule:
               'bare': Z_eff = Z (no screening)
           verbose : bool (default True)
         """
-        from .level4_multichannel import solve_level4_h2_multichannel
+        from geovac.level4_multichannel import solve_level4_h2_multichannel
 
         kw = dict(self._hyperspherical_kwargs)
 
@@ -1328,7 +1330,7 @@ class LockedShellMolecule:
             method = 'direct' if self.n_sd >= 5000 else 'matrix'
 
         if method == 'direct':
-            from .direct_ci import DirectCISolver
+            from geovac.direct_ci import DirectCISolver
             adapter = self._build_direct_ci_adapter()
             solver = DirectCISolver(adapter)
             eigvals, eigvecs = solver.solve(n_states=n_states)

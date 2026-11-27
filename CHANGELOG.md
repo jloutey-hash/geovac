@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.20.1] - 2026-11-26
+
+**Archive moves (weave item 5, PI-approved), with a move log; four Tannakian test files that had not collected since
+the v6.7.2 debug sweep run again.**
+
+### Changed
+- Archived to geovac/_archive/ (git mv; each file has a dated header with its reason and restore command; log
+  docs/archived_code.md): tc_solver (dead_ends), cusp_correction_dbbsc (auxiliary), algebraic_zeff, locked_shell,
+  algebraic_slater (+ its test, to tests/_archive/superseded/), dirac_hamiltonian (superseded; a shim stays at the
+  old path because geovac/__init__.py exports DiracHamiltonian, and it warns with the new location). downfolding
+  stayed live (composed_qubit calls it when core_method='downfolded'). The move broke the package import once:
+  archived files with relative imports (dirac_hamiltonian, locked_shell) were rewritten to absolute imports; the
+  lesson is in the log.
+- tests/test_tannakian_{aut_equality,cofiltered_coherence,higher_cutoff,sl2_aut_equality}.py: their drivers moved
+  to debug/archive/q5p_tannakian/ in the v6.7.2 sweep, so the four files had failed to collect, unnoticed (found
+  by the post-move collect-only check). Repointed; 33 passed. Promoting the drivers out of debug/ is owed (C22 D).
+
+The full suite collects with no errors (12,920+ tests); the moved test and the S3 proofs pass.
+
 ## [v6.20.0] - 2026-11-26
 
 **A /weave second-route test found a real bug: geovac/sturmian_solver.py's Slater R^k counted a grid point twice

@@ -1,3 +1,5 @@
+# ARCHIVED 2026-11-26 from geovac/algebraic_slater.py to geovac/_archive/superseded/algebraic_slater.py (superseded). Reason: Slater F^k by Gauss-Laguerre radial quadrature; superseded by the exact geovac/hypergeometric_slater.py (own tests). No geovac importers; its only consumer was its own test, moved with it.
+# Restore: git mv geovac/_archive/superseded/algebraic_slater.py geovac/algebraic_slater.py  (and remove any shim at geovac/algebraic_slater.py). Log: docs/archived_code.md.
 """
 Algebraic Slater integral evaluator using Laguerre moment decomposition.
 

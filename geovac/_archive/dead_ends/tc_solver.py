@@ -1,3 +1,5 @@
+# ARCHIVED 2026-11-26 from geovac/tc_solver.py to geovac/_archive/dead_ends/tc_solver.py (dead_ends). Reason: TC Jastrow in the adiabatic hyperspherical (Level 3) He solver; the CLAUDE.md sec. 3 row 'TC Jastrow in adiabatic hyperspherical solver' (~46% error). No importers, no tests.
+# Restore: git mv geovac/_archive/dead_ends/tc_solver.py geovac/tc_solver.py  (and remove any shim at geovac/tc_solver.py). Log: docs/archived_code.md.
 """
 Transcorrelated (TC) solver for Level 3 hyperspherical method (He).
 

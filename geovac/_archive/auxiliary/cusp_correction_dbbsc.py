@@ -1,3 +1,5 @@
+# ARCHIVED 2026-11-26 from geovac/cusp_correction_dbbsc.py to geovac/_archive/auxiliary/cusp_correction_dbbsc.py (auxiliary). Reason: Density-based basis-set cusp correction, an alternative to geovac/cusp_correction.py (Schwartz); never tested, no importers, no paper.
+# Restore: git mv geovac/_archive/auxiliary/cusp_correction_dbbsc.py geovac/cusp_correction_dbbsc.py  (and remove any shim at geovac/cusp_correction_dbbsc.py). Log: docs/archived_code.md.
 """
 Density-Based Basis-Set Correction (DBBSC) for GeoVac
 =====================================================
