@@ -257,7 +257,8 @@ def build_downfolded_hamiltonian(
     n_core_electrons : int
         Number of core electrons (for mean-field energy estimate).
     E_core_shift : float
-        Frozen-core energy shift (E_core from CoreScreening).
+        Must be 0.0: the shift is NOT applied (no constant is returned);
+        a non-zero value raises NotImplementedError.
 
     Returns
     -------
@@ -266,6 +267,14 @@ def build_downfolded_hamiltonian(
     eri_eff : ndarray (Mv, Mv, Mv, Mv)
         Effective two-body valence integrals (eri_val, unchanged at 2nd order).
     """
+    if E_core_shift != 0.0:
+        # The function returns (h1_eff, eri_eff) only; it has nowhere to put
+        # a constant.  Refuse instead of silently dropping it (2026-11-27).
+        raise NotImplementedError(
+            "build_downfolded_hamiltonian does not apply E_core_shift (it "
+            "returns no constant term); add the frozen-core energy to the "
+            "nuclear-repulsion constant yourself and pass 0.0."
+        )
     Mc = h1_core.shape[0]
     Mv = h1_val.shape[0]
 

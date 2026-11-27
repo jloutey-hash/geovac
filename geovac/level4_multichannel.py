@@ -23,7 +23,7 @@ from scipy.interpolate import CubicSpline
 from scipy.linalg import eigh_tridiagonal
 from scipy.special import roots_laguerre, eval_laguerre
 from typing import Tuple, List, Union, Optional, Callable
-from math import sqrt
+from math import sqrt, factorial
 
 from geovac.hyperspherical_angular import gaunt_integral
 # Track I spectral-radial helper (restored 2026-06-27 from 8d692a0^; backs the
@@ -261,6 +261,126 @@ def compute_nuclear_coupling(
         V += phase2 * norm2 * V2
 
     return V
+
+
+def compute_nuclear_coupling_screened(
+    l1p: int, l2p: int, l1: int, l2: int,
+    m1: int, m2: int,
+    alpha: np.ndarray, rho: float,
+    Z_A_func: Callable, Z_B: float, R_e: float,
+    Z_A_bare: Optional[float] = None,
+    rho_A: Optional[float] = None, rho_B: Optional[float] = None,
+    n_theta: int = 64,
+) -> np.ndarray:
+    """
+    Nuclear coupling with screened Z_A using analytical base + smooth correction.
+
+    Restored 2026-11-26 verbatim (logic) from the pre-v2.7.0 module
+    (``git show 8d692a0^:geovac/level4_multichannel.py``); the v2.7.0
+    compaction deleted it, after which ``AngularCache(Z_A_func=...)``
+    silently fell back to the bare charge.
+
+    Strategy: compute the exact analytical coupling with constant Z_A_bare
+    (handling the 1/r singularity via the multipole expansion), then add a
+    smooth Gauss-Legendre quadrature correction for -(Z_eff(r) - Z_A_bare)/r.
+    The correction is regular at r -> 0 only if Z_eff(0) = Z_A_bare (no
+    screening at the nucleus), which the caller must ensure.
+
+    Parameters
+    ----------
+    l1p, l2p, l1, l2 : int
+        Bra/ket channel angular momenta.
+    m1, m2 : int
+        Shared magnetic quantum numbers.
+    alpha : ndarray
+        Alpha grid points.
+    rho : float
+        R / (2 R_e).
+    Z_A_func : callable
+        Z_eff(r) -> effective nuclear charge at distance r (bohr) from A.
+    Z_B : float
+        Constant charge for nucleus B.
+    R_e : float
+        Electronic hyperradius (bohr).
+    Z_A_bare : float or None
+        Bare nuclear charge for nucleus A (analytical base).
+        If None, uses Z_A_func(0.0).
+    rho_A, rho_B : float or None
+        Nuclear distances from origin in R_e units.
+    n_theta : int
+        Gauss-Legendre quadrature order.
+
+    Returns
+    -------
+    V : ndarray of shape (n_alpha,)
+        Nuclear coupling (charge function units, without R_e factor).
+    """
+    from scipy.special import lpmv
+
+    if rho_A is None:
+        rho_A = rho
+    if rho_B is None:
+        rho_B = rho
+    if Z_A_bare is None:
+        Z_A_bare = float(np.asarray(Z_A_func(0.0)).ravel()[0])
+
+    # Step 1: analytical base with constant Z_A_bare
+    V_base = compute_nuclear_coupling(
+        l1p, l2p, l1, l2, m1, m2, alpha, rho,
+        Z=Z_A_bare, Z_A=Z_A_bare, Z_B=Z_B,
+        rho_A=rho_A, rho_B=rho_B,
+    )
+
+    # Step 2: smooth quadrature correction for -(Z_eff(r) - Z_A_bare) / r
+    n_alpha = len(alpha)
+    cos_a = np.cos(alpha)
+    sin_a = np.sin(alpha)
+    am1 = abs(m1)
+    am2 = abs(m2)
+
+    nodes, weights = np.polynomial.legendre.leggauss(n_theta)
+
+    dV = np.zeros(n_alpha)
+
+    # Electron 1 correction (requires l2p == l2)
+    if l2p == l2:
+        norm_l1p = sqrt(
+            (2 * l1p + 1) / 2.0
+            * factorial(l1p - am1) / factorial(l1p + am1)
+        )
+        norm_l1 = sqrt(
+            (2 * l1 + 1) / 2.0
+            * factorial(l1 - am1) / factorial(l1 + am1)
+        )
+        TT_w = (norm_l1p * lpmv(am1, l1p, nodes)
+                * norm_l1 * lpmv(am1, l1, nodes) * weights)
+        for ia in range(n_alpha):
+            s1 = cos_a[ia]
+            r1A = np.sqrt(np.maximum(
+                s1 ** 2 + rho_A ** 2 - 2 * s1 * rho_A * nodes, 1e-30))
+            z_eff_A = Z_A_func(R_e * r1A)
+            dV[ia] += np.dot(TT_w, -(z_eff_A - Z_A_bare) / r1A)
+
+    # Electron 2 correction (requires l1p == l1)
+    if l1p == l1:
+        norm_l2p = sqrt(
+            (2 * l2p + 1) / 2.0
+            * factorial(l2p - am2) / factorial(l2p + am2)
+        )
+        norm_l2 = sqrt(
+            (2 * l2 + 1) / 2.0
+            * factorial(l2 - am2) / factorial(l2 + am2)
+        )
+        TT_w = (norm_l2p * lpmv(am2, l2p, nodes)
+                * norm_l2 * lpmv(am2, l2, nodes) * weights)
+        for ia in range(n_alpha):
+            s2 = sin_a[ia]
+            r2A = np.sqrt(np.maximum(
+                s2 ** 2 + rho_A ** 2 - 2 * s2 * rho_A * nodes, 1e-30))
+            z_eff_A = Z_A_func(R_e * r2A)
+            dV[ia] += np.dot(TT_w, -(z_eff_A - Z_A_bare) / r2A)
+
+    return V_base + dV
 
 
 def compute_pk_pseudopotential(
@@ -532,6 +652,8 @@ def build_angular_hamiltonian(
     Z_B: float = None,
     z0: float = 0.0,
     pk_potentials: Optional[List[dict]] = None,
+    Z_A_func: Optional[Callable] = None,
+    n_theta: int = 64,
 ) -> np.ndarray:
     """
     Build the full coupled-channel angular Hamiltonian.
@@ -562,6 +684,18 @@ def build_angular_hamiltonian(
     z0 : float
         Origin shift along internuclear axis. Positive = toward nucleus A.
         Nuclear positions: A at R/2 - z0, B at R/2 + z0 from origin.
+    pk_potentials : list of dict or None
+        Phillips-Kleinman pseudopotential specs (see
+        compute_pk_pseudopotential).
+    Z_A_func : callable or None
+        If provided, Z_eff(r) (r in bohr from nucleus A) replaces the
+        constant Z_A in the nuclear coupling: analytical base at Z_A plus a
+        Gauss-Legendre correction (compute_nuclear_coupling_screened).
+        Requires Z_eff(0) = Z_A.  None (default) = fast analytical path,
+        bit-identical to the constant-charge build.  Restored 2026-11-26
+        (deleted in v2.7.0, commit 8d692a0).
+    n_theta : int
+        Gauss-Legendre order (only used when Z_A_func is not None).
 
     Returns
     -------
@@ -638,11 +772,19 @@ def build_angular_hamiltonian(
             if m1p != m1 or m2p != m2:
                 continue
 
-            V_nuc = compute_nuclear_coupling(
-                l1p, l2p, l1, l2, m1, m2, alpha_grid, rho,
-                Z=Z, Z_A=Z_A, Z_B=Z_B,
-                rho_A=rho_A, rho_B=rho_B,
-            )
+            if Z_A_func is not None:
+                V_nuc = compute_nuclear_coupling_screened(
+                    l1p, l2p, l1, l2, m1, m2, alpha_grid, rho,
+                    Z_A_func=Z_A_func, Z_B=Z_B, R_e=R_e,
+                    Z_A_bare=Z_A,
+                    rho_A=rho_A, rho_B=rho_B, n_theta=n_theta,
+                )
+            else:
+                V_nuc = compute_nuclear_coupling(
+                    l1p, l2p, l1, l2, m1, m2, alpha_grid, rho,
+                    Z=Z, Z_A=Z_A, Z_B=Z_B,
+                    rho_A=rho_A, rho_B=rho_B,
+                )
 
             for i in range(n_alpha):
                 ii = idx(ic, i)
@@ -1390,6 +1532,7 @@ def solve_coupled_channel_radial_spectral(
         evals, _, _, _ = solve_angular_multichannel(
             rho, R_e, l_max, Z, n_alpha, m_max=m_max,
             l_max_per_m=l_max_per_m, Z_A=Z_A, Z_B=Z_B, z0=z0,
+            pk_potentials=pk_potentials,
         )
         mu_vals[i] = evals[0]
 
@@ -1403,6 +1546,7 @@ def solve_coupled_channel_radial_spectral(
         rho_ref, R_e_ref, l_max, Z, n_alpha,
         n_eig=n_coupled, m_max=m_max, l_max_per_m=l_max_per_m,
         Z_A=Z_A, Z_B=Z_B, z0=z0,
+        pk_potentials=pk_potentials,
     )
 
     # Step 3: Build Laguerre basis and quadrature
@@ -1764,6 +1908,21 @@ def solve_level4_h2_multichannel(
             l_max, m_max, l_max_per_m, homonuclear=homonuclear,
         )
     n_ch = len(channels)
+
+    # pk_potentials is honoured on the single-channel adiabatic path (FD or
+    # spectral angular) and on the spectral direct-2D path.  The FD direct-2D
+    # solver and the DBOC solver have no PK term; refuse rather than drop it
+    # silently (it was dropped silently until 2026-11-27).
+    if pk_potentials and (
+        n_coupled > 1 or (n_coupled == -1 and radial_method != 'spectral')
+    ):
+        raise NotImplementedError(
+            "solve_level4_h2_multichannel: pk_potentials is not supported "
+            f"with n_coupled={n_coupled}, radial_method={radial_method!r} "
+            "(solve_direct_2d / compute_adiabatic_curve_dboc have no PK "
+            "term). Use n_coupled=1, or n_coupled=-1 with "
+            "radial_method='spectral'."
+        )
 
     # Non-uniform R_e grid for adiabatic curve
     R_e_angular = np.concatenate([

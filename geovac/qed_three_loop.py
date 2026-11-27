@@ -61,7 +61,7 @@ from typing import Dict, List, Optional, Tuple
 import mpmath
 
 # High precision for PSLQ
-mpmath.mp.dps = 80
+from geovac.qed_two_loop import scope_module_precision  # noqa: E402
 
 __all__ = [
     "three_loop_sunset_s3",
@@ -1067,3 +1067,8 @@ def decompose_three_loop_mzv(
         ),
         "basis_tier": None,
     }
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import; see qed_two_loop.scope_module_precision).
+scope_module_precision(globals(), 80)

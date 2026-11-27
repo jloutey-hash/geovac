@@ -26,10 +26,20 @@ Four checks:
      duplicating its patterns, so a claim retired in one place cannot stay
      live in the other.
   D. Paper-backing tests do not depend on debug/, which SS9 defines as
-     the transient clean-room directory that is pruned over time.  Three
-     paper-backing tests currently do (P26, P27 x2) and are baselined --
-     fixing them means relocating the imported modules into geovac/ or
-     tests/, a real refactor, so the ratchet holds the line meanwhile.
+     the transient clean-room directory that is pruned over time.
+     "Paper-backing" = named test_paperNN_* OR cited by a claim-matrix row
+     OR cited inline by a live paper.  A dependency is any of: an import
+     of `debug.X`; debug/ put on sys.path; or a non-docstring string
+     constant that is a path into debug/ (pathlib `ROOT / "debug" / ...`,
+     a literal "debug/data/x.json", a variable later inserted on sys.path).
+     debug/qa/ is exempt: the QA gates live there by design.
+     WIDENED 2026-11-27 (PI-directed): the old check scanned only
+     test_paper*.py and only the two import forms, so it never saw four
+     Tannakian tests that loaded drivers from debug/ by file path, nor a
+     Paper 63 test that put debug/ on sys.path through a variable -- both
+     found by a debug-promotion pass, not by this gate.  The widening
+     surfaced ~20 further paper-backing tests, all baselined; the ratchet
+     holds the line while they are promoted.
 
 A and D are RATCHETS against `test_claim_backing_baseline.json`, following
 C20: they fail on anything outside the recorded baseline, so today's known
@@ -83,7 +93,47 @@ DEBUG_IMPORT = re.compile(r"(?:from|import)\s+(debug\.[A-Za-z0-9_.]+)")
 # sys.path is itself the dependency: after it, an arbitrary bare import may
 # resolve into the pruned tree, and naming which one is not decidable by grep.
 DEBUG_SYSPATH = re.compile(
-    r"sys\.path\.(?:insert|append)\([^)]*[\"']debug[\"']")
+    r"sys\.path\.(?:insert|append)\([^)]*[\"']debug[\"'](?![^)]*[\"']qa[\"'])")
+
+# 2026-11-27: the two regexes above miss a path built into a VARIABLE
+# (`DEBUG = REPO / "debug"; sys.path.insert(0, str(DEBUG))`) and a file
+# loaded by path (`repo_root / "debug" / "x.py"`, `"debug/data/x.json"`).
+# The string constant naming debug/ is present in every such form, so the
+# AST scan below reads every non-docstring string constant.
+_DEBUG_PATH = re.compile(r"(^|/)debug(/|$)")
+_DEBUG_QA = re.compile(r"(^|/)debug/qa(/|$)")
+_QA_TOKEN = re.compile(r"[\"']qa[\"']")
+
+
+def _debug_path_strings(src: str) -> set[str]:
+    """Non-docstring string constants that point into debug/ (not debug/qa/)."""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return set()
+    docs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            body = getattr(node, "body", [])
+            if (body and isinstance(body[0], ast.Expr)
+                    and isinstance(body[0].value, ast.Constant)):
+                docs.add(id(body[0].value))
+    lines = src.splitlines()
+    hits = set()
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+            continue
+        if id(node) in docs:
+            continue
+        v = node.value.replace("\\", "/")
+        if not _DEBUG_PATH.search(v) or _DEBUG_QA.search(v):
+            continue
+        # `ROOT / "debug" / "qa"`: the bare "debug" piece of a debug/qa path.
+        line = lines[node.lineno - 1] if 0 < node.lineno <= len(lines) else ""
+        if v == "debug" and _QA_TOKEN.search(line):
+            continue
+        hits.add(f"<path:{v[:50]}>")
+    return hits
 
 
 def existing_tests() -> set[str]:
@@ -126,12 +176,26 @@ def debug_imports(path: Path) -> set[str]:
         src = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return set()
-    found = set(DEBUG_IMPORT.findall(src))
+    found = {m for m in DEBUG_IMPORT.findall(src) if not m.startswith("debug.qa")}
     if DEBUG_SYSPATH.search(src):
         # Synthetic name: the dependency is the path insertion itself, not
         # any one importable module (see the DEBUG_SYSPATH note above).
         found.add("<sys.path:debug/>")
+    found |= _debug_path_strings(src)
     return found
+
+
+def backing_tests() -> list[Path]:
+    """Paper-backing test files: test_paperNN_*, or cited by the matrix or a live paper."""
+    cited: set[str] = set()
+    for _ln, _text, names in matrix_rows():
+        cited |= names
+    for tex in PAPERS.rglob("*.tex"):
+        if "archive" in tex.parts:
+            continue
+        cited |= set(TESTFILE.findall(tex.read_text(encoding="utf-8", errors="replace")))
+    return [p for p in sorted(TESTS.glob("test_*.py"))
+            if p.name.startswith("test_paper") or p.name in cited]
 
 
 def load_baseline() -> dict:
@@ -216,7 +280,7 @@ def check_d(base, verbose=True):
     """Paper-backing tests do not depend on the prunable debug/ tree."""
     allowed = set(base.get("paper_backing_debug_imports", []))
     new, known = [], []
-    for p in sorted(TESTS.glob("test_paper*.py")):
+    for p in backing_tests():
         mods = debug_imports(p)
         if mods:
             (known if p.name in allowed else new).append((p.name, sorted(mods)))
@@ -300,13 +364,42 @@ def selftest() -> int:
           f"{'PASS' if c_ok else 'FAIL'}")
     ok &= c_ok
 
-    # D fires on the real debug/-importing paper tests when un-baselined.
+    # D, ratchet: fires un-baselined, silent baselined (real corpus).
     fires_d = check_d({"paper_backing_debug_imports": []}, verbose=False)
-    names = [p.name for p in TESTS.glob("test_paper*.py") if debug_imports(p)]
+    names = [p.name for p in backing_tests() if debug_imports(p)]
     silent_d = check_d({"paper_backing_debug_imports": names}, verbose=False)
     print(f"  D  fires={fires_d} (want >0)   baselined={silent_d} (want 0)   "
           f"{'PASS' if fires_d and not silent_d else 'FAIL'}")
     ok &= bool(fires_d) and not silent_d
+
+    # D, detector: synthetic sources, one per dependency form (2026-11-27).
+    # Synthetic on purpose: a probe aimed at real debt stops working once
+    # the debt is paid.
+    import tempfile
+    forms = {
+        "variable on sys.path": ('import sys\nfrom pathlib import Path\n'
+                                 'DEBUG = Path(__file__).parent / "debug"\n'
+                                 'sys.path.insert(0, str(DEBUG))\n', True),
+        "file loaded by path": ('from pathlib import Path\n'
+                                'p = Path("x") / "debug" / "driver.py"\n', True),
+        "literal data path": ('import json\nd = json.load(open("debug/data/x.json"))\n', True),
+        "debug.X import": ('from debug.archive.misc import thing\n', True),
+        "debug/qa gate path": ('import sys\nfrom pathlib import Path\n'
+                               'sys.path.insert(0, str(Path("r") / "debug" / "qa"))\n', False),
+        "docstring mention": ('"""Backs Paper 1 (debug/sprint_memo.md)."""\nx = 1\n', False),
+        "comment mention": ('# see debug/sprint_memo.md\nx = 1\n', False),
+    }
+    d_ok = True
+    with tempfile.TemporaryDirectory() as td:
+        for label, (src, want) in forms.items():
+            f = Path(td) / "probe.py"
+            f.write_text(src, encoding="utf-8")
+            got = bool(debug_imports(f))
+            good = got == want
+            d_ok &= good
+            print(f"  D  form '{label}': flagged={got} (want {want})   "
+                  f"{'PASS' if good else 'FAIL'}")
+    ok &= d_ok
 
     print(f"\nSELFTEST: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
@@ -315,8 +408,7 @@ def selftest() -> int:
 def update_baseline() -> int:
     dangling = sorted({n for _, _, names in matrix_rows()
                        for n in names - existing_tests()})
-    debug_users = sorted(p.name for p in TESTS.glob("test_paper*.py")
-                         if debug_imports(p))
+    debug_users = sorted(p.name for p in backing_tests() if debug_imports(p))
     BASELINE.write_text(json.dumps(
         {"_note": "Known debt at the time C22 was introduced. The gate FAILS "
                   "on anything outside these lists. Shrink them; do not grow "

@@ -380,7 +380,7 @@ def cusp_correction_h2_pes(
     l_max : int
         Maximum partial wave used in the Level 4 solver.
     V_NN : ndarray or None
-        Nuclear repulsion at each R.  If None, computes 1/R.
+        Ignored (E_pes is already total); a non-None value warns.
 
     Returns
     -------
@@ -396,6 +396,15 @@ def cusp_correction_h2_pes(
         - 'D_e_pct_uncorrected': % of exact D_e recovered (uncorrected)
         - 'D_e_pct_corrected': % of exact D_e recovered (corrected)
     """
+    if V_NN is not None:
+        # E_pes is already the total energy; V_NN was never used.  Warn
+        # rather than silently ignore it (2026-11-27).
+        import warnings
+        warnings.warn(
+            "cusp_correction_h2_pes: V_NN is ignored (E_pes must already "
+            "include nuclear repulsion).",
+            UserWarning, stacklevel=2,
+        )
     # Compute cusp correction at each R
     dE_cusp = np.array([cusp_correction_h2_point(R, l_max) for R in R_grid])
 

@@ -590,8 +590,9 @@ def test_channel_f0_dominant_channel(algebraic_at_R3):
         f"max {np.max(F0_per_ch):.4f}"
 
 
-def test_algebraic_overlap_matches_diagnostic(algebraic_at_R3):
-    """S_avg from algebraic channel data must match overlap diagnostic."""
+@pytest.fixture(scope='module')
+def overlap_pair_at_R3(algebraic_at_R3):
+    """(S_alg, S_num): algebraic-channel vs numerical-diagnostic S_avg."""
     s = algebraic_at_R3['setup']
     R = algebraic_at_R3['R']
     l4 = algebraic_at_R3['l4']
@@ -606,23 +607,22 @@ def test_algebraic_overlap_matches_diagnostic(algebraic_at_R3):
 
     # Algebraic overlap from exchange result
     S_alg = algebraic_at_R3['exch_alg']['S_avg']
+    return float(S_alg), float(S_num)
+
+
+# ----------------------------------------------------------------------
+# The 5.18% algebraic-vs-numerical S_avg mismatch (surfaced 2026-08-29,
+# pinned 2026-11-26) was a silently dropped kwarg: compute_overlap_diagnostic
+# accepted pk_potentials but did not pass it to solve_angular_multichannel
+# (2026-06-05..2026-11-27), so the numerical side was PK-blind while the
+# algebraic side (extract_channel_data) was PK-aware.  With PK re-wired the
+# two paths compute the same channel vectors and agree to round-off.
+# ----------------------------------------------------------------------
+def test_algebraic_overlap_matches_diagnostic(overlap_pair_at_R3):
+    """S_avg from algebraic channel data must match overlap diagnostic."""
+    S_alg, S_num = overlap_pair_at_R3
     rel_err = abs(S_alg - S_num) / abs(S_num)
-    # ------------------------------------------------------------------
-    # PRE-EXISTING mismatch surfaced 2026-08-29 (measured 5.18%, gate 1%).
-    # Attribution checked: this chain (CoreScreening -> AbInitioPK ->
-    # level4_multichannel -> inter_fiber Gaunt via hyperspherical_angular)
-    # imports NONE of the modules corrected in the exact-rule ERI arc, so
-    # the divergence is not induced by that correction.  Own investigation
-    # owed: which side (algebraic channel data vs numerical overlap
-    # diagnostic) drifted, and since when.
-    # ------------------------------------------------------------------
-    if rel_err >= 0.01:
-        pytest.xfail(f"pre-existing algebraic-vs-numerical S_avg mismatch "
-                     f"{rel_err:.4%} (gate 1%); attribution: independent of "
-                     f"the 2026-08-29 ERI correction -- own follow-up owed")
-    assert rel_err < 0.01, \
-        f"Algebraic S_avg = {S_alg:.6f} vs numerical {S_num:.6f}, " \
-        f"rel error {rel_err:.4%}"
+    assert rel_err < 1e-8,         f"Algebraic S_avg = {S_alg:.6f} vs numerical {S_num:.6f}, "         f"rel error {rel_err:.4%}"
 
 
 def test_algebraic_exchange_sign_and_magnitude(algebraic_at_R3):

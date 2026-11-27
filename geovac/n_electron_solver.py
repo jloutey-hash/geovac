@@ -836,8 +836,11 @@ def solve_angular_4e_multichannel(
             rho_A, rho_B, R_e, Z_A, Z_B, n_grid, l_max,
         )
     elif symmetry == 's4':
+        # s4_projection honoured (it was hard-coded True until 2026-11-27,
+        # so s4_projection=False was silently ignored here).
         H, dim, n_ch = build_angular_hamiltonian_4e_multichannel(
-            rho_A, rho_B, R_e, Z_A, Z_B, n_grid, l_max, s4_projection=True,
+            rho_A, rho_B, R_e, Z_A, Z_B, n_grid, l_max,
+            s4_projection=s4_projection,
         )
     else:
         H, dim, n_ch = build_angular_hamiltonian_4e_multichannel(
@@ -1500,6 +1503,12 @@ def solve_angular_4e_parity(
     evals : ndarray of shape (n_states,)
     evecs : ndarray of shape (n_states, N)
     """
+    if parity != 'odd_12_34':
+        raise ValueError(
+            f"solve_angular_4e_parity: only parity='odd_12_34' is "
+            f"implemented, got {parity!r}"
+        )
+
     # Half-grid for alpha1 and alpha3: (0, pi/4) with Dirichlet at both ends
     # Full grid for alpha2: (0, pi/2) with Dirichlet at both ends
     h1 = (np.pi / 4.0) / (n_grid + 1)  # half-range for pair angles

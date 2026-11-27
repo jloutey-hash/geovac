@@ -70,7 +70,7 @@ from geovac.qed_vertex import (
 )
 
 # Match precision of other QED modules (qed_two_loop.py uses 80 dps for PSLQ)
-mpmath.mp.dps = 80
+from geovac.qed_two_loop import scope_module_precision  # noqa: E402
 
 __all__ = [
     "weyl_density_check",
@@ -585,3 +585,8 @@ def _dirac_D_hurwitz(s: int) -> mpmath.mpf:
     hz_s2 = mpmath.hurwitz(s - 2, mpmath.mpf(3) / 2)
     hz_s = mpmath.hurwitz(s, mpmath.mpf(3) / 2)
     return 2 * hz_s2 - mpmath.mpf(1) / 2 * hz_s
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import; see qed_two_loop.scope_module_precision).
+scope_module_precision(globals(), 80)

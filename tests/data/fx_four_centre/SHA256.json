@@ -1,0 +1,9 @@
+{
+  "_note": "Frozen sha256 of the record-FX saved sequences, copied byte-for-byte from debug/data/ on 2026-11-26. The hashes are the SEQ_SHA frozen in debug/fxk_run.py when the record was scored (docs/predictions/2026-11-17_four_centre_recurrence.md); the copies were re-hashed at copy time and match. tests/test_paper63_four_centre_matched.py checks the files against this manifest and the manifest against its own SEQ_SHA.",
+  "files": {
+    "fx_seq_M1_1073741441.json": {"case": "M1", "p": 1073741441, "sha256": "edcf845b3186660750e59e595724967ddb97e6903906ecbedf8d9d2ec4cbc3e1", "source": "debug/data/fx_seq_M1_1073741441.json"},
+    "fx_seq_M1_1073741381.json": {"case": "M1", "p": 1073741381, "sha256": "faf2f135acc4f6b7166af44a24734360d36f39dd0448cb0fa58743b8acc0526e", "source": "debug/data/fx_seq_M1_1073741381.json"},
+    "fx_seq_M2r_1073741441.json": {"case": "M2r", "p": 1073741441, "sha256": "55b8dfdf882c2a06ff765eb395d95244491f5129063172fa56fe31caa00e8576", "source": "debug/data/fx_seq_M2r_1073741441.json"},
+    "fx_seq_M2r_1073741381.json": {"case": "M2r", "p": 1073741381, "sha256": "e6374838388e38404cdcf9af7a90a19237a4d50de39d418b06e7f557239d489c", "source": "debug/data/fx_seq_M2r_1073741381.json"}
+  }
+}

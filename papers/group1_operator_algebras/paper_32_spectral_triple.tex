@@ -262,7 +262,7 @@ look-elsewhere search a match this close is not unusual.
 
 \paragraph{Internal register.}  This paper makes explicit the
 spectral-triple framing already operating informally in the working
-hypothesis register (kept as \S 1.7 of the repository's \texttt{CLAUDE.md}; the sprint, track and door codenames used throughout this paper are chronicle anchors into that file and the repository \texttt{CHANGELOG.md}; WH1's commutative-factor leg --- state-space convergence of the round-$S^3$ truncations on the true window --- proved unconditionally as of 2026-06-10, Paper~38~\cite{loutey_paper38};\ convergence of the almost-commutative structure is \textbf{[OPEN]}).
+hypothesis register (kept as \S 1.7 of the repository's \texttt{CLAUDE.md}; the sprint, track and door codenames used throughout this paper are chronicle anchors into that file and the repository \texttt{CHANGELOG.md}; WH1's commutative-factor leg --- state-space convergence of the round-$S^3$ truncations on the true window --- proved unconditionally as of 2026-06-10, Paper~38~\cite{loutey_paper38};\ of the almost-commutative structure, a fixed matrix factor converges at the same rate and the gauge sector's truncated spectrum converges, while the gauge sector's metric convergence is \textbf{[OPEN]}).
 Papers continue under the rhetoric rule of \S 1.5: dual-description
 framing, no ontological priority claims, lead with computational
 results.
@@ -2524,8 +2524,8 @@ case-exhaustion theorem.
 first-moment constant of the SU(2) scalar central Fej{\'e}r kernel,
 $4/\pi$ (dual-Coxeter normalisation; $2/\pi$ on the unit $S^3$), shares
 its value (a reading, not a derivation, Paper~38).  It is a kernel
-constant, not the state-space GH rate:\ Paper~38 measures $O(1/n_{\max})$
-convergence with a tapered amplitude.  The constant is the sphere-volume
+constant, not the state-space GH rate:\ Paper~38 proves $O(1/n_{\max})$
+convergence with a tapered amplitude \textbf{[INTERNAL THEOREM]}.  The constant is the sphere-volume
 quotient $\mathrm{Vol}(S^2)/\mathrm{Vol}(S^3) = 2/\pi$ for unit-radius
 spheres, twice that in the dual-Coxeter normalisation;\ it is not the Hopf
 fibration's base-to-total ratio, whose base carries half the radius
@@ -2806,15 +2806,23 @@ spectral Fej{\'e}r kernel on SU(2).  Its asymptotics
 $\gamma_{n_{\max}} = (4/\pi + o(1))\log n_{\max}/n_{\max}$ (its $O(1/n_{\max})$ remainder is the measured part) (dual-Coxeter normalisation, $\mathrm{Cas}(\mathrm{ad}) = h^\vee$;\ equivalently $2/\pi$ on the unit $S^3$ this paper declares, and $2\sqrt2/\pi$ under the field-standard Kac form --- the constant scales with the metric)
 is \textbf{[INTERNAL THEOREM + MEASURED]} in
 Paper~38~\cite{loutey_paper38};\ the constant is the Fej\'er kernel's,
-and with a tapered amplitude Paper~38 measures $d_{\mathrm{GH}} =
-O(1/n_{\max})$ \textbf{[MEASURED]}.  What is proved
+and with a tapered amplitude the distance is \textbf{[INTERNAL THEOREM]}
+at most $\pi^2/(n_{\max}+1)$ (Paper~38;\ the bound's best constant is
+measured, a matching lower bound \textbf{[OPEN]}).  What is proved
 unconditionally is the bound $d_{\mathrm{GH}} \le \gamma_{n_{\max}}$ and
 $\gamma_{n_{\max}} \to 0$, while the uniform bound $\gamma_{n_{\max}} \le
 6\log n_{\max}/n_{\max}$ ($n_{\max} \ge 2$) is \textbf{[MEASURED]} (a finite-range check, not proved for all $n_{\max}$);
-the small-$n$ closed forms are consistent with it.  Convergence in the
-Dirac-commutator seminorm, and of the almost-commutative
-(gauge-network, $\mathcal{A} \otimes M_n$) structure, is
-\textbf{[OPEN]}.
+the small-$n$ closed forms are consistent with it.  Of the
+almost-commutative (gauge-network, $\mathcal{A} \otimes M_n$) structure,
+\textbf{[INTERNAL THEOREM]} a fixed matrix factor $C(S^3) \otimes
+M_k(\mathbb{C})$ converges at the same rate, uniformly in $k$, when
+$\mathrm{SU}(2)_R$ also rotates the matrices (Paper~38, matrix-extension
+proposition);\ \textbf{[INTERNAL THEOREM + MEASURED]} for the gauge
+sector (inner fluctuations) the truncated spectrum converges, a pure
+gauge transformation of spin $J$ reproducing every level below the
+window's top $2J$ (Paper~38, gauge-window proposition);\ metric
+convergence of the gauge sector, and convergence in the
+Dirac-commutator seminorm, are \textbf{[OPEN]}.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
@@ -2881,7 +2889,7 @@ theorem is unconditional in van~Suijlekom's state-space framework,
 bounded by $\gamma_{n_{\max}} \to 0$;\ \textbf{[INTERNAL THEOREM +
 MEASURED]} the Fej\'er moment is $(4/\pi + o(1))\log n_{\max}/n_{\max}$
 in the dual-Coxeter normalisation ($2/\pi$ on the unit $S^3$), and a
-tapered amplitude gives \textbf{[MEASURED]} $O(1/n_{\max})$ (Paper~38).
+tapered amplitude gives \textbf{[INTERNAL THEOREM]} $O(1/n_{\max})$ (Paper~38).
 \end{remark}
 
 \begin{remark}[Limit identification]
@@ -2905,14 +2913,24 @@ Theorem~\ref{thm:gh_convergence} closes the commutative-factor leg of the WH1 ke
 \textbf{[INTERNAL THEOREM]} The Connes--van Suijlekom truncations of
 the commutative factor --- the round-$S^3$ Camporesi--Higuchi triple ---
 are proved to converge in state-space Gromov--Hausdorff distance
-($d_{\mathrm{GH}} \le \gamma_{n_{\max}} \to 0$).  \textbf{[OPEN]} The
+($d_{\mathrm{GH}} \le \gamma_{n_{\max}} \to 0$).  The
 structural claim of WH1 as a whole --- that GeoVac is an
 almost-commutative spectral triple whose truncations, including the
 gauge-network $\mathcal{A} \otimes M_n(\mathbb{C})$ structure, converge
---- is \emph{not} proved:\ convergence of the almost-commutative
-structure is open, as is convergence in the Dirac-commutator seminorm.
+--- is \emph{not} proved as a whole, and splits in three.
+\textbf{[INTERNAL THEOREM]} A fixed matrix factor $C(S^3) \otimes
+M_k(\mathbb{C})$ converges at the same rate, uniformly in $k$, when
+$\mathrm{SU}(2)_R$ also rotates the matrices through an irreducible
+$\pi_k$;\ a finite Dirac $D_F$ cannot metrize the factor (Paper~38,
+matrix-extension proposition).  \textbf{[INTERNAL THEOREM + MEASURED]}
+For the gauge sector (inner fluctuations) the truncated spectrum
+converges, at a factorial rate for band-limited fields, and a pure
+gauge transformation of spin $J$ reproduces every level below the
+window's top $2J$ (Paper~38, gauge-window proposition).
+\textbf{[OPEN]} Metric convergence of the gauge sector is open, as is
+convergence in the Dirac-commutator seminorm.
 \textbf{[INTERNAL THEOREM + MEASURED]} The Fej\'er-kernel bound is
-$(4/\pi + o(1))\log n_{\max}/n_{\max}$ (its $O(1/n_{\max})$ remainder is the measured part;\ a tapered amplitude gives \textbf{[MEASURED]} $O(1/n_{\max})$) (dual-Coxeter normalisation, $\mathrm{Cas}(\mathrm{ad}) = h^\vee$;\ equivalently $2/\pi$ on the unit $S^3$ this paper declares, and $2\sqrt2/\pi$ under the field-standard Kac form --- the constant scales with the metric) (Paper~38), on the true Camporesi--Higuchi window under the translation-seminorm metrization.  The L3 constant $C_3 = 1$ holds for every $f$ and every $n_{\max}$ by compression (Paper~38, Lemma~L3, \textbf{[INTERNAL THEOREM]}). The
+$(4/\pi + o(1))\log n_{\max}/n_{\max}$ (its $O(1/n_{\max})$ remainder is the measured part;\ a tapered amplitude gives \textbf{[INTERNAL THEOREM]} $O(1/n_{\max})$) (dual-Coxeter normalisation, $\mathrm{Cas}(\mathrm{ad}) = h^\vee$;\ equivalently $2/\pi$ on the unit $S^3$ this paper declares, and $2\sqrt2/\pi$ under the field-standard Kac form --- the constant scales with the metric) (Paper~38), on the true Camporesi--Higuchi window under the translation-seminorm metrization.  The L3 constant $C_3 = 1$ holds for every $f$ and every $n_{\max}$ by compression (Paper~38, Lemma~L3, \textbf{[INTERNAL THEOREM]}). The
 remaining open questions (Higgs-gap analysis on the four-way $S^3$
 coincidence; whether the order-zero and order-one conditions, which
 fail at finite $n_{\max}$ \textbf{[MEASURED]}, are recovered in any weaker
@@ -5516,7 +5534,7 @@ of Paper~2.
 \end{observation}
 
 This is part of what the working hypothesis WH1 in the project register
-rests on (working-hypothesis register;\ its commutative-factor convergence leg proved as of 2026-06-10, the almost-commutative structure's convergence open): the structural
+rests on (working-hypothesis register;\ its commutative-factor convergence leg proved as of 2026-06-10, a fixed matrix factor converging at the same rate, the gauge sector's metric convergence open): the structural
 framing is in the published lineage; the empirical claim is not
 duplicated.
 
@@ -5621,11 +5639,17 @@ distinct extension; the answer is unknown.
 \paragraph{Q6.  Convergence beyond the commutative factor.}
 \textbf{[OPEN]}  Theorem~\ref{thm:gh_convergence} proves state-space
 convergence of the commutative factor on the true window, under the
-translation seminorm.  Two convergence statements are not proved:\ the
-same convergence in the Dirac-commutator seminorm, and convergence of
-the almost-commutative (gauge-network, $\mathcal{A} \otimes
+translation seminorm, and Paper~38 extends it to a fixed matrix factor
+$C(S^3) \otimes M_k(\mathbb{C})$ at the same rate, uniformly in $k$, when
+$\mathrm{SU}(2)_R$ also rotates the matrices \textbf{[INTERNAL THEOREM]}.
+Two convergence statements are not proved:\ the
+same convergence in the Dirac-commutator seminorm, and metric
+convergence of the gauge sector (inner fluctuations) of the
+almost-commutative (gauge-network, $\mathcal{A} \otimes
 M_n(\mathbb{C})$) structure that WH1 names
-(Remark~\ref{rem:wh1_proven}).
+(Remark~\ref{rem:wh1_proven});\ for that sector the truncated spectrum
+converges (Paper~38, gauge-window proposition, \textbf{[INTERNAL THEOREM +
+MEASURED]}).
 
 % ===================================================================
 \section{Conclusion}
@@ -5642,9 +5666,11 @@ role and the continuum limit belong to the operator-system
 representative on the true Camporesi--Higuchi window (Paper~38),
 metrized by the left-translation seminorm:\ convergence of that
 commutative factor is proved, with the bound $d_{\mathrm{GH}} \le
-\gamma_{n_{\max}}$ of Paper~38 \textbf{[INTERNAL THEOREM]}, while Dirac-seminorm
-convergence and convergence of the almost-commutative structure are
-\textbf{[OPEN]} (Q6).  At finite cutoff, on the Fock/Weyl model objects,
+\gamma_{n_{\max}}$ of Paper~38 \textbf{[INTERNAL THEOREM]}, and a fixed matrix
+factor $C(S^3) \otimes M_k(\mathbb{C})$ converges at the same rate when
+$\mathrm{SU}(2)_R$ also rotates the matrices, while Dirac-seminorm
+convergence and metric convergence of the gauge sector of the
+almost-commutative structure are \textbf{[OPEN]} (Q6).  At finite cutoff, on the Fock/Weyl model objects,
 the three $J$-relations hold exactly, the model truncation is even
 (sign triple $(-, +, +)$, no KO label), and order zero and order one
 fail with residuals that grow with the cutoff (\textbf{[MEASURED]},

@@ -52,12 +52,53 @@ References
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+import functools
+import types
+from typing import Callable, Dict, List, Optional, Tuple
 
 import mpmath
 
-# Set high precision for PSLQ identification
-mpmath.mp.dps = 80
+# Working precision for PSLQ identification.  Applied per call, never to the
+# global mpmath context: this module used to run ``mpmath.mp.dps = 80`` at
+# import, which silently changed the precision of unrelated code in the
+# process (tests/test_mpmath_no_import_leak.py guards against it).
+_WORKING_DPS = 80
+
+
+def _with_min_dps(fn: Callable, dps: int) -> Callable:
+    """Run ``fn`` at no less than ``dps`` digits (``mpmath.workdps``), restoring after.
+
+    A caller already at ``dps`` or more keeps its own precision, as it did when
+    the precision was set globally at import.
+    """
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        if mpmath.mp.dps >= dps:
+            return fn(*args, **kwargs)
+        with mpmath.workdps(dps):
+            return fn(*args, **kwargs)
+    wrapper._working_dps = dps  # type: ignore[attr-defined]
+    return wrapper
+
+
+def scope_module_precision(namespace: Dict[str, object], dps: int) -> None:
+    """Wrap every function defined in a module so it runs at >= ``dps`` digits.
+
+    Call at the end of the module as ``scope_module_precision(globals(), N)``.
+    Replaces an import-time ``mpmath.mp.dps = N``: inside the module's functions
+    the arithmetic is at the same precision, outside it is untouched.
+    """
+    modname = namespace["__name__"]
+    for name, obj in list(namespace.items()):
+        if (isinstance(obj, types.FunctionType)
+                and obj.__module__ == modname
+                and not hasattr(obj, "_working_dps")
+                and not getattr(obj, "_precision_helper", False)):
+            namespace[name] = _with_min_dps(obj, dps)
+
+
+_with_min_dps._precision_helper = True  # type: ignore[attr-defined]
+scope_module_precision._precision_helper = True  # type: ignore[attr-defined]
 
 __all__ = [
     "dirac_dirichlet_series_hurwitz",
@@ -710,3 +751,8 @@ def classify_two_loop_transcendentals() -> Dict[str, str]:
             "and higher MZV combinations."
         ),
     }
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import).
+scope_module_precision(globals(), 80)

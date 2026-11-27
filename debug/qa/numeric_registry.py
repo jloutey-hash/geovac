@@ -1016,6 +1016,85 @@ MEASURED = {
                    "n_max=5); E(2^1P) cross-checked vs build_graph_native_fci("
                    "subblock=(0,1)) to 1e-6 Ha",
         aliases={-8.64: "2 dp", 8.6: "magnitude"}),
+    # n_max = 6, 7 physical re-measurement (owed since 2026-09-25; done 2026-11-26).
+    "he_osc_f_phys_n6_pct": dict(
+        value=-7.80, convention="residual: % vs Drake f=0.27616 of the He 2^1P->1^1S "
+                                "length-form f, k=Z=2, physical h1, n_max=6 (f=0.2546)",
+        provenance="MEASURED 2026-11-26 debug/remeasure_p8/he_osc_phys_n6_n7.py -> "
+                   "debug/data/he_osc_phys_n6_n7.json (-7.7987; n_max=5 reproduces -8.599)",
+        aliases={7.80: "magnitude"}),
+    "he_osc_f_phys_n7_pct": dict(
+        value=-7.43, convention="residual: % vs Drake f=0.27616 of the He 2^1P->1^1S "
+                                "length-form f, k=Z=2, physical h1, n_max=7 (f=0.2557)",
+        provenance="MEASURED 2026-11-26, same driver and json (-7.4252)",
+        aliases={7.43: "magnitude"}),
+    "he_osc_omega_phys_n5_pct": dict(
+        value=-7.29, convention="residual: % vs Drake Delta E=0.779881 Ha of the He 2^1P-1^1S "
+                                "excitation energy, k=Z=2, physical h1, n_max=5",
+        provenance="MEASURED 2026-11-26, same driver and json (-7.2878)",
+        aliases={7.29: "magnitude"}),
+    "he_osc_omega_phys_n6_pct": dict(
+        value=-7.20, convention="residual: % vs Drake Delta E=0.779881 Ha, n_max=6",
+        provenance="MEASURED 2026-11-26, same driver and json (-7.2025)",
+        aliases={7.20: "magnitude"}),
+    "he_osc_omega_phys_n7_pct": dict(
+        value=-7.15, convention="residual: % vs Drake Delta E=0.779881 Ha, n_max=7",
+        provenance="MEASURED 2026-11-26, same driver and json (-7.1507)",
+        aliases={7.15: "magnitude"}),
+
+    # ---- Paper 8 Sturmian CI He 1-norms after the v6.20.0 R^k fix ----
+    # Paper 8 protocol: SturmianCI at k = 1.812 (both n_max), Loewdin, JW,
+    # identity EXCLUDED.  Pauli counts (280 / 14047 with identity) unchanged.
+    "p8_sturmian_lambda_n2": dict(
+        value=25.331, convention="non-identity 1-norm (Ha), He Sturmian CI k=1.812, Loewdin, Q=10",
+        q=10,
+        provenance="MEASURED 2026-11-26 debug/remeasure_p8/remeasure_p8_bu2_rk_fix.py -> "
+                   "debug/data/remeasure_p8_bu2_rk_fix.json new.2.k1.812 (25.33124); "
+                   "pre-fix R^k gave 26.31"),
+    "p8_sturmian_lambda_n3": dict(
+        value=234.79, convention="non-identity 1-norm (Ha), He Sturmian CI k=1.812, Loewdin, Q=28",
+        q=28,
+        provenance="MEASURED 2026-11-26, same json new.3.k1.812 (234.79454); pre-fix 242.32"),
+    "p8_sturmian_lambda_n3_kopt": dict(
+        value=265.82, convention="non-identity 1-norm (Ha), He Sturmian CI at energy-optimal k=1.999, Loewdin, Q=28",
+        q=28,
+        provenance="MEASURED 2026-11-26, same json new.3.kopt (265.81894, k=1.99907)"),
+
+    # ---- Gaussian He / H2 baselines, recomputed by us (Paper 14) ----
+    # Identity EXCLUDED, to match the GeoVac rows they are compared against.
+    # Before 2026-11-26 Paper 14 printed the identity-included values
+    # (3.375 / 1.984 / 42.954 / 530.473) beside identity-excluded GeoVac
+    # lambdas; the *_incl keys keep those values under their own convention.
+    "he_sto3g_lambda": dict(
+        value=1.6875, convention="non-identity 1-norm (Ha), He STO-3G Q=2", q=2,
+        provenance="MEASURED 2026-11-26 geovac.gaussian_reference.he_sto3g + build_qubit_hamiltonian, "
+                   "sum|c| - |c_identity| (3.375 - 1.6875); printed 1.688 (1.69 is a "
+                   "retired lambda exponent in RETIRED)"),
+    "h2_sto3g_lambda": dict(
+        value=1.8855, convention="non-identity 1-norm (Ha), H2 STO-3G Q=4", q=4,
+        provenance="MEASURED 2026-11-26 geovac.gaussian_reference.h2_sto3g (R=1.4) + "
+                   "build_qubit_hamiltonian (1.984064 - 0.098539)"),
+    "he_ccpvdz_lambda": dict(
+        value=33.123, convention="non-identity 1-norm (Ha), He cc-pVDZ Q=10", q=10,
+        provenance="MEASURED 2026-11-26 geovac.gaussian_reference.he_cc_pvdz + build_qubit_hamiltonian "
+                   "(33.123093; identity coefficient 9.830996)"),
+    "he_ccpvtz_lambda": dict(
+        value=408.41, convention="non-identity 1-norm (Ha), He cc-pVTZ Q=28", q=28,
+        provenance="MEASURED 2026-11-26 geovac.gaussian_reference.he_cc_pvtz + build_qubit_hamiltonian "
+                   "(408.414718; identity coefficient 122.058185)"),
+    "he_ccpvdz_lambda_incl": dict(
+        value=42.954, convention="1-norm (Ha), identity included, He cc-pVDZ Q=10", q=10,
+        provenance="MEASURED 2026-11-26, same build (42.954089)",
+        aliases={42.95: "2 dp"}),
+    "he_ccpvtz_lambda_incl": dict(
+        value=530.47, convention="1-norm (Ha), identity included, He cc-pVTZ Q=28", q=28,
+        provenance="MEASURED 2026-11-26, same build (530.472904)"),
+    "he_sto3g_pauli_ni": dict(
+        value=3, convention="non-identity Pauli, He STO-3G Q=2 (4 with identity)", q=2,
+        provenance="MEASURED 2026-11-26, same build"),
+    "h2_sto3g_pauli_ni": dict(
+        value=14, convention="non-identity Pauli, H2 STO-3G Q=4 (15 with identity)", q=4,
+        provenance="MEASURED 2026-11-26, same build; greedy QWC 5 groups with or without identity"),
 
     # ---- fitted exponents.  The point range is part of the identity. ----
     "exp_pauli_4pt": dict(
@@ -1554,14 +1633,10 @@ CITED = {
                                 source="Bezginov et al., Science 365, 1007 (2019)", identity=None),
     "he_ccpvdz_pauli": dict(value=156, convention="Pauli, He cc-pVDZ Q=10",
                             source="recomputed Gaussian baseline, Paper 14", identity=None),
-    "he_ccpvdz_lambda": dict(value=42.95, convention="1-norm (Ha)",
-                             source="same", identity=None),
     "he_ccpvtz_pauli": dict(value=21623, convention="Pauli, He cc-pVTZ Q=28",
                             source="recomputed 2026-11-13 (OpenFermion 1e-8 accumulation drop fixed, "
                                    "v6.7.23; 21607 had lost 16 terms); closed-form jw_pauli_stats agrees",
                             identity=None),
-    "he_ccpvtz_lambda": dict(value=530.47, convention="1-norm (Ha)",
-                             source="same", identity=None),
     "lih_sto3g_raw": dict(value=631, convention="raw JW Pauli, LiH STO-3G, Q=12",
                           source="recomputed 2026-11-04 (/qa group4 code review): STO-3G integrals "
                                  "(geovac/noci_engine) at R=3.015, RHF E=-7.8620, OpenFermion JW; 631 is the "
@@ -1621,6 +1696,12 @@ DERIVED = {
     "he_n4_lambda_per_q":   ("he_n4_lambda / 60", 0.005, "lambda/Q at Q=60"),
     "he_n5_lambda_per_q":   ("he_n5_lambda / 110", 0.005, "lambda/Q at Q=110"),
 
+    "p8_sturmian_inflation_n2": ("p8_sturmian_lambda_n2 / he_n2_lambda", 0.05,
+                                 "Paper 8: Loewdin Sturmian 1-norm over standard, Q=10 (k=1.812)"),
+    "p8_sturmian_inflation_n3": ("p8_sturmian_lambda_n3 / he_n3_lambda", 0.05,
+                                 "Paper 8: same, Q=28 (k=1.812)"),
+    "p8_sturmian_inflation_n3_kopt": ("p8_sturmian_lambda_n3_kopt / he_n3_lambda", 0.05,
+                                      "Paper 8: same, Q=28, energy-optimal k"),
     "ratio_lambda_q10":     ("he_ccpvdz_lambda / he_n2_lambda", 0.05,
                              "equal-qubit 1-norm advantage at Q=10"),
     "ratio_lambda_q28":     ("he_ccpvtz_lambda / he_n3_lambda", 0.05,
@@ -1728,6 +1809,11 @@ RETIRED = {
     828:     ("p23_he4_pauli",      r"He-?4|helium|Pauli", None),
     511.8:   ("p23_he4_lambda_nocoul", r"He-?4|helium|1-norm|norm", None),
     507.2:   ("p23_he4_lambda_coul",   r"He-?4|helium|1-norm|norm", None),
+    # Gaussian He 1-norms printed identity-included beside identity-excluded
+    # GeoVac lambdas (Paper 14 tab:onenorm, until 2026-11-26).  Legal only
+    # when the sentence names the identity-included convention.
+    42.95:   ("he_ccpvdz_lambda",   r"1-norm|lambda|\\lambda", r"identity[- ]included|identity included|lambda_incl"),
+    530.47:  ("he_ccpvtz_lambda",   r"1-norm|lambda|\\lambda", r"identity[- ]included|identity included|lambda_incl"),
     # value: (replacement key, REQUIRED context, FORBIDDEN context or None)
     #
     # Context is mandatory.  Several of these numerals are common in other

@@ -8195,7 +8195,7 @@ REGISTRY = [
         "exempt_if_nearby": withdrawal_marker("p38-gh-truncation-rate"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
-        "note": "Registered 2026-11-04 (/qa group4 synthesis). Paper 38 proves a state-space GH convergence bound; the rate of the distance itself is MEASURED (O(1/n) for a tapered amplitude).",
+        "note": "Registered 2026-11-04 (/qa group4 synthesis). Paper 38 proves a state-space GH convergence bound; the rate of the distance itself was MEASURED at registration; since 2026-11-12 the tapered-amplitude O(1/n) (d <= pi^2/(n+1)) is an INTERNAL THEOREM (see p38-taper-rate-measured).",
         "files": [
             "papers/group4_quantum_computing/*.tex",
             "papers/group2_quantum_chemistry/paper_19_coupled_composition.tex",
@@ -8208,6 +8208,36 @@ REGISTRY = [
         ],
         "cited_by": {
             "papers/synthesis/group4_quantum_computing_synthesis.tex": "remediated + reviewed 2026-11-04 (/qa group4)",
+        },
+    },
+    {
+        "id": "p38-taper-rate-measured",
+        "pattern": r"taper\w*\s+amplitude[^.;]{0,70}?(?:\\textbf\{)?\[MEASURED\]"
+                   r"|taper\w*\s+amplitude\s+gives\s+a\s+measured"
+                   r"|measure[sd]?\s+\$?O\(1/[^)]{1,14}\)\$?[^.;]{0,30}taper",
+        "exempt_if_nearby": withdrawal_marker("p38-taper-rate-measured"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-26 (owner strengthening, mirror direction). Paper 38 proves the tapered-amplitude rate, d_GH <= pi^2/(n+1) [INTERNAL THEOREM] (Eq. korovkin_rate, 2026-11-12); only the bound's best constant is MEASURED and a lower bound OPEN. The Fejer moment (4/pi) log n/n stays INTERNAL THEOREM + MEASURED. Citers that still tier the taper rate MEASURED (or say Paper 38 'measures' it) are stale.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/atlas.md",
+            "docs/geovac_positioning.md",
+        ],
+        "cited_by": {
+            "papers/group1_operator_algebras/paper_32_spectral_triple.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group1_operator_algebras/paper_39_tensor_propinquity_convergence.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group1_operator_algebras/paper_40_unified_propinquity_convergence.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group1_operator_algebras/paper_50_cft3_partition_function.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group3_foundations/Paper_7_Dimensionless_Vacuum.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/group3_foundations/paper_57_forced_free_seam.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "papers/synthesis/geovac_field_guide.tex": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
+            "docs/claims_register.md": "re-tiered to INTERNAL THEOREM 2026-11-26 (owner-strengthening propagation; read against Paper 38 Eq. korovkin_rate)",
         },
     },
     {

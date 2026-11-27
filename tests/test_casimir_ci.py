@@ -394,6 +394,102 @@ class TestPolynomialBuilder:
         assert abs(k_std - k_fast) < 1e-6, f"k: std={k_std}, fast={k_fast}"
         assert abs(E_std - E_fast) < 1e-8, f"E: std={E_std}, fast={E_fast}"
 
+    def test_variational_matches_independent_determinant_route(self):
+        """He n_max=2: both solvers match a route sharing no casimir_ci code.
+
+        The two solvers above share build_fci_matrix (the fast path's B, C
+        are built from it), so a bug there passes test_fast_matches_standard.
+        This route (/weave tests sweep 2026-11-26) assembles the same
+        Hamiltonian -- k-scaled hydrogenic orbitals, h = -k^2/(2n^2) delta +
+        (k - Z) k <a|1/r|b>_1, V_ee = k <ab|cd>_1 -- in the M_S = 0, M_L = 0
+        DETERMINANT space (25 dets; casimir_ci uses singlet configurations),
+        with R^k and <1/r> from exact sympy integration of sympy's R_nl and
+        angular factors from sympy.physics.wigner.gaunt.
+
+        Measured: route k* = 1.7614459561, E* = -2.8568828558618993;
+        solve_variational E* = -2.8568828558618993, k* = 1.7614459571;
+        E(k=2) agrees to 1e-16 (-2.8334051759324).
+
+        NOT the reference: LatticeIndex(vee_method='slater_full',
+        h1_method='exact') gives E(k=Z) = -2.8332224858, 1.8e-4 Ha above,
+        because its R^k come from a 2000-point radial grid -- the same
+        Hamiltonian evaluated with a quadrature error, so it cannot anchor
+        a 1e-10 check.
+        """
+        import itertools
+        import sympy as sp
+        from sympy.physics.hydrogen import R_nl
+        from sympy.physics.wigner import gaunt
+        from scipy.optimize import minimize_scalar
+
+        r, r1, r2 = sp.symbols('r r1 r2', positive=True)
+        orbs = [(1, 0, 0), (2, 0, 0), (2, 1, -1), (2, 1, 0), (2, 1, 1)]
+        cache = {}
+
+        def rk(a, b, c, d, k):
+            key = (a, b, c, d, k)
+            if key not in cache:
+                f1 = sp.expand(R_nl(*a, r1, 1) * R_nl(*c, r1, 1) * r1 ** 2)
+                f2 = sp.expand(R_nl(*b, r2, 1) * R_nl(*d, r2, 1) * r2 ** 2)
+                inner = (sp.integrate(f2 * r2 ** k, (r2, 0, r1)) / r1 ** (k + 1)
+                         + sp.integrate(f2 / r2 ** (k + 1), (r2, r1, sp.oo))
+                         * r1 ** k)
+                cache[key] = sp.integrate(sp.expand(f1 * inner), (r1, 0, sp.oo))
+            return cache[key]
+
+        def ck(l1, m1, l2, m2, k):
+            q = m1 - m2
+            if abs(q) > k:
+                return 0
+            return (sp.sqrt(4 * sp.pi / (2 * k + 1)) * (-1) ** m1
+                    * gaunt(l1, k, l2, -m1, q, m2))
+
+        def eri(a, b, c, d):  # <ab|cd>, complex Y_lm
+            if a[2] + b[2] != c[2] + d[2]:
+                return 0.0
+            tot = 0
+            for k in range(0, 2 * max(a[1], b[1], c[1], d[1]) + 1):
+                c1, c2 = ck(a[1], a[2], c[1], c[2], k), ck(d[1], d[2], b[1], b[2], k)
+                if c1 != 0 and c2 != 0:
+                    tot += c1 * c2 * rk(a[:2], b[:2], c[:2], d[:2], k)
+            return float(sp.N(tot, 30))
+
+        no = len(orbs)
+        G = np.zeros((no,) * 4)
+        for i, j, a, b in itertools.product(range(no), repeat=4):
+            G[i, j, a, b] = eri(orbs[i], orbs[j], orbs[a], orbs[b])
+        U = np.zeros((no, no))
+        for i, a in enumerate(orbs):
+            for j, b in enumerate(orbs):
+                if a[1:] == b[1:]:
+                    U[i, j] = float(sp.integrate(
+                        R_nl(a[0], a[1], r, 1) * R_nl(b[0], b[1], r, 1) * r,
+                        (r, 0, sp.oo)))
+        assert abs(U[0, 1] - 4 * np.sqrt(2) / 27) < 1e-15  # <1s|1/r|2s>
+        dets = [(i, j) for i in range(no) for j in range(no)
+                if orbs[i][2] + orbs[j][2] == 0]  # (alpha i, beta j)
+
+        def E_of(k: float, Z: float = 2.0) -> float:
+            h = np.diag([-k * k / (2 * n * n) for n, _, _ in orbs]) + (k - Z) * k * U
+            H = np.zeros((len(dets), len(dets)))
+            for p, (i, j) in enumerate(dets):
+                for q, (a, b) in enumerate(dets):
+                    H[p, q] = ((h[i, a] if j == b else 0.0)
+                               + (h[j, b] if i == a else 0.0) + k * G[i, j, a, b])
+            return float(np.linalg.eigvalsh(H)[0])
+
+        res = minimize_scalar(E_of, bounds=(0.5, 4.0), method='bounded',
+                              options={'xatol': 1e-10})
+        k_std, E_std = solve_variational(Z=2, n_max=2)
+        k_fast, E_fast = solve_variational_fast(Z=2, n_max=2)
+        E_kZ = float(np.linalg.eigvalsh(build_fci_matrix(Z=2, n_max=2, k_orb=2.0))[0])
+        assert abs(E_of(2.0) - E_kZ) < 1e-12, f"E(k=Z): route {E_of(2.0)!r}, casimir {E_kZ!r}"
+        assert abs(E_of(1.3) - float(np.linalg.eigvalsh(
+            build_fci_matrix(Z=2, n_max=2, k_orb=1.3))[0])) < 1e-12
+        for label, k_s, E_s in (("std", k_std, E_std), ("fast", k_fast, E_fast)):
+            assert abs(E_s - res.fun) < 1e-12, f"{label} E*={E_s!r}, route {res.fun!r}"
+            assert abs(k_s - res.x) < 1e-6, f"{label} k*={k_s!r}, route {res.x!r}"
+
 
 # ========================================================================
 # Extended n_max validation (Sprint 3)

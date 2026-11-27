@@ -18,3 +18,11 @@ Moves of 2026-11-26: chosen by the first `/weave geovac` pass (`docs/weave/2026-
 breaks on the move, because `geovac/_archive/<tier>/` is a different package. `dirac_hamiltonian.py` (1 import) and
 `locked_shell.py` (4, inside functions) were rewritten to absolute `from geovac.X import ...` in the same change.
 Check `grep -n "from \." <file>` before any future move.
+
+## Tests archived 2026-11-26 (unconditional skips, CLAUDE.md sec. 14)
+
+| Date | Test | From | To | Reason | Restore |
+|:--|:--|:--|:--|:--|:--|
+| 2026-11-26 | `TestFromMolecular`, `TestPESScan` | `tests/test_frozen_core.py` | `tests/_archive/superseded/test_frozen_core_retired.py` | `FrozenCoreLatticeIndex.from_molecular` needs the retired LCAO `MolecularLatticeIndex` (raises NotImplementedError). | move the classes back into the live file once a natural-geometry `from_molecular` exists |
+| 2026-11-26 | `TestH2BondPairGeneralBuilder`, `TestHeGeneralBuilder`, `TestBeH2GeneralBuilder::test_h1_match`, `TestMolecularSpec::{test_h2_bond_pair_spec_blocks, test_he_spec_blocks, test_lih_pk_override}` | `tests/test_general_builder.py` | `tests/_archive/superseded/test_general_builder_retired.py` | `h2_bond_pair_spec`/`he_spec` retired (H2 covered by test_h2_bond_pair_qubit.py); legacy `build_composed_beh2` PK differs ~5% from ab initio PK; `hydride_spec` no longer takes A_pk/B_pk. | move blocks back (methods into their classes) if the factories return |
+| 2026-11-26 | `TestFrozenCoreCrossNuclear` | `tests/test_balanced_row2.py` | `tests/_archive/superseded/test_balanced_row2_retired.py` | `_v_cross_frozen_core` removed; placeholder `pass` bodies; physics covered by tests/test_balanced_coupled_*.py. | move class back (it had no live assertions) |

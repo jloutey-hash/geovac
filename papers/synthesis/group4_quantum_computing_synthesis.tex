@@ -68,12 +68,15 @@ through the arc.  \emph{First}, we separate what survived the
 2026-08-29 selection-rule correction from what did not.  \emph{Surviving:}
 the exact linearity $N_{\mathrm{Pauli}} = c\,Q$ across molecules at fixed
 basis, the isostructural invariance, the $Z$-independence, and the
-equal-qubit 1-norm advantage ($4.0\times$ at $Q=10$, $7.3\times$ at
-$Q=28$) --- each re-measured under the exact rule and re-confirmed, not
+equal-qubit 1-norm advantage ($\gvq{ratio_lambda_q10}{3.1}\times$ at $Q=10$, $\gvq{ratio_lambda_q28}{5.6}\times$ at
+$Q=28$, non-identity 1-norms on both sides) --- each re-measured under the exact rule and re-confirmed, not
 inherited.  (The atomic figures were re-measured once more when the shipped He Hamiltonian was found to carry a non-physical
 $+1/16$ graph-hop one-body term; with helium's physical, diagonal
 one-body operator the ratios read $4.0\times$ and $7.3\times$ rather than
-$3.8\times$ and $7.1\times$, and the fixed-exponent GeoVac basis gives a
+$3.8\times$ and $7.1\times$; all four were taken against identity-included
+Gaussian 1-norms, and with the identity dropped on both sides, as on the
+GeoVac side throughout, they read $3.1\times$ and $5.6\times$, restated
+2026-11-26.  The fixed-exponent GeoVac basis gives a
 He energy $55$--$58$~mHa \emph{above} cc-pVDZ/cc-pVTZ at the same qubit
 count, so these atomic ratios are matched-qubit, not matched-accuracy.)  \emph{Not surviving:} the within-molecule and
 atomic exponents (which moved $2.5 \to 3.17$ and $3.15 \to 3.8$), the QWC
@@ -82,7 +85,11 @@ the measurement-group advantage entirely), and every absolute multiplier.  The e
 exponents unchanged, only multipliers re-price'' --- was itself retracted
 with the correction:\ the re-pricing is not a constant factor, it grows
 along the basis axis.
-\emph{Second}, no comparison is at matched accuracy, and only the
+\emph{Second}, no comparison here is at matched accuracy (the
+matched-accuracy comparison is Paper~62's~\cite{loutey_paper62}, on water
+with Slater-type bases set on the free atom---tuned exponential functions,
+not a GeoVac lattice structure---where at matched accuracy the Gaussian
+cost depends on the family), and only the
 equal-qubit ones are at matched qubit count (the STO-3G and cc-pVDZ
 market tests use $Q=30$ against $12$ and $36$ for LiH):\ the composed basis carries classical
 equilibrium-geometry errors of $5.3$--$19.4\%$, so the framework is
@@ -484,7 +491,10 @@ lines were re-priced on 2026-08-29 when the pair-diagonal ERI restriction
 was found to be a sign error; the re-pricing is basis-dependent, not a
 constant factor, and it leaves composed LiH with $1.33\times$ more terms than raw
 STO-3G ($838$ vs.\ $\gvq{lih_sto3g_raw}{631}$) and $3.0\times$ larger than the qubit-reduced
-count.  None of these Pauli comparisons is at matched accuracy, and
+count.  None of these Pauli comparisons is at matched accuracy (that
+comparison is Paper~62's~\cite{loutey_paper62}, on water with Slater-type
+bases set on the free atom, where the Gaussian cost depends on the
+family), and
 the minimal-basis and cc-pVDZ ones are not at matched qubit count
 either (composed LiH uses $Q=30$ against STO-3G's $12$):\ the composed basis carries $5.3$--$19.4\%$ classical
 $R_{\mathrm{eq}}$ errors, the chemistry-accuracy scope is row-conditional
@@ -559,6 +569,11 @@ GeoVac Paper~22 (2026).
 J.~Loutey,
 ``Nuclear Shell Model Hamiltonians on the Hyperspherical Lattice,''
 GeoVac Paper~23 (2026).
+
+\bibitem{loutey_paper62}
+J.~Loutey,
+``Water at Twenty-Four Functions:\ Slater-Type Bases Set on the Free Atom Against cc-pVDZ, With the Qubit Cost,''
+GeoVac Paper~62 (2026).
 
 \bibitem{trenev2025}
 D.~Trenev, P.~J.~Ollitrault, S.~M.~Harwood, T.~P.~Gujarati,

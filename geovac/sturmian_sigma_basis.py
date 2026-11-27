@@ -17,7 +17,7 @@ Two posings of the one-electron H2+-type problem on the same basis:
     eigenproblem K C' = k C', K = D^1/2 S D^1/2, D = diag(Z/n), and R = S/k.
 """
 from math import factorial
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 from scipy.optimize import brentq
@@ -45,12 +45,21 @@ def radial(n: int, l: int, k: float, r: np.ndarray) -> np.ndarray:
 
 
 def build(N: int, k: float, R: float, sonly: bool = False,
-          Z: float = 1.0) -> Tuple[np.ndarray, np.ndarray, List[Tuple[int, int]]]:
-    """SW metric S and Wulfman matrix W (nuclear charge Z on both centres; A at z=-R/2, B at +R/2).
+          Z: float = 1.0, ZA: Optional[float] = None,
+          ZB: Optional[float] = None) -> Tuple[np.ndarray, np.ndarray, List[Tuple[int, int]]]:
+    """SW metric S and Wulfman matrix W (A at z=-R/2, B at +R/2).
+
+    Nuclear charges: Z on both centres by default; pass ZA and ZB (both) for a heteronuclear
+    diatomic (added 2026-11-26 for LiH, record docs/predictions/2026-11-26_avery_lih_L1.md).
+    The metric S does not depend on the charges; W carries ZA on centre A's nuclear term and
+    ZB on centre B's.  With ZA = ZB = Z the result is identical to the homonuclear call.
 
     Ordering: all centre-A functions, then all centre-B functions, each in ``basis(N, sonly)``
     order.  S is symmetrised.
     """
+    if (ZA is None) != (ZB is None):
+        raise ValueError("pass both ZA and ZB, or neither")
+    za, zb = (Z, Z) if ZA is None else (float(ZA), float(ZB))
     alpha = k * R
     xi = 1.0 + _TX[:, None] / alpha
     eta = _EE[None, :]
@@ -74,7 +83,7 @@ def build(N: int, k: float, R: float, sonly: bool = False,
             prod = fi * fj * vol
             v_a, v_b = np.sum(prod / r_a), np.sum(prod / r_b)
             S[i, j] = (nj / k) * (v_a if cj == 0 else v_b)
-            W[i, j] = Z * (v_a + v_b) / k
+            W[i, j] = (za * v_a + zb * v_b) / k
     return 0.5 * (S + S.T), W, labels
 
 

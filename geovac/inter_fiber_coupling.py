@@ -172,16 +172,15 @@ def extract_origin_density(
         rho = R / (2.0 * Re_s)
         if rho < 1e-8:
             continue
-        # pk_potentials was removed from solve_angular_multichannel during
-        # the composed_qubit + classical-PK-partitioning refactor (CLAUDE.md
-        # §3, "PK modifications" series).  PK is now applied at the
-        # composed_qubit level, not at the angular-eigenvalue level.  The
-        # parameter is preserved in upstream signatures for API backward-
-        # compatibility but is not propagated here.  Callers that need
-        # PK-aware channel data should use the composed_qubit pipeline.
+        # PK propagated into the angular problem, as before v3.54.0 (the
+        # code that produced Paper 17's S_avg / exchange numbers).  It was
+        # silently dropped 2026-06-05..2026-11-27, which made this PK-blind
+        # path disagree with the PK-aware algebraic path by 5.18% in S_avg
+        # (tests/test_composed_beh2.py).  pk_potentials=None is unchanged.
         _, vecs, _, channels = solve_angular_multichannel(
             rho, Re_s, l_max, n_alpha=n_alpha,
             Z_A=Z_A, Z_B=Z_B, z0=z0,
+            pk_potentials=pk_potentials,
         )
         vec = vecs[0]  # ground state eigenvector, shape (n_ch * n_alpha,)
         n_ch = len(channels)
@@ -334,8 +333,9 @@ def extract_channel_data(
         # mismatch specifically broke the off-diagonal 1-RDM exchange
         # (full_exchange mode, Paper 17 Eq. eq:full_exchange / BeH2 11.7%),
         # which depends on the PK-shaped l-channel mixing; monopole and
-        # exchange (extract_origin_density / compute_overlap_diagnostic) use a
-        # coarser density and are insensitive, so PK is *not* re-wired there.
+        # exchange (extract_origin_density / compute_overlap_diagnostic) were
+        # left PK-blind until 2026-11-27; they are re-wired too (S_avg was
+        # NOT insensitive: 5.18% at R=3).
         # The composed_qubit pipeline passes pk_potentials=None (it partitions
         # PK classically), so that path is bit-unchanged.
         _, vecs, _, channels = solve_angular_multichannel(
@@ -1508,16 +1508,15 @@ def compute_overlap_diagnostic(
         if rho < 1e-8:
             continue
 
-        # pk_potentials was removed from solve_angular_multichannel during
-        # the composed_qubit + classical-PK-partitioning refactor (CLAUDE.md
-        # §3, "PK modifications" series).  PK is now applied at the
-        # composed_qubit level, not at the angular-eigenvalue level.  The
-        # parameter is preserved in upstream signatures for API backward-
-        # compatibility but is not propagated here.  Callers that need
-        # PK-aware channel data should use the composed_qubit pipeline.
+        # PK propagated into the angular problem, as before v3.54.0 (the
+        # code that produced Paper 17's S_avg / exchange numbers).  It was
+        # silently dropped 2026-06-05..2026-11-27, which made this PK-blind
+        # path disagree with the PK-aware algebraic path by 5.18% in S_avg
+        # (tests/test_composed_beh2.py).  pk_potentials=None is unchanged.
         _, vecs, _, channels = solve_angular_multichannel(
             rho, Re_s, l_max, n_alpha=n_alpha,
             Z_A=Z_A, Z_B=Z_B, z0=z0,
+            pk_potentials=pk_potentials,
         )
 
         if channels_out is None:

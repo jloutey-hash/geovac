@@ -253,10 +253,22 @@ class TestC3SL2ToLevi:
                     f"chi_4^{w}({label}) != 1"
                 )
 
-    def test_c3_residual_count(self) -> None:
-        """5 panel elements × det = 1 axiom: 5 zero residuals."""
-        # See sl2_panel above
-        assert True
+    def test_c3_residual_count(
+        self, sl2_panel: list[tuple[str, Matrix]]
+    ) -> None:
+        """5 panel elements × det = 1 axiom: 5 zero residuals.
+
+        Computed (was ``assert True``, /weave tests sweep 2026-11-26): the
+        panel has five pairwise-distinct 2x2 rational matrices and exactly
+        five of them have det(g) - 1 == 0 bit-exactly, matching the C3 = 5
+        column of Paper 56 tab:g4_inj_panel.  Rejects a panel that lost or
+        duplicated an element, or one whose element left SL_2.
+        """
+        mats = [g for _, g in sl2_panel]
+        assert all(g.shape == (2, 2) for g in mats)
+        assert len({tuple(g) for g in mats}) == len(mats), "duplicate panel element"
+        n_zero = sum(1 for g in mats if sp.simplify(g.det() - 1) == 0)
+        assert n_zero == 5, f"C3 panel: {n_zero} zero residuals, Paper 56 says 5"
 
 
 # ---------------------------------------------------------------------------
@@ -352,20 +364,11 @@ class TestC4ClosedImmersion:
         assert det != 0, "M3-column Gram matrix is degenerate (C4 failed)"
         assert det == 1, "M3-column standard-basis Gram should be unimodular"
 
-    @pytest.mark.skip(reason="C4 superseded+REFUTED: injectivity does not hold; genuine Gram rank-1 (test_paper56_injection_g4_periodmap.py)")
-    def test_goncharov_deligne_faithfulness_consequence(self) -> None:
-        """At depth 1 / level 4, the M3-column is injective.
-
-        Goncharov-Deligne 2005 implies the faithful Galois action on
-        pi_1^mot(G_m - mu_4). This means linear independence is preserved
-        under the period map. The previous test verifies the Q-linear
-        independence of the period values; this test states the
-        structural consequence.
-        """
-        # Structural test: if the previous Gram test passes,
-        # then by Goncharov-Deligne faithfulness, Phi^inj|M_3 is injective.
-        # No additional bit-exact computation needed; this records the gate.
-        assert True
+    # test_goncharov_deligne_faithfulness_consequence DELETED (/weave tests
+    # sweep, 2026-11-26): its body was ``assert True`` and the claim it
+    # recorded (M3-column injectivity) is REFUTED -- the genuine Gram is
+    # rank 1 (tests/test_paper56_injection_g4_periodmap.py; Paper 56
+    # sec:injection_panel, C4 item).  There is nothing true left to back.
 
     def test_c4_residual_count(self) -> None:
         """C4 panel: 1 (Gram non-degeneracy) + 3 N(n_max) (structural).
@@ -377,7 +380,9 @@ class TestC4ClosedImmersion:
         per generator (3 identities per generator). Total at n_max=2
         is 16, matching Paper 56 §sec:injection_panel.
         """
-        c4_panel_count = 16
+        # Computed from the generator set (was the literal ``16 == 16``).
+        m3_gens = [g for g in _primitive_generators(2) if g[2] == 1]
+        c4_panel_count = 1 + 3 * len(m3_gens)
         assert c4_panel_count == 16
 
     @pytest.mark.parametrize(

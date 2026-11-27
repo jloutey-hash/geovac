@@ -69,7 +69,7 @@ from typing import Dict, List, Optional, Tuple
 import mpmath
 
 # High precision for PSLQ identification
-mpmath.mp.dps = 50
+from geovac.qed_two_loop import scope_module_precision  # noqa: E402
 
 __all__ = [
     "self_energy_spectral",
@@ -560,3 +560,8 @@ def schwinger_convergence(
         prev_val = val
 
     return results
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import; see qed_two_loop.scope_module_precision).
+scope_module_precision(globals(), 80)

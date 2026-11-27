@@ -63,9 +63,12 @@ This is a deliberate, PI-timed certification gate, **not** a routine pass.
      filename conventions (`paper_14_*` and `Paper_7_*`); (C) no matrix row
      backs a claim whose wording sits in the **C16** retracted registry —
      patterns are *reused* from C16, not duplicated, so a claim retired in
-     one place cannot stay live in the other; (D) paper-backing tests do not
-     depend on `debug/`, which §9 prunes over time (three currently do, and
-     are baselined). A and D **ratchet** against
+     one place cannot stay live in the other; (D) paper-backing tests (`test_paperNN_*`, or
+     cited by a matrix row or a live paper) do not depend on `debug/`, which
+     §9 prunes over time -- by import, by `sys.path`, or by any path string
+     into it, read through the AST (`debug/qa/` exempt; widened 2026-11-27
+     after a debug-promotion pass found two clusters the old two-regex,
+     `test_paper*`-only check could not see; 23 baselined). A and D **ratchet** against
      `debug/qa/test_claim_backing_baseline.json`, printing the baseline size
      every run — a ratchet that hides its own size is how debt becomes
      permanent. `--selftest` proves all four checks *fire*, against synthetic

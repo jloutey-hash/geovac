@@ -618,20 +618,22 @@ def partition_function_character_expansion(
     i.e., when the graph is a disjoint union of isolated cycles.
     For our Hopf graph at n_max = 3, the two primitive 4-cycles
     may share edges; then higher-rep contributions correct this.
-    We include reps up to 2j = R_max.
+    Those higher-rep corrections are NOT implemented: only the leading
+    term is returned, and R_max != 3 raises NotImplementedError rather
+    than being silently ignored (2026-11-27).
 
     Parameters
     ----------
     plaquettes : list of list[OrientedEdge]
     beta : float
     R_max : int
-        Maximum rep label to include (corresponds to 2j = R_max,
-        so the fundamental rep j=1 has R_max >= 1).
+        Reserved for the higher-rep expansion, which is not implemented;
+        only the default is accepted.
 
     Returns
     -------
     Z : float
-        Partition function approximated to rep-label R_max.
+        Leading-order partition function Z_0(beta).
 
     Notes
     -----
@@ -641,6 +643,12 @@ def partition_function_character_expansion(
     plaquettes do not share edges.  For general cases, Monte Carlo
     (method) is the right tool.
     """
+    if R_max != 3:
+        raise NotImplementedError(
+            "partition_function_character_expansion: only the leading-order "
+            "term is implemented; R_max has no effect (got R_max="
+            f"{R_max})."
+        )
     p = len(plaquettes)
     if p == 0:
         return 1.0
@@ -708,6 +716,11 @@ def expectation_wilson_loop(
     <W_C> : float
         Leading-order expectation value.
     """
+    if R_max != 3:
+        raise NotImplementedError(
+            "expectation_wilson_loop: only the leading-order term is "
+            f"implemented; R_max has no effect (got R_max={R_max})."
+        )
     loop_tuple = tuple((e.source, e.target) for e in loop_edges)
     # Cyclic canonical form
     def canonicalize(t):

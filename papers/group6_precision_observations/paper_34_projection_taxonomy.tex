@@ -27,6 +27,9 @@ Projection Taxonomy and the Empirical Matches Catalog}
 \author{GeoVac Project}
 \date{May 2026}
 
+% Numeric-registry link (CLAUDE.md sec. 15): renders the literal only.
+\providecommand{\gvq}[2]{#2}
+
 \begin{document}
 \maketitle
 
@@ -1864,12 +1867,12 @@ comparable to electronic-level spacings.  The framework's response to
 this breakdown is structural, not perturbative: the 2D variational
 solver (Paper~13~\S~XIII, Paper~15~\S~VI.D) treats the slow and fast
 variables on equal footing, eliminating the adiabatic approximation
-entirely.  Track~AR (CLAUDE.md~\S~2, v2.0.23) showed that the 4-electron
+entirely.  Track~AR (Paper~17, ``Note added v2.0.24''; v2.0.23) showed that the 4-electron
 LiH adiabatic solver's apparent $D_e$ violation was an artifact of
 the single-channel approximation, not of the natural geometry: the 2D
 variational solver gives $E_\text{min} = -7.79$~Ha (variational bound
 respected, $D_e$ unbound) versus the adiabatic solver's $D_e = +0.49$~Ha
-($5.3\times$ exact).  Track~BQ (CLAUDE.md~\S~2, v2.0.32) further
+($5.3\times$ exact).  Track~BQ (Paper~17, complete solver--PK survey; v2.0.32) further
 established that the $R_\text{eq}$ drift ($+0.30$--$0.37$~bohr per unit $l_\text{max}$, Paper~17)
 in LiH composed geometry is \emph{not} from the adiabatic
 approximation: both the adiabatic and 2D variational solvers produce
@@ -6010,8 +6013,15 @@ $f = 1.553, 0.214, 0.247, 0.252$ at $n_{\max} = 2$--$5$
 $|\langle z\rangle|^2 = 0.913, 0.149, 0.171, 0.175$), i.e.\
 $-8.6\%$ at $n_{\max} = 5$ and approaching Drake from below, with
 $E(2{}^1\!P) = -2.1206$~Ha \emph{above} Drake's $-2.1238$ (variational).
-$n_{\max} \ge 6$ was not re-run (cost);\ the physical residual at the
-table's $n_{\max} = 7$ is owed.  The hop-model reading that follows is
+Re-measured 2026-11-26 at $n_{\max} = 6$ and $7$ (same driver; it
+reproduces $-8.60\%$ at $n_{\max} = 5$):\ $f = 0.2546, 0.2557$, residual
+$\gvq{he_osc_f_phys_n6_pct}{-7.80}\%$ and $\gvq{he_osc_f_phys_n7_pct}{-7.43}\%$, so the $f$ error is still shrinking,
+by decrements that roughly halve ($0.80$, then $0.37$ points); $\omega$
+against Drake's $\Delta E = 0.779881$~Ha is $\gvq{he_osc_omega_phys_n5_pct}{-7.29}\%$, $\gvq{he_osc_omega_phys_n6_pct}{-7.20}\%$ and
+$\gvq{he_osc_omega_phys_n7_pct}{-7.15}\%$ at $n_{\max} = 5, 6, 7$, nearly stalled, and dominated by
+the $1{}^1\!S$ energy, which at $n_{\max} = 7$ lies $59$~mHa above exact
+against $3$~mHa for $2{}^1\!P$.  These are three points; no limit is
+fitted.  The hop-model reading that follows is
 retained as the record and is withdrawn as a helium statement:\ in the
 model, both $\omega$ and $|\langle z\rangle|^2$ \emph{plateau} by
 $n_{\max} = 6$ at wrong limits ($\omega$ $-12\%$ low,
@@ -6038,11 +6048,13 @@ follow-on track per Sprint Calc-He recommendation).
 plateau at $n_{\max} = 7$ as a structural negative exposing a ``small-$Z$
 graph-validity boundary at He''; both belong to the withdrawn hop [retracted 2026-09-25: he-graph-native-hop-headline]
 model.  With helium's physical Hamiltonian the residual is $-8.6\%$ at
-$n_{\max} = 5$ and still shrinking, so the single-focal-length reading
+$n_{\max} = 5$ and still shrinking through $n_{\max} = 7$
+($\gvq{he_osc_f_phys_n7_pct}{-7.43}\%$, above), so the single-focal-length reading
 above is at most a statement about the rate of convergence, not a wrong
 limit; the entry keeps error code \texttt{B} (basis architecture) in
-Table~\ref{tab:offprecision} pending the owed $n_{\max} \ge 6$
-physical re-measurement.
+Table~\ref{tab:offprecision}, on the slow convergence of $f$ and the
+near-stall of $\omega$, which tracks the $1{}^1\!S$ energy error rather
+than the transition.
 
 \textbf{Internal multi-focal Phase D production result (May 9 follow-on).}
 The extended-angular-CI architecture in

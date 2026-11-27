@@ -7,6 +7,84 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.0] - 2026-11-27
+
+**Weave sweeps of tests/ and papers/, and what they turned up: three silent code bugs fixed (screening dropped,
+PK dropped, kwargs ignored), Paper 14's 1-norm comparison put on one convention, Paper 38's strengthening carried
+to 15 stale citers, ~20 weak guards made able to fail. MINOR: QA gate C22 check D widened (PI-directed). PI also
+delegated evidence-backed calls to the PM (memory feedback_decisions_with_recommendations).**
+
+### Fixed (code)
+- geovac/rho_collapse_cache.py + level4_multichannel.py: since 2026-06-04 AngularCache silently dropped Z_A_func,
+  so FastAdiabaticPES.from_core_screening ran on the bare charge (v2.7.0 had removed the capability; before
+  06-04 it raised). Restored compute_nuclear_coupling_screened and the Z_A_func/n_theta kwargs (pre-8d692a0
+  logic). Only tests ever called the path; no published number affected. tests/test_z_eff_injection.py un-skipped
+  + TestScreeningNotDropped (exact analytic shift 2cR_e^2, fire-tested).
+- Silent-kwarg audit (AST scan, 103 unused parameters, top ones read): inter_fiber_coupling.extract_origin_density
+  and compute_overlap_diagnostic dropped PK from 2026-06-05 -- the cause of the 5.18% BeH2 S_avg
+  algebraic-vs-numerical gap (now agree exactly; Paper 17's figures predate the window and stand);
+  composed_qubit build_composed_lih/_beh2/_h2o ignored pk_in_hamiltonian from 06-05 (now honoured; the only
+  non-default caller last ran 04-03); level4 DBOC / FD-2D branches dropped PK (now raise);
+  solve_coupled_channel_radial_spectral, n_electron_solver s4_projection/parity, cusp_factor, downfolding
+  E_core_shift, su2_wilson_gauge R_max, cusp_correction V_NN: honoured or loud. Default paths bit-identical (16
+  checks). tests/test_no_silent_kwargs.py (15, all fire). docs/molecular_refactor_handoff.md rows corrected.
+- mpmath import leaks: qed_two_loop, qed_three_loop, qed_vertex, qed_flat_limit (80), qed_self_energy,
+  dirac_vertex (50) set global precision at import; now scoped (scope_module_precision helper); 105 functions
+  bit-identical; two_loop_self_energy constants scoped. tests/test_mpmath_no_import_leak.py (slow) imports all 248
+  modules; six prolate_allelectron modules leak by design and are listed exactly. Owed: function-level unrestored
+  precision in central_fejer_*, r25_l3_lipschitz_bound, two prolate diagnostics.
+
+### Changed (papers; owner wording or measured values)
+- Paper 14 tab:onenorm: Gaussian He 1-norms were identity-INCLUDED beside identity-excluded GeoVac rows. Restated
+  identity-excluded (He STO-3G 1.688, H2 STO-3G 1.89, cc-pVDZ 33.12, cc-pVTZ 408.41; re-measured); derived columns
+  recomputed (r = ceil(lambda/sqrt(2 eps)) reproduces every GeoVac cell); ratios 4.0x -> 3.1x, 7.3x -> 5.6x in
+  abstract, body, synthesis, README; tab:qwc Gaussian rows restated non-identity. Registry: entries MEASURED,
+  42.95 / 530.47 retired unless labelled identity-included. Guard tests/test_paper14_onenorm_convention.py (5/5).
+- Paper 8: Sturmian 1-norms with the v6.20.0 R^k fix: 25.3 / 235 Ha, 2.3x / 3.2x (k = 1.812, identity-excluded;
+  3.7x at the energy-optimal k); identity convention stated beside the Pauli counts; "disadvantaged" scoped to
+  Loewdin encoding with Paper 60's metric-free form.
+- Paper 34: owed n_max >= 6 He 2^1P physical point measured: f -8.60 / -7.80 / -7.43% at n_max 5/6/7 (still
+  shrinking, halving steps), omega -7.29 / -7.20 / -7.15% (stalled on the 1^1S deficit); three points, no fit.
+- Paper 27: printed A = 8.16 (hop model) not reproduced; restated to the measured 8.13 on Z in {2,3,4,6,8,10}
+  with a note (PM decision under the new delegation); test now pins the paper value.
+- Paper 38 owner-strengthening propagated: the tapered bound d_GH <= pi^2/(n+1) [INTERNAL THEOREM] was still
+  [MEASURED] at 15 loci (Papers 7, 32, 39, 40, 42, 50, 57, field guide, claims register); Paper 32 / 57 / group3
+  synthesis / field guide "almost-commutative convergence open" split into matrix_extension [INTERNAL THEOREM],
+  gauge_window [INTERNAL THEOREM + MEASURED], gauge metric + Dirac seminorm [OPEN]. C16 entry
+  p38-taper-rate-measured (fires on all 15 old loci, silent on new).
+- Weave B small fixes: Paper 14 QED-on-S^3 "open slot" -> Paper 18; Paper 17 "deferred" core-valence exchange ->
+  Paper 19's negative; Paper 11 future-work sentence; group4 synthesis cites Paper 62 for matched accuracy; Paper
+  8 identity convention; CLAUDE.md citations in Papers 17/19/34/35 repointed; "sprint timeframe" (C18) removed
+  from Papers 14/20; Paper 33 "test owed" -> tests/test_paper33_physical_vertex.py.
+
+### Changed (QA gate, MINOR)
+- C22 check D widened: scope = every test that backs a paper by name OR citation (matrix row or live paper);
+  detection reads every non-docstring string constant through the AST (paths into debug/ via variables, file
+  loads, data paths), debug/qa exempt. The old check (test_paper* only, two regexes) never saw the four
+  Tannakian tests or the Paper 63 four-centre test. Selftest gains one synthetic probe per form + exempt forms.
+  Baseline 4 -> 23 (better detection, not new debt; mirror roster updated). docs/qa/criteria.md, qa.md.
+
+### Added (tests and modules)
+- docs/weave/2026-11-26_tests.md, 2026-11-26_papers.md (sweep records).
+- Guards made able to fail: Paper 11 H2+ now vs an independent 40-digit route (agrees with Peek to 13 decimals;
+  solver within 1e-14; was 1e-4); casimir_ci vs an independent sympy determinant route (1e-16); Paper 56
+  `assert True` x2 replaced by computation / deleted; BeH2 S_avg in-body xfail removed (gap now closed, 1e-8);
+  Paper 27 bands tightened; Paper 12 importorskip -> hard imports.
+- tests/test_weave_twin_routes.py (21): prolate float vs mpmath (4.5e-16), Hylleraas-Eckart vs two independent
+  routes (the existing closed-form test was circular), cross_block_h1 vs Shibuya-Wulfman, level4 sigma vs
+  multichannel, casimir_ci vs LatticeIndex (grid-limited 1.8e-4).
+- tests/test_weave_drift_guards_2.py (20): vertex rule (7 copies), D(s) (5 copies, 1e-40), alpha (all CODATA
+  2018; hopf_bundle's 2022 value deliberate).
+- geovac/tannakian_drivers.py, geovac/four_centre_slice/, tests/data/fx_four_centre/: paper-backing tests no
+  longer load from debug/ (bit-identical).
+- Nine retired-API skipped tests archived (docs/archived_code.md). tests/test_general_builder BeH2 PK check now
+  pins the documented placeholder-PK convention (4.5-5.1%).
+
+### Records
+- Ledger + sec. 3: RE-CHECK of the W1e cross-block row (converged grid 16.7x vs 16.5x; stands);
+  RE-MEASUREMENT of the Sturmian 1-norm inflation (2.3-3.2x / 2.75-4.35x; lesson stands).
+- LiH L1 (docs/predictions/2026-11-26_avery_lih_L1.md): builder accepts ZA != ZB; run in progress, not scored.
+
 ## [v6.20.1] - 2026-11-26
 
 **Archive moves (weave item 5, PI-approved), with a move log; four Tannakian test files that had not collected since

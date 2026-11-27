@@ -826,7 +826,7 @@ $9.37\times10^{-4}$, $5.82\times10^{-4}$; $\delta_B = 0.2028$ exactly
 $\tilde{w}_B \propto 1/Z$ exactly (from $0.0877$ at $Z=2$), so the
 single-variable fit and the $Z$-fit coincide:\
 $\gamma = -\alpha_Z = 2.565$, $A = 16.5$, $R^2 = 0.995$ (model:\
-$\gamma = 2.383$, $A = 8.16$, $\alpha_Z = -2.613$).  The hop had been
+$\gamma = 2.383$, $A = 8.13$, $\alpha_Z = -2.613$).  The hop had been
 lowering the small-$Z$ slope; the physical $\gamma_{\mathrm{loc}}(Z{=}2)$
 is $3.16$ (model $2.64$).
 (ii) The large-$Z$ local slopes ($Z:15\to30$) are hardly moved, as
@@ -846,9 +846,12 @@ record and labelled as such.
 
 \paragraph*{Numerical confirmation (hop-augmented model).}  Three calibrations pin
 Eq.~\eqref{eq:pred2_universal}.  (i) He-like isoelectronic
-sequence at $n_{\max}=3$, $Z\in\{2,\ldots,10\}$ gives
-$\gamma = 2.383$, $A = 8.16$, $R^{2}=0.998$ in the single-variable
-form $S_B = A\tilde{w}_B^{\gamma}$; this is equivalent to
+sequence at $n_{\max}=3$, $Z\in\{2,3,4,6,8,10\}$ gives
+$\gamma = 2.383$, $A = 8.13$, $R^{2}=0.998$ in the single-variable
+form $S_B = A\tilde{w}_B^{\gamma}$ (re-measured 2026-11-26; the $A = 8.16$
+printed earlier, with the range written as $Z\in\{2,\ldots,10\}$, is not
+reproduced by either $Z$ set, and the full range $Z = 2,\ldots,10$ gives
+$A = 7.90$); this is equivalent to
 Eq.~\eqref{eq:pred2_universal} because $\delta_B$ is essentially
 constant at $0.20$ across the He-like family.  The companion
 $Z$-scaling fit $S_B\sim Z^{\alpha_Z}$ gives
@@ -1222,7 +1225,7 @@ test in the codebase.
     pinned by a test.
   \item Table~\ref{tab:ep2c} and
     Eq.~\eqref{eq:pred2_universal} (the dimensionless power law
-    $S_B = 8.16\,\tilde{w}_B^{2.383}$, $R^{2}=0.998$):
+    $S_B = 8.13\,\tilde{w}_B^{2.383}$, $R^{2}=0.998$):
     \textbf{Verified} by
     \texttt{tests/test\_paper27\_entropy.py::\allowbreak
     test\_paper27\_ep2c\_dimensionless\_power\_law}.

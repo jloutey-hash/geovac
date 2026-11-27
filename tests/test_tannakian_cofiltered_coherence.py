@@ -8,26 +8,15 @@ panel level, transitivity, and the group-hom property — the structural
 ingredients for the inverse-limit Aut^⊗(ω)^(∞) = G_a^∞ ⋊ SL_2.
 """
 
-import importlib.util
-from pathlib import Path
 
 from sympy import Matrix, Rational, eye
 
 from geovac.pro_system import primitive_generators
 
 
-def _load_driver():
-    repo_root = Path(__file__).parent.parent
-    # repointed 2026-11-26: the driver moved to debug/archive/q5p_tannakian/ in the v6.7.2 sweep and
-    # this file had not collected since; promoting the driver out of debug/ is owed (C22 check D).
-    driver_path = repo_root / "debug" / "archive" / "q5p_tannakian" / "compute_q5p_tc2d_cofiltered_coherence.py"
-    spec = importlib.util.spec_from_file_location("tc2d_driver", driver_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-driver = _load_driver()
+# The driver functions live in geovac.tannakian_drivers (promoted 2026-11-26 from the sprint driver in
+# debug/archive/q5p_tannakian/, which stays as the record; C22 check D).
+import geovac.tannakian_drivers as driver  # noqa: E402
 
 
 # ---------------------------------------------------------------------

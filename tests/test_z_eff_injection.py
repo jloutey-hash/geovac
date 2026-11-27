@@ -8,13 +8,17 @@ Validates:
 4. Pauli projector removes one eigenvalue from spectrum
 5. Integration test: CoreScreening + Level 4 for LiH-like system
 
-REDIRECT NOTE 2026-05-23 (Cleanup Track B): the previous version of this file
-also tested compute_nuclear_coupling_screened and build_angular_hamiltonian's
-Z_A_func kwarg, both of which were removed from geovac/level4_multichannel.py
-in v2.7.0 (commit 8d692a0). The Z_A_func path is now provided exclusively by
-geovac/rho_collapse_cache.py::AngularCache (still live), which the remaining
-tests here exercise correctly. The dead TestBackwardCompatibility class was
-extracted to tests/_archive/superseded/test_z_eff_injection_screened_hamiltonian.py.
+REPAIR NOTE 2026-11-26: v2.7.0 (commit 8d692a0) deleted
+compute_nuclear_coupling_screened and build_angular_hamiltonian's Z_A_func
+kwarg; a 2026-06-04 edit then stopped AngularCache.build_for_R from passing
+Z_A_func/n_theta at all, so FastAdiabaticPES.from_core_screening silently ran
+on the bare nuclear charge. Both are restored (pre-8d692a0 logic). The three
+classes that were skipped under a production-bug marker run again, and
+TestScreeningNotDropped rejects the silent drop with an exact analytic shift:
+Z_eff(r) = Z_A - c r (r in bohr) makes the quadrature correction the
+constant c R_e, so every channel-diagonal element gains exactly 2 c R_e^2 and
+every angular eigenvalue shifts by 2 c R_e^2. (The 2026-05-23 TestBackwardCompatibility extraction is still at
+tests/_archive/superseded/test_z_eff_injection_screened_hamiltonian.py.)
 """
 
 import numpy as np
@@ -65,22 +69,6 @@ def _h2_energy_screened(R: float = 1.4, l_max: int = 2, n_alpha: int = 100,
 # Test 2: Z_A_func callable smoke test (via PES)
 # ---------------------------------------------------------------------------
 
-# PRODUCTION BUG (flagged 2026-05-23 Cleanup Track B): The Z_A_func flow in
-# geovac/rho_collapse_cache.py::AngularCache.build_for_R passes Z_A_func and
-# n_theta kwargs to geovac/level4_multichannel.py::build_angular_hamiltonian,
-# but that function's signature no longer accepts those kwargs (removed in
-# v2.7.0, commit 8d692a0). The test classes below are correct but the live
-# production code path is broken. Skipping until a future PI-directed sprint
-# repairs either the caller or the callee.
-_Z_A_FUNC_PRODUCTION_BUG = pytest.mark.skip(
-    reason="Production bug: rho_collapse_cache.AngularCache.build_for_R passes "
-    "Z_A_func/n_theta to build_angular_hamiltonian which no longer accepts them "
-    "(v2.7.0 refactor drift). Flagged by Cleanup Track B 2026-05-23 for future "
-    "PI-directed repair sprint."
-)
-
-
-@_Z_A_FUNC_PRODUCTION_BUG
 class TestCallableSmoke:
     """Z_A_func = lambda r: 1.0 must match constant Z_A=1.0 PES result."""
 
@@ -107,7 +95,6 @@ class TestCallableSmoke:
 # Test 3: Z_eff changes energies
 # ---------------------------------------------------------------------------
 
-@_Z_A_FUNC_PRODUCTION_BUG
 class TestZEffShift:
     """Enhanced Z near nucleus should lower the energy."""
 
@@ -132,6 +119,91 @@ class TestZEffShift:
             f"Enhanced Z_A should lower energy: "
             f"E_enhanced={E_enhanced:.6f} >= E_standard={E_standard:.6f}"
         )
+
+
+# ---------------------------------------------------------------------------
+# Test 3b: the screened charge must reach the Hamiltonian (silent-drop guard)
+# ---------------------------------------------------------------------------
+
+class TestScreeningNotDropped:
+    """Rejects the 2026-06-04..2026-11-26 behaviour in which Z_A_func was
+    accepted and ignored.
+
+    Exact analytic route: for Z_eff(r) = Z_A - c r the correction
+    -(Z_eff - Z_A)/r is the constant c R_e (r = R_e * r_dimless), and the
+    Legendre functions are orthonormal at fixed m, so the screened
+    Hamiltonian equals the bare one plus 2 c R_e^2 on every
+    channel-diagonal element (one c from each electron) and nothing
+    off-diagonal.  A dropped Z_A_func gives shift 0; a sign error gives
+    -2 c R_e^2; a missing electron gives c R_e^2.
+    """
+
+    C = 0.3
+
+    def _alpha(self, n_alpha: int = 30) -> np.ndarray:
+        h = (np.pi / 2) / (n_alpha + 1)
+        return (np.arange(n_alpha) + 1) * h
+
+    @pytest.mark.parametrize("m_max,z0", [(0, 0.0), (1, 0.0), (0, 0.35)])
+    def test_hamiltonian_linear_screening_exact_shift(self, m_max, z0):
+        alpha = self._alpha()
+        rho, R_e, Z_A, Z_B = 0.6, 1.7, 3.0, 1.0
+        kw = dict(l_max=2, Z=Z_A, m_max=m_max, Z_A=Z_A, Z_B=Z_B, z0=z0)
+        H0 = build_angular_hamiltonian(alpha, rho, R_e, **kw)
+        H1 = build_angular_hamiltonian(
+            alpha, rho, R_e, **kw,
+            Z_A_func=lambda r: Z_A - self.C * r, n_theta=16,
+        )
+        expected = 2.0 * self.C * R_e ** 2
+        D = H1 - H0
+        assert np.max(np.abs(D - expected * np.eye(len(H0)))) < 1e-10
+
+    def test_constant_func_is_bit_compatible(self):
+        alpha = self._alpha()
+        kw = dict(l_max=2, Z=3.0, Z_A=3.0, Z_B=1.0)
+        H0 = build_angular_hamiltonian(alpha, 0.6, 1.7, **kw)
+        H1 = build_angular_hamiltonian(alpha, 0.6, 1.7, **kw,
+                                       Z_A_func=lambda r: 3.0)
+        assert np.max(np.abs(H1 - H0)) < 1e-12
+
+    def test_angular_cache_passes_screening_through(self):
+        """The exact shift must survive the AngularCache path (where the
+        drop lived): mu_nu(rho_i) shifts by 2 c R_e(rho_i)^2."""
+        R = 3.0
+        common = dict(Z_A=3.0, Z_B=1.0, l_max=1, n_alpha=30, n_eig=2)
+        c0 = AngularCache(**common)
+        c1 = AngularCache(**common, Z_A_func=lambda r: 3.0 - self.C * r,
+                          n_theta=16)
+        c0.build_for_R(R, n_rho=20)
+        c1.build_for_R(R, n_rho=20)
+        R_e = R / (2.0 * c0.rho_grid)
+        expected = 2.0 * self.C * R_e ** 2
+        diff = c1.mu_curves - c0.mu_curves
+        assert np.max(np.abs(diff - expected[None, :])) < 1e-8 * max(
+            1.0, float(np.max(expected)))
+
+    def test_from_core_screening_changes_curve(self):
+        """from_core_screening with a non-constant Z_eff must differ from
+        the bare-charge cache."""
+
+        class _Screen:
+            Z = 3.0
+
+            @staticmethod
+            def z_eff(r):
+                r = np.asarray(r, dtype=float)
+                return 3.0 - 2.0 * (1.0 - (1.0 + 2.69 * r)
+                                    * np.exp(-2.0 * 2.69 * r))
+
+        pes = FastAdiabaticPES.from_core_screening(
+            _Screen(), Z_B=1.0, l_max=1, n_alpha=30, n_theta=24)
+        pes.cache.build_for_R(3.0, n_rho=20)
+        bare = AngularCache(Z_A=3.0, Z_B=1.0, l_max=1, n_alpha=30)
+        bare.build_for_R(3.0, n_rho=20)
+        diff = pes.cache.mu_curves[0] - bare.mu_curves[0]
+        # screening weakens attraction -> raises mu everywhere it bites
+        assert np.max(diff) > 1e-2
+        assert np.min(diff) > -1e-10
 
 
 # ---------------------------------------------------------------------------
@@ -236,7 +308,6 @@ class TestPauliProjectorEffect:
 # Test 6: Integration test — CoreScreening + Level 4 for LiH
 # ---------------------------------------------------------------------------
 
-@_Z_A_FUNC_PRODUCTION_BUG
 class TestIntegrationLiH:
     """
     Construct CoreScreening for Z=3, inject into Level 4 with Z_B=1.

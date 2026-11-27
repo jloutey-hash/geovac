@@ -542,6 +542,15 @@ class CuspFactorSolver:
         channels : list
             Channel labels.
         """
+        # The cusp-modified solver has no core / PK term.  These kwargs
+        # exist for signature parity with Level4SpectralAngular.solve; refuse
+        # a non-empty value instead of silently dropping it (2026-11-27).
+        if core_potentials or pk_potentials:
+            raise NotImplementedError(
+                "CuspFactorSolver.solve: core_potentials / pk_potentials are "
+                "not implemented in the cusp-factor basis; pass None."
+            )
+
         # Build cusp-modified basis for this R_e
         channel_phi = self._build_modified_basis(R_e)
 

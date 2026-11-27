@@ -99,6 +99,7 @@ from geovac.qed_self_energy import (
     _vertex_allowed,
     _so4_channel_count,
 )
+from geovac.qed_two_loop import scope_module_precision
 
 __all__ = [
     "ls8a_prefactor_MHz",
@@ -114,10 +115,13 @@ __all__ = [
 # Constants
 # ---------------------------------------------------------------------------
 
-ALPHA = mpmath.mpf(1) / mpmath.mpf("137.035999084")
-HA_TO_MHZ = mpmath.mpf("6579683920.502")  # Hartree frequency in MHz
-C_2S_LITERATURE = mpmath.mpf("0.53895")  # B_40, Eides et al. Phys. Rep. 342 (2001) Eq. (59)
-LS7_REFERENCE_2S_MHZ = mpmath.mpf("0.12736")  # B_40 x 0.23631 MHz at 2S (Table II sum 0.127 MHz)
+# Built at 50 digits: the precision qed_self_energy used to set globally at
+# import, which these constants inherited (that import no longer leaks).
+with mpmath.workdps(50):
+    ALPHA = mpmath.mpf(1) / mpmath.mpf("137.035999084")
+    HA_TO_MHZ = mpmath.mpf("6579683920.502")  # Hartree frequency in MHz
+    C_2S_LITERATURE = mpmath.mpf("0.53895")  # B_40, Eides et al. Phys. Rep. 342 (2001) Eq. (59)
+    LS7_REFERENCE_2S_MHZ = mpmath.mpf("0.12736")  # B_40 x 0.23631 MHz at 2S (Table II sum 0.127 MHz)
 
 
 def ls8a_prefactor_MHz(n: int = 2, Z: int = 1) -> mpmath.mpf:
@@ -411,3 +415,8 @@ def verdict(c_2s_value: mpmath.mpf) -> Dict[str, object]:
         "verdict_tier": tier,
         "sign_correct": (c_2s_value * target > 0),
     }
+
+
+# Every function above runs at >= 80 digits, scoped per call: the precision its
+# sums ran at when qed_self_energy/qed_vertex set it globally at import.
+scope_module_precision(globals(), 80)

@@ -8,24 +8,13 @@ n_max = 3 (fast) and n_max = 4 (slow). The n_max = 4 test confirms the
 pattern is not isolated to the smallest non-trivial cutoff.
 """
 
-import importlib.util
-from pathlib import Path
 
 import pytest
 
 
-def _load_driver():
-    repo_root = Path(__file__).parent.parent
-    # repointed 2026-11-26: the driver moved to debug/archive/q5p_tannakian/ in the v6.7.2 sweep and
-    # this file had not collected since; promoting the driver out of debug/ is owed (C22 check D).
-    driver_path = repo_root / "debug" / "archive" / "q5p_tannakian" / "compute_q5p_tc2c_higher_cutoff.py"
-    spec = importlib.util.spec_from_file_location("tc2c_driver", driver_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-driver = _load_driver()
+# The driver functions live in geovac.tannakian_drivers (promoted 2026-11-26 from the sprint driver in
+# debug/archive/q5p_tannakian/, which stays as the record; C22 check D).
+import geovac.tannakian_drivers as driver  # noqa: E402
 
 
 def test_tc2c_at_n_max_3():

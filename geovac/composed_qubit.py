@@ -965,6 +965,10 @@ def build_composed_lih(
         PK barrier width exponent (bohr⁻²). If None, uses Paper 17 default.
     verbose : bool
         Print progress and results.
+    pk_in_hamiltonian : bool
+        If True (default), the PK matrix is added to h1. If False, PK is
+        computed and returned as ``h1_pk`` but kept OUT of h1 (classical
+        partitioning, Track BF). No effect when include_pk=False.
 
     Returns
     -------
@@ -1029,7 +1033,11 @@ def build_composed_lih(
         h1[idx, idx] = -Z_B**2 / (2.0 * n**2)
 
     # --- PK pseudopotential on valence-Li orbitals (Paper 17 Sec IV) ---
+    # pk_in_hamiltonian=False: PK is computed into h1_pk (returned) but NOT
+    # added to h1 -- the classical-partitioning mode (Track BF).  This kwarg
+    # was a silent no-op from 2026-06-05 to 2026-11-27; honoured again.
     n_pk_nonzero = 0
+    h1_pk = np.zeros((M, M))
     if include_pk:
         # Resolve PK parameters
         if A_pk is None or B_pk is None:
@@ -1055,7 +1063,9 @@ def build_composed_lih(
         for i in range(M_val_li):
             for j in range(M_val_li):
                 if abs(h1_pk_val_li[i, j]) > 1e-15:
-                    h1[offset_val_li + i, offset_val_li + j] += h1_pk_val_li[i, j]
+                    h1_pk[offset_val_li + i, offset_val_li + j] += h1_pk_val_li[i, j]
+                    if pk_in_hamiltonian:
+                        h1[offset_val_li + i, offset_val_li + j] += h1_pk_val_li[i, j]
                     n_pk_nonzero += 1
 
         if verbose:
@@ -1082,7 +1092,12 @@ def build_composed_lih(
     # overlap which decays exponentially with R.
     n_cross_nuc_estimate = M_val_li**2 + M_val_h**2
 
-    h1_desc = "diagonal + PK" if include_pk else "diagonal only"
+    if include_pk and pk_in_hamiltonian:
+        h1_desc = "diagonal + PK"
+    elif include_pk:
+        h1_desc = "diagonal only (PK computed separately, h1_pk)"
+    else:
+        h1_desc = "diagonal only"
     if verbose:
         print(f"[composed_qubit] h1 constructed ({M}x{M}), {h1_desc}")
         if not include_pk:
@@ -1230,6 +1245,7 @@ def build_composed_lih(
         'gaussian_lih_sto3g_qubits': 12,
         'wall_time_s': elapsed,
         'include_pk': include_pk,
+        'pk_in_hamiltonian': pk_in_hamiltonian,
         'A_pk': A_pk if include_pk else None,
         'B_pk': B_pk if include_pk else None,
         'n_pk_nonzero': n_pk_nonzero,
@@ -1254,6 +1270,7 @@ def build_composed_lih(
 
     # Attach non-serializable objects for programmatic use
     results['h1'] = h1
+    results['h1_pk'] = h1_pk
     results['eri'] = eri
     results['qubit_op'] = qubit_op
     results['fermion_op'] = fermion_op
@@ -1893,7 +1910,7 @@ def build_composed_beh2(
     A_pk: Optional[float] = None,
     B_pk: Optional[float] = None,
     verbose: bool = True,
-    pk_in_hamiltonian: bool = True,  # Accepted for backward compat (2026-06-04)
+    pk_in_hamiltonian: bool = True,
 ) -> Dict[str, Any]:
     """
     Build the composed BeH2 qubit Hamiltonian and count Pauli terms.
@@ -1935,6 +1952,10 @@ def build_composed_beh2(
         PK parameters. If None, uses Z²-scaled He-like defaults.
     verbose : bool
         Print progress and results.
+    pk_in_hamiltonian : bool
+        If True (default), PK is added to h1. If False, PK is computed and
+        returned as ``h1_pk`` but kept out of h1. No effect when
+        include_pk=False.
 
     Returns
     -------
@@ -2033,7 +2054,10 @@ def build_composed_beh2(
         h1[offset_b2_h + i, offset_b2_h + i] = -Z_B**2 / (2.0 * n**2)
 
     # --- PK pseudopotential on bond-Be orbitals ---
+    # pk_in_hamiltonian=False: PK computed into h1_pk but kept out of h1
+    # (a silent no-op 2026-06-05..2026-11-27; honoured again).
     n_pk_nonzero = 0
+    h1_pk = np.zeros((M, M))
     if include_pk:
         if A_pk is None or B_pk is None:
             pk_defaults = _PK_HELIKE_DEFAULTS.get(Z_A)
@@ -2060,14 +2084,18 @@ def build_composed_beh2(
         for i in range(M_bond_be):
             for j in range(M_bond_be):
                 if abs(h1_pk_bond_be[i, j]) > 1e-15:
-                    h1[offset_b1_be + i, offset_b1_be + j] += h1_pk_bond_be[i, j]
+                    h1_pk[offset_b1_be + i, offset_b1_be + j] += h1_pk_bond_be[i, j]
+                    if pk_in_hamiltonian:
+                        h1[offset_b1_be + i, offset_b1_be + j] += h1_pk_bond_be[i, j]
                     n_pk_nonzero += 1
 
         # Apply to bond 2 Be block (identical values)
         for i in range(M_bond_be):
             for j in range(M_bond_be):
                 if abs(h1_pk_bond_be[i, j]) > 1e-15:
-                    h1[offset_b2_be + i, offset_b2_be + j] += h1_pk_bond_be[i, j]
+                    h1_pk[offset_b2_be + i, offset_b2_be + j] += h1_pk_bond_be[i, j]
+                    if pk_in_hamiltonian:
+                        h1[offset_b2_be + i, offset_b2_be + j] += h1_pk_bond_be[i, j]
                     n_pk_nonzero += 1
 
         if verbose:
@@ -2076,7 +2104,9 @@ def build_composed_beh2(
             print(f"  PK diagonal range: [{diag_pk.min():.6f}, {diag_pk.max():.6f}] Ha")
 
     if verbose:
-        h1_desc = "diagonal + PK" if include_pk else "diagonal only"
+        h1_desc = ("diagonal + PK" if (include_pk and pk_in_hamiltonian)
+                   else "diagonal only (PK in h1_pk)" if include_pk
+                   else "diagonal only")
         print(f"[composed_beh2] h1 constructed ({M}x{M}), {h1_desc}")
 
     # --- Construct ERI (M x M x M x M) in chemist notation ---
@@ -2226,6 +2256,7 @@ def build_composed_beh2(
         'Z_eff_val': Z_eff_val,
         'wall_time_s': elapsed,
         'include_pk': include_pk,
+        'pk_in_hamiltonian': pk_in_hamiltonian,
         'A_pk': A_pk if include_pk else None,
         'B_pk': B_pk if include_pk else None,
         'n_pk_nonzero': n_pk_nonzero,
@@ -2252,6 +2283,7 @@ def build_composed_beh2(
 
     # Attach non-serializable objects
     results['h1'] = h1
+    results['h1_pk'] = h1_pk
     results['eri'] = eri
     results['qubit_op'] = qubit_op
     results['fermion_op'] = fermion_op
@@ -2486,7 +2518,7 @@ def build_composed_h2o(
     A_pk: Optional[float] = None,
     B_pk: Optional[float] = None,
     verbose: bool = True,
-    pk_in_hamiltonian: bool = True,  # Accepted for backward compat (2026-06-04)
+    pk_in_hamiltonian: bool = True,
 ) -> Dict[str, Any]:
     """
     Build the composed H2O qubit Hamiltonian and count Pauli terms.
@@ -2540,6 +2572,10 @@ def build_composed_h2o(
         PK parameters. If None, uses Z²-scaled He-like defaults for Z=8.
     verbose : bool
         Print progress and results.
+    pk_in_hamiltonian : bool
+        If True (default), PK is added to h1. If False, PK is computed and
+        returned as ``h1_pk`` but kept out of h1. No effect when
+        include_pk=False.
 
     Returns
     -------
@@ -2629,7 +2665,10 @@ def build_composed_h2o(
         h1[offset_lp2 + i, offset_lp2 + i] = -Z_eff_val**2 / (2.0 * n**2)
 
     # --- PK pseudopotential on all O-side valence blocks ---
+    # pk_in_hamiltonian=False: PK computed into h1_pk but kept out of h1
+    # (a silent no-op 2026-06-05..2026-11-27; honoured again).
     n_pk_nonzero = 0
+    h1_pk = np.zeros((M, M))
     if include_pk:
         if A_pk is None or B_pk is None:
             pk_defaults = _PK_HELIKE_DEFAULTS.get(Z_O)
@@ -2657,7 +2696,9 @@ def build_composed_h2o(
             for i in range(M_val_o):
                 for j in range(M_val_o):
                     if abs(h1_pk_val_o[i, j]) > 1e-15:
-                        h1[offset + i, offset + j] += h1_pk_val_o[i, j]
+                        h1_pk[offset + i, offset + j] += h1_pk_val_o[i, j]
+                        if pk_in_hamiltonian:
+                            h1[offset + i, offset + j] += h1_pk_val_o[i, j]
                         n_pk_nonzero += 1
 
         if verbose:
@@ -2666,7 +2707,9 @@ def build_composed_h2o(
             print(f"  PK diagonal range: [{diag_pk.min():.6f}, {diag_pk.max():.6f}] Ha")
 
     if verbose:
-        h1_desc = "diagonal + PK" if include_pk else "diagonal only"
+        h1_desc = ("diagonal + PK" if (include_pk and pk_in_hamiltonian)
+                   else "diagonal only (PK in h1_pk)" if include_pk
+                   else "diagonal only")
         print(f"[composed_h2o] h1 constructed ({M}x{M}), {h1_desc}")
 
     # --- Construct ERI (M x M x M x M) in chemist notation ---
@@ -2820,6 +2863,7 @@ def build_composed_h2o(
         'Z_eff_val': Z_eff_val,
         'wall_time_s': elapsed,
         'include_pk': include_pk,
+        'pk_in_hamiltonian': pk_in_hamiltonian,
         'A_pk': A_pk if include_pk else None,
         'B_pk': B_pk if include_pk else None,
         'n_pk_nonzero': n_pk_nonzero,
@@ -2847,6 +2891,7 @@ def build_composed_h2o(
 
     # Attach non-serializable objects
     results['h1'] = h1
+    results['h1_pk'] = h1_pk
     results['eri'] = eri
     results['qubit_op'] = qubit_op
     results['fermion_op'] = fermion_op

@@ -57,7 +57,11 @@ from geovac import neumann_vee_general_m as ngm
 from geovac import prolate_recondition as pr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "debug"))
-multiexp_vee_xtable = pytest.importorskip("multiexp_vee_xtable")
+# Hard imports (was pytest.importorskip, /weave tests sweep 2026-11-26): the
+# two modules live in debug/ (prunable); a prune must turn this guard RED, not
+# silently skip it.  Promoting both into geovac/ is owed.
+import multiexp_vee_xtable  # noqa: E402
+import multiexp_overlap_poc  # noqa: E402
 
 DPS = 40
 ALPHA = 1.40
@@ -186,7 +190,7 @@ class TestDegenerateReduction:
         covers the matrix however badly it selects.
         """
         mp.mp.dps = DPS
-        poc = pytest.importorskip("multiexp_overlap_poc")
+        poc = multiexp_overlap_poc
         alpha_of = poc.alpha_of_split(1, 1.60, 1.00)
         fns = _fns(2, 2, 0, alpha=1.60)
         rates = multiexp_vee_xtable.pair_rates(fns, alpha_of)

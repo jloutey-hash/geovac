@@ -1183,7 +1183,7 @@ Four checks:
 | **A** | claim-matrix rows cite tests that exist — the direction C13 cannot see, since C13 gates *papers*, not the matrix |
 | **B** | `test_paperNN_*` names a paper with a real `.tex`, under **both** conventions (`paper_14_*.tex`, `Paper_7_*.tex`) |
 | **C** | no matrix row backs a claim whose wording is in the **C16** registry without a withdrawal flag |
-| **D** | paper-backing tests do not import from `debug/`, which §9 prunes over time |
+| **D** | paper-backing tests (`test_paperNN_*`, or cited by a matrix row or a live paper) do not depend on `debug/`, which §9 prunes over time: no `debug.X` import, no debug/ on `sys.path`, no non-docstring string constant pointing into debug/ (path pieces, data files, a variable later put on `sys.path`). `debug/qa/` is exempt (the gates live there). Widened 2026-11-27, PI-directed |
 
 **C reuses C16's patterns rather than copying them.** Duplicated registries
 drift, and a claim retired in one and live in the other is precisely the
@@ -1192,9 +1192,23 @@ class both exist to prevent.
 **A and D ratchet** against `debug/qa/test_claim_backing_baseline.json`
 (the C20 pattern), and **print the baseline size on every run**. A ratchet
 that hides its own size is how debt becomes permanent. Current baseline:
-**0 dangling rows, 3 paper-backing tests importing `debug/`** (P26, P27 ×2).
+**0 dangling rows, 23 paper-backing tests depending on `debug/`** (2026-11-27).
 Clearing those means relocating the imported modules into `geovac/` or
 `tests/` — a real refactor, so the ratchet holds the line meanwhile.
+
+**The 2026-11-27 widening, and why.** Until then D scanned only
+`test_paper*.py` and only two forms (`import debug.X`; a literal `"debug"`
+inside a `sys.path.insert(...)` call). A debug-promotion pass found two
+clusters it had never seen: four Tannakian tests (not named `test_paper*`)
+that loaded drivers from `debug/` **by file path**, and a Paper 63 test that
+put `debug/` on `sys.path` **through a variable**. Both had silently failed
+to collect after the v6.7.2 debug sweep. D now reads every non-docstring
+string constant through the AST, so any spelling of a path into `debug/`
+is seen, and its scope is every test that backs a paper by name or by
+citation. The widening surfaced 19 further dependent tests (baseline 4 ->
+23); `--selftest` carries one synthetic probe per dependency form plus the
+exempt forms (debug/qa path, docstring, comment), so the detector itself
+is proved to fire and to stay silent.
 
 ### The regex lesson, worth keeping
 

@@ -31,6 +31,98 @@ from geovac.prolate_spheroidal_lattice import (
     fit_spectroscopic_constants,
 )
 
+from functools import lru_cache
+
+# External literature value (Peek 1965), quoted to 13 decimals.
+PEEK_E_TOTAL_R2 = -0.6026342144949
+# Exact H2+ equilibrium bond length (Bates-Ledsham-Stewart 1953 / Peek), bohr.
+EXACT_R_EQ = 1.99719
+
+
+@lru_cache(maxsize=None)
+def _independent_h2plus_e_total_r2() -> float:
+    """Independent high-precision H2+ 1s sigma_g total energy at R = 2 bohr.
+
+    Second route written for the /weave tests sweep (2026-11-26); it shares
+    no code with geovac.prolate_spheroidal_lattice:
+      * angular equation -d/deta (1-eta^2) dY/deta - p^2 eta^2 Y = lam Y in
+        normalized even Legendre functions (eta matrix exact, eta^2 = eta.eta);
+      * radial equation -d/dxi (xi^2-1) dX/dxi + (p^2 xi^2 - 2R xi) X = -lam X
+        in e^{-p t} L_k(2 p t), t = xi - 1, every matrix element an EXACT
+        rational Laguerre moment int s^a L_k L_j e^{-s} ds (Fractions, no
+        quadrature), evaluated in mpmath at 40 digits;
+      * p^2 = -E_el R^2 / 2 from mu_rad(p) + lam_ang(p) = 0.
+    Measured: (N_rad, N_ang) = (24, 16) gives -0.60263421449494645...;
+    (50, 40) gives -0.602634214494946461509 (converged to ~1e-23).  Agrees
+    with Peek's -0.6026342144949 to all 13 quoted decimals.
+    """
+    from fractions import Fraction
+    from math import factorial
+    import mpmath as mp
+
+    with mp.workdps(40):
+        R = mp.mpf(2)
+        N, L = 24, 16
+
+        def lag(k):
+            return [Fraction((-1) ** j * factorial(k),
+                             factorial(k - j) * factorial(j) ** 2)
+                    for j in range(k + 1)]
+
+        def dminus_half(c):
+            d = [c[j] * j for j in range(1, len(c))] + [Fraction(0)]
+            return [d[i] - c[i] / 2 for i in range(len(c))]
+
+        def mom(a, b, sh):
+            return sum(x * y * factorial(i + j + sh)
+                       for i, x in enumerate(a) if x
+                       for j, y in enumerate(b) if y)
+
+        Ls = [lag(k) for k in range(N)]
+        Ds = [dminus_half(c) for c in Ls]
+
+        def to_mp(rows):
+            return mp.matrix([[mp.mpf(x.numerator) / x.denominator for x in r]
+                              for r in rows])
+
+        M = {a: to_mp([[mom(Ls[k], Ls[j], a) for j in range(N)]
+                       for k in range(N)]) for a in (0, 1, 2)}
+        K = {a: to_mp([[mom(Ds[k], Ds[j], a) for j in range(N)]
+                       for k in range(N)]) for a in (1, 2)}
+
+        def mu_rad(p):
+            b = p  # radial scale = decay rate; overlap is I/(2b)
+            H = (K[2] / (2 * b) + 2 * K[1]
+                 + (p ** 2 * (M[0] + M[1] / b + M[2] / (4 * b ** 2))
+                    - 2 * R * (M[0] + M[1] / (2 * b))) / (2 * b)) * (2 * b)
+            return min(mp.eigsy((H + H.T) / 2, eigvals_only=True))
+
+        nl = 2 * L + 2
+        Eta = mp.zeros(nl, nl)
+        for l in range(nl - 1):
+            Eta[l, l + 1] = Eta[l + 1, l] = (
+                mp.mpf(l + 1) / mp.sqrt((2 * l + 1) * (2 * l + 3)))
+        Eta2 = Eta * Eta
+        even = list(range(0, nl - 2, 2))
+
+        def lam_ang(p):
+            A = mp.matrix(len(even), len(even))
+            for a, i in enumerate(even):
+                for c, j in enumerate(even):
+                    A[a, c] = (i * (i + 1) if i == j else 0) - p ** 2 * Eta2[i, j]
+            return min(mp.eigsy(A, eigvals_only=True))
+
+        p = mp.findroot(lambda q: mu_rad(q) + lam_ang(q), mp.mpf('1.485'))
+        return float(-2 * p ** 2 / R ** 2 + 1 / R)
+
+
+def test_independent_route_agrees_with_peek():
+    """The second route reproduces Peek's 13-decimal value (measured
+    |diff| ~ 5e-17, Peek's rounding).  WRONG ANSWER REJECTED: a broken
+    reference route, which would otherwise silently re-anchor the tight
+    energy guards below."""
+    assert abs(_independent_h2plus_e_total_r2() - PEEK_E_TOTAL_R2) < 1e-13
+
 
 class TestSpectralBasic:
     """Basic functionality of the spectral radial solver."""
@@ -66,13 +158,17 @@ class TestSpectralAccuracy:
     """Accuracy benchmarks for the spectral solver."""
 
     def test_accuracy_vs_exact_r2(self):
-        """n_basis=20 should give < 0.01% error at R=2.0."""
+        """n_basis=20 reproduces exact H2+ at R=2.0 to < 1e-13 Ha.
+
+        Paper 11 claims machine precision (reference-limited).  Measured
+        2026-11-26: |E - E_independent| = 1.0e-14 Ha.  The old guard (0.01%
+        vs a 7-digit reference) accepted any offset up to 6e-5 Ha.
+        """
         lat = ProlateSpheroidalLattice(R=2.0, radial_method='spectral', n_basis=20)
         E_el, _, _ = lat.solve()
         E_tot = E_el + 0.5
-        # Exact: -0.6026342 Ha
-        err = abs(E_tot - (-0.6026342)) / 0.6026342 * 100
-        assert err < 0.01, f"Error {err:.4f}% > 0.01% at n_basis=20"
+        err = abs(E_tot - _independent_h2plus_e_total_r2())
+        assert err < 1e-13, f"|E - exact| = {err:.2e} Ha >= 1e-13 at n_basis=20"
 
     def test_accuracy_vs_exact_r1(self):
         """Check accuracy at R=1.0 (short range)."""
@@ -109,12 +205,17 @@ class TestSpectralAccuracy:
                 f"E[nb={[5,10,15,20][i-1]}]={energies[i-1]:.8f}"
 
     def test_small_basis_still_reasonable(self):
-        """Even n_basis=5 should give < 5% error."""
+        """n_basis=5 is already within 3e-8 Ha of exact (regression pin).
+
+        Measured 2026-11-26: E_total(n_basis=5) = -0.6026341931833878,
+        2.13e-8 Ha above exact.  The old guard accepted a 5% error.
+        """
         lat = ProlateSpheroidalLattice(R=2.0, radial_method='spectral', n_basis=5)
         E_el, _, _ = lat.solve()
         E_tot = E_el + 0.5
-        err = abs(E_tot - (-0.6026)) / 0.6026 * 100
-        assert err < 5.0, f"Error {err:.2f}% > 5% even with n_basis=5"
+        assert abs(E_tot - (-0.6026341931833878)) < 1e-10, f"E={E_tot!r}"
+        err = E_tot - _independent_h2plus_e_total_r2()
+        assert 0 < err < 3e-8, f"n_basis=5 error {err:.3e} Ha outside (0, 3e-8)"
 
 
 class TestSpectralPES:
@@ -148,13 +249,21 @@ class TestSpectralPES:
         fit = fit_spectroscopic_constants(R_values, E_tot)
 
         assert not fit['boundary'], "Minimum should not be at boundary"
-        # R_eq should be within 1% of exact 1.997
-        assert abs(fit['R_eq'] - 1.997) / 1.997 < 0.01, \
-            f"R_eq={fit['R_eq']:.4f}, expected ~1.997 (> 1% err)"
-        # E_min should be within 0.01% of exact
-        assert abs(fit['E_min'] - (-0.6026342)) / 0.6026342 < 0.0001, \
-            f"E_min={fit['E_min']:.8f}, expected ~-0.6026342 (> 0.01% err)"
-        # D_e > 0
+        # Measured 2026-11-26: the helper's 7-point quadratic fit on this
+        # 0.05-bohr grid gives R_eq = 2.0045773, E_min = -0.6026370125.  The
+        # offsets from exact (+7.4e-3 bohr, -2.8e-6 Ha) are the quadratic
+        # fit's anharmonic bias; the solver itself is exact to 1e-14 and the
+        # fit-free minimizer is pinned to 1e-5 relative in
+        # tests/test_paper11_h2plus_pins.py.  Old guard: 1% in R_eq, 6e-5 Ha
+        # in E_min.
+        assert abs(fit['R_eq'] - 2.004577266827) < 1e-6, \
+            f"R_eq={fit['R_eq']:.7f}, expected 2.0045773 (fit-bias pin)"
+        assert abs(fit['R_eq'] - EXACT_R_EQ) < 0.008, \
+            f"R_eq={fit['R_eq']:.5f} more than 0.008 bohr from exact 1.99719"
+        assert abs(fit['E_min'] - (-0.602637012466874)) < 1e-9, \
+            f"E_min={fit['E_min']:.10f}, expected -0.6026370125 (fit-bias pin)"
+        assert abs(fit['E_min'] - PEEK_E_TOTAL_R2) < 5e-6, \
+            f"E_min={fit['E_min']:.10f} more than 5e-6 Ha from exact"
         assert fit['D_e'] > 0, f"D_e={fit['D_e']:.6f} should be positive"
 
 
@@ -227,13 +336,19 @@ class TestFDUnchanged:
         assert lat.radial_method == 'fd'
 
     def test_fd_results_unchanged(self):
-        """FD results should be identical to before."""
+        """FD N_xi=5000 results are pinned (regression; deterministic).
+
+        Measured 2026-11-26 (bit-identical on repeat): E_total =
+        -0.5965396612396614, c2 = 2.193079322479323, A = 0.8067997213432269
+        (1.01% above exact: the FD grid's error).  The old guard accepted
+        any E within 1.5% of -0.6026.
+        """
         lat = ProlateSpheroidalLattice(R=2.0, N_xi=5000, radial_method='fd')
         E_el, c2, A = lat.solve()
         E_tot = E_el + 0.5
-        # Should match the known FD result
-        err = abs(E_tot - (-0.6026)) / 0.6026 * 100
-        assert err < 1.5, f"FD error {err:.2f}% > 1.5% (regression)"
+        assert abs(E_tot - (-0.5965396612396614)) < 1e-8, f"FD E={E_tot!r}"
+        assert abs(c2 - 2.193079322479323) < 1e-8, f"FD c2={c2!r}"
+        assert abs(A - 0.8067997213432269) < 1e-8, f"FD A={A!r}"
 
 
 from geovac.prolate_spheroidal_lattice import (
@@ -377,12 +492,15 @@ class TestAlgebraicSolverEnergies:
         np.testing.assert_allclose(res_a['E_total'], res_q['E_total'], atol=1e-13)
 
     def test_algebraic_accuracy_vs_exact(self):
-        """Algebraic solver achieves < 0.01% error vs exact H2+ at R=2."""
+        """Algebraic solver reproduces exact H2+ at R=2 to < 1e-13 Ha.
+
+        Measured 2026-11-26: |E - E_independent| ~ 1e-16 Ha.  The old guard
+        (0.01% vs a 7-digit reference) accepted offsets up to 6e-5 Ha.
+        """
         sa = ProlateSpheroidalLattice(R=2.0, radial_method='spectral', matrix_method='algebraic')
         E_tot = sa.total_energy()
-        exact = -0.6026342
-        err_pct = abs(E_tot - exact) / abs(exact) * 100
-        assert err_pct < 0.01, f"Error {err_pct:.4f}% > 0.01%"
+        err = abs(E_tot - _independent_h2plus_e_total_r2())
+        assert err < 1e-13, f"|E - exact| = {err:.2e} Ha >= 1e-13"
 
     def test_heteronuclear_algebraic(self):
         """Algebraic solver works for HeH2+ (heteronuclear)."""

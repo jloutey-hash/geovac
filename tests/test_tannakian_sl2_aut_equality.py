@@ -8,27 +8,15 @@ via the witness-variety method on the tensor decomposition
 V_fund ⊗ V_fund = Sym^2 ⊕ V_triv.
 """
 
-import importlib.util
-from pathlib import Path
 
 from sympy import Matrix, Symbol, Rational, Integer, eye, zeros
 
 from geovac.tannakian import _sl2_sym2_action
 
 
-def _load_driver():
-    """Import the TC-2b driver as a module so we can test its helpers."""
-    repo_root = Path(__file__).parent.parent
-    # repointed 2026-11-26: the driver moved to debug/archive/q5p_tannakian/ in the v6.7.2 sweep and
-    # this file had not collected since; promoting the driver out of debug/ is owed (C22 check D).
-    driver_path = repo_root / "debug" / "archive" / "q5p_tannakian" / "compute_q5p_tc2b_sl2_aut_equality.py"
-    spec = importlib.util.spec_from_file_location("tc2b_driver", driver_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-driver = _load_driver()
+# The driver functions live in geovac.tannakian_drivers (promoted 2026-11-26 from the sprint driver in
+# debug/archive/q5p_tannakian/, which stays as the record; C22 check D).
+import geovac.tannakian_drivers as driver  # noqa: E402
 
 
 # ---------------------------------------------------------------------

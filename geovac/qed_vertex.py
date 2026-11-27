@@ -84,7 +84,7 @@ from typing import Dict, List, Optional, Tuple
 import mpmath
 
 # High precision for PSLQ
-mpmath.mp.dps = 80
+from geovac.qed_two_loop import scope_module_precision  # noqa: E402
 
 __all__ = [
     "reduced_coupling_squared",
@@ -1475,3 +1475,8 @@ def two_loop_transcendental_classification() -> Dict[str, str]:
             "(the unique non-principal character mod 4), not Riemann odd-zeta."
         ),
     }
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import; see qed_two_loop.scope_module_precision).
+scope_module_precision(globals(), 80)

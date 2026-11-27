@@ -126,6 +126,29 @@ def test_baseline_is_declared_and_shrinking_is_the_intent():
         "test_paper27_entropy.py",
         "test_paper27_entropy_locus.py",
         "test_paper58_headline_numbers.py",   # sys.path route, found 2026-09-07
+        # Case (b), 2026-11-27: check D widened (PI-directed) to every test
+        # that backs a paper by name OR citation, and to path strings read
+        # through the AST.  These 19 were always dependent; the gate now
+        # sees them.  Debt did not grow.
+        "test_1rdm_exchange.py",
+        "test_he_physical_hamiltonian.py",
+        "test_lih_ci_relaxed.py",
+        "test_lih_en_factors.py",
+        "test_lih_gvee_triangle_symmetry.py",
+        "test_lih_r12ci_bridge.py",
+        "test_ov_scaling_rigorous.py",
+        "test_paper12_heh.py",
+        "test_paper12_multiexp_xtable.py",
+        "test_paper12_r12.py",
+        "test_paper14_tc_nonhermitian.py",
+        "test_paper26_molecular_entanglement.py",
+        "test_paper58_coherence_front.py",
+        "test_paper58_pachucki_exchange.py",
+        "test_paper59_contact_amplitudes.py",
+        "test_paper59_operator_exponents.py",
+        "test_paper63_attainment_l2.py",
+        "test_paper63_fxk_per_key.py",
+        "test_water_ccsd.py",
     }
     got = set(base["paper_backing_debug_imports"])
     assert got == known, (

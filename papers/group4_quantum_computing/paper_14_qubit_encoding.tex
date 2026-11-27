@@ -48,7 +48,7 @@ $O(Q^{4.04})$, and the Pauli 1-norm
 $\lambda = \sum_i |c_i|$---which controls both Trotter step counts and
 qubitization query complexity---scales as $O(Q^{1.78})$, $R^2 = 0.9997$.
 The 1-norm is strongly sub-quadratic and its equal-qubit advantage is
-$4.0\times$ and $7.3\times$---at matched qubit count, not matched
+$\gvq{ratio_lambda_q10}{3.1}\times$ and $\gvq{ratio_lambda_q28}{5.6}\times$ (non-identity 1-norms on both sides)---at matched qubit count, not matched
 accuracy, since the Gaussian bases give the lower He energy at both
 sizes; the QWC exponent, however, exceeds the
 Pauli term exponent and sits inside the Gaussian $O(Q^{4\text{--}5})$
@@ -314,7 +314,8 @@ ERI densities for all systems studied.
 $M$: spatial orbitals; $Q = 2M$: qubits; ERI density: fraction of
 nonzero entries in the $M^4$ ERI tensor.  Gaussian entries marked
 $\dagger$ use synthetic integrals with representative sparsity;
-unmarked Gaussian entries use validated computed integrals.}
+unmarked Gaussian entries use validated computed integrals.
+Pauli counts include the identity term (note a).}
 \label{tab:pauli}
 \begin{ruledtabular}
 \begin{tabular}{llrrrd{2.1}}
@@ -637,6 +638,11 @@ Table~\ref{tab:qwc} reports the results.
 \caption{Qubitwise-commuting (QWC) measurement groups for GeoVac He
 ($Z = 2$, 2~electrons) and Gaussian baselines.  The groups/terms ratio
 measures how efficiently terms pack into simultaneous-measurement sets.
+All Pauli counts here exclude the identity term, GeoVac and Gaussian
+alike (Table~\ref{tab:pauli} includes it, hence 4 and 15 there for the
+two STO-3G rows); the identity joins any group, so the group counts are
+the same either way.  (Restated 2026-11-26:\ the Gaussian rows had
+repeated the identity-included counts of Table~\ref{tab:pauli}.)
 QWC grouping for $n_{\max} = 5$ was omitted ($\gvq{he_n5_pauli}{2{,}445{,}969}$ terms
 under the exact rule; the $O(N^2)$ grouping algorithm is prohibitively slow
 at this scale, and the correction made it more so---the retired
@@ -661,8 +667,8 @@ GeoVac $n_{\max}{=}2$ &  10 &         \gvq{he_n2_pauli}{279} &      \gvq{he_n2_q
 GeoVac $n_{\max}{=}3$ &  28 &      \gvq{he_n3_pauli}{14{,}046} &  \gvq{he_n3_qwc}{5{,}558} & 0.396 \\
 GeoVac $n_{\max}{=}4$ &  60 &     \gvq{he_n4_pauli}{250{,}466} & \gvq{he_n4_qwc}{86{,}222} & 0.344 \\
 \hline
-Gauss He STO-3G   &   2 &           4 &       1 & 0.250 \\
-Gauss H$_2$ STO-3G &  4 &          15 &       5 & 0.333 \\
+Gauss He STO-3G   &   2 &           \gvq{he_sto3g_pauli_ni}{3} &       1 & 0.333 \\
+Gauss H$_2$ STO-3G &  4 &          \gvq{h2_sto3g_pauli_ni}{14} &       5 & 0.357 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -723,10 +729,15 @@ $\epsilon = 10^{-3}$ (NISQ-era) and $\epsilon = 10^{-6}$
 $r(\epsilon)$: minimum Trotter steps for error~$\le \epsilon$ at
 $t = 1$~a.u.  The 1-norm bound is a standard upper bound
 (Childs et al.~\cite{childs2021}, Eq.~48); the tighter commutator-based
-bound is reported in Table~\ref{tab:comm_bound}.}
+bound is reported in Table~\ref{tab:comm_bound}.  Every $\lambda$ is a
+non-identity 1-norm, GeoVac and Gaussian alike (the identity coefficient
+is a constant energy shift); $r = \lceil \lambda/\sqrt{2\epsilon}\,\rceil$
+from the unrounded $\lambda$.  Restated 2026-11-26:\ the Gaussian rows
+had printed identity-included values ($3.38$, $1.98$, $42.95$ and
+$530.47$~Ha, identity-included), which overstated the GeoVac advantage.}
 \label{tab:onenorm}
 \begin{ruledtabular}
-\begin{tabular}{lrd{3.2}d{2.3}rr}
+\begin{tabular}{lrd{3.3}d{2.3}rr}
 System & $Q$ & \multicolumn{1}{c}{$\lambda$} & \multicolumn{1}{c}{$\lambda/Q$}
  & $r(10^{-3})$ & $r(10^{-6})$ \\
 \hline
@@ -735,10 +746,10 @@ GeoVac $n_{\max}{=}3$ &  28 &   \gvq{he_n3_lambda}{72.58} & 2.592 &     1{,}623 
 GeoVac $n_{\max}{=}4$ &  60 &  \gvq{he_n4_lambda}{271.47} & 4.524 &     6{,}071 &   191{,}957 \\
 GeoVac $n_{\max}{=}5$ & 110 &  \gvq{he_n5_lambda}{781.26} & 7.102 &    17{,}470 &   552{,}433 \\
 \hline
-Gauss He STO-3G   &   2 &    3.38 & 1.688 &        76 &     2{,}387 \\
-Gauss H$_2$ STO-3G &  4 &    1.98 & 0.496 &        45 &     1{,}403 \\
-Gauss He cc-pVDZ  &  10 &   42.95 & 4.295 &       961 &    30{,}380 \\
-Gauss He cc-pVTZ  &  28 &  530.47 & 18.945 &    11{,}862 &   375{,}109 \\
+Gauss He STO-3G   &   2 &    \gvq{he_sto3g_lambda}{1.688} & 0.844 &        38 &     1{,}194 \\
+Gauss H$_2$ STO-3G &  4 &    \gvq{h2_sto3g_lambda}{1.89} & 0.471 &        43 &     1{,}334 \\
+Gauss He cc-pVDZ  &  10 &   \gvq{he_ccpvdz_lambda}{33.12} & 3.312 &       741 &    23{,}422 \\
+Gauss He cc-pVTZ  &  28 &  \gvq{he_ccpvtz_lambda}{408.41} & 14.586 &    9{,}133 &   288{,}793 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -793,13 +804,17 @@ carried retired pair-diagonal values).
 
 The genuine Gaussian baselines now enable equal-qubit 1-norm
 comparisons (Table~\ref{tab:onenorm}).  At $Q = 10$, GeoVac
-($\lambda = \gvq{he_n2_lambda}{10.80}$) has $4.0\times$ lower 1-norm than Gaussian
-cc-pVDZ ($\lambda = 42.95$), requiring $4.0\times$ fewer Trotter
-steps.  At $Q = 28$, GeoVac ($\lambda = \gvq{he_n3_lambda}{72.58}$) has $7.3\times$
-lower 1-norm than Gaussian cc-pVTZ ($\lambda = 530.47$).  This
+($\lambda = \gvq{he_n2_lambda}{10.80}$) has $\gvq{ratio_lambda_q10}{3.1}\times$ lower 1-norm than Gaussian
+cc-pVDZ ($\lambda = \gvq{he_ccpvdz_lambda}{33.12}$), requiring $3.1\times$ fewer Trotter
+steps.  At $Q = 28$, GeoVac ($\lambda = \gvq{he_n3_lambda}{72.58}$) has $\gvq{ratio_lambda_q28}{5.6}\times$
+lower 1-norm than Gaussian cc-pVTZ ($\lambda = \gvq{he_ccpvtz_lambda}{408.41}$).  This
 gap grows because the Gaussian 1-norm per qubit ($\lambda/Q$)
-increases from 4.3 to 18.9, while GeoVac's grows more slowly (1.08 to
-2.59).  (GeoVac 1-norms re-measured 2026-08-30 under the exact rule;
+increases from 3.3 to 14.6, while GeoVac's grows more slowly (1.08 to
+2.59).  Both sides are non-identity 1-norms.  (Restated 2026-11-26:\
+the Gaussian values had been the identity-included $42.95$ and
+$530.47$~Ha, giving $4.0\times$ and $7.3\times$; the retired
+ratios quoted next were taken against the same identity-included
+Gaussian values.  GeoVac 1-norms re-measured 2026-08-30 under the exact rule;
 the retired pair-diagonal values were 11.29 and 78.36, giving
 $6.8\times$ at $Q=28$.  The 1-norm advantage is one of the few
 comparisons the correction leaves intact, and at $Q=28$ it improves.
@@ -947,20 +962,23 @@ Specifically:
   Szabo and Ostlund~\cite{szabo1996}, Table~3.15.  FCI energy
   $-1.1373$~Ha, validated by diagonalizing the Jordan--Wigner
   Hamiltonian to $< 10^{-4}$~Ha agreement.  Produces exactly 15~Pauli
-  terms, 5~QWC groups, $\lambda = 1.98$.
+  terms (\gvq{h2_sto3g_pauli_ni}{14} without the identity), 5~QWC groups,
+  and a non-identity $\lambda = \gvq{h2_sto3g_lambda}{1.89}$ ($1.98$ with
+  the identity).
 \item \textbf{He STO-3G} ($M = 1$, $Q = 2$): analytical STO integrals
   with $\zeta = 1.6875$~\cite{hehre1969}.  With a single spatial
   orbital, this is a trivial (single-determinant) system; it serves
   as a lower bound on Gaussian costs.  Produces 4~Pauli terms,
-  1~QWC group, $\lambda = 3.38$.
+  1~QWC group, and a non-identity $\lambda = \gvq{he_sto3g_lambda}{1.688}$
+  ($3.38$ with the identity).
 \item \textbf{He cc-pVDZ} ($M = 5$, $Q = 10$): contracted $[2s1p]$
   basis with computed integrals from uncontracted Gaussians.  FCI
   energy $-2.8877$~Ha (full CI in the contracted cc-pVDZ basis;
   basis-set-limited, well above the exact non-relativistic
-  $-2.903724$~Ha of Ref.~\cite{Pekeris1958}).  Produces 156~Pauli terms,
-  $\lambda = 42.95$.  This provides the first equal-qubit comparison
+  $-2.903724$~Ha of Ref.~\cite{Pekeris1958}).  Produces 156~Pauli terms and a non-identity
+  $\lambda = \gvq{he_ccpvdz_lambda}{33.12}$ (\gvq{he_ccpvdz_lambda_incl}{42.95} identity-included).  This provides the first equal-qubit comparison
   with GeoVac $n_{\max} = 2$ (also $Q = 10$): GeoVac has
-  $1.8\times$ \emph{more} Pauli terms (\gvq{he_n2_pauli}{280} vs.\ 156) and $4.0\times$
+  $1.8\times$ \emph{more} Pauli terms (\gvq{he_n2_pauli}{280} vs.\ 156) and $\gvq{ratio_lambda_q10}{3.1}\times$
   lower 1-norm, at a GeoVac FCI energy of $-2.8332$~Ha---55~mHa
   \emph{above} cc-pVDZ.  (Corrected 2026-08-30: the retired pair-diagonal count,
   120, had claimed a $1.3\times$ \emph{reduction}; the exact rule reverses
@@ -972,13 +990,15 @@ Specifically:
   $[3s2p1d]$ basis with cached computed integrals.  FCI energy
   $-2.9003$~Ha (full CI in the contracted cc-pVTZ basis;
   basis-set-limited, above the exact $-2.903724$~Ha).  Produces
-  \gvq{he_ccpvtz_pauli}{21{,}623}~Pauli terms at 100\% ERI density, $\lambda = 530.47$.
+  \gvq{he_ccpvtz_pauli}{21{,}623}~Pauli terms at 100\% ERI density, and a non-identity
+  $\lambda = \gvq{he_ccpvtz_lambda}{408.41}$ (\gvq{he_ccpvtz_lambda_incl}{530.47} identity-included).
   At the same qubit count, GeoVac $n_{\max} = 3$ produces
   \gvq{he_n3_pauli}{14{,}047}~terms ($1.5\times$ fewer) with $\lambda = \gvq{he_n3_lambda}{72.58}$
-  ($7.3\times$ lower), at a GeoVac FCI energy of $-2.8427$~Ha (58~mHa
+  ($\gvq{ratio_lambda_q28}{5.6}\times$ lower), at a GeoVac FCI energy of $-2.8427$~Ha (58~mHa
   above cc-pVTZ).  (Corrected 2026-08-30: the retired
   pair-diagonal rule gave 2{,}659~terms, $8.1\times$ fewer, and
-  $\lambda = 78.36$ at $6.8\times$.  The term-count advantage shrinks
+  $\lambda = 78.36$ at $6.8\times$ against the identity-included
+  Gaussian value.  The term-count advantage shrinks
   sharply; the 1-norm advantage improves.  Re-measured 2026-09-25 with
   the physical one-body operator; the retired graph-hop values were
   $14{,}078$ and $\lambda = 74.21$ at $7.1\times$.)
@@ -2308,8 +2328,7 @@ drawn from an uncontracted dyall.v4z basis). The only fully
 calibrated Chawla cell available in the main paper is RaH at 18q
 (12\,556 relativistic Pauli strings); per-molecule counts for BeH,
 MgH, CaH, SrH, BaH at 18q are in the Supplemental Material Tables
-S1--S3, which are \textbf{flagged as deferred} from this comparison
-(inaccessible in the sprint timeframe).
+S1--S3, which were not obtained and are left out of this comparison.
 
 \begin{table}[h]
 \caption{GeoVac Tier 2 vs.\ Chawla et al.~\cite{Chawla2024}. Native-$Q$
@@ -2421,8 +2440,9 @@ $R_{\mathrm{sp}}$: no new calibration $\pi$, no odd zeta, no
 embedding constant beyond the existing scalar seeds. The
 first-order-operator $\times$ spinor-bundle cell of Paper~18's
 operator-order $\times$ bundle grid is now populated; the
-2nd-order-operator $\times$ spinor-bundle cell is flagged as an open
-slot for future QED-on-$S^3$ work.
+2nd-order-operator $\times$ spinor-bundle cell is filled in Paper~18
+(operator-order discriminant theorem): it is degenerate with scalar
+calibration ($\pi^{\mathrm{even}}$ only, at integer $s$).
 
 \subsection{Scope and Tier 3 outlook}
 \label{subsec:spinor_scope}
@@ -3363,8 +3383,8 @@ wins only on measurement groups; its decisive advantages are the exact
 $Q$-linearity across molecules (Eq.~\eqref{eq:linear_pauli}) and the
 reduction against LiH cc-pVDZ (\gvq{lih_ccpvdz_pauli}{63\,519} terms,
 Table~\ref{tab:gaussian_published}).  For the validated He equal-qubit comparison at $Q = 28$,
-the GeoVac lattice has $7.3\times$ lower 1-norm than Gaussian
-cc-pVTZ ($\lambda = \gvq{he_n3_lambda}{72.58}$ vs.\ $530.47$~Ha), showing that the
+the GeoVac lattice has $\gvq{ratio_lambda_q28}{5.6}\times$ lower 1-norm than Gaussian
+cc-pVTZ ($\lambda = \gvq{he_n3_lambda}{72.58}$ vs.\ $\gvq{he_ccpvtz_lambda}{408.41}$~Ha, identity excluded on both sides), showing that the
 equal-qubit 1-norm ratio grows with basis size for single-center
 systems---at a GeoVac He energy 58~mHa above cc-pVTZ, so this is not an
 equal-accuracy statement.
@@ -3419,7 +3439,7 @@ exceed 0.997, indicating good power-law behavior over the range tested.
 (Sec.~\ref{sec:genuine_gaussian}) now cover He at three basis sizes
 (STO-3G, cc-pVDZ, cc-pVTZ), providing validated equal-qubit
 comparisons at $Q = 2, 10, 28$.  At the two largest sizes the
-1-norm advantage holds---$4.0\times$ and $7.3\times$ lower---but the
+1-norm advantage holds---$\gvq{ratio_lambda_q10}{3.1}\times$ and $\gvq{ratio_lambda_q28}{5.6}\times$ lower---but the
 Pauli-term comparison does \emph{not} run one way: at $Q = 10$ GeoVac has
 $1.8\times$ \emph{more} terms, recovering to $1.5\times$ fewer at $Q = 28$;
 and at both sizes the Gaussian basis gives the \emph{lower} He energy
@@ -3496,7 +3516,7 @@ Gaunt integrals enforce a decaying ERI density
 integrals are dominated by a small number of large diagonal
 contributions.  Equal-qubit comparisons against validated Gaussian
 cc-pVDZ and cc-pVTZ integrals confirm the advantage at the 1-norm
-level at matched qubit count: $7.3\times$ lower $\lambda$ at $Q = 28$,
+level at matched qubit count: $\gvq{ratio_lambda_q28}{5.6}\times$ lower $\lambda$ at $Q = 28$,
 translating directly into fewer Trotter steps per qubit budget---though
 not at matched accuracy, since the Gaussian basis gives the lower He
 energy there.  This sparsity is a \emph{basis property},

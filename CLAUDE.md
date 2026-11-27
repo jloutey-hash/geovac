@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.20.1 (November 26, 2026)
+**Version:** v6.21.0 (November 27, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **Weave sweeps of tests/ + papers/; three silent code bugs; C22 D widened (2026-11-27, v6.21.0, MINOR):** P14 1-norms one convention (3.1x/5.6x); P38 tier carried to 15 loci. CHANGELOG v6.21.0.
 - **Archive moves + log; four Tannakian tests revived (2026-11-26, v6.20.1, PI-approved):** six modules to _archive, shim for dirac_hamiltonian. docs/archived_code.md. CHANGELOG v6.20.1.
 - **Weave second route finds sturmian_solver R^k bug; Paper 8 He table corrected (2026-11-26, v6.20.0, PI MINOR):** energies 40-55 mHa lower, ranking unchanged. CHANGELOG v6.20.0.
 - **First /weave of geovac; diff mode wired into /sprint-close (2026-11-26, v6.19.3, PI-directed):** no live result error; drift guards, 17 docstrings fixed. docs/weave/. CHANGELOG v6.19.3.
@@ -464,6 +465,8 @@ Critical institutional memory. **Do not re-derive these dead ends.** Category ta
 | Fixed atom-set exponential basis vs ANO-R1 on CH4/NH3/H2O/HF (HP, 2026-11-12) | 1 | Below cc-pVDZ everywhere, but ANO-R1 lower on all four at a smaller 1-norm: no separation in the Gaussian pack. See `docs/failed_approaches_ledger.md`; record `docs/predictions/2026-11-12_heavy_atom_panel.md`. |
 | Peeling a found right factor off the hard four-centre key recurrences (C1 diagnostic, 2026-11-18) | 1 | 0 of 63 unfound keys become findable; the quotient's degree inflates, so cost rises. See `docs/failed_approaches_ledger.md`. |
 | RE-INTERPRETATION of the Sturmian CI row (2026-11-26): its He energies used R^k integrals that counted a grid point twice (3-31% high); corrected energies are 40-55 mHa lower, ranking and crossover unchanged, Sturmian advantage larger. The 1-norm inflation figures were not re-measured | 0 | See `docs/failed_approaches_ledger.md`; Paper 8 tab:sturmian_he. |
+| RE-CHECK of the W1e cross-block h1 row (2026-11-26): default quadrature errors up to 0.07 Ha move the LiH PES <= 7 mHa; converged grid gives 16.7x (was 16.5x). The negative stands | 0 | See `docs/failed_approaches_ledger.md`. |
+| RE-MEASUREMENT of the Sturmian CI row's 1-norm inflation (2026-11-26): corrected R^k gives 2.3x / 3.2x (Paper 8 protocol, identity excluded), 2.75x / 4.35x (BU-2 protocol, identity included); still grows with n_max | 0 | See `docs/failed_approaches_ledger.md`. |
 
 ---
 

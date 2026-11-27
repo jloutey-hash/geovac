@@ -63,7 +63,7 @@ Install the standalone Hamiltonian package (not on PyPI; installs from this repo
 | Pauli count across molecules (fixed basis) | 27.90 × Q, exactly linear | O(Q^3.9–4.3) | Structural |
 | H₂O, equal qubits (n_max = 1–3) | — | — | 51×–317× |
 | LiH vs cc-pVDZ | 838 terms | 63,519 | 76× |
-| Atomic path (He), equal qubits | — | — | 0.56× at Q = 10 (unfavorable) to 1.5× at Q = 28; 1-norm 4.0×/7.3× lower, at a 55–58 mHa worse He energy |
+| Atomic path (He), equal qubits | — | — | 0.56× at Q = 10 (unfavorable) to 1.5× at Q = 28; 1-norm 3.1×/5.6× lower (identity excluded on both sides), at a 55–58 mHa worse He energy |
 
 ### Market Test: GeoVac LiH vs Minimal-Basis STO-3G
 

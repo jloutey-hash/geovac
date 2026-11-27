@@ -99,14 +99,18 @@ def grid_pair(R: float, nt: int = 1201) -> Tuple[ProlateGrid, ProlateGrid]:
 class MolecularSturmianH2:
     """Avery's molecular generalized-Sturmian secular matrix for H2 at bond length R, sigma basis n <= nb."""
 
-    def __init__(self, R: float = 1.4, nb: int = 3) -> None:
+    def __init__(self, R: float = 1.4, nb: int = 3, ZA: float = 1.0, ZB: float = 1.0) -> None:
+        """ZA, ZB: nuclear charges on centres A (z = -R/2) and B (z = +R/2); 1, 1 is H2 (added 2026-11-26 for
+        LiH, record docs/predictions/2026-11-26_avery_lih_L1.md). The configuration machinery below assumes
+        inversion parity, so it is homonuclear only; for ZA != ZB use the one-electron layer (beta_of, coeffs)."""
         self.R, self.nb = R, nb
+        self.ZA, self.ZB = float(ZA), float(ZB)
         self.labels = basis(nb)
         self.m = len(self.labels)
         self._eig = lru_cache(maxsize=4096)(self._eig_raw)
 
     def _eig_raw(self, k: float) -> Tuple[np.ndarray, np.ndarray]:
-        S, W, _ = build(self.nb, k, self.R, Z=1.0)
+        S, W, _ = build(self.nb, k, self.R, ZA=self.ZA, ZB=self.ZB)
         ev, V = np.linalg.eigh(S)
         keep = ev > CANON_TOL * ev[-1]
         X = V[:, keep] / np.sqrt(ev[keep])

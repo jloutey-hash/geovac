@@ -54,7 +54,10 @@ def test_iterated_se_decomposition():
     """iterated_se_dimensionless returns rainbow + crossed = total."""
     sums = iterated_se_dimensionless(n_ext=1, n_max=3)
     R, C, T = sums["rainbow"], sums["crossed"], sums["total"]
-    assert abs(R + C - T) < mpmath.mpf("1e-20")
+    # Scoped precision (2026-11-27): this passed only because importing
+    # geovac.qed_self_energy set the global mp.dps; that leak is fixed.
+    with mpmath.workdps(50):
+        assert abs(R + C - T) < mpmath.mpf("1e-20")
 
 
 def test_rainbow_only_excludes_crossed():

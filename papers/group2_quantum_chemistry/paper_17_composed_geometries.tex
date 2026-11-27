@@ -431,7 +431,11 @@ $\mu(\text{BeH}^+) = 1822.888 \times 9.012 \times 1.008 / (9.012 + 1.008)$~a.u.
 ${\sim}4$~minutes per molecule on a single-core commodity workstation.
 
 \paragraph{What is not included.}
-Core--valence exchange integrals (deferred),
+Core--valence exchange integrals (deferred; in the composed qubit
+Hamiltonian, explicit cross-block electron--electron integrals in place of
+PK, without cross-center nuclear attraction, are a measured negative, an
+unbalanced Hamiltonian worse than PK: Paper~19, Sec.~``The Negative
+Result''),
 non-adiabatic coupling between angular channels (DBOC only),
 $l_{\max} > 2$ (results at $l_{\max} = 3$ cited for comparison),
 $\pi$ channels ($\sigma$-only at $l_{\max} = 2$).
@@ -964,8 +968,8 @@ enlargement, Schmidt, core correlation). The chemistry-side
 architectural-extension ladder reaches a natural pause at sprint
 scale; the W1e wall is now characterized as the sixth instance of
 the framework's multi-focal-composition wall pattern (first in
-chemistry, joining five physics observables documented in
-CLAUDE.md~\S1.7: Sprint H1 Yukawa, LS-8a $Z_2/\delta m$, HF-3 recoil,
+chemistry, joining five physics observables catalogued in
+Paper~34: Sprint H1 Yukawa, LS-8a $Z_2/\delta m$, HF-3 recoil,
 HF-4 Zemach, HF-5 multi-loop $a_e$). The structural-skeleton scope
 statement extends from physics-only to physics+chemistry. Sources:
 Paper~19 \S~``Closure of the W1e sprint-scale candidate space'';
@@ -1389,7 +1393,10 @@ so explicit exchange between these fibers is expected to be
 partially redundant.  Extending the 1-RDM exchange to heterogeneous
 fiber pairs would require a cross-level overlap formalism mapping
 Level~3 angular channels onto Level~4 channels, which is deferred
-to future work.
+to future work.  (Explicit cross-block electron--electron integrals in
+place of PK, without the balancing cross-center nuclear attraction, give
+an unbalanced Hamiltonian worse than PK; Paper~19, Sec.~``The Negative
+Result''.)
 
 \paragraph{Path forward.}
 The full 1-RDM exchange closes the gap between the diagonal

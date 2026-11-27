@@ -30,7 +30,7 @@ import mpmath
 from geovac.dirac_lattice import DiracLattice
 from geovac.dirac_matrix_elements import DiracLabel, kappa_to_l
 
-mpmath.mp.dps = 50
+from geovac.qed_two_loop import scope_module_precision  # noqa: E402
 
 
 def _lambda_n_ch(n_ch: int) -> mpmath.mpf:
@@ -286,3 +286,8 @@ def schwinger_convergence_state_resolved(
         prev_val = state_val
 
     return results
+
+
+# Every function above runs at >= 80 digits, scoped per call (no global
+# precision change at import; see qed_two_loop.scope_module_precision).
+scope_module_precision(globals(), 80)
