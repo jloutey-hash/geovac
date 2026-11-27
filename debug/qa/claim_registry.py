@@ -718,6 +718,22 @@ CLAIMS = {
         overclaim=r"(non-collinear|generic|any|every)\s+(\$?M\s*=\s*3|polyatomic|triatomic)|"
                   r"established\s+for\s+(polyatomics|\$?M\s*=\s*3)|reaches\s+the\s+polyatomic\s+case",
         load_bearing=False, changed="2026-11-24"),
+    "p60-molecular-sturmian-sublinear": dict(
+        statement="On H2 (R = 1.4 and 2.0 bohr; sigma-only bases of six and ten functions per centre), the entrywise "
+                  "1-norm of Avery and Avery's molecular generalized-Sturmian secular matrix T grows more slowly "
+                  "than the configuration count over K up to 30-31 (fits 0.845-0.855; top local slopes 0.77-0.92), "
+                  "and so does that of the faithful matrix N^-1 T (fits 0.841-0.847), whose V0-weighted metric N "
+                  "has cond(N) <= 1.26, shrinking with the basis (1.07 at ten per centre). A fit over that range, "
+                  "not a growth law; counted in configurations (polynomial in orbitals). Pre-registered (opposite "
+                  "outcome predicted; faithful form added at review); no qubit encoding or loading cost computed.",
+        owner=P60, owner_anchor=r"Avery and Avery's molecular-Sturmian form, measured",
+        owner_tier=r"\[MEASURED\]", tier="MEASURED", owner_window=1,
+        mention=r"molecular[- ]Sturmian[^.;|]{0,80}(sublinear|more slowly|K\^)|"
+                r"(sublinear|more slowly)[^.;|]{0,80}molecular[- ]Sturmian",
+        qualifier=r"H\$?_?2|H_2|K\s*\\?le\s*31|K\s*=\s*2|K\s*<=\s*31|over\s+(this|that)\s+range|not\s+a\s+(growth\s+)?law",
+        overclaim=r"molecular[^.;|]{0,60}(always|in general|for every molecule)[^.;|]{0,40}sublinear|"
+                  r"sublinear\s+for\s+(all\s+)?molecules|growth\s+law\s+for\s+molecules",
+        load_bearing=True, changed="2026-11-26"),
     "p60-molecular-posing": dict(
         statement="For molecules the Shibuya-Wulfman metric returns, and the one-electron isoenergetic problem "
                   "is again generalized, in the fixed-R atom-centred posing; a fixed-S (S = kR) posing is a "

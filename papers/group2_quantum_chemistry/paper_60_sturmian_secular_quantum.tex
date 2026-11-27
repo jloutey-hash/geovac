@@ -143,10 +143,17 @@ apparently novel, metric-free quantum secular equation;\ the molecular case is a
 frontier on which the \emph{conditioning} axis is removable on $s$-sector
 shared-scale bases at $M=2$ and on water's bent $A_1$ block, the \emph{locality} cost is capped by the symbol's other
 pole, and the $\ell$-block sparsity loss is structural and not a conditioning
-effect at all.  \textbf{[OPEN, with the obstruction identified]} Its remaining
-question---whether the $N$-electron $1$-norm stays sublinear as it does for atoms---is open, and we
-identify the obstruction: the diagonal nuclear block $T^0=Z R_\nu$ that makes the atomic secular matrix
-linear and $p_\kappa$-independent is single-center-specific in the configuration-scaled form.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
+effect at all.  \textbf{[OPEN, with the obstruction identified]} Whether the $N$-electron
+$1$-norm stays sublinear as it does for atoms is open in the configuration-scaled form, and we identify the
+obstruction:\ the diagonal nuclear block $T^0=Z R_\nu$ that makes the atomic secular matrix linear and
+$p_\kappa$-independent is single-center-specific.  \textbf{[MEASURED]} In Avery and Avery's
+molecular-Sturmian form, built on $\mathrm{H}_2$ at two bond lengths and two $\sigma$ basis sizes, the
+entrywise $1$-norm of the secular matrix grows more slowly than the configuration count $K$, as about
+$K^{0.85}$ over $K$ up to $30$--$31$ (a fit over that range, not a growth law;\ in the orbital count it is
+polynomial;\ top local slope up to $0.92$, so the trend beyond is unsettled), and so does that of its
+faithful form, whose $V_0$-weighted metric departs from the identity by a condition number of at most $1.26$
+(smaller with ten functions per center than with six;\ it rises with $K$ within each);\ no qubit encoding or
+loading cost is computed.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
 \emph{standard} block-encoding $1$-norm growing polynomially ($\sim n_{\rm orb}^{2.2}$), with no
 sublinear behavior for that construction.  The measured molecular savings are the metric levers (the band-Toeplitz
 preconditioner, the gerade sector, large separation)
@@ -1610,9 +1617,45 @@ orbitals, the generalized-Sturmian secular equation is still
 $[\,T^0+T'-p_\kappa\mathbb{1}\,]B=0$---a \emph{standard} eigenproblem, the $-p_\kappa\mathbb{1}$ being
 the identity, not a metric (Avery's general form~\cite{averyphd}); in an atom-centered or $p_\kappa$-scaled configuration
 basis the atomic conveniences ``$T^0$ diagonal'' and ``$T'$ pure numbers'' are lost (see below), while
-Avery and Avery's molecular-Sturmian form keeps $T^0$ diagonal at the price of weights $\beta_\nu$
+Avery and Avery's molecular-Sturmian form keeps $T^0$ diagonal for exact molecular Sturmians, at the price of weights $\beta_\nu$
 found numerically (Sec.~\ref{sec:molecular}).  The resource-relevant question is whether the
 Shibuya--Wulfman metric penalty of Sec.~\ref{sec:molecular} \emph{compounds} with electron number.
+
+\textbf{[MEASURED]} \emph{Avery and Avery's molecular-Sturmian form, measured.}  We built that form for
+$\mathrm{H}_2$ on $\sigma$ orbitals and measured its secular matrix.  At a fixed orbital scale $k$
+(energy $-k^2/2$) the one-electron problem is linear in the weight, so the fixed-$R$ posing
+Eq.~\eqref{eq:sw} at unit charge gives $\beta_j(k)=k/\mu_j(k)$, $\mu_j$ its generalized eigenvalues;\ a
+configuration of orbitals $i,j$ at total energy $E$ takes the weight at which $\epsilon_i+\epsilon_j=E$
+(a one-dimensional root;\ the exact two-center weights, by prolate spheroidal separation, are those of
+Paper~8~\cite{loutey_paper8}, which are not used here), its symmetrized product is normalized to
+$\langle\Phi_\nu|V_0|\Phi_\nu\rangle=2E/\beta_\nu$, and $T=-p_\kappa^{-1}\langle\Phi|V_0+V'|\Phi\rangle$ is
+assembled in full, $T^0$ included~\cite{avery2017}.  The integrals are evaluated on a prolate-spheroidal grid,
+$1/r_{12}$ by the Neumann expansion, which reproduces the one-center $(aa|aa)=5/8$ and the two-center
+$(aa|bb)$ closed forms for $1s$ Slater functions to $2\times10^{-10}$ on the grid used, and three mixed-scale
+two-center integrals with $\ell\le2$ and unequal exponents to $1.6\times10^{-10}$.  Avery's secular
+equation reduces to the identity form $[T-p_\kappa\mathbb{1}]B=0$ through potential-weighted
+orthonormality, which holds for exact molecular Sturmians only;\ in a truncated basis the faithful equation
+is $TB=p_\kappa NB$, with $N_{\nu'\nu}=\beta_\nu\langle\Phi_{\nu'}|V_0|\Phi_\nu\rangle/(2E)$ of unit
+diagonal.  We measure both.  With configurations built from the lowest $2$ to $10$ $\sigma$ orbitals ($K=2$
+to $31$;\ $30$ at $R=2.0$), the entrywise $1$-norm of $T$ grows as $K^{0.855}$ at $R=1.4$~bohr with six
+$\sigma$ functions per center, $K^{0.845}$ at $R=2.0$, and $K^{0.845}$ at $R=1.4$ with ten per center (local
+slopes at the top $0.77$, $0.77$ and $0.92$), and that of the faithful matrix $N^{-1}T$, evaluated at the identity-form energy, as $K^{0.847}$,
+$K^{0.841}$ and $K^{0.844}$, within $1.5\%$ of $\|T\|_1$ at the top.  The metric is small:\
+$\mathrm{cond}(N)$ rises with $K$ within each setup, to $1.26$, $1.24$ and $1.07$ at the top, smaller with
+ten functions per center than with six, and solving the faithful equation (for $K\le13$) moves the energy by
+$1.3$ to $2.5$~mHa at six functions per center and by at most $0.12$~mHa at ten.  So the
+configuration count grows faster than the $1$-norm, as for atoms (Eq.~\eqref{eq:sublinear}, a different
+basis family and window).  The energy lies $19$ to $21$~mHa above the near-exact value at the largest $K$
+($\sigma$-only, small basis).  The first record registered the opposite outcome, a norm growing at least
+linearly, before computing (\texttt{docs/predictions/2026-11-26\_avery\_molecular\_h2.md}), and that prediction
+missed;\ the robustness record (\texttt{\_robust.md}) then registered the sublinear growth at the second
+geometry and basis before computing, and it held;\ the faithful-form measurement was added after scoring, at
+review.  \emph{Caps:}\ one
+molecule, two geometries, $\sigma$-only bases, $K\le31$;\ a fit over that range, not a growth law, and the
+top slope at ten functions per center ($0.92$) leaves the trend beyond it unsettled;\ the count is in
+configurations, and in the orbital count the norm is polynomial;\ $N$ is not symmetric, so the
+$1$-norm of $N^{-1}T$ measures a matrix's size, not the block-encoding cost of a Hermitian operator, and
+applying $N^{-1}$ is itself a solve;\ no qubit encoding and no loading cost is computed (guard \texttt{tests/test\_paper60\_avery\_molecular\_onenorm.py}).
 
 \textbf{[SYMBOLIC + MEASURED]} A $k$-electron configuration is a Slater determinant of one-electron molecular
 orbitals, so its configuration-space overlap is the $k$-th compound matrix~\cite{lowdin1955,prosser_hagstrom1968,king1967,burton2021} of the one-electron
@@ -1653,8 +1696,10 @@ variational calculation (not the isoenergetic matrix, nor the shortcut below) bi
 $E_{\rm tot}\approx-1.09$~Ha---the single-$\zeta$ minimal-basis value, underbinding the exact $-1.174$~Ha as
 $s$-only single-$\zeta$ must, above the exact energy throughout.
 
-\textbf{[OPEN, with the obstruction identified]} What remains is the block-encoding $1$-norm of the
-full $N$-electron secular matrix $T^0+T'$, and here the molecular case parts from the atomic one at a
+\textbf{[OPEN, with the obstruction identified]} In the configuration-scaled form, what remains is
+the block-encoding $1$-norm of the full $N$-electron secular matrix $T^0+T'$ (Avery and Avery's
+molecular-Sturmian form is measured in Sec.~\ref{sec:manyelectron}), and here the molecular case parts from
+the atomic one at a
 structural level, not merely a computational one.  The atomic secular matrix has a
 \emph{clean diagonal} $T^0=Z R_\nu$, which exists only because (i) the Goscinskian
 orbitals scale \emph{with} $p_\kappa$ (charge $Q_\nu=p_\kappa/R_\nu$), so the $p_\kappa$ in
@@ -1680,8 +1725,10 @@ Loewdin-orthonormalized Sturmian basis yields a \emph{validated} molecular solve
 dissociates correctly to two H atoms ($E_{\rm tot}\!\to\!-1.0$~Ha at $R=6$) and binds above the exact
 $-1.174$~Ha at $R_{\rm eq}$.  Its \emph{standard} block-encoding $1$-norm
 $\lambda=\sum_{pq}|h_{pq}|+\sum_{pqrs}|(pq|rs)|$ grows polynomially, $\lambda\sim n_{\rm orb}^{2.2}$, with
-no sublinear behavior for this construction;\ the isoenergetic molecular matrix remains the open
-case above.  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
+no sublinear behavior for this construction (a count in orbitals);\ the isoenergetic molecular matrix
+in Avery and Avery's molecular-Sturmian form is measured in Sec.~\ref{sec:manyelectron}, where its entrywise
+$1$-norm is sublinear in the configuration count over the range computed and polynomial in the orbital
+count, so the two figures are not the same measure.  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
 (the band-Toeplitz preconditioner, the gerade sector, large-$R$) are the measured molecular savings --- the first two on the $s$-sector only, while on a full $\sigma$ basis large $R$ only delays the growth (Sec.~\ref{sec:molecular}).
 
 \section{Conclusion and scope}
@@ -1731,7 +1778,13 @@ one-center set approaches completeness in the molecular metric
 (Sec.~\ref{sec:molecular}) --- which is also where the accuracy is.  The atomic case is a result;\ the molecular case is a frontier that is
 \emph{removable on the conditioning axis} within the $s$-sector at $M=2$ and on water's bent $A_1$ block, and beyond it reducible, among the
 levers tested, by dropping redundant directions (no tested preconditioner helps there), capped on locality
-by the symbol's other pole, and structurally closed on $\ell$-sparsity.
+by the symbol's other pole, and structurally closed on $\ell$-sparsity.  In Avery and Avery's molecular-Sturmian form, where each configuration carries its own weight,
+the measured entrywise $1$-norm of the secular matrix on $\mathrm{H}_2$, and of its faithful form with the
+small $V_0$-weighted metric a truncated basis leaves, grows more slowly than the configuration count (about
+$K^{0.85}$ for $K$ up to $30$--$31$, at two bond lengths and two $\sigma$ basis sizes;\
+Sec.~\ref{sec:manyelectron}).  That is a fit over this range, not a growth law (the top local slope at ten
+functions per center, $0.92$, leaves the trend beyond it unsettled), it is polynomial in the orbital count,
+the faithful form's metric is not symmetric, and no qubit encoding or loading cost is computed.
 
 We have not run the algorithm on hardware, and we do not claim a resource
 advantage over production quantum chemistry: the systems where the encoding is
@@ -1877,6 +1930,10 @@ proceedings text is the 12-page abridgement.)
 A.~M.~Childs, R.~Kothari, and R.~D.~Somma,
 ``Quantum algorithm for systems of linear equations with exponentially improved dependence on
 precision,'' SIAM J.\ Comput.\ \textbf{46}, 1920 (2017); arXiv:1511.02306.
+
+\bibitem{loutey_paper8}
+J.~Loutey, ``Bond Sphere: Diatomic Molecules as $S^3$ and their Natural Sturmian Basis'' (Papers 8--9,
+Geometric Vacuum series).
 
 \bibitem{loutey_paper58}
 J.~Loutey, ``Angular Sparsity Is an Atomic-Sector Property: The Abelian

@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.19.2] - 2026-11-26
+
+**Paper 60: Avery's molecular generalized-Sturmian secular matrix measured on H2, faithful form included; /weave
+command and an internal-prior-art rule added (PI-directed).**
+
+### Added
+- Paper 60 sec:manyelectron [MEASURED], "Avery and Avery's molecular-Sturmian form, measured": H2, sigma orbitals,
+  two bond lengths (1.4, 2.0 bohr) and two basis sizes (six, ten per centre), K = 2 to 30-31. The entrywise 1-norm
+  of T grows as K^0.855 / 0.845 / 0.845 (top local slopes 0.77 / 0.77 / 0.92); the faithful form T B = p N B (Avery's
+  eq. 12.48 in a truncated basis, N the V0-weighted metric) as K^0.847 / 0.841 / 0.844, within 1.5% at the top;
+  cond(N) at the top 1.26 / 1.24 / 1.07, smaller with more functions per centre; the faithful energy moves 1.3-2.5
+  mHa at six per centre and <= 0.12 mHa at ten (K <= 13). Counted in configurations (polynomial in orbitals); N is
+  not symmetric; no encoding or loading cost. Records MH (prediction MISSED: at least linear was predicted) and its
+  robustness record (RB1-RB4 HELD); the faithful-form measurement was added after scoring, at review. Abstract,
+  molecular-resource close and Conclusion updated; the configuration-scaled form stays open. Paper 8 linked (its
+  prolate solver gives Avery's one-electron molecular Sturmian weights exactly).
+- geovac/avery_molecular_sturmian.py (builder; prolate-grid integrals, Neumann 1/r12 with xi = 1 + e^t and a
+  Richardson step; matches closed forms to 2e-10 and geovac/two_center_eri's exact mixed-scale integrals to 1.6e-10).
+  Guard tests/test_paper60_avery_molecular_onenorm.py (10 fast + 1 slow; fire-tested 8/8), data
+  tests/data/paper60_mh_ladder.json. Drivers and logs in debug/mh_avery_h2/.
+- Two fresh reviews: the first found 4 LARGE (identity form vs Avery's faithful equation; a configuration-count rate
+  set against an orbital-count rate; an abstract implying a measured posing comparison; a stale "what remains"
+  sentence), all fixed, the faithful form measured; the second found them closed, 5 SMALL fixed.
+- Avery map: Molecules bullet and the molecular-secular-equation item rewritten to the measured result; Paper 8 named.
+- Open cross-check (recorded, not converged): the finite-basis weights against Paper 8's exact prolate weights
+  differ by 0.3% (ground) to 4% (third orbital); the prolate solver is still moving under refinement.
+- .claude/commands/weave.md: /weave, a PI-invoked corpus-tightening pass (dropped threads, duplicates, missing
+  links, strengthening openings); proposes only. Memory rule feedback_internal_prior_art: before building new
+  machinery, search the corpus's own code and papers for the object. (Listing /weave in CLAUDE.md sec. 13.9b is the
+  PI's.)
+
+### Fixed
+- debug/qa/check_claim_registry.py: compiles every registry pattern at start (a malformed pattern on a claim with
+  no mentions had passed silently); self-test probes added for six Paper 60 claims, five of which had lacked them
+  since v6.16.0, so tests/test_claim_registry.py::test_selftest_passes had been failing unnoticed.
+
+Gates 14/14; tests pass (49 in the touched set; S3 proofs pass); Paper 60 and the map compile clean.
+
 ## [v6.19.1] - 2026-11-26
 
 **Avery's H2+ table is the fixed-R posing; record MH scored: his molecular generalized-Sturmian 1-norm on H2 is

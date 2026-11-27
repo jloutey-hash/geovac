@@ -304,6 +304,18 @@ def selftest() -> int:
                                          "The measured matched-accuracy cost of the Slater DZP is at most 4.7x the terms (ANO family)."),
         "p62-samesize-margin": ("a Slater DZP is 40.7 mHa below every same-size Gaussian basis",
                                 "a Slater DZP is 40.7 mHa below cc-pVDZ; against ANO-R1 the margin is 17.1 mHa"),
+        "p60-gerade-bounded": ("the gerade sector's SW-metric conditioning is flat at every basis size",
+                               "the gerade sector's SW-metric conditioning stays bounded, tending to 2.555 on the s-only basis"),
+        "p60-lever-scope": ("the band-Toeplitz preconditioner is established for polyatomics, any polyatomic included",
+                            "the band-Toeplitz preconditioner on water's bent A_1 block and at M = 2"),
+        "p60-molecular-posing": ("for molecules the SW metric returns, and there is no metric-free molecular posing",
+                                 "in the fixed-R atom-centred posing the SW metric returns"),
+        "p60-sigma-law-reading": ("the SW metric conditioning is derived, N^2 exactly, from the Kac form",
+                                  "the SW metric's conditioning has the Kac-Murdock-Szego form, a leading-order reading"),
+        "p60-sublinear-growth-rule": ("the isoenergetic secular matrix is sublinear regardless of basis growth",
+                                      "the isoenergetic secular matrix is sublinear at fixed l_max for helium, a window fit"),
+        "p60-molecular-sturmian-sublinear": ("Avery's molecular-Sturmian form is sublinear for all molecules",
+                                             "Avery's molecular-Sturmian form grows more slowly than K on H2, a fit over that range"),
         "p62-hring-contrast": ("so the matched-accuracy margin is a property of these two molecules, not of exponential functions",
                                "so the cc-pV matched-accuracy margin is a property of these two molecules, not of exponential functions"),
     }
@@ -407,6 +419,23 @@ def main() -> int:
             if c["changed"] >= a.changed_since:
                 print(f"{cid}  (changed {c['changed']})  owner {c['owner']}")
         return 0
+    # Compile every registry pattern up front (added 2026-11-26): the checks compile a claim's qualifier and
+    # overclaim only when a mention hits, so a malformed pattern on a claim with no mentions passed silently
+    # (found when p60-molecular-sturmian-sublinear carried an invalid "\l" escape and the gate printed PASS).
+    bad = []
+    for cid, c in R.CLAIMS.items():
+        for key in ("mention", "qualifier", "overclaim", "owner_anchor", "owner_tier"):
+            if c.get(key):
+                try:
+                    _c(c[key])
+                except re.error as exc:
+                    bad.append(f"{cid}.{key}: {exc}")
+    if bad:
+        print("*** MALFORMED REGISTRY PATTERN(S):")
+        for b in bad:
+            print("  " + b)
+        print("RESULT: FAIL (malformed registry pattern)")
+        return 1
     problems = owner_checks() + front_door_checks() + annotation_checks()
     for p in problems:
         print(p)

@@ -250,9 +250,14 @@ $0.77$ by $K=514$), when the basis grows at fixed $l_{\max}$. Its advantage
 over a freed scale is bought with the same tied scale that sets the accuracy floor:\ $6.82$~mHa for the
 ground state at $K=452$, against $1.716$~mHa for $2\,^1S$ at the same
 encoding cost.
-\item \emph{Molecules:} in the atom-centred (fixed-$R$) posing the metric returns;\ the one measured molecular
-1-norm, from an ordinary two-centre CI, is polynomial, and the isoenergetic
-molecular case is open (below).
+\item \emph{Molecules:} in the atom-centred (fixed-$R$) posing the metric returns, and a standard
+two-centre CI has a 1-norm that grows polynomially in the orbital count. In your molecular-Sturmian form,
+built for $\mathrm{H}_2$ on $\sigma$ orbitals (two bond lengths, two basis sizes, up to $30$--$31$
+configurations), the entrywise 1-norm of the secular matrix grows more slowly than the configuration count, as about
+$K^{0.85}$, and so does that of its faithful form, whose $V_0$-weighted metric is close to the identity in a
+truncated basis, closer with more functions per centre (condition number at the top $1.26$ at six functions
+per centre, $1.07$ at ten; it rises with $K$ within each). That is a fit over that range, not a law, and it is a count in configurations, polynomial in orbitals;
+no encoding or loading cost is computed (below).
 \end{itemize}
 
 \noindent In short:\ your isoenergetic formulation makes the atomic problem
@@ -311,12 +316,22 @@ Ch.~9, Shibuya--Wulfman integrals, own-nucleus form, eq.~(9.43) & Paper~19 \S Sh
 \item[The molecular secular equation as a quantum target.] Your
 \bk{Molecular spectra} (Ch.~7) gives the identity-form secular equation for
 configurations built from molecular generalized Sturmians, with the weights
-$\beta_\nu$ found by interpolation. Paper~60 leaves the molecular 1-norm open
-with the obstruction identified:\ in the configuration-scaled form the
+$\beta_\nu$ found by interpolation. In the configuration-scaled form the
 nuclear-attraction matrix is neither diagonal nor independent of $p_\kappa$
-on two centres, and the one measured molecular 1-norm, from an ordinary
-two-centre CI, grows polynomially. Whether your molecular-Sturmian form avoids
-that obstruction is not tested.
+on two centres, and that form stays open. Your molecular-Sturmian form, built
+for $\mathrm{H}_2$ on $\sigma$ orbitals, behaves differently. At a fixed orbital
+scale $k$ the one-electron problem is linear in the weight, so $\beta_j(k)=k/\mu_j(k)$
+with $\mu_j$ the eigenvalues at unit charge, and each configuration's weight is one
+root search, the same job as your interpolation step. The 1-norm of the secular
+matrix then grows as about $K^{0.85}$ over $K$ up to $30$--$31$ configurations, at two
+bond lengths and two basis sizes (Paper~60). In a truncated basis your
+orthonormality relation holds on the diagonal only, so the faithful equation is
+$TB=p_\kappa NB$ with a $V_0$-weighted metric $N$;\ we find $N$ close to the identity,
+and closer with more functions per centre (condition number at the top $1.26$ at six
+functions per centre, $1.07$ at ten), and $N^{-1}T$ has the same slow growth. Our
+Paper~8 solves your one-electron molecular Sturmian problem exactly, by prolate
+separation;\ here the weights come from the finite basis instead. Still open:\ whether the norm
+stays below linear beyond $K=31$, with $\pi$ orbitals, or for more than two centres.
 \item[A schedule for phasing out eigenvectors.] Phasing out works on the
 $\sigma$ basis. Each fixed threshold tested between $10^{-2}$ and $10^{-4}$
 stalls once the basis grows, while $10^{-6}$ holds through 36 functions per

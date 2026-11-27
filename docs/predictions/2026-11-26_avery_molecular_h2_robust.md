@@ -74,3 +74,31 @@ debug/data/mh_rb_B_NB4.jsonl; logs debug/mh_avery_h2/rb_A.log, rb_B.log.
   2e-4 at K = 4 to 6 and 0.022 to 0.024 at K = 13 to 25, against 0.007 to 0.12 at N_b = 3).
 - **Energy check:** above the near-exact value at every K in both setups.
 - **Novelty search:** repeated at MH's scoring the same day (two web searches): nothing found.
+
+## Addendum after scoring: the faithful equation (review finding, 2026-11-26)
+
+Not a prediction; a diagnostic added after scoring, when a fresh review pointed out that Avery's eq. 12.48 reduces
+to the identity form [T - p 1]B = 0 only through potential-weighted orthonormality (12.42), which in a truncated
+basis holds on the diagonal only. The faithful equation is T B = p N B with N_nu'nu = beta_nu <Phi_nu'|V0|Phi_nu>
+/ (2E), unit diagonal (N = T0 diag(beta) / p from the builder). Driver debug/mh_avery_h2/faithful_metric.py; rows
+debug/mh_avery_h2/faithful2_*.log and tests/data/paper60_mh_ladder.json ("faithful").
+
+| setup | fit ||T||_1 | fit ||N^-1 T||_1 | top local (faithful) | cond(N) at top | ||N^-1T|| / ||T|| at top | faithful - identity E |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| R = 1.4, N_b = 3 | 0.855 | 0.847 | 0.771 | 1.262 | 0.985 | -1.8 to -2.5 mHa |
+| R = 2.0, N_b = 3 | 0.845 | 0.841 | 0.720 | 1.236 | 0.986 | -1.3 to -1.7 mHa |
+| R = 1.4, N_b = 4 | 0.845 | 0.844 | 0.906 | 1.071 | 0.995 | -0.06 to -0.12 mHa |
+
+The faithful matrix keeps the sublinear growth in K; its metric is close to the identity and shrinks as the basis
+grows, consistent with Avery's exact-Sturmian argument for the complete limit. Counted in configurations: with
+K about m^2/3 for m orbitals, ||T||_1 ~ K^0.85 is roughly m^1.5, polynomial in the orbital count.
+
+**Open cross-check (2026-11-26, not converged).** The finite-basis weights beta_j(k) of this record against the exact
+two-centre molecular-Sturmian weights of Paper 8 (geovac/molecular_sturmian.py, prolate separation), H2 at
+R = 1.4, k = 1, sigma orbitals. Finite basis: 0.566492, 0.914310, 1.145157 (six per centre); 0.566453, 0.914296,
+1.143569 (ten). Prolate solver, by grid / inner offset: 0.568910, 0.920683, 1.195759 (1200, 1e-5); 0.568178,
+0.920575, 1.193576 (4800, 1e-6); 0.568056, 0.920557, 1.193206 (9600, 1e-7). The ground weight differs by 0.3% and
+the third by 4%. If the finite-basis problem is a Rayleigh-Ritz bound on beta from above, the prolate values
+should lie at or below it, so the prolate solver is likely not converged in its first-order inner-boundary
+offset. Not settled; not used in the paper. Using the exact molecular Sturmians (where Avery's N is the identity)
+is the natural independent route.
