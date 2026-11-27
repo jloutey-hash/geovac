@@ -178,8 +178,8 @@ References
     debug/l1_infrastructure_audit_memo.md              (L1-B reuse audit)
     debug/l1_witness_spec_memo.md                       (L1-C witness specs)
     debug/unruh_pendant_memo.md                        (four-witness)
-    papers/synthesis/paper_32_spectral_triple.tex      (SVIII rem)
-    papers/standalone/paper_38_su2_propinquity_convergence.tex
+    papers/group1_operator_algebras/paper_32_spectral_triple.tex      (SVIII rem)
+    papers/group1_operator_algebras/paper_38_su2_propinquity_convergence.tex
 """
 
 from __future__ import annotations

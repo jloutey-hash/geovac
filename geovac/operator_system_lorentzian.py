@@ -150,10 +150,10 @@ References
     of algebras with application to Lorentzian noncommutative
     geometry..."  J. Math. Phys. 59, 062303 (2018).  arXiv:1611.07062.
 
-  Paper 32 (Riemannian foundation): papers/synthesis/paper_32_spectral_triple.tex
+  Paper 32 (Riemannian foundation): papers/group1_operator_algebras/paper_32_spectral_triple.tex
     Section III, rem:operator_system, prop:propagation_2.
 
-  Paper 43 (Lorentzian closure at finite cutoff): papers/standalone/paper_43_lorentzian_extension.tex
+  Paper 43 (Lorentzian closure at finite cutoff): papers/archive/paper_43_lorentzian_extension.tex (retired; docs/retired_papers.md)
 
   GeoVac internal:
     geovac/operator_system.py                   (Riemannian template)

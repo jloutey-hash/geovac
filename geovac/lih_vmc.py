@@ -1,14 +1,14 @@
-r"""PROMOTED debug/lih_vmc.py -> geovac/lih_vmc.py (LiH productionization step 2b/2c, 2026-10-04).
-The promoted code is bit-identical to the debug/ original against
-tests/data/lih_golden/golden.json; debug/lih_vmc.py is now an alias shim of this module.
+r"""PROMOTED from the LiH sprint tree to geovac/lih_vmc.py (LiH productionization step 2b/2c, 2026-10-04; CHANGELOG v5.15.22).
+The promoted code is bit-identical to the sprint original against
+tests/data/lih_golden/golden.json (tests/test_lih_golden.py).
 Backs (Paper 19): the VMC-over-FCI LiH energy (Pade 2-body Jastrow, -8.047) and the G2 VMC cross-checks of the sigma/pi marriages (LinearGeminalJastrow / vmc_linear).
 Side effects: none at import (the prolate engine is imported lazily inside the builders; importing geovac.prolate_allelectron.routec/c4/... sets the GLOBAL mpmath dps = 60). cached_wavefunction READS/WRITES debug/data/lih_vmc_wf_<tag>.pkl.
-The original docstring follows (its 'Run: python debug/lih_vmc.py' lines still work through the shim).
+The original sprint docstring follows (its 'Run: python debug/lih_vmc.py' lines are historical).
 
 ----------------------------------------------------------------------------
 VMC-over-FCI for the rigorous variational LiH energy (2026-09-22, PI-directed).
 
-Build plan: debug/lih_rigorous_vmc_build_plan.md.  GOAL: a fully rigorous, variational
+Build record: CHANGELOG v5.15.22 (the VMC build).  GOAL: a fully rigorous, variational
 LiH energy E ~ -8.06 +/- few mHa that beats the pure-orbital ceiling -8.032, stays above
 exact -8.0705 (variational; below = a BUG), double-counting-free by construction.
 
@@ -18,7 +18,7 @@ correlation the finite orbital basis structurally cannot reach (the ~30 mHa Li 1
 cusp + valence).  Sampled by Metropolis on |Psi_CI J|^2; gradient-form (bounded) kinetic
 local energy (first derivatives only, no Laplacian cusp spikes).
 
-The analytic orbital (prolate_allelectron_c4.OrbitalM):
+The analytic orbital (geovac.prolate_allelectron.c4.OrbitalM):
   phi = N * xi^j * (xi^2-1)^{mu/2} * g(eta) * (1-eta^2)^{mu/2} * e^{-alpha xi} * e^{i s phi_azi}
 KEY IDENTITY (this module):  (xi^2-1)^{mu/2}(1-eta^2)^{mu/2} e^{i s phi_azi}
                            = (2/R)^mu (x + i*sign(s)*y)^mu,   mu=|s|,

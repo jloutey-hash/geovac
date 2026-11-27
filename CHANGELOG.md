@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.19.3] - 2026-11-26
+
+**First /weave pass over geovac/ (190 modules), items 1-2 executed; /weave gains a diff mode, wired into
+/sprint-close (PI-directed).**
+
+### Added
+- docs/weave/2026-11-26_geovac.md: the first full sweep (six Sonnet readers, PM-verified). No live error in a result;
+  the corpus grew faster than it was tied together: seven 3j copies (all agree with sympy to 1e-16 on 580 cases),
+  six definitions of "the 1-norm", twin solvers never cross-checked, the Paper 38 true CH window built only in a
+  test file, a dirac_ci over-claim, stale "open" text, eight dead papers/standalone paths, ~20 modules naming no
+  paper, a few orphans and archive candidates.
+- tests/test_weave_drift_guards.py (22 tests, ~6 s; written by a sub-agent as its own step, fire-tested 11/12, the
+  twelfth invisible to any spectral test on a bipartite graph, as its docstring states): 3j and Gaunt copies vs
+  sympy; the Fock-graph L1 builders; photon channels vs so4_channel_count; the Dirac spectrum across three modules.
+- /weave diff mode (.claude/commands/weave.md): the close-out review of one effort (internal prior art, answered
+  questions still marked open, links), run by /sprint-close as step 8a. First diff run, on today's Avery effort:
+  four findings, fixed (the group2 synthesis still called the N-electron 1-norm open; a test docstring likewise;
+  the new module named none of its internal prior art; no claim-matrix row).
+
+### Changed
+- 17 geovac modules, docstrings and comments only (code AST verified unchanged): answered "open" text
+  (sturmian_molecular_lambda; central_fejer_su2 and gh_convergence on the sine-taper bound), dirac_ci's
+  "Dirac-Coulomb" label (alpha^4 one-body energies), dead papers/standalone and synthesis paths, three debug/
+  pointers, a graph-form banner on spectral_triple, Paper 45 descope banners on five modules.
+- papers/synthesis/group2_quantum_chemistry_synthesis.tex: the Paper 60 molecular sentence now carries the measured
+  Avery-form result (owner wording), the configuration-scaled form still open.
+
+### Still owed (in the weave report)
+- debug/ memo pointers in other modules; "Backs Paper N" lines; second routes (item 3); structural items (item 4);
+  PI calls (item 5).
+
+Gates 14/14; tests pass.
+
 ## [v6.19.2] - 2026-11-26
 
 **Paper 60: Avery's molecular generalized-Sturmian secular matrix measured on H2, faithful form included; /weave

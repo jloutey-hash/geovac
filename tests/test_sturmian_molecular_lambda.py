@@ -5,7 +5,10 @@ STANDARD block-encoding 1-norm ``lambda = sum|h| + sum|(pq|rs)|`` for two-electr
 the Loewdin-orthonormalized two-center shared-scale Coulomb--Sturmian basis grows
 POLYNOMIALLY, ``lambda ~ n_orb^2.2`` -- there is no sublinear behavior.  Whether the atomic
 isoenergetic-secular-matrix sublinearity (``eq:sublinear``) transfers to the isoenergetic
-molecular matrix is OPEN (Paper 60 sec:manyelectron); this CI construction shows none.
+molecular matrix is OPEN in the configuration-scaled form (Paper 60 sec:manyelectron); this CI
+construction shows none.  In Avery's molecular-Sturmian form it has since been measured (record MH,
+tests/test_paper60_avery_molecular_onenorm.py): the entrywise secular-matrix 1-norm is sublinear in the
+configuration count on H2 for K <= 31, a different quantity from the lambda tested here.
 
 Runs on a deliberately coarse integration grid so the O(N^4) grid-ERI sweep stays fast;
 the measured exponent is stable against grid refinement (see the module defaults, which

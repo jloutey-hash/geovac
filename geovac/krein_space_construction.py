@@ -1,5 +1,11 @@
 """Krein space construction on S^3 x R at signature (3, 1).
 
+PAPER 45 DESCOPE NOTICE (CLAUDE.md sec. 6): the K^+ Lorentzian-propinquity theorem of Paper 45 was
+withdrawn 2026-06-09 (tests/test_p45_kplus_degeneracy.py); Paper 46 is descoped and Paper 43 is retired
+(docs/retired_papers.md). Only the signature-agnostic product-carrier convergence survives
+(Paper 45 prop:product_action_seminorm; tests/test_wh7_b1_joint.py). This module is a foundation/audit
+construction, NOT a Lorentzian propinquity claim; do not cite pre-descope claims.
+
 Sprint L2-B (2026-05-16): construct the Krein space
 
     K_{n_max} = H_GV^{n_max} (x) L^2(R_t)_cutoff,
@@ -125,8 +131,8 @@ References
      J. Geom. Phys. 20, 1-18 (1996).  Spatial spinor structure.
 
    GeoVac internal:
-     papers/synthesis/paper_32_spectral_triple.tex  Section III (def:H_GV)
-     papers/standalone/paper_42_modular_hamiltonian_four_witness.tex
+     papers/group1_operator_algebras/paper_32_spectral_triple.tex  Section III (def:H_GV)
+     papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex
      debug/sprint_l2a_scoping_memo.md   (Sprint L2-A audit)
      debug/lorentzian_l0_audit_memo.md  (28-projection partition)
      geovac/full_dirac_operator_system.py  (spatial H_GV)

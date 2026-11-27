@@ -1,5 +1,11 @@
 """Connes axiom audit at signature (3, 1) per BBB Table 1 at (m, n) = (4, 6).
 
+PAPER 45 DESCOPE NOTICE (CLAUDE.md sec. 6): the K^+ Lorentzian-propinquity theorem of Paper 45 was
+withdrawn 2026-06-09 (tests/test_p45_kplus_degeneracy.py); Paper 46 is descoped and Paper 43 is retired
+(docs/retired_papers.md). Only the signature-agnostic product-carrier convergence survives
+(Paper 45 prop:product_action_seminorm; tests/test_wh7_b1_joint.py). This module is a foundation/audit
+construction, NOT a Lorentzian propinquity claim; do not cite pre-descope claims.
+
 Sprint L2-D (2026-05-16): construct the Lorentzian real structure J_L on
 the Krein space K_{n_max, N_t} from Sprint L2-B and the Lorentzian Dirac
 D_L from Sprint L2-C, then verify the six Connes axioms predicted by the
@@ -229,8 +235,8 @@ References
                                           J_GV^2 = -I, JD = +DJ).
     geovac/full_dirac_operator_system.py (D_GV, basis labels).
     geovac/qed_vertex.py                 (D_even, D_odd Riemannian-side).
-    papers/synthesis/paper_32_spectral_triple.tex §IV.
-    papers/standalone/paper_42_modular_hamiltonian_four_witness.tex.
+    papers/group1_operator_algebras/paper_32_spectral_triple.tex §IV.
+    papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex.
     debug/sprint_l2a_scoping_memo.md      (Sprint L2-A audit).
     debug/sprint_l2_falsifiers.md          (Sprint L2-F catalogue).
     debug/l2_b_krein_construction_memo.md  (Sprint L2-B).

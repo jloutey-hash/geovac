@@ -1,10 +1,11 @@
-"""Native Dirac-Coulomb FCI engine (Sprint 1, Track D-1).
+"""Native Dirac FCI engine with alpha^4 fine-structure one-body energies (Sprint 1, Track D-1).
 
 Two-electron full configuration interaction in the (n, kappa, m_j) Dirac
 spinor basis with exact algebraic matrix elements.  This is NOT a
-perturbative Breit-Pauli correction on top of Schrodinger — it uses the
-Dirac-Coulomb eigenvalues directly as the one-body Hamiltonian and
-jj-coupled Gaunt coefficients for the two-body Coulomb ERI.
+full Dirac-Coulomb treatment.  The one-body energies are the Schrodinger
+levels -Z^2/(2 n^2) plus the alpha^4 Dirac fine-structure term from
+``fine_structure.fine_structure_total`` (NOT the exact Dirac-Coulomb
+eigenvalue), with jj-coupled Gaunt coefficients for the two-body Coulomb ERI.
 
 One-body h1
 -----------

@@ -140,7 +140,7 @@ References
     algebras..."  J. Math. Phys. 59, 062303 (2018).  arXiv:1611.07062.
 
   Paper 42 (Riemannian-side closure):
-    papers/standalone/paper_42_modular_hamiltonian_four_witness.tex
+    papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex
 
   Sprint L2 architecture:
     debug/sprint_l2a_scoping_memo.md            Section 4.7, 5.4

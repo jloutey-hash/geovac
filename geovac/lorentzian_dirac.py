@@ -1,5 +1,11 @@
 """Lorentzian Dirac operator on S^3 x R at signature (3, 1).
 
+PAPER 45 DESCOPE NOTICE (CLAUDE.md sec. 6): the K^+ Lorentzian-propinquity theorem of Paper 45 was
+withdrawn 2026-06-09 (tests/test_p45_kplus_degeneracy.py); Paper 46 is descoped and Paper 43 is retired
+(docs/retired_papers.md). Only the signature-agnostic product-carrier convergence survives
+(Paper 45 prop:product_action_seminorm; tests/test_wh7_b1_joint.py). This module is a foundation/audit
+construction, NOT a Lorentzian propinquity claim; do not cite pre-descope claims.
+
 Sprint L2-C (2026-05-16): construct the Krein-self-adjoint Lorentzian
 Dirac operator on the Krein space built in Sprint L2-B
 (`geovac.krein_space_construction`) via the van den Dungen 2016
@@ -185,8 +191,8 @@ References
     J. Geom. Phys. 20, 1-18 (1996).  Spatial spinor structure.
 
   GeoVac internal:
-    papers/synthesis/paper_32_spectral_triple.tex Section III (D_GV).
-    papers/standalone/paper_42_modular_hamiltonian_four_witness.tex.
+    papers/group1_operator_algebras/paper_32_spectral_triple.tex Section III (D_GV).
+    papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex.
     debug/sprint_l2a_scoping_memo.md  (Sprint L2-A audit).
     debug/sprint_l2_falsifiers.md     (Sprint L2-F catalogue).
     debug/l2_b_krein_construction_memo.md  (Sprint L2-B).

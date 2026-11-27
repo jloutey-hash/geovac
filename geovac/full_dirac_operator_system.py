@@ -256,7 +256,7 @@ on spheres and real hyperbolic spaces", J. Geom. Phys. 20 (1996) 1-18.
 GeoVac sprint records:
 - R3.2 memo: debug/wh1_r32_spinor_lift_memo.md
 - TS-A GH-convergence sketch: debug/track_ts_a_gh_convergence_memo.md
-- Paper 32 §3.3: papers/synthesis/paper_32_spectral_triple.tex
+- Paper 32 §3.3: papers/group1_operator_algebras/paper_32_spectral_triple.tex
 - Operator system: geovac/operator_system.py
 - Spinor (Weyl) operator system: geovac/spinor_operator_system.py
 """

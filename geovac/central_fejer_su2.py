@@ -110,8 +110,11 @@ coefficient
 
 the kernel becomes the standard Fejer-kernel-on-SU(2) (square of a
 Fejer-summed character series). Standard Cesaro analysis on the SU(2)
-character series gives gamma = O(1 / n_max) with no log factor
-[MEASURED, Paper 38 thm:main_unconditional; a proof is open].
+character series gives gamma = O(1 / n_max) with no log factor.  Paper 38
+proves the sine-taper bound gamma <= 2 pi sin(pi / (2 (n_max + 1))) <= pi^2 /
+(n_max + 1) [INTERNAL THEOREM, 2026-11-12; tests/test_p38_korovkin_rate.py];
+its best constant is MEASURED and a matching lower bound is OPEN.  The
+Cesaro-2 taper itself is MEASURED (tests/test_p38_tapered_amplitude.py).
 
 API
 ===
@@ -292,7 +295,9 @@ def _cesaro_2_coefficient(j: Rational, n_max: int) -> sp.Expr:
     = sqrt(n_max) * (2 / (n_max + 1)) -> 0 as n_max -> infinity. The
     Cesaro-2 weights are positive and decreasing in j, with the
     boundary weight tending to zero; the moment is then O(1 / n_max)
-    [MEASURED, Paper 38; no proof, optimal constant open].
+    [MEASURED for the Cesaro-2 taper, Paper 38; the sine-taper bound
+    pi^2/(n_max+1) is an INTERNAL THEOREM there, its best constant is
+    MEASURED and a lower bound is OPEN].
     """
     np1 = Integer(n_max + 1)
     weight = 1 - Integer(2) * j / np1

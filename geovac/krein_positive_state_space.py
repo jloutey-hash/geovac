@@ -1,5 +1,11 @@
 """Krein-positive state space — the state-side complement of the L3a-1 substrate.
 
+PAPER 45 DESCOPE NOTICE (CLAUDE.md sec. 6): the K^+ Lorentzian-propinquity theorem of Paper 45 was
+withdrawn 2026-06-09 (tests/test_p45_kplus_degeneracy.py); Paper 46 is descoped and Paper 43 is retired
+(docs/retired_papers.md). Only the signature-agnostic product-carrier convergence survives
+(Paper 45 prop:product_action_seminorm; tests/test_wh7_b1_joint.py). This module is a foundation/audit
+construction, NOT a Lorentzian propinquity claim; do not cite pre-descope claims.
+
 Sprint L3b first move (2026-05-17): construct the state-space-level
 Krein-positive cone on a Lorentzian truncated operator system on a
 Krein space.  This is the GENUINELY NEW mathematical object motivated by

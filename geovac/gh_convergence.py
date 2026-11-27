@@ -119,7 +119,7 @@ L1'--L4 supply each piece:
       (Paper 38, rem:no_inverse).
 
   - height_B  (Lipschitz-distortion of the tunnel map; SEE ERRATUM BELOW):
-      Per Paper 38 (papers/standalone/paper_38_su2_propinquity_convergence.tex
+      Per Paper 38 (papers/group1_operator_algebras/paper_38_su2_propinquity_convergence.tex
       §3.5, Lemma L5 proof + rem:height_definition), the height for the
       *metric-spectral-triple* propinquity (Latremoliere arXiv:1811.10843)
       is the Lipschitz-distortion envelope
@@ -184,7 +184,9 @@ Honest scope of the bound
      quantitative item was later CLOSED by Paper 38 (displayed rate
      [INTERNAL THEOREM + MEASURED]).  The lifted-state bound carries the
      Fejer moment; 4/pi is that kernel's constant, not the convergence rate
-     (a tapered amplitude gives O(1/n), Paper 38).
+     (a tapered amplitude gives d <= pi^2/(n+1), Paper 38 [INTERNAL THEOREM,
+     2026-11-12; tests/test_p38_korovkin_rate.py]; its best constant is
+     MEASURED and a lower bound is OPEN).
 
 (iii) The distance actually established is van Suijlekom's state-space
       GH distance; Latremoliere's propinquity is a strictly stronger
@@ -691,7 +693,9 @@ def compute_propinquity_bound(
         The bound's Fejer moment is (c + o(1)) log n / n [INTERNAL THEOREM +
         MEASURED], with the convention-dependent kernel constant c (4/pi
         rotation-angle, 2/pi unit S^3); c is not the convergence rate (a
-        tapered amplitude gives O(1/n), Paper 38); `track_c_constant` is retained for callers that pass a
+        tapered amplitude gives d <= pi^2/(n+1), Paper 38 [INTERNAL THEOREM,
+        2026-11-12; best constant MEASURED, lower bound OPEN]);
+        `track_c_constant` is retained for callers that pass a
         constant explicitly.
     """
     pair = TunnelingPair.build(n_max, gamma_prec=gamma_prec)

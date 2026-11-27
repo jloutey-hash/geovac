@@ -1,4 +1,10 @@
 """
+
+SCOPE NOTICE: FockSpectralTriple is the GRAPH-form Dirac operator on the Fock graph. It is NOT Paper 32's
+D_GV (Paper 32 rem:D_GV_no_graph_form; pinned by tests/test_paper32_dirac_module_contents.py), and its
+default J (j_type='permutation') differs from the KO-3 real structure J_GV of geovac/real_structure.py.
+It is kept because the Paper 55/56 tests (tests/test_paper55_jlo_depth2_reading_A.py,
+tests/test_paper56_hodge_sl2.py) use it.
 Spectral triple on the Fock-projected S^3 graph.
 =================================================
 

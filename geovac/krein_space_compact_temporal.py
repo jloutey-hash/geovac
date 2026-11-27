@@ -1,5 +1,11 @@
 """Compact-temporal Krein space on S^3 x S^1_T at signature (3, 1).
 
+PAPER 45 DESCOPE NOTICE (CLAUDE.md sec. 6): the K^+ Lorentzian-propinquity theorem of Paper 45 was
+withdrawn 2026-06-09 (tests/test_p45_kplus_degeneracy.py); Paper 46 is descoped and Paper 43 is retired
+(docs/retired_papers.md). Only the signature-agnostic product-carrier convergence survives
+(Paper 45 prop:product_action_seminorm; tests/test_wh7_b1_joint.py). This module is a foundation/audit
+construction, NOT a Lorentzian propinquity claim; do not cite pre-descope claims.
+
 Sprint L3b first move (2026-05-17): the compact-temporal variant of the
 L2-B Krein space (`geovac.krein_space_construction.KreinSpace`).
 Replaces the bounded uniform grid on R_t with a Fourier basis on the
@@ -96,7 +102,7 @@ References
   GeoVac internal:
     geovac/krein_space_construction.py  L2-B substrate
     debug/l3_scoping_memo.md            path-of-least-resistance
-    papers/standalone/paper_43_lorentzian_extension.tex  L2 closure
+    papers/archive/paper_43_lorentzian_extension.tex (retired; docs/retired_papers.md)  L2 closure
 """
 
 from __future__ import annotations

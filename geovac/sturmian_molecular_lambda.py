@@ -10,8 +10,14 @@ test rather than a transient ``debug/`` script.  The STANDARD block-encoding 1-n
 computed in the Loewdin-orthonormalized molecular-Sturmian basis grows POLYNOMIALLY,
 ``lambda ~ n_orb^2.2``, with NO sublinear behavior.  Whether the atomic
 isoenergetic-secular-matrix sublinearity of Paper 60 ``eq:sublinear`` transfers to the
-isoenergetic molecular matrix is OPEN (``sec:manyelectron``); the standard lambda
-below is what actually sets qubitization cost and it is measurable.
+isoenergetic molecular matrix was measured in record MH (Avery's molecular
+generalized-Sturmian form: ``geovac/avery_molecular_sturmian.py``;
+``tests/test_paper60_avery_molecular_onenorm.py``;
+``docs/predictions/2026-11-26_avery_molecular_h2.md``): its entrywise
+secular-matrix 1-norm is sublinear in the configuration count on H2 for K <= 31.
+That is a different quantity from this module's Loewdin lambda ~ n_orb^2.2, which
+stands; the standard lambda below is what actually sets qubitization cost and it
+is measurable.
 
 Imports the tracked two-center integral engine
 :class:`geovac.sturmian_integrals.GoscinskianIntegrals` (does NOT re-implement it).

@@ -16,6 +16,17 @@ spectra", eqs. 12.36-12.51):
     T B = p B is made self-consistent in E (eq. 12.50).
 Integrals are on a prolate-spheroidal grid: one-electron by quadrature, 1/r12 by the Neumann expansion with
 xi = 1 + e^t (which turns Q_L's log singularity at xi = 1 into a smooth tail) and a Richardson step over two grids.
+
+Internal prior art (named 2026-11-26 by the first /weave diff run; built without it, so recorded here):
+  * geovac/molecular_sturmian.py (v0.9.34, Paper 8 sec:beta) solves the same one-electron molecular Sturmian
+    problem exactly, by prolate spheroidal separation; here the weights come from the finite basis instead. The
+    two disagree by 0.3% (lowest) to 4% (third orbital) with the prolate solver still moving under refinement
+    (open cross-check, docs/predictions/2026-11-26_avery_molecular_h2_robust.md).
+  * geovac/mo_fci.py is a molecular-Sturmian configuration-space solver from the same era (Paper 8).
+  * geovac/sturmian_integrals.py computes mixed-charge two-centre integrals (s-type, ~1e-4); the grid engine here
+    covers l > 0 to ~1e-10 and is cross-checked against geovac/two_center_eri.py's exact closed forms instead.
+  * geovac/prolate_allelectron/ has prolate-grid ERIs at high precision, a possible independent route for the
+    H2 energies.
 """
 from __future__ import annotations
 

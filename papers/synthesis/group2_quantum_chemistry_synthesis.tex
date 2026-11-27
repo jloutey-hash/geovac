@@ -921,10 +921,15 @@ translate of the other's, so in the limit half the directions are redundant), an
 basis is where the accuracy is ($\mathrm{H}_2^+$ to $5\times10^{-6}$~Ha at
 fifteen functions per center).  What remains standing is the \emph{locality} cost,
 capped by the symbol's other pole, and the $\ell$-block sparsity loss, which is
-structural rather than a conditioning effect.  The $N$-electron $1$-norm question is open, with the
-obstruction identified:\ the single-center diagonal that makes the atomic
-secular matrix linear and $p_\kappa$-independent does not transfer to two
-centers in the configuration-scaled form.
+structural rather than a conditioning effect.  In the configuration-scaled form the $N$-electron
+$1$-norm question is open, with the obstruction identified:\ the single-center diagonal that makes the
+atomic secular matrix linear and $p_\kappa$-independent does not transfer to two centers in that form.  In Avery and
+Avery's molecular-Sturmian form, where each configuration carries its own weight, Paper~60 measures it on
+$\mathrm{H}_2$ ($\sigma$ orbitals, two bond lengths, two basis sizes):\ the entrywise $1$-norm of the
+secular matrix, and of its faithful form with the small metric a truncated basis leaves, grows more slowly
+than the configuration count, as about $K^{0.85}$ for $K$ up to $30$--$31$.  That is a fit over this range,
+not a growth law, it is polynomial in the orbital count, and no qubit encoding or loading cost is computed;\
+the opposite outcome had been registered as the prediction.
 
 For the guardrail above this is the operative datum:\ the method
 \emph{binds} $\mathrm{H}_2^+$ at $1.3\%$ $s$-only underbinding, and an

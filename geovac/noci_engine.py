@@ -1,7 +1,7 @@
 """N4 engine -- s/p Gaussian integrals + general-N non-orthogonal Slater-Condon.
 
 NOCI sandbox (branch sandbox/noci, repo frozen -- no release path).  Step N4 of
-debug/noci_sandbox_notes.md needs two things N1/N2 lacked:
+the NOCI sandbox plan (record: Paper 58; tests/test_paper58_noci_engine.py) needs two things N1/N2 lacked:
 
   1. p-type integrals (Na 2p core): a McMurchie-Davidson engine for contracted
      Cartesian Gaussians of arbitrary angular momentum (validated s+p here).
@@ -516,7 +516,7 @@ def run_validations() -> None:
 
     The V-A and V-B legs cross-check this engine against the INDEPENDENT
     closed-form s-orbital implementations that live in the exploratory probes
-    (``debug/noci_{h2,lih}_probe.py``).  Those probes are transient by policy,
+    (the sprint-tree ``noci_{h2,lih}_probe`` scripts).  Those probes are transient by policy,
     so the dependency is optional: if they are absent, this function reports
     the fact and runs only the self-contained legs.  Asserting coverage of the
     self-contained legs lives in ``tests/test_paper58_noci_engine.py``.
