@@ -12,8 +12,11 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(_
 from geovac.sturmian_sigma_basis import build, radial, basis, CANON_TOL
 from eri_grid import Grid
 
-R, NB = 1.4, 3
-E_EXACT = -1.888761
+import os as _os
+R = float(_os.environ.get("MH_R", "1.4"))
+NB = int(_os.environ.get("MH_NB", "3"))
+# near-exact H2 electronic energies (Kolos-Wolniewicz), for orientation only
+E_EXACT = {1.4: -1.888761, 2.0: -1.638133}.get(R, float("nan"))
 LAB = basis(NB)
 M = len(LAB)
 
@@ -112,7 +115,8 @@ def build_T(cfgs, E, grids):
     return -(D @ V0 @ D) / p, -(D @ Vee @ D) / p, betas
 
 
-def solve(m, grids, E0=-1.85, tol=1e-8, itmax=30):
+def solve(m, grids, E0=None, tol=1e-8, itmax=30):
+    E0 = E_EXACT + 0.03 if E0 is None else E0
     cfgs, par = configs(m)
     E = E0
     hist = []
@@ -139,7 +143,7 @@ def solve(m, grids, E0=-1.85, tol=1e-8, itmax=30):
 if __name__ == "__main__":
     grids = (Grid(R, nt=1201), Grid(R, nt=2401))
     ms = [int(a) for a in sys.argv[1:]] or [2]
-    out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "data", "mh_avery_h2_ladder.jsonl")
+    out = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "data", _os.environ.get("MH_OUT", "mh_avery_h2_ladder.jsonl"))
     for m in ms:
         t0 = time.time()
         r = solve(m, grids)
