@@ -7,6 +7,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.4] - 2026-11-28
+
+Literature scan; Paper 62 matched-accuracy claim deflated by a pre-registered strongest-baseline test; credit fixes in
+six papers; /qa paper_58 loop run 1 stopped at the round cap (no verdict). Published claim moved (Paper 62); a MINOR
+bump is the PI's call.
+
+### Added
+- Literature scan, five areas (`debug/lit_scan/2026-11-28_*.md`): no scoop, no contradiction. Neighbours: Matuzas
+  (elliptic three-electron Hylleraas, X_0(24)), Duhr-Maggio (K3 = E x E banana), Maennel-Vanhove (AI-assisted
+  sunset/CY), Ollitrault (FNO), Li et al. (secant energy search), Borda / Cartwright-Kucharski (Jackson kernels).
+  Citations verified against primary sources before use; Low 2026 failed as used and was not added.
+- Pre-registered FNO baseline (`docs/predictions/2026-11-28_fno_baseline.md`, registered d5cd11a0): GO, FN1-FN4 held.
+  Frozen natural orbitals from cc-pVTZ reach the Slater DZP with 18 active orbitals (36 qubits) against 23 (46),
+  39,535 Pauli terms against 107,382 (0.37x), 1-norm 419.0 against 706.3 Ha (0.59x). Caps: only the Gaussian side
+  compressed; water's own MP2 amplitudes; semicanonical counts.
+- `tests/test_paper58_census_maxima.py`: the census cross-centre maxima (0.5213 overlap, 0.8038 Ha one-body, 0.0109
+  minimum on (2p0,2p0)) from exact integrals; fire-tested against six wrong answers; independent quadrature agrees.
+
+### Changed (papers)
+- Paper 62: matched-accuracy bracket scoped to contracted Gaussian bases; FNO paragraph [MEASURED, pre-registered];
+  abstract, limitations, conclusion, backing; group2/group4 syntheses, period ladder, README, INDEX, claim matrix
+  follow. Registry keys p62_fno_*; C25 p62-matched-accuracy-ceiling updated first.
+- Paper 60: H2 verdict worded as its record (MIXED / CROSSING); "cost ratio" with the 1-8 mHa caveat; Li et al. cited
+  for the energy-search cost. Paper 38: Borda, Leimbach 2025, Verhoeven. Paper 40: Jackson's theorem gives an
+  O(1/M) absolute first moment on compact connected G, not shown positive, so the positive tapered-amplitude
+  question stays OPEN (narrowed). Paper 63: Duhr-Maggio (two papers), Matuzas. Papers 29, 55: a machine-checked
+  proof of RH/GRH(Dirichlet) was announced 2026-11-20 (Alpoge); nothing depends on it.
+- Paper 58 (/qa loop run 1): hybrid closed-form novelty withdrawn (Lesiuk I says the analytical formulae exist);
+  Pachucki credited for f0's iterated-integral form; the decidability obstruction restated (a nonzero entry is
+  certifiable by bounded evaluation; transcendence bites only at exact zeros; the cross classes remain counted
+  because no certified evaluation was run); Thm 1(ii) reduced to "no l-selection rule across centers"; the
+  point-group corollary cut to linear molecules (bent case stays Prediction); residual l-selection confined to the
+  one-centre classes; Lowdin re-reading's baseline stated (one-centre builder; the balanced integrals lack the three
+  cross classes, 79.5% of the permitted entries); cost-conservation pattern is four instances (atom-swap tapering is
+  a separate builder result, not a relocation of the metric); "counts its price"; maxima "between orbitals on
+  different centers"; several smaller scope fixes. Group2 synthesis and period ladder follow.
+
+### QA
+- /qa paper_58 loop run 1 = OFF-RAMP 3 (round cap), no verdict. L0 15/15 PASS; L0a 1 LARGE + 7 SMALL fixed; L0b 8
+  OWNER-LARGE fixed; L1 rounds 7, 2, 3, 2, 1, 1, 1 (round 1 fix-introduced). C16 p58-hybrid-closed-form-unstated
+  and p58-overclaims-loop1 (each pattern fires on the retired wording, silent on the current). Criteria headlines 2
+  and 7 re-frozen (PM, standing rule). SMALL debt in docs/qa/paper_58.debt.md. Coverage 0/16.
+- Decisions made under the standing rule: (1) abstract "settle" scoped to the untransformed route; (2) Thm 1(ii)'s
+  strong form deleted rather than re-tiered; (3) corollary narrowed to its linear case; (4) cost-conservation count
+  five -> four; (5) headline 2 and 7 criteria re-worded to follow the paper. Each is reversible from this entry.
+
 ## [v6.21.3] - 2026-11-27
 
 **H2 Avery L3 banked in Paper 60 (a crossing that moves out with the basis); weave follow-ups worked; four

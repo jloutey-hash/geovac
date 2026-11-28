@@ -13098,6 +13098,72 @@ REGISTRY = [
             "docs/geovac_positioning.md": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.39 accuracy sentence",
         },
     },
+    {
+        "id": "p58-overclaims-loop1",
+        # Owner phrasings corrected by /qa paper_58 loop run 1, L0b (2026-11-28): "settle ... necessary" (body settles
+        # the untransformed route only); "never possessed the sparsity Lowdin was said to destroy" (counted 15x on a
+        # different basis; owner = "at least partly already owed"); "qubit register only ever represents a truncated
+        # space" (a JW register spans the full Fock space of its orbitals); "categorical line ... decidable ... not"
+        # and "blocked from decided by open transcendence rather than by missing labour" (a nonzero entry is
+        # certifiable by bounded evaluation; transcendence bites only on exact zeros); "functionally nonvanishing
+        # (unconditional" (conditional on grouped coefficients not vanishing).
+        "pattern": r"settle\s+the\s+question\s+of\s+whether\s+that\s+trade\s+was\s+necessary"
+                   r"|never\s+possessed\s+the\s+sparsity"
+                   r"|qubit\s+register\s+only\s+ever\s+represents"
+                   r"|\\emph\{categorical\}\s+line|categorical\s+line---\$\(AA\|BB\)\$\s+decidable"
+                   r"|blocked\s+from\s+(\\textsc\{)?decided\}?\s+by\s+open\s+transcendence"
+                   r"|functionally\s+nonvanishing\s+\(unconditional"
+                   r"|one\s+rung\s+weaker\s+and\s+unconditional"
+                   r"|materially\s+better\s+than\s+counted"
+                   r"|exhibits\s+exactly\s+this\s+relocation"
+                   r"|census\s+use:\\?\s*the\s+classes\s+decide\s+which\s+entries\s+vanish"
+                   r"|every\s+admissible\s+\$l\$\s+couples"
+                   r"|pointwise[-\s]+(\\textsc\{|\\emph\{)?decidable\}?\s+only\s+(\\emph\{)?conditional"
+                   r"|the\s+classes\s+carrying\s+residual\s+\$l\$-selection---\$\(AA\|AA\)\$,\s+\$\(BB\|BB\)\$,\s+\$\(AA\|BB\)\$"
+                   r"|predicts\s+residual\s+\$l\$-selection\s+to\s+survive"
+                   r"|positive\s+prediction\s+about\s+is\s+no\s+longer\s+merely\s+counted"
+                   r"|sparsity\s+is\s+exact\s+only\s+in\s+the\s+atomic\s+sector---it\s+is\s+the\s+abelian\s+residue\s+that\s+survives"
+                   r"|Corollary~\\ref\{cor:point_group\}\s+(predicts\s+a\s+two-bit|is\s+consequently)"
+                   r"|has\s+support\s+on\s+all\s+\$l\$",
+        "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop1"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-28 (/qa paper_58 loop run 1, L0b inventory).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/atlas.md",
+        ],
+        "cited_by": {
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-11-28 (/qa paper_58 loop 1) -- decidability paragraph l.~790-798",
+        },
+    },
+    {
+        "id": "p58-hybrid-closed-form-unstated",
+        # Paper 58 said the two-centre hybrid class (AA|AB) closed form was not found stated in prior art.  Lesiuk-
+        # Moszynski I (arXiv:1410.6112), the cited source, evaluates it by 1-D quadrature "to avoid severe digital
+        # erosion connected with the straightforward use of the alternative analytical formulae" -- analytical
+        # formulae exist (also Barnett-Coulson 1951 Part II; Ruedenberg-Roothaan-Jaunzemis 1956).  /qa paper_58
+        # loop L0a, 2026-11-28.
+        "pattern": r"did\s+not\s+find\s+(its|the\s+hybrid(\s+class's)?)\s+closed\s+form|hybrid[^.;]{0,80}closed\s+form[^.;]{0,40}(not|never)\s+(been\s+)?(stated|given|published|found)",
+        "exempt_if_nearby": withdrawal_marker("p58-hybrid-closed-form-unstated"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-28 (/qa paper_58 L0a: hybrid-class novelty sentence contradicted by its own source).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/chemistry_period_inventory.md",
+            "docs/atlas.md",
+        ],
+        "cited_by": {},
+    },
 ]
 
 

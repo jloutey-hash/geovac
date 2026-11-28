@@ -96,3 +96,36 @@ with it (CHANGELOG v6.8.1). Guard items are guard-writing work (separate pass, f
   absent from benchmarks; "dps 60 vs 90 agree to 6e-85" untested.
 - 38/38 panel order = rates checked on ~10 cases; swap Pauli ratios untested; LiH truncation values unpinned.
 - NaH zeta provenance test accepts re-stored molecule-tuned values.
+
+## /qa paper_58 loop run 1 (2026-11-28) -- SMALL debt (several items above were fixed by this run; re-check before sweeping)
+Fixed by loop run 1: the "settle" sentence (scoped), the l.~215 threshold-decision clause, the stale "no ERI engine"
+wording, "per-side Gaunt" 5.6% (now same-center L-overlap, of m-permitted entries), order = rates (scoped), "reads
+as apparent", and the Thm 1(ii) item from the earlier list.
+Open SMALLs:
+- l.~49 / 286-288 certificate "holding entrywise" / "on every entry of the census configuration": tested on a six-case
+  panel only (guard owed, or scope the sentence).
+- l.~105 / table NaH "+4.8%": 3.736/3.5667 = 4.75%; check the unrounded R_eq.
+- abstract: the D_e 55% / minimal-basis caveat (W5) is not carried; the Peng 2026 M_L-block credit is not carried.
+- l.~183 "GeoVac adds nothing to that continuous apparatus" (paper adds operator orders, master-integral weight).
+- l.~228 "The sparsity was never a discovered property": "the l-generated sparsity".
+- l.~268-271, 321-322 "computed as exact rationals" / "exact rational arithmetic": "exact rational coefficients".
+- l.~292-293 "four independent quadrature cross-checks at ~2e-16": no test.
+- l.~688 "none of the 625 is Gaunt-forbidden": the test establishes it for the 195 m-permitted.
+- l.~700-708 5x7 robustness grid: debug driver only; the n_max=3 sample cannot be "195/195".
+- l.~719, 784, 866 "20.5% of the tensor": of the permitted entries (6.0% of all 10,000).
+- l.~935 Thm 1(ii) proof "infinitely many l >= |m|" does not by itself exclude a selection rule; and (ii) quantifies
+  over every invariant O (a projector imposes l = 0): state as "the symmetry forces no l-selection rule".
+- Corollary (linear molecules) has no tier tag or backing-table row.
+- l.~1146-1148 DLMF lead-in "this fixes its rate" vs l.~1207-1210 "verified numerically ... rather than cited".
+- l.~1236 "Mixed-n pairs are near-orthogonal at every R": no test; likely false at intermediate R.
+- l.~1264-1294 screening / coherence front: H2 and HeH+ only (s-only, two-electron); scope the bold sentences.
+- l.~1393 "The abelian residue ... is what can be exploited": tab:swap exploits the Hopf Z2 and l-parity.
+- l.~1416-1433 NaH demo: integrals and basis changed together; the attribution to genuine integrals is not separated.
+- Obs. truncation box: scope "on NaH and LiH".
+- tab:backing: Prediction tier "UNTESTED (not on the composed builder)"; NaH-minima "driver" -> OWED; rows for
+  headlines 15-17 and the H2 curve constants; S row may support DECIDED (cross-centre exact, same-centre analytic).
+- LiH 30 digits "net of an explicit tail bound" (abstract l.~121, body): the bound rests on measured tau-ratios.
+- LiH fixed-geometry numbers (-8.887049, +1.32, +40.52, 30.6x, ...) unpinned; 40.52/1.32 = 30.7.
+- tests/test_paper58_nah_ladder.py docstring still says "the 35 mHa gap to Clementi".
+- Upgrade candidates: certified evaluation of the cross-class entries at the census configuration (would decide
+  most of the 79.5%); the s-pair hybrids are exponential-only, so Lindemann-decidable.

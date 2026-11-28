@@ -143,7 +143,7 @@ zero-parameter asserted as exactly that.
 1. **Abelian residue [INTERNAL THEOREM].** Cross-center: Gaunt l-rule fails, axial m-rule
    survives; mechanism = axial U(1) is the common subgroup (Pontryagin-dual ℤ,
    additive charge conservation).
-2. **Census [MEASURED].** Cross-center one-body 0.19–0.80 Ha (bond scale); permitted ERI
+2. **Census [MEASURED].** Cross-center one-body entries up to 0.80 Ha, largest overlap 0.52 (bond scale; maxima, not a range) ~~Cross-center one-body 0.19–0.80 Ha (bond scale)~~ (re-frozen 2026-11-28, PM under the PI's standing rule: the paper corrected the range to maxima); permitted ERI
    density inflates 13.8× over the builder at n_max=2 (corroborated 29.8% vs 29.4%
    counted) / 15.0× at n_max=3 (counted only).
 3. **`(AA|BB)` [DECIDED].** 195/195 permitted entries genuinely nonzero, 0 accidental,
@@ -155,7 +155,7 @@ zero-parameter asserted as exactly that.
 6. **Tapering [OBSERVATION].** Equivalent-atom-swap reduces the qubit saving
    (BeH₂ 12→9, N₂ 22→19, F₂ 22→15), inflates Pauli 2.3–3.6×.
 7. **Löwdin re-reading [OBSERVATION].** (Re-frozen 2026-11-20, PI: the 17.9× figure removed.) The density blamed on Löwdin was at least partly already owed —
-   genuine tensor inflates ~15× before any transformation.
+   the genuine tensor's permitted density (79.5% in cross classes neither builder forms) is present before any transformation; ~15× is over the one-center builder only. ~~genuine tensor inflates ~15× before any transformation.~~ (re-frozen 2026-11-28, PM under the PI's standing rule: the Löwdin measurement was on the balanced integrals, not the one-center builder the 15× is taken over)
 8. **H₂ native FCI** = −1.106556606091 Ha (1s-per-centre basis); Gaussian converges onto
    it as the fit deepens (a basis-limited value, NOT the exact H₂ energy — W1).
 9. **Polyatomic (SCOPE, not a result):** BeH₂ +10.0%→+1.4%, H₂O +14.9%→+2.5%, bond
@@ -306,3 +306,14 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   SMALL debt: `docs/qa/paper_58.debt.md`. Seed key `debug/qa/paper_58_full3_seed_key.json`; worktree removed, no
   seed in the corpus (grepped). Coverage 0/16 owner units (no stamps this cycle). Path to cert: claim-search DELTA
   on the remediated families, then the FULL certifying run.
+- 2026-11-28 -- **/qa loop run 1 (PI-invoked) = OFF-RAMP 3 (round cap), no verdict.** L0 deterministic 15/15 PASS.
+  L0a sources: 44 external bibitems real, Pachucki W12 credit checked against Eqs. (16), (21), (42), (48), (62)-(64);
+  1 LARGE (hybrid closed-form novelty contradicted by Lesiuk I; C16 `p58-hybrid-closed-form-unstated`) + 7 credit
+  SMALLs, all fixed. L0b inventory (two chunks): 8 verified OWNER-LARGE fixed (settle; decidability obstruction;
+  "unconditional"; Lowdin "never possessed"; corollary scope; qubit-register sentence; Thm 1(ii)); 1 reported
+  LARGE (polyatomic numbers) not a defect (archived Poly-3 driver + data match). L1 rounds: 7, 2, 3, 2, 1, 1, 1
+  verified OWNER-LARGE (round 1 all fix-introduced; later rounds mostly pre-existing text exposed by the fixes).
+  Stopped after round 7: two clean rounds were no longer reachable within the cap. Re-frozen: headline 2 (maxima)
+  and headline 7 (Lowdin baseline). New guard tests/test_paper58_census_maxima.py (fire-tested 6 plants, reviewed).
+  C16 `p58-overclaims-loop1` (22 phrasings, each discrimination-tested). SMALL debt appended to paper_58.debt.md.
+  Coverage 0/16 (no stamps). Path: a fresh loop run (the remaining pool looked like single residuals per round).

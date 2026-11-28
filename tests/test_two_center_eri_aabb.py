@@ -907,10 +907,10 @@ def test_decided_census_aabb_robust_off_census_config():
 def test_exchange_gamma_survives_every_tau():
     """Bet 3: standalone Euler gamma appears at EVERY tau, so it does not cancel in
     assembly -- the exchange class is gamma-blocked for decidability (gamma is not known
-    irrational), on top of the E_1 wall it shares with the hybrid class. This is what
-    makes the cross-class census DECISION transcendence-hard rather than 'ordinary work':
-    weight-one already contains E_1 and gamma, and only (AA|BB) (pure {exp}, pi cancelled)
-    is Lindemann-decidable.
+    irrational), on top of the E_1 wall it shares with the L>=1 hybrid class. A nonzero
+    entry is still certifiable by bounded evaluation; the transcendence barrier bites
+    only on certifying an exact zero. Of the two-centre classes, (AA|BB) (pure {exp},
+    pi cancelled) and the s-pair hybrids are exponential-only, so Lindemann-decidable.
     """
     from geovac.two_center_eri import ordered_xi_general
     p1, p2 = sp.symbols("p1 p2", positive=True)
