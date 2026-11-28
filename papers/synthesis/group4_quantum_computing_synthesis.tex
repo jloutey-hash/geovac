@@ -89,7 +89,8 @@ along the basis axis.
 matched-accuracy comparison is Paper~62's~\cite{loutey_paper62}, on water
 with Slater-type bases set on the free atom---tuned exponential functions,
 not a GeoVac lattice structure---where at matched accuracy the Gaussian
-cost depends on the family), and only the
+cost depends on the family and frozen natural orbitals cut from cc-pVTZ
+are cheaper than the Slater basis there, Gaussian side only compressed), and only the
 equal-qubit ones are at matched qubit count (the STO-3G and cc-pVDZ
 market tests use $Q=30$ against $12$ and $36$ for LiH):\ the composed basis carries classical
 equilibrium-geometry errors of $5.3$--$19.4\%$, so the framework is
@@ -494,7 +495,8 @@ STO-3G ($838$ vs.\ $\gvq{lih_sto3g_raw}{631}$) and $3.0\times$ larger than the q
 count.  None of these Pauli comparisons is at matched accuracy (that
 comparison is Paper~62's~\cite{loutey_paper62}, on water with Slater-type
 bases set on the free atom, where the Gaussian cost depends on the
-family), and
+family and frozen natural orbitals cut from cc-pVTZ are cheaper than the
+Slater basis, Gaussian side only compressed), and
 the minimal-basis and cc-pVDZ ones are not at matched qubit count
 either (composed LiH uses $Q=30$ against STO-3G's $12$):\ the composed basis carries $5.3$--$19.4\%$ classical
 $R_{\mathrm{eq}}$ errors, the chemistry-accuracy scope is row-conditional

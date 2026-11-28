@@ -1640,6 +1640,19 @@ MEASURED = {
     "p62_a41_lambda_fc": dict(
         value=2639.9, convention="non-identity 1-norm (Ha), water ANO A41 fc Q=80",
         provenance="MEASURED 2026-11-11 (record AM; raw 2639.937), jw_pauli_stats"),
+    # frozen-natural-orbital Gaussian baseline (record FN, 2026-11-28, pre-registered d5cd11a0); FNO point n_v = 14
+    "p62_fno_fc": dict(
+        value=-76.282629, convention="total energy, Ha, water fc-CCSD(T), cc-pVTZ RHF + MP2 frozen natural orbitals, 14 semicanonical natural virtuals (18 active orbitals)",
+        provenance="MEASURED 2026-11-28 (record docs/predictions/2026-11-28_fno_baseline.md, registration d5cd11a0; raw -76.2826287)"),
+    "p62_fno_nact": dict(
+        value=18, convention="active orbitals (4 valence occupied + 14 natural virtuals), FNO point, water; 36 qubits",
+        provenance="MEASURED 2026-11-28 (record FN, FN1, registration d5cd11a0)"),
+    "p62_fno_pauli_fc": dict(
+        value=39535, convention="Pauli, water cc-pVTZ FNO point fc Q=36, semicanonical virtuals (identity included, |c|>1e-10)",
+        provenance="MEASURED 2026-11-28 (record FN, FN2, registration d5cd11a0), jw_pauli_stats"),
+    "p62_fno_lambda_fc": dict(
+        value=419.0, convention="non-identity 1-norm (Ha), water cc-pVTZ FNO point fc Q=36, semicanonical virtuals",
+        provenance="MEASURED 2026-11-28 (record FN, FN3, registration d5cd11a0; raw 419.005), jw_pauli_stats"),
     # second molecule (record HS, 2026-10-31, pre-registered b5ccf2ff); H-F 1.7325 bohr, F 1s frozen
     "p62_hf_dzp_fc": dict(
         value=-100.287713, convention="total energy, Ha, HF fc-CCSD(T), Slater DZP by Paper 62's rule (19 fns)",
@@ -1878,6 +1891,12 @@ DERIVED = {
                                   "ANO A35 Pauli terms over the 24-function count: the measured matched-accuracy ceiling"),
     "p62_a35_lambda_ratio":      ("p62_a35_lambda_fc / p62_dzp_lambda_fc", 0.05,
                                   "ANO A35 1-norm over the Slater DZP's"),
+    "p62_fno_below_dzp_mha":     ("1000 * (p62_dzp_fc - p62_fno_fc)", 0.05,
+                                  "FN: cc-pVTZ FNO point (14 natural virtuals) below the Slater DZP, mHa"),
+    "p62_fno_pauli_ratio":       ("p62_fno_pauli_fc / p62_dzp_pauli", 0.005,
+                                  "FN2: FNO point Pauli terms over the Slater DZP's"),
+    "p62_fno_lambda_ratio":      ("p62_fno_lambda_fc / p62_dzp_lambda_fc", 0.005,
+                                  "FN3: FNO point 1-norm over the Slater DZP's"),
     "p62_hf_dzp_vs_ccpvdz_mha":  ("1000 * (p62_hf_ccpvdz_polopt_fc - p62_hf_dzp_fc)", 0.05,
                                   "HS1: HF Slater DZP below re-optimized cc-pVDZ, mHa"),
     "p62_hf_scf_share":          ("(p62_hf_ccpvdz_polopt_rhf - p62_hf_dzp_rhf) / (p62_hf_ccpvdz_polopt_fc - p62_hf_dzp_fc)", 0.0005,

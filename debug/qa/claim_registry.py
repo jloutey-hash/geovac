@@ -631,18 +631,28 @@ CLAIMS = {
         statement="Water, fc-CCSD(T): the matched-accuracy Pauli cost of reaching the Slater DZP depends on the "
                   "Gaussian family. cc-pV: aug-cc-pVDZ (41 fns) is still 8.0 mHa short at 9.2x the terms. ANO: the "
                   "35-function ANO-R2 truncation is 6.2 mHa below the DZP at 4.7x the terms and 2.3x the 1-norm "
-                  "(68 vs 46 qubits); the measured cost is AT MOST 4.7x (the ANO crossing between 24 and 35 "
-                  "functions is not located). Registered AM1 (falls short) MISSED. HF repeats the cc-pV finding only.",
+                  "(68 vs 46 qubits); for contracted Gaussian bases the measured cost is more than the equal-size "
+                  "count and AT MOST 4.7x (the ANO crossing between 24 and 35 functions is not located). Registered "
+                  "AM1 (falls short) MISSED. HF repeats the cc-pV finding only. Frozen natural orbitals (record FN, "
+                  "pre-registered d5cd11a0, GO; 2026-11-28): 14 MP2 natural virtuals cut from cc-pVTZ, semicanonical, "
+                  "reach the DZP on 18 active orbitals vs 23 (36 vs 46 qubits) at 0.37x the terms and 0.59x the "
+                  "1-norm, so the 'more than the equal-size count' side holds for contracted bases only. Caps: only "
+                  "the Gaussian side compressed (no FNO from a larger Slater parent); water's own MP2 amplitudes; "
+                  "counts in semicanonical orbitals (rotation-dependent). Not a claim that Gaussians beat Slater "
+                  "functions in general.",
         owner="papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex",
         owner_anchor=r"matched-accuracy cost is therefore at most", owner_tier=r"\[MEASURED, pre-registered\]",
         tier="MEASURED, pre-registered (AM1 missed)", owner_window=10,
         mention=r"matched[- ]accuracy(?:[^.;|]|\.\d){0,120}(Slater|Paper[~ ]?62|DZP|ANO|aug-cc-pVDZ)|"
                 r"(Slater|Paper[~ ]?62|DZP)(?:[^.;|]|\.\d){0,120}matched[- ]accuracy",
-        qualifier=r"at most|4\.7|ANO|family|cc-pV|aug-cc-pVDZ",
+        qualifier=r"at most|4\.7|ANO|family|cc-pV|aug-cc-pVDZ|natural|FNO|contracted",
         overclaim=r"at least\s+(nine|9(\.\d)?)\b|at least\s+\$?\\gvq\{p62_aug_pauli_ratio\}|"
                   r"(nine|9(\.\d)?)\s*(times|\\times|×|x)\s+(fewer|cheaper|more)[^.;|]{0,40}matched|"
-                  r"matched[- ]accuracy (cost|advantage|margin)[^.;|]{0,30}\b(nine|9(\.\d)?)\s*(times|\\times|×|x)",
-        load_bearing=True, changed="2026-11-11"),
+                  r"matched[- ]accuracy (cost|advantage|margin)[^.;|]{0,30}\b(nine|9(\.\d)?)\s*(times|\\times|×|x)|"
+                  # retired 2026-11-28 by record FN: the unscoped lower side of the bracket
+                  r"the\s+matched[- ]accuracy\s+cost\s+is\s+(therefore\s+)?more\s+than\s+the\s+equal[- ]size|"
+                  r"at\s+most\s+\$?4\.7\$?\s*(times|\\times|×|x)\s+the\s+terms,?\s+and\s+more\s+than\s+the\s+equal[- ]size",
+        load_bearing=True, changed="2026-11-28"),
     "p62-samesize-margin": dict(
         statement="Water at 24 functions, fc-CCSD(T): the Slater DZP is 40.7 mHa below cc-pVDZ, but against "
                   "ANO-R1, the best of three other published same-size Gaussian bases tested (pre-registered SZ), "

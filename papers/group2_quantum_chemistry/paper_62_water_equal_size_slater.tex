@@ -73,10 +73,18 @@ the Pauli terms.  In the ANO family a 35-function truncation of ANO-R2
 is $\gvq{p62_a35_below_dzp_mha}{6.2}\mHa$ below it, at
 $\gvq{p62_a35_pauli_ratio}{4.7}\times$ the Pauli terms and
 $\gvq{p62_a35_lambda_ratio}{2.3}\times$ the 1-norm on 68 qubits against
-46 (registered as falling short; the prediction missed).  The measured
+46 (registered as falling short; the prediction missed).  For
+contracted Gaussian bases the measured
 matched-accuracy cost is therefore at most $4.7\times$ the terms;
 ANO-R1 at 24 functions falls short, and the crossing between 24 and 35
 functions was not located.
+\textbf{[MEASURED, pre-registered]} Frozen natural orbitals cut from
+cc-pVTZ need less:\ $\gvq{p62_fno_nact}{18}$ active orbitals against 23
+(36 qubits against 46) reach the Slater DZP at
+$\gvq{p62_fno_pauli_ratio}{0.37}\times$ its Pauli terms and
+$\gvq{p62_fno_lambda_ratio}{0.59}\times$ its 1-norm.  Only the Gaussian
+side was compressed, the natural orbitals come from water's own MP2
+amplitudes, and the counts are in semicanonical orbitals.
 \textbf{[MEASURED, pre-registered]} The same rule on hydrogen fluoride,
 a second molecule, repeats both cc-pV findings: the Slater DZP is
 $\gvq{p62_hf_dzp_vs_ccpvdz_mha}{59.5}\mHa$ below cc-pVDZ at nineteen
@@ -777,16 +785,43 @@ prediction used.  The other clauses held:\ the 41-function rung is
 $\gvq{p62_a41_below_dzp_mha}{30.7}\mHa$ below the Slater DZP, the Pauli
 counts equal those of the cc-pV bases with the same shell make-up, and
 each ANO rung is below the cc-pV rung of its size, by $21.4$~mHa at 35
-functions and $38.7$~mHa at 41.  The qubit statement of this paper is
+functions and $38.7$~mHa at 41.  For contracted Gaussian bases the
+qubit statement of this paper is
 therefore a matched-accuracy one with a measured ceiling:\ the cheapest
-Gaussian basis measured that reaches the Slater DZP costs
+contracted Gaussian basis measured that reaches the Slater DZP costs
 $\gvq{p62_a35_pauli_ratio}{4.7}\times$ the Pauli terms and
 $\gvq{p62_a35_lambda_ratio}{2.3}\times$ the 1-norm, on 68 qubits against
 46.  ANO-R1 at 24 functions falls short, so the ANO crossing lies
-between 24 and 35 functions and the matched-accuracy cost is more than
+between 24 and 35 functions and the contracted-basis matched-accuracy
+cost is more than
 the equal-size count and at most $4.7$ times it;\ no rung between 24 and
 35 functions was run.  The equal-size result of Table~\ref{tab:qubit}
 is the lower rung of that bracket.
+
+\paragraph*{Frozen natural orbitals.}  \textbf{[MEASURED, pre-registered;
+GO]}  An orbital space derived from a larger Gaussian basis needs less
+than that bracket \cite{fn_record}.  Following Ollitrault
+\emph{et al.}\ \cite{ollitrault2025}, the virtual space of cc-pVTZ was
+replaced by frozen-core MP2 natural orbitals, truncated by occupation
+and semicanonicalized; the energy is the cc-pVTZ RHF energy plus the
+fc-CCSD(T) correlation in the kept space, and the Pauli count uses the
+counter above.  Fourteen natural virtuals,
+$\gvq{p62_fno_nact}{18}$ active orbitals on 36 qubits, are the fewest
+that reach the Slater DZP:\ $\gvq{p62_fno_below_dzp_mha}{0.89}\mHa$
+below it, at $\gvq{p62_fno_pauli_fc}{39\,535}$ Pauli terms against
+$107\,382$ ($\gvq{p62_fno_pauli_ratio}{0.37}\times$) and a 1-norm of
+$\gvq{p62_fno_lambda_fc}{419.0}$~Ha against $706.3$
+($\gvq{p62_fno_lambda_ratio}{0.59}\times$);\ thirteen fall $3.5$~mHa
+short.  All four registered predictions held.  At matched accuracy on
+water this space is therefore cheaper than the Slater DZP in orbitals,
+terms and 1-norm.  Only the Gaussian side was compressed:\ a
+natural-orbital space from a larger Slater parent, the like-for-like
+comparison, was not run.  The natural orbitals use water's own MP2
+amplitudes, as the Slater DZP's polarization exponents use water's
+CCSD, so neither is a transferable atomic basis.  The counts are in
+semicanonical orbitals, and the Pauli count and 1-norm are not
+invariant under rotations within the kept virtuals.  The classical
+cost of the parent calculation is not priced.
 
 Two things the angular sparsity of the one-centre framework
 \cite{paper22} would have added, and does not here.  Multi-centre
@@ -1041,10 +1076,11 @@ with its water-optimized polarization; cc-pVDZ's own re-optimized
 polarization is worth $1.2$~mHa and does not change the bracket.  The
 35-function cc-pV intermediate basis and the ANO-R2 truncations are our
 construction.  The interpolated cc-pV cost is a reading between two
-measured rungs.  The matched-accuracy ceiling of $4.7\times$ the terms
+measured rungs.  The contracted-basis ceiling of $4.7\times$ the terms
 is the ANO family's 35-function rung;\ the ANO crossing between 24 and 35
 functions was not located, and no other family (pcseg-$n$, def2) was run
-at matched accuracy.  The ANO family was run on water only.
+at matched accuracy.  The ANO family and the frozen natural orbitals were
+run on water only;\ the natural orbitals compress only the Gaussian side.
 \item The $3d$ exponent on the ladder is tied to the $3p$, and
 Sec.~\ref{sec:r3} shows that tie to be the ladder's one design flaw.
 Setting the $3d$ by an atomic correlated criterion is Dunning's
@@ -1088,9 +1124,12 @@ Gaussian family.  In the cc-pV family aug-cc-pVDZ at 41 functions is
 still $8$~mHa short of the Slater DZP at nine times the Pauli terms, but
 a 35-function truncation of ANO-R2 passes it by $6.2$~mHa at $4.7$ times
 the terms and $2.3$ times the 1-norm, against a registered prediction
-that it would fall short.  The measured matched-accuracy cost is
-therefore at most $4.7$ times the terms, and more than the equal-size
-count.  Hydrogen fluoride, built by the same rule and registered in
+that it would fall short.  For contracted Gaussian bases the measured
+matched-accuracy cost is therefore more than the equal-size count and
+at most $4.7$ times the terms.  Frozen natural orbitals cut from
+cc-pVTZ reach the Slater DZP on 18 active orbitals against 23, at
+$0.37$ times the terms and $0.59$ times the 1-norm;\ only the Gaussian
+side was compressed, from water's own MP2 amplitudes.  Hydrogen fluoride, built by the same rule and registered in
 advance, repeats both the equal-size gap ($59.5$~mHa, mostly mean-field,
 same Pauli count) and the cc-pV matched-accuracy bracket.  A ring of six hydrogens, with no
 core, does not:\ there the Slater DZP is $3.5$~mHa ahead at equal size and
@@ -1138,6 +1177,9 @@ guard, \texttt{tests/test\_paper62\_ano\_matched\_accuracy.py}, rebuilds
 the truncations from the stored ANO-R2 file, checks the 24-function one
 against ANO-R1, and recomputes the 35-function water run end to end,
 energy and Jordan--Wigner cost.
+The frozen-natural-orbital record, with its controls and disposition:\
+\texttt{docs/predictions/2026-11-28\_fno\_baseline.md};\ it has no guard
+yet, and its numbers are read from the record.
 The hydrogen ring, hydrogen torus and squashed ring records, each with its
 controls and disposition:\ \texttt{docs/predictions/2026-11-01\_hydrogen\_ring.md},
 \texttt{docs/predictions/2026-11-02\_hydrogen\_torus.md} and
@@ -1336,6 +1378,20 @@ ladder for water (AM),''
 \texttt{docs/predictions/2026-11-11\_ano\_matched\_accuracy.md}, this
 repository, registered and committed 2026-11-11 before either scored
 water energy was computed; outcome appended the same day.
+
+\bibitem{fn_record}
+J.~Loutey, pre-registered record ``A frozen-natural-orbital Gaussian
+baseline for Paper~62's water result (FN),''
+\texttt{docs/predictions/2026-11-28\_fno\_baseline.md}, this repository,
+registered and committed 2026-11-28 (commit d5cd11a0) before any
+truncated natural-orbital energy from the scored parent was computed;
+disposition appended the same day.
+
+\bibitem{ollitrault2025}
+P.~J.~Ollitrault, J.~F.~Gonthier, D.~Rocca, G.-L.~Anselmetti,
+M.~Degroote, N.~Moll, R.~Santagati, and M.~Streif, ``Improving the
+runtime of quantum phase estimation for chemistry through basis set
+optimization,'' arXiv:2509.05733 (2025).
 
 \bibitem{jensen2014}
 F.~Jensen, ``Unifying general and segmented contracted basis sets.

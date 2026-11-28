@@ -286,7 +286,12 @@ amplitude $\sqrt{\dim V_\pi}\,(1 - \sqrt{\Cas(\pi)}/\Lammax)_+$ gives
 $\Lammax\,\gamma = 6.27, 6.53, 6.66, 6.73, 6.77$ at $\Lammax = 4, 8, 16,
 32, 64$ (dual-Coxeter normalisation), its doubling differences halving, while the Fej\'er moment's
 $\Lammax\,\gamma$ grows over the same range
-(\texttt{tests/test\_paper40\_su3\_taper.py}). For
+(\texttt{tests/test\_paper40\_su3\_taper.py}).  On any compact connected
+Lie group a central trigonometric polynomial of degree $< M$ whose
+\emph{absolute} first moment is $O(1/M)$ exists (Jackson's theorem, due to
+Cartwright and Kucharski, in the form given in~\cite{borda2021});\ that
+kernel is not shown to be positive, which the state-space bound requires, so
+the question for a positive tapered amplitude stays open). For
 the other simple $G$ the bound and $\gamma_\Lammax(G) \to 0$ hold, and
 whether the leading constant is the same is \textbf{[OPEN]}; for several
 simple factors only the bound and $\gamma_\Lammax(G) \to 0$ survive
@@ -2610,6 +2615,12 @@ conjecture,
 O.~Mathieu,
 \newblock Construction d'un groupe de Kac--Moody et applications,
 \newblock \emph{Compos. Math.} \textbf{69} (1989), 37--60.
+
+\bibitem[Borda(2021)]{borda2021}
+B.~Borda,
+\newblock Berry--Esseen smoothing inequality for the Wasserstein metric on
+compact Lie groups,
+\newblock \emph{J. Fourier Anal. Appl.} \textbf{27} (2021), 13; arXiv:2005.04925.
 
 \bibitem[Polo(1994)]{polo1994}
 P.~Polo,

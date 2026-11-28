@@ -152,3 +152,31 @@ Gate: GO if FN1 and FN2 both hold.
 - aug-cc-pVTZ (92 functions; not on disk) would cost roughly (92/58)^4 x 1768 s, about 3 h of integrals, and the
   canonical CCSD(T) in `w.ccsd` would need about 8x the memory (about 40 GB, above this host's 34 GB); it needs
   the lean solver of the H-ring record. Not in this record.
+
+## Disposition (scored 2026-11-28 against registration d5cd11a0; PM)
+
+Scored run: `python debug/fno_baseline_driver.py score ccpvtz d5cd11a0...`, all 53 n_v rows C2v-pure (largest
+symmetry leak 4.0e-10), output `debug/data/fno_baseline_score.log`. E(n_v) falls monotonically over 1..53.
+
+| n_v | active | E - E(Slater DZP) (mHa) | qubits | Pauli terms | 1-norm (Ha) |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 16 | +8.32 above | 32 | 25,473 | 309.3 |
+| 13 | 17 | +3.51 above | 34 | 32,676 | 363.4 |
+| **14** | **18** | **0.89 below** | **36** | **39,535** | **419.0** |
+| 15 | 19 | 5.71 below | 38 | 48,334 | 486.6 |
+| 53 (full cc-pVTZ) | 57 | 50.45 below | 114 | 3,983,652 | 7653.5 |
+
+n\* = 14 natural virtuals (18 active orbitals). Under the 1 mHa tolerance n\*_1 is also 14 (n_v = 13 is 3.5 mHa short).
+
+- **FN1 HELD.** 18 < 23 active orbitals (36 vs 46 qubits).
+- **FN2 HELD.** 39,535 < 107,382 terms (0.37x).
+- **FN3 HELD.** 419.0 < 706.3 Ha (0.59x).
+- **FN4 HELD.** 39,535 <= 505,467.
+- **FN5.** n\*_1 = 14, same counts; monotone: yes.
+
+**Verdict: GO.** A frozen-natural-orbital space cut from cc-pVTZ reaches the Slater DZP energy on fewer orbitals,
+fewer Pauli terms and a smaller 1-norm. The lower side of Paper 62's matched-accuracy bracket fails against this
+baseline: at matched accuracy a correlated-orbital Gaussian space is cheaper than the Slater DZP on every count
+measured here. Ambiguities 3 and 4 above stand and cap the reading: only the Gaussian side was compressed, and the
+FNO space uses water's own MP2 amplitudes. The like-for-like follow-on (FNO from a larger Slater parent) is not run.
+Paper 62 is deflated accordingly (PM, evidence-backed call under the 2026-11-27 delegation; reported to the PI).

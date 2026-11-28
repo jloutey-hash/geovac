@@ -237,7 +237,7 @@ The "C-arc closure" sprints of June 2026 placed the Forced-Count dimension count
 | **59** | **Two linked two-centre densities: the elliptic rung** | **The radial core of the three-centre integral (XY\|XZ) is an elliptic Bessel moment, as two linked two-centre densities give; as a function of the bond angle the integral leaves the two-centre class, assuming its constants linearly independent; water's bond-angle equations** |
 | 60 | Sturmian secular equation as a quantum algorithm | Metric-free eigenproblem for atoms; two-centre Sturmian H₂ |
 | 61 | Bessel-moment periods | The number theory of the three-centre integral (modular family, CM points) |
-| 62 | Water at equal size | Slater versus Gaussian bases at equal size; the matched-accuracy Pauli cost of a Gaussian basis is at most 4.7×, depending on the Gaussian family |
+| 62 | Water at equal size | Slater versus Gaussian bases at equal size; the matched-accuracy Pauli cost of a contracted Gaussian basis is at most 4.7×, depending on the family; frozen natural orbitals from cc-pVTZ reach it at 0.37× the terms (Gaussian side only compressed) |
 | **63** | **The density-graph ladder** | **Proved for 3 ≤ n ≤ 8, Coulomb kernels, one free scale: the fibre of a tree of n linked densities reaches rung n at the paper's fingerprint weights, and for centre derivatives of degree at most two with a nonzero leading coefficient Π (in general a conjecture); the rungs are elliptic, K3, Calabi–Yau, those of the banana integrals for up to five densities** |
 
 ---
