@@ -58,3 +58,58 @@ NOT FOUND (inherited from LiH L3).
 ## Disposition
 
 (appended after scoring)
+
+Scored 2026-11-27 (computation after commit 6c9272d7). Drivers debug/mh_avery_h2/avery_h2_nb5.py (Avery side, one
+n_orb per process) and debug/mh_avery_h2/h2_L3.py R1.4_nb5 --rescore; data debug/data/h2_nb5_avery_<n>.json,
+debug/data/h2_L3_R1.4_nb5.json (standard side alone in ..._std.json). The k grid (0.70-2.40) needed no extension:
+k_best = 2.25, neighbour 2.20; canonical orthogonalisation kept 29 of 30 at both. (Small k is ill-conditioned:
+the FCI energy jumps by 6 mHa between k = 0.80 and 0.85. It is 1.4 bohr^-1 away from k_best and scores nothing.)
+
+**Controls.**
+- **SPa HELD.** The two JW routes agree to at most 3.2e-15 relative at every n_orb, at both k.
+- **SPb HELD.** Avery-side self-consistency residual at most 1.7e-9 Ha at every n_orb.
+- **SPc HELD.** The N_b = 5 Avery energy is BELOW the N_b = 4 energy at every n_orb (by 0.03 to 0.23 mHa), never above.
+
+**Table (R = 1.4, N_b = 5, k = 2.25, identity form).** Electronic energies in Ha; gap = Avery minus standard, mHa.
+
+| n_orb | K | E Avery | E std | gap | lambda_T p | lambda_H | Paulis | r |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 2 | 2 | -1.85568 | -1.80056 | -55.1 | 6.55 | 1.476 | 14 | 4.436 |
+| 3 | 4 | -1.86667 | -1.85816 | -8.5 | 12.06 | 3.492 | 61 | 3.454 |
+| 4 | 6 | -1.86751 | -1.85828 | -9.2 | 16.94 | 7.141 | 192 | 2.372 |
+| 5 | 9 | -1.86834 | -1.86175 | -6.6 | 24.45 | 14.062 | 443 | 1.739 |
+| 6 | 13 | -1.86942 | -1.86180 | -7.6 | 32.94 | 20.991 | 918 | 1.569 |
+| 7 | 18 | -1.86951 | -1.86935 | -0.2 | 42.60 | 33.751 | 1701 | 1.262 |
+| 8 | 21 | -1.86952 | -1.87059 | +1.1 | 48.44 | 47.867 | 2912 | 1.012 |
+| 9 | 25 | -1.86953 | -1.87109 | +1.6 | 55.53 | 65.431 | 4707 | 0.849 |
+| 10 | 31 | -1.86991 | -1.87255 | +2.6 | 66.55 | 90.182 | 7146 | 0.738 |
+
+Faithful form (n_orb = 2..6): r = 4.436, 3.454, 2.372, 1.739, 1.569, within 1e-4 of the identity form; the
+faithful energy lies 0.06-0.09 mHa below the identity form (cond(N) <= 1.04 at the top).
+Neighbouring k = 2.20: r = 4.446, 3.504, 2.422, 1.778, 1.606, 1.293, 1.034, 0.870, 0.756 (at most 3% from k_best).
+
+**L3 rule: MIXED / CROSSING** (both forms, both k). **Span rule: CROSSING WEAKENED.** r < 1 at n_orb = 10 and r
+falls over the top three points (1.012, 0.849, 0.738), but r(10) = 0.738 is above setup B's 0.673.
+
+**Span dependence across the three R = 1.4 setups (identity form, k_best):**
+
+| setup | functions kept | k_best | lambda_H exponent | crossing between n_orb | r(10) | E std(10) | gap(10), mHa |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| P (N_b = 3) | 12 | 1.45 | 2.80 | 6 and 7 | 0.534 | -1.87451 | +6.3 |
+| B (N_b = 4) | 19 | 1.85 | 2.66 | 7 and 8 | 0.673 | -1.87391 | +4.1 |
+| C (N_b = 5) | 29 | 2.25 | 2.59 | 8 and 9 | 0.738 | -1.87255 | +2.6 |
+
+**Reading, and what it does not settle.**
+- **The crossing remains, but it moves out as the span grows.** Each larger span flattens lambda_H, moves the
+  crossing up by about one orbital, and raises r(10). The rise in r(10) shrinks (+0.14, then +0.07), but three
+  points do not fix a limit. Whether a crossing exists in a complete basis is open.
+- **The standard side's k_best rises with the span** (1.45 to 2.25). This is because k is chosen to minimise the
+  n_orb = 10 energy. At fixed n_orb = 10 the standard energy rises by 2 mHa from P to C, while the Avery energy
+  falls by 1.7 mHa. So part of the change in r comes from the standard side being posed differently, not from the
+  span alone.
+- **Accuracy at the crossing.** Above the crossing the standard CI is still 1.1-2.6 mHa lower, so the cheaper
+  posing is also slightly the less accurate one. The gap narrows with span. Both sides are about 15 mHa or more
+  above exact (sigma-only).
+- **What follows (as registered):** Paper 60 states the H2 crossing with this measured span dependence. It is not
+  stated as a cost advantage beyond the measured range. The Avery letter draft's H2 sentence is corrected the
+  same way.

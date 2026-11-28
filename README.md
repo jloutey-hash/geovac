@@ -123,7 +123,7 @@ Isostructural invariance: molecules with the same block topology produce identic
 | HeH⁺ (2e) | Prolate explicit-r₁₂ CI | **R_eq −0.5%** at l = 3; energy ~1 mHa from the Kolos–Peek reference (the hyperspherical 93.1% is an adiabatic, non-variational over-binding; the consistent variational value is ~5% of D_e, Paper 15) | 12 |
 | LiH (4e) | Prolate all-electron, analytic core (Route C) | **R_eq +0.2%**; energy −8.0585 Ha (analytic explicit-r₁₂ + electron–nucleus factors, variational) | 19 |
 | LiH (4e) | Composed Level 3+4, PK (one atomic empirical input) | **R_eq 5.3%** | 17 |
-| BeH₂ (6e) | Composed + exchange coupling | **R_eq 11.7%** | 17 |
+| BeH₂ (6e) | Composed + exchange coupling | **R_eq ~18%** | 17 |
 | H₂O (10e) | Composed 5-block | **R_eq 19.4%** | 17 |
 | LiH (4e) | Balanced coupled, n_max=3 | **0.20% energy** (crosses past exact at n_max=4) | 19 |
 
@@ -207,7 +207,7 @@ The "C-arc closure" sprints of June 2026 placed the Forced-Count dimension count
 | **12** | Algebraic V_ee | Neumann expansion; H₂ 99.97% D_e (explicit r₁₂, 0.053 mHa), 99.81% re-based CI (larger truncation, optimal exponent), 92.4% σ-only |
 | **13** | Hyperspherical Lattice | He 0.022% (variational) / 0.020% (with cusp tail, still above exact), fiber bundle, algebraic structure |
 | **15** | Level 4 Geometry | H₂ 96.0% D_e (structural N-electron treatment; unconverged inner wall); HeH⁺ adiabatic 93.1% is non-variational (variational ~5%) |
-| **17** | Composed Geometries | LiH 5.3%, BeH₂ 11.7%; PK with one atomic empirical input |
+| **17** | Composed Geometries | LiH 5.3%, BeH₂ ~18%; PK with one atomic empirical input |
 | **18** | Exchange Constants | Weyl-Selberg taxonomy, π-free graph principle |
 | **22** | **Angular Sparsity Theorem** | **Potential-independent ERI density (6.06% at l_max=3, global-M_L rule)** |
 | **24** | **Bargmann-Segal Lattice** | **π-free HO discretization on S⁵ Hardy space** |

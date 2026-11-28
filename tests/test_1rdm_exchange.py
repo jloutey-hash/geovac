@@ -213,8 +213,9 @@ def test_extract_channel_data_propagates_pk(beh2_setup):
     wavefunction F (via ``solve_level4_h2_multichannel``) but left the shim,
     the inter-fiber angular eigenvectors became PK-blind while F was PK-aware.
     That mismatch fed PK-blind eigenvectors into the off-diagonal 1-RDM
-    exchange (``full_exchange``), drifting BeH2 R_eq from 2.80 (11.7%) to
-    3.00 (19.7%) — collapsing ``full_exchange`` onto the ``exchange`` minimum.
+    exchange (``full_exchange``); on the coarse step-0.2 argmin used then
+    (a reading since retired, see ``test_full_exchange_reduces_req_error``)
+    it moved the BeH2 full-exchange minimum onto the ``exchange`` one.
 
     If PK is propagated, the channel eigenvectors MUST change when PK is
     supplied vs. withheld.  A bit-identical result means the shim regressed.
@@ -278,8 +279,7 @@ def test_full_exchange_offdiag_nonzero(full_exchange_at_R3):
     The off-diagonal stays nonzero even in the PK-blind regression (the bug
     was wrong-valued PK-blind eigenvectors, not a zeroed off-diagonal). The
     actual regression guards are ``test_extract_channel_data_propagates_pk``
-    (fast) and ``test_full_exchange_reduces_req_error`` (R_eq inward of
-    exchange).
+    (fast) and ``test_full_exchange_reduces_req_error`` (fit-read R_eq).
     """
     result = full_exchange_at_R3['result']
     E_offdiag = abs(result['E_exchange_offdiag'])
@@ -325,50 +325,139 @@ def test_full_exchange_r_dependence(beh2_setup):
 # 8. Full exchange reduces R_eq error (improvement over S*F^0)
 # ---------------------------------------------------------------------------
 
-@pytest.mark.slow
-def test_full_exchange_reduces_req_error(beh2_setup):
-    """Full 1-RDM exchange pins BeH2 R_eq at ~11.7% AND beats S*F^0 exchange.
+# Shared PES grid and fixed fit windows for the R_eq guard below.  The grid
+# spans both fit windows; each window is +-0.5 bohr about the Paper 17 value,
+# wide enough that a cubic averages the several-mHa angular-grid jitter.
+# Chosen by subsampling the 0.02-bohr PES (104 points, 2026-11-27).  On every
+# offset of a 0.08-bohr grid the cubic readings stay in band (full
+# 2.926-2.952, S*F^0 2.965-3.005, block 3.275-3.298; the 0.02-bohr cubic gives
+# 2.945 / 2.990 / 3.281); this offset gives 2.939 / 2.975 / 3.275, measured
+# directly.  A 0.04-bohr grid tightens the spread but doubles the cost.
+_BEH2_R_REF = 2.507  # bohr, experimental BeH2 R_eq (Paper 17)
+_BEH2_GRID = np.round(np.arange(2.46, 3.75, 0.08), 2)  # 17 points, 2.46-3.74
+_BEH2_WIN_FULL = (2.95, 0.5)   # (centre, half-width) for full and S*F^0
+_BEH2_WIN_BLOCK = (3.27, 0.5)  # block-diagonal (no coupling)
 
-    Two assertions, both regression guards for the PK-propagation shim
-    (see ``test_extract_channel_data_propagates_pk``):
 
-    1. ``full_exchange`` R_eq error < 15% (Paper 17 Table: 2.80 bohr / 11.7%).
-       The PK-blind regression drifted this to 3.00 bohr / 19.7%.
-    2. ``full_exchange`` R_eq is STRICTLY inward of the diagonal ``exchange``
-       (S*F^0) R_eq.  When the off-diagonal 1-RDM path is PK-blind it collapses
-       onto the ``exchange`` minimum (both 3.00 bohr) and this strict
-       inequality fails — the sharpest catch for the "full == exchange"
-       regression class.
+def _beh2_pes_point(args):
+    """One BeH2 PES point: (E_block, E_full_exchange, E_exchange) at R.
+
+    Module-level so a process pool can pickle it.  Assembles E_total exactly
+    as ``ComposedTriatomicSolver.scan_pes`` does, but evaluates the three
+    couplings on ONE Level-4 bond solve (the solve is ~90% of the cost).
+    The core energy and PK are passed in so workers skip ``solve_core``.
     """
+    R, E_core, pk_potentials = args
+    from geovac.composed_triatomic import ComposedTriatomicSolver
+    s = ComposedTriatomicSolver.BeH2(
+        l_max=2, interbond_mode='full_exchange', verbose=False)
+    s.E_core = E_core
+    s.pk_potentials = pk_potentials
+    br = s._solve_bond_at_R(R, n_Re=300, return_full=True)
+    E_block = (s.E_core + s._cross_nuclear(R) + 2.0 * br['E_elec']
+               + s._nuclear_repulsion(R))
+    E_full = E_block + s._full_exchange_coupling(R, br)
+    E_exch = E_block + s._exchange_coupling(R, br)
+    return E_block, E_full, E_exch
+
+
+def _read_req(R, E, centre, half_width):
+    """R_eq from a cubic fit over |R - centre| <= half_width.
+
+    Returns NaN when the fitted cubic has no minimum inside the window, so a
+    PES whose minimum has left the window fails the guard rather than being
+    read at an extrapolated point.
+    """
+    m = np.abs(R - centre) <= half_width + 1e-9
+    c = np.polyfit(R[m] - centre, E[m], 3)
+    d2 = np.polyder(c, 2)
+    mins = [z.real for z in np.roots(np.polyder(c))
+            if abs(z.imag) < 1e-12 and np.polyval(d2, z.real) > 0
+            and abs(z.real) < half_width]
+    return centre + mins[0] if mins else float('nan')
+
+
+@pytest.mark.slow
+def test_full_exchange_reduces_req_error():
+    """Paper 17 BeH2 inter-fiber table: R_eq read from a fit, not an argmin.
+
+    Paper 17 (BeH2 inter-fiber table and the note beside it) reads each R_eq
+    from a Morse/cubic fit to the PES on a 0.02-bohr grid: block-diagonal
+    3.27 (30%), S*F^0 exchange 2.98 (19%), full 1-RDM exchange 2.95 (~18%),
+    with about +-0.03 bohr spread between fit readings from the angular-grid
+    jitter (the full-exchange PES is flat to ~4 mHa over 2.80-3.10).  The
+    argmin of a coarse grid is not a reliable reading there; the retired
+    step-0.2 argmin gave 2.80.
+
+    This guard reads the same way (cubic over +-0.5 bohr on a 0.08-bohr grid)
+    and asserts:
+
+    1. full 1-RDM exchange R_eq in [2.90, 3.00] bohr (error 16-20%);
+    2. block-diagonal R_eq in [3.22, 3.32] bohr;
+    3. full exchange inward of block-diagonal by more than 0.25 bohr;
+    4. full exchange within 0.1 bohr of S*F^0 (the paper does not claim the
+       off-diagonal terms move R_eq far: 2.98 -> 2.95).
+
+    Fire-tested 2026-11-27 (debug/qa/fire_test.py).  Rejected: the retired
+    step-0.2 argmin (2.80), off-diagonal 1-RDM terms sign-flipped (2.874),
+    no coupling (3.253), PK-blind channel eigenvectors (3.035).  NOT
+    rejected: S*F^0 in place of the full exchange (2.975), the 1-RDM
+    contraction's diagonal alone (~2.905), and the old doubled-diagonal F^k
+    quadrature (~2.93) -- each moves R_eq by less than the fit jitter, which
+    is the paper's own statement (off-diagonal terms move 2.98 -> 2.95).
+
+    Cost: one core solve (~40 s) plus 17 Level-4 bond solves over a pool of
+    up to 9 single-threaded workers; measured ~3.5 min wall on 16 logical
+    cores (2026-11-27), ~25 min serial.
+    """
+    import os
+    from concurrent.futures import ProcessPoolExecutor
     from geovac.composed_triatomic import ComposedTriatomicSolver
 
-    R_grid = np.arange(2.2, 3.7, 0.2)  # brackets both minima (2.80 / 3.00)
-
-    solver_full = ComposedTriatomicSolver.BeH2(
+    solver = ComposedTriatomicSolver.BeH2(
         l_max=2, interbond_mode='full_exchange', verbose=False)
-    solver_full.solve_core()
-    pes_full = solver_full.scan_pes(R_grid=R_grid, n_Re=300)
-    R_eq_full = pes_full['R_eq']
+    solver.solve_core()
 
-    solver_exch = ComposedTriatomicSolver.BeH2(
-        l_max=2, interbond_mode='exchange', verbose=False)
-    solver_exch.solve_core()
-    pes_exch = solver_exch.scan_pes(R_grid=R_grid, n_Re=300)
-    R_eq_exch = pes_exch['R_eq']
+    R = _BEH2_GRID
+    jobs = [(float(r), solver.E_core, solver.pk_potentials) for r in R]
+    # Single-threaded BLAS per worker: measured 81 s/point with 9 such
+    # workers, against ~200 s/point when 8 workers each ran a full BLAS
+    # thread pool (oversubscription).  Spawned workers inherit the
+    # environment, so it is set around the pool and restored afterwards.
+    n_workers = max(1, min(9, os.cpu_count() or 1))
+    thread_vars = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
+    saved = {v: os.environ.get(v) for v in thread_vars}
+    try:
+        os.environ.update({v: '1' for v in thread_vars})
+        with ProcessPoolExecutor(n_workers) as pool:
+            pes = np.array(list(pool.map(_beh2_pes_point, jobs)))
+    finally:
+        for v, val in saved.items():
+            if val is None:
+                os.environ.pop(v, None)
+            else:
+                os.environ[v] = val
+    E_block, E_full, E_exch = pes[:, 0], pes[:, 1], pes[:, 2]
 
-    R_ref = 2.507  # bohr
-    error_pct = abs(R_eq_full - R_ref) / R_ref * 100.0
+    R_full = _read_req(R, E_full, *_BEH2_WIN_FULL)
+    R_exch = _read_req(R, E_exch, *_BEH2_WIN_FULL)
+    R_block = _read_req(R, E_block, *_BEH2_WIN_BLOCK)
+    summary = (f"fit readings: full {R_full:.3f}, S*F^0 {R_exch:.3f}, "
+               f"block {R_block:.3f} bohr (Paper 17: 2.95 / 2.98 / 3.27)")
 
-    assert error_pct < 15.0, (
-        f"full_exchange R_eq = {R_eq_full:.3f} bohr, error = {error_pct:.1f}% "
-        f"(Paper 17: 2.80 bohr / 11.7%; PK-blind regression gives 3.00/19.7%)"
-    )
-    assert R_eq_full < R_eq_exch - 1e-9, (
-        f"full_exchange R_eq ({R_eq_full:.3f}) must be strictly inward of "
-        f"exchange R_eq ({R_eq_exch:.3f}); equality means the off-diagonal "
-        f"1-RDM exchange has collapsed onto the diagonal S*F^0 mode "
-        f"(PK-propagation regression)."
-    )
+    err_full = abs(R_full - _BEH2_R_REF) / _BEH2_R_REF * 100.0
+    assert 2.90 <= R_full <= 3.00, (
+        f"full 1-RDM exchange R_eq = {R_full:.3f} bohr ({err_full:.1f}%), "
+        f"outside [2.90, 3.00] (Paper 17: 2.95, ~18%). {summary}")
+    assert 3.22 <= R_block <= 3.32, (
+        f"block-diagonal R_eq = {R_block:.3f} bohr, outside [3.22, 3.32] "
+        f"(Paper 17: 3.27, 30%). {summary}")
+    assert R_block - R_full > 0.25, (
+        f"full exchange is only {R_block - R_full:.3f} bohr inward of "
+        f"block-diagonal (need > 0.25). {summary}")
+    assert abs(R_full - R_exch) < 0.1, (
+        f"full exchange and S*F^0 readings differ by "
+        f"{R_full - R_exch:+.3f} bohr; Paper 17 has them 0.03 apart. {summary}")
 
 
 # ---------------------------------------------------------------------------

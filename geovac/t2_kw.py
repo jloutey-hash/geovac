@@ -11,7 +11,7 @@ digits are a matter of quadrature depth.  Promoted from debug/beta2_t2_kw_core.p
 executable from the tracked tree.  API:  int_F(a, b, npan, nnode, Ns, p)
 for the k-integral on [a,b], plus TAIL(K, F_buckets(MX)) for the analytic
 remainder; T2 = (8/pi) * (int_F(0,K,...) + TAIL(K, F_buckets(MX))).
-Production certification record: debug/beta2_track_a_findings.md (66 digits,
+Production certification record: debug/beta2_track_a_findings.md (debug/ snapshot, pruned over time) (66 digits,
 six parameter-disjoint runs; u1/u2 extend cross-validation).  Backing test:
 tests/test_paper59_t2_value.py (mpmath witness leg).
 """

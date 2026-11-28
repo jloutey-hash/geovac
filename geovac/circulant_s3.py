@@ -15,7 +15,7 @@ lines 2611-2618 of `debug/connes_vs_2004_14115.txt`):
   > circle, for the second one loses a lot of structure in the
   > finite-dimensional reduction."
 
-WH1 round-2 (`debug/wh1_round2_propagation_memo.md`) showed that the Connes-vS
+WH1 round-2 (`debug/wh1_round2_propagation_memo.md` (debug/ snapshot, pruned over time)) showed that the Connes-vS
 truncated operator system O_{n_max} = P_{n_max} C^infty(S^3) P_{n_max} on the
 Fock-projected S^3 has propagation number prop(O_{n_max}) = 2 at every tested
 n_max in {2, 3, 4}, *exactly* matching Connes-vS Proposition 4.2 for the
@@ -112,9 +112,11 @@ Definition 2.39 (propagation number), Proposition 4.2 (Toeplitz S^1 prop = 2
 independent of n), Section 5 (Toeplitz vs circulant duality), and Outlook §6
 (the explicit Toeplitz vs circulant comparison).
 
-WH1 round-2 memo: debug/wh1_round2_propagation_memo.md (2026-05-03).
+WH1 round-2 memo: debug/wh1_round2_propagation_memo.md (debug/ snapshot, pruned over time) (2026-05-03).
 
-WH1 round-3 (this round) memo: debug/wh1_round3_falsification_memo.md.
+WH1 round-3 (this round) memo: debug/wh1_round3_falsification_memo.md (debug/ snapshot, pruned over time).
+
+Backs: Paper 32 (the algebra A_GV subsection).
 """
 
 from __future__ import annotations

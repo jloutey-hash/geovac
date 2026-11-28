@@ -11,7 +11,7 @@ Framing
 -------
 
 The archived Paper 25 (§VII.A) flagged as open: does the S^5 Bargmann-Segal graph carry
-a non-abelian gauge structure?  Sprint 5 Track S5 (debug/s5_gauge_structure_memo.md)
+a non-abelian gauge structure?  Sprint 5 Track S5 (debug/s5_gauge_structure_memo.md (debug/ snapshot, pruned over time))
 returned a clean negative for the *adjacency-preserving* SU(3) action: the
 inter-shell transitions (N,0) → (N+1,0) are Clebsch-Gordan intertwiners
 between distinct SU(3) irreps, not SU(3) group elements, so an SU(3)-action
@@ -88,12 +88,14 @@ References
 - Paper 30 (Wilson theory on the label graphs; Sec. 4.1 records the SU(3)
   Cartan reduction).
 - Paper 33 §4 (graph QED; related vertex-coupling analyses).
-- Sprint 5 Track S5 memo (debug/s5_gauge_structure_memo.md).
+- Sprint 5 Track S5 memo (debug/s5_gauge_structure_memo.md (debug/ snapshot, pruned over time)).
 - Wilson, Phys. Rev. D 10, 2445 (1974).
 - Creutz, "Quarks, Gluons and Lattices" (1983).
 - Drouffe & Zuber, Phys. Rep. 102, 1 (1983) (SU(N) lattice gauge).
 
 Author: GeoVac Sprint ST-SU3 (May 2026).
+
+Backs: Paper 32 (three Wilson constructions passage).
 """
 
 from __future__ import annotations

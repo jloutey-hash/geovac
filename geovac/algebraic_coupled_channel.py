@@ -29,7 +29,7 @@ they have no corresponding P coupling to cancel them.
 
 References:
   - Paper 13, Sections VII-VIII (coupled-channel structure)
-  - debug/algebraic_dboc_results.md (97% DBOC cancellation)
+  - debug/algebraic_dboc_results.md (debug/ snapshot, pruned over time) (97% DBOC cancellation)
   - Lin, Phys. Rep. 257, 1 (1995) — coupled-channel equations
 """
 

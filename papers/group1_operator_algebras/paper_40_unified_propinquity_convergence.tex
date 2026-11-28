@@ -120,7 +120,9 @@ distance Paper~38 integrates against --- and Paper~38's shell index is
 $n_{\max} = 2j_{\max} + 1$, so $n \simeq 2\Lammax$. It is a kernel
 constant, not the convergence rate:\ a tapered amplitude gives
 $O(1/\Lammax)$ on $\SU(2)$ \textbf{[INTERNAL THEOREM]}, Paper~38;\ for general $G$
-this is open. Because $\gamma_\Lammax \Lammax$ is invariant under
+this is open (on $\SU(3)$ a tapered moment times $\Lammax$ stays bounded
+for $\Lammax \le 64$,
+\textbf{[MEASURED]}, Theorem~\ref{thm:main_intro}). Because $\gamma_\Lammax \Lammax$ is invariant under
 rescaling the bi-invariant metric, the constant in $\Lammax$ does not
 depend on the normalisation;\ Paper~38's values $4/\pi$ (dual-Coxeter)
 and $2/\pi$ (unit $S^3$) are per its shell index~$n$. Whether the leading
@@ -278,7 +280,13 @@ $\gamma_\Lammax(G)$ is the mass-concentration moment of the central
 spectral Fej\'er kernel on $G$ given by Lemma~\ref{lem:L2}. The
 displayed asymptotic is the $\SU(2)$ case \textbf{[INTERNAL THEOREM]} (a
 kernel constant;\ whether a tapered amplitude improves the rate for
-general $G$, as it does on $\SU(2)$ \textbf{[INTERNAL THEOREM]}, is open). For
+general $G$, as it does on $\SU(2)$ \textbf{[INTERNAL THEOREM]}, is open;\
+\textbf{[MEASURED]} on $\SU(3)$ the moment of the Ces\`aro-tapered
+amplitude $\sqrt{\dim V_\pi}\,(1 - \sqrt{\Cas(\pi)}/\Lammax)_+$ gives
+$\Lammax\,\gamma = 6.27, 6.53, 6.66, 6.73, 6.77$ at $\Lammax = 4, 8, 16,
+32, 64$ (dual-Coxeter normalisation), its doubling differences halving, while the Fej\'er moment's
+$\Lammax\,\gamma$ grows over the same range
+(\texttt{tests/test\_paper40\_su3\_taper.py}). For
 the other simple $G$ the bound and $\gamma_\Lammax(G) \to 0$ hold, and
 whether the leading constant is the same is \textbf{[OPEN]}; for several
 simple factors only the bound and $\gamma_\Lammax(G) \to 0$ survive

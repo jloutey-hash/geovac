@@ -144,9 +144,11 @@ T. Friedrich, "Dirac operators in Riemannian geometry," AMS GSM 25
 
 GeoVac sprint records:
 - Paper 32 §IV.4 (Prop. reality)
-- WH1 round-1 mapping: debug/wh1_connes_vs_mapping_memo.md (Gap 4, J)
+- WH1 round-1 mapping: debug/wh1_connes_vs_mapping_memo.md (debug/ snapshot, pruned over time) (Gap 4, J)
 - Round-3 R3.1, R3.2: debug/wh1_r3{1,2}_*.md
 - Track-TS-A GH-convergence: CHANGELOG v2.27.3
+
+Backs: Paper 32 (the Dirac operator D_GV subsection); Paper 42 (sec:J_TT_distinct).
 """
 
 from __future__ import annotations

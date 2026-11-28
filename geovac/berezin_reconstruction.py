@@ -169,7 +169,7 @@ API
 Verification protocol
 =====================
 
-Per CLAUDE.md Section 13.4a, every equation in the L4 proof memo has a
+Per CLAUDE.md Section 13.4a, every equation in the L4 proof (CHANGELOG v2.28.0) has a
 corresponding unit test in `tests/test_berezin_reconstruction.py`.
 
 Honest limitations

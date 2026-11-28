@@ -174,12 +174,14 @@ References
     radiance." Phys. Rev. D 13, 2188 (1976).
 
   GeoVac memos:
-    debug/l1_modular_hamiltonian_architecture_memo.md  (L1-A blueprint)
-    debug/l1_infrastructure_audit_memo.md              (L1-B reuse audit)
-    debug/l1_witness_spec_memo.md                       (L1-C witness specs)
-    debug/unruh_pendant_memo.md                        (four-witness)
+    debug/l1_modular_hamiltonian_architecture_memo.md (debug/ snapshot, pruned over time)  (L1-A blueprint)
+    debug/l1_infrastructure_audit_memo.md (debug/ snapshot, pruned over time)              (L1-B reuse audit)
+    debug/l1_witness_spec_memo.md (debug/ snapshot, pruned over time)                       (L1-C witness specs)
+    CHANGELOG v2.39.0                                  (four-witness / Unruh pendant)
     papers/group1_operator_algebras/paper_32_spectral_triple.tex      (SVIII rem)
     papers/group1_operator_algebras/paper_38_su2_propinquity_convergence.tex
+
+Backs: Paper 42 (sec:intro).
 """
 
 from __future__ import annotations

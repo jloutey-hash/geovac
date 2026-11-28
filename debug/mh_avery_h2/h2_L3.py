@@ -14,7 +14,7 @@ from openfermion import get_sparse_operator
 from geovac.avery_lih_cost import fermion_dict, fit, lam_count_route1, lam_route2, qubit_route1, qubit_route2
 from geovac.sturmian_sigma_ci import SigmaSturmianBasis, canonical, fci_ms0, transform
 
-SETUPS = {"R1.4_nb3": (1.4, 3), "R2.0_nb3": (2.0, 3), "R1.4_nb4": (1.4, 4)}
+SETUPS = {"R1.4_nb3": (1.4, 3), "R2.0_nb3": (2.0, 3), "R1.4_nb4": (1.4, 4), "R1.4_nb5": (1.4, 5)}
 KGRID = [round(0.70 + 0.05 * i, 2) for i in range(19)]          # 0.70 .. 1.60
 NORB = list(range(2, 11))
 ONLY = sys.argv[1:] or list(SETUPS)
@@ -47,6 +47,11 @@ def e_fci(hx, ex, U, no: int) -> float:
 
 def main() -> None:
     lad = json.load(open("tests/data/paper60_mh_ladder.json"))
+    # span-edge record (2026-11-27_avery_h2_L3_span.md): N_b = 5 Avery side computed by avery_h2_nb5.py
+    import glob
+    rows5 = sorted((json.load(open(f)) for f in glob.glob("debug/data/h2_nb5_avery_*.json")), key=lambda r: r["n_orb"])
+    lad["setups"]["R1.4_nb5"] = rows5
+    lad["faithful"]["R1.4_nb5"] = rows5
     rescore = "--rescore" in ONLY
     for name in [x for x in ONLY if x != "--rescore"] or list(SETUPS):
         R, nb = SETUPS[name]
@@ -95,7 +100,8 @@ def main() -> None:
             res["std"][str(k)] = dict(meta=meta, rows=rows)
         res["sec_std"] = time.time() - t0
         json.dump(res, open(f"debug/data/h2_L3_{name}_std.json", "w"), indent=1)
-        score(res, lad, name, kbest, knb, t0)
+        if len(lad["setups"].get(name, [])) == len(NORB):
+            score(res, lad, name, kbest, knb, t0)
 
 
 def score(res, lad, name, kbest, knb, t0) -> None:

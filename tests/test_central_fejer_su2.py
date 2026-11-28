@@ -638,14 +638,16 @@ class TestQuantitativeRate:
         """T_n via sum rule: gamma_n = pi - 4 T_n / (pi Z_n) reproduces gamma at n=2."""
         # Closed form: T_2 = 2 * sqrt(2) * [1 - 1/9] = 16 sqrt(2)/9
         T_2 = T_n_via_sum_rule(2, prec=50)
-        T_2_expected = mpmath.mpf("16") * mpmath.sqrt(2) / 9
-        assert abs(T_2 - T_2_expected) < mpmath.mpf("1e-40")
+        with mpmath.workdps(50):  # T_n_via_sum_rule no longer leaks its precision
+            T_2_expected = mpmath.mpf("16") * mpmath.sqrt(2) / 9
+            assert abs(T_2 - T_2_expected) < mpmath.mpf("1e-40")
 
     def test_T_n_sum_rule_gives_exact_gamma_2(self):
         """gamma_2 = pi - 64 sqrt(2) / (27 pi) (memo Eq. 3.2 closed form at n=2)."""
         g_2 = gamma_n_via_sum_rule(2, prec=50)
-        g_2_memo = mpmath.pi - 64 * mpmath.sqrt(2) / (27 * mpmath.pi)
-        assert abs(g_2 - g_2_memo) < mpmath.mpf("1e-40")
+        with mpmath.workdps(50):  # gamma_n_via_sum_rule no longer leaks its precision
+            g_2_memo = mpmath.pi - 64 * mpmath.sqrt(2) / (27 * mpmath.pi)
+            assert abs(g_2 - g_2_memo) < mpmath.mpf("1e-40")
 
     @pytest.mark.parametrize("n_max", [2, 3, 4, 5])
     def test_T_n_sum_rule_matches_gamma_quadrature(self, n_max):

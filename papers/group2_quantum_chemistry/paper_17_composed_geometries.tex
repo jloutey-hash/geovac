@@ -705,8 +705,8 @@ different starting points.
 
 \item Core--valence exchange integrals are omitted for LiH (the core
   and valence fibers have different channel structures).  For
-  polyatomics, the full 1-RDM inter-fiber exchange reduces
-  $R_{\rm eq}$ error to 11.7\% (Sec.~\ref{sec:outlook}).
+  polyatomics, the full 1-RDM inter-fiber exchange leaves the BeH$_2$
+  $R_{\rm eq}$ about 18\% long (Sec.~\ref{sec:outlook}).
 
 \item Only $\sigma$ channels at $l_{\max} = 2$.  Paper~15 showed that
   $\pi$ channels add ${\sim}7$~percentage points for H$_2$; similar
@@ -1226,7 +1226,7 @@ is available via the \texttt{cusp\_correction=True} parameter in
 \texttt{ComposedDiatomicSolver}.
 
 Initial BeH$_2$ results validate the qualitative PES shape (bound state,
-repulsive wall, correct dissociation limit) but reveal a 32\%
+repulsive wall, correct dissociation limit) but reveal a 30\%
 $R_{\rm eq}$ error with the block-diagonal approximation.  The
 core-valence composition validated for LiH is insufficient for
 valence-valence coupling between bond pairs sharing the Be nucleus:
@@ -1250,7 +1250,7 @@ The Slater $F^0$ integral between the two bond-pair densities,
 transformed to Be-centered coordinates, gives a monopole inter-fiber
 energy of ${\sim}1.6$~Ha that is nearly $R$-independent near
 equilibrium.  Adding this scalar repulsion worsens $R_{\rm eq}$ from
-32\% to 62\% error---the same failure mode as classical inter-bond
+30\% to 62\% error---the same failure mode as classical inter-bond
 repulsion and $Z_{\rm eff}$ partitioning.
 
 \paragraph{Inter-fiber channel overlap $S_{\rm avg}(R)$.}
@@ -1280,12 +1280,9 @@ wavefunction redistributes angular momentum.
 \paragraph{Exchange coupling via $S \cdot F^0$ (partial success).}
 Combining the overlap and the monopole integral as
 $E_{\rm exch}(R) = -S_{\rm avg}(R) \cdot F^0(R)$ reduces $R_{\rm eq}$
-error from 31\% to 20\%.  The ab initio coupling captures ${\sim}40\%$
-of the correction identified by a single-parameter fit
-($K_{\rm eff} \approx 1.6$ vs $K_{\rm fit} = 4.08$~Ha).  The
-remaining ${\sim}60\%$ is recovered by including the off-diagonal
-1-RDM elements (see ``Full one-particle density matrix exchange''
-below).
+error from 30\% to 19\%.  Including the off-diagonal 1-RDM elements
+(see ``Full one-particle density matrix exchange'' below) moves it
+only slightly further.
 
 The inter-fiber channel overlap $S(R)$---a purely algebraic quantity
 computed from angular eigenvector coefficients and parity
@@ -1300,17 +1297,15 @@ giving channel-specific direct Coulomb integrals $F^0_{\rm ch}$.
 A direct exchange formula
 $E_{\rm direct} = -\sum_{\rm ch} (-1)^{l_1 + l_2} F^0_{\rm ch}$
 avoids the $S \cdot F^0$ factorization and gives similar accuracy:
-$R_{\rm eq}$ error of 20.0\% (vs 19.2\% for the $S \cdot F^0$ path).
+$R_{\rm eq}$ error of about 20\% (19.6\%, vs 19\% for the $S \cdot F^0$ path).
 
 \paragraph{Higher Slater multipoles (negative result).}
 Including $k = 1$ (dipole) and $k = 2$ (quadrupole) multipoles in
-the inter-fiber coupling does not recover the missing exchange.
+the inter-fiber coupling does not improve $R_{\rm eq}$.
 The $k = 1$ term is \emph{repulsive} and worsens $R_{\rm eq}$;
 $k = 2$ is negligibly small.  The total multipole correction
-$k = 0 + 1 + 2$ gives 20.5\% $R_{\rm eq}$ error, slightly worse
-than monopole alone (20.0\%).  This confirms that the missing
-exchange comes from off-diagonal 1-RDM terms, not higher angular
-multipoles.
+$k = 0 + 1 + 2$ gives about 20\% $R_{\rm eq}$ error, no better
+than the monopole direct exchange alone (19.6\%).
 
 \paragraph{Full one-particle density matrix exchange.}
 The channel-resolved one-particle reduced density matrix
@@ -1348,22 +1343,23 @@ off-diagonal terms capture inter-channel exchange.
 \hline
 Method & $R_{\rm eq}$ (bohr) & Error vs 2.507 \\
 \hline
-Block-diagonal (no coupling) & 3.28 & 31\% \\
-Monopole $F^0$ (Phase~1)     & 4.06 & 62\% \\
-Exchange $S \cdot F^0$       & 3.01 & 20\% \\
-Full 1-RDM exchange [Eq.~(\ref{eq:full_exchange})] & 2.80 & 11.7\% \\
-Fitted model ($-K \cdot S$)  & 2.81 & 12\% \\
+Block-diagonal (no coupling) & 3.27 & 30\% \\
+Monopole $F^0$ (Phase~1)     & 4.05 & 62\% \\
+Exchange $S \cdot F^0$       & 2.98 & 19\% \\
+Full 1-RDM exchange [Eq.~(\ref{eq:full_exchange})] & 2.95 & 18\% \\
 \hline
 \end{tabular}
 \end{center}
 
-The full 1-RDM exchange matches the single-parameter fitted model
-with zero free parameters.  The off-diagonal terms are subtractive
-(${\sim}10\%$ of the diagonal magnitude at $R_{\rm eq}$),
-moderating the exchange and providing the correct $R$-dependence.
-This confirms that the off-diagonal $\gamma$ elements---not
-higher multipoles or kinetic corrections---carry the missing
-exchange physics.
+Each $R_{\rm eq}$ is read from a Morse or cubic fit to the PES on a
+0.02~bohr grid; the angular finite-difference grid puts a
+deterministic jitter of several mHa on the surface, which near the
+flat full-exchange minimum (flat to ${\sim}4$~mHa over 2.80--3.10~bohr)
+gives about $\pm 0.03$~bohr spread between fit readings.  The
+argmin of a coarse grid is not a reliable reading here.
+The off-diagonal terms are subtractive
+(${\sim}10\%$ of the diagonal magnitude at $R_{\rm eq}$) and move
+$R_{\rm eq}$ only from 2.98 to 2.95~bohr.
 
 \paragraph{Kinetic orthogonalization (negative result).}
 L\"{o}wdin symmetric orthogonalization of overlapping fiber
@@ -1379,7 +1375,7 @@ centrifugal kinetic energy.  The correction is $+0.03$~Ha and
 nearly $R$-independent (it peaks at $R \sim 4.0$ where $l \ge 1$
 channel growth counteracts overlap decay).  Adding $\Delta T$ to
 the full exchange does not shift $R_{\rm eq}$.  The residual
-11.7\% error is attributed to basis truncation ($l_{\rm max} = 2$)
+${\sim}18\%$ error is attributed to basis truncation ($l_{\rm max} = 2$)
 and the adiabatic approximation.
 
 \paragraph{Transferability to core--valence exchange (LiH).}
@@ -1399,9 +1395,9 @@ an unbalanced Hamiltonian worse than PK; Paper~19, Sec.~``The Negative
 Result''.)
 
 \paragraph{Path forward.}
-The full 1-RDM exchange closes the gap between the diagonal
-$S \cdot F^0$ approximation and the fitted model.  The remaining
-11.7\% $R_{\rm eq}$ error points to three directions: (a)~$l_{\rm max}$
+The full 1-RDM exchange improves only slightly on the diagonal
+$S \cdot F^0$ approximation.  The remaining
+${\sim}18\%$ $R_{\rm eq}$ error points to three directions: (a)~$l_{\rm max}$
 convergence with full exchange (current results use $l_{\rm max} = 2$),
 (b)~non-adiabatic corrections (DBOC), and (c)~cusp corrections at the
 coalescence point.  Kinetic orthogonalization has been tested and found
@@ -1448,7 +1444,7 @@ since then---\emph{not} the inter-fiber PK-consistency fix, which the
 bond--bond coupling (${\sim}0.5$~Ha) is consistent with BeH$_2$ and
 barely affects $R_{\rm eq}$.  However, the bond--lone and lone--lone
 couplings are unphysical: the $S \cdot F^0$ factorization produces
-$-28$~Ha (bond--lone, 4~pairs) and $-15$~Ha (lone--lone) at the
+$-26$~Ha (bond--lone, 4~pairs) and $-14$~Ha (lone--lone) at the
 experimental geometry---magnitudes that exceed the total electronic
 energy.  The Slater integrals scale as ${\sim}Z_{\rm eff}$, and at
 $Z_{\rm eff} = 6$ the compact lone pair densities drive $F^0$ far
@@ -1500,8 +1496,8 @@ single high-dimensional coordinate system.  The key results:
 
 \item For polyatomics (BeH$_2$), the full 1-RDM inter-fiber exchange
   [Eq.~(\ref{eq:full_exchange})] reduces $R_{\rm eq}$ error from
-  20\% (diagonal $S \cdot F^0$) to 11.7\%, matching a single-parameter
-  fitted model (12\%) with zero free parameters.
+  30\% (block-diagonal) to about 18\% (2.95~bohr), almost all of it
+  already from the diagonal $S \cdot F^0$ term (19\%).
 
 \item All four solver $\times$ PK combinations have been exhausted
   (Table~\ref{tab:solver_pk}).  The 2D variational solver does
@@ -1539,7 +1535,7 @@ Level & System & Geometry & Best result \\
 4N & LiH    & Full mol-frame hypersp. (SO(12)) & $R_{\rm eq}$: 63.5\% ($l_{\max}=2$, 2D variational; unbound $D_e$) \\
 5 & LiH     & Composed (Level 3+4)   & $R_{\rm eq}$: 5.3\% error \\
 5 & BeH$^+$ & Composed (Level 3+4)   & Bound; $R_{\rm eq}$ $+30\%$ \\
-5 & BeH$_2$ & Composed (Level 3+4+4) & $R_{\rm eq}$: 11.7\% error \\
+5 & BeH$_2$ & Composed (Level 3+4+4) & $R_{\rm eq}$: ${\sim}18\%$ error \\
 \bottomrule
 \end{tabular}
 \end{center}

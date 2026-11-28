@@ -790,8 +790,9 @@ def _solve_screened_radial_log(
     n_grid : int
         Number of log-grid points. Default 4000 is converged for Cs 6s.
     r_min : float
-        Minimum radius (bohr). Default 1e-6 is the small-r boundary
-        below which an analytical Frobenius series is used.
+        UNUSED -- accepted for API compatibility only; the solver never
+        reads it (the grid is fixed by ``n_grid`` and ``r_max``), so a
+        non-default value does not change the result.
     r_max : float
         Maximum radius (bohr).
     Z_origin : float, optional

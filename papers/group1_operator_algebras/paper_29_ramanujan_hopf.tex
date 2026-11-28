@@ -623,7 +623,7 @@ natural generalisation of the Stark--Terras regular-graph functional
 equation along the lines of the irregular Ihara--Bass machinery of
 Kotani--Sunada~\cite{kotani2000}.  Making that completion explicit for
 our two graphs is a useful computational exercise but is not required
-to state the Ramanujan property, which is already secured by
+to state the Ramanujan property at the small sizes of
 Observation~\ref{obs:ramanujan}.
 
 % ===================================================================
@@ -720,11 +720,9 @@ is not.
 
 \paragraph{Extension to $N_{\max}=5$.}  Paper~24's headline case
 for the $S^5$ Bargmann--Segal graph has $V=56$, $E=165$,
-$\beta_1=110$.  The Hashimoto operator at that size is $2|E|=330$-dimensional
--- a fully tractable numerical eigensolve.  Extending the Ramanujan
-verdict and the closed-form factorization to $N_{\max}=5$ would give
-three data points on the deviation's growth (already at $-0.357$
-for $N_{\max}=3$) and a headline match to Paper~24's Hodge data.
+$\beta_1=110$.  The Ramanujan verdict there is in the next paragraph
+(RH-D):\ scalar $S^5$ at $N_{\max}=5$ crosses the bound.  The
+closed-form factorization is not extended to that size here.
 
 \paragraph{Alon--Boppana asymptotics --- resolved (Sprint~2, RH-D).}
 Extending the Ramanujan verdict to $n_{\max},N_{\max}\in\{4,5\}$ in a
@@ -778,12 +776,13 @@ infrastructure built for the Tier-3 relativistic
 sprint~\cite{paper14,paper18} -- the Dirac spectrum $|\lambda_n|=n+\tfrac32$,
 the $(\kappa, m_j)$-labeled spinor harmonic basis, the
 Szmytkowski matrix elements -- induces a distinct graph structure
-on the Dirac sector.  Its Ihara zeta is a genuinely new object:
-the edges differ from the Schr\"odinger graph (the Dirac rule
-couples spin and orbital angular momentum), and the resulting Hashimoto
-spectrum is -- conjecturally -- richer.  This is the natural spinor
-extension of the present paper and the recommended next Ihara-zeta
-sprint from both the Wick memo and the present work.
+on the Dirac sector:\ the edges differ from the Schr\"odinger graph
+(the Dirac rule couples spin and orbital angular momentum).  Its Ihara
+zeta, for the two adjacency rules A and B on the $(n,\kappa,m_j)$ nodes
+(Track RH-C, \texttt{geovac/ihara\_zeta\_dirac.py}), is the Dirac-$S^3$
+data of this paper:\ the RH-D sweep above, the $22+24$ split of
+Observation~\ref{obs:12_22}, the Galois groups of
+Observation~\ref{obs:galois}, and the weighted zeta of RH-K below.
 
 \paragraph{Continuum limit --- redirected from Ihara to spectral zeta
 (Sprint~2, RH-G).}  Sprint~2 Track~RH-G investigated whether any
@@ -927,10 +926,10 @@ with uniform $2^{2s-1}$ prefactors.  At depth~$2$, $T(k)^2$ is a
 \emph{quadratic} object; the Bernoulli-asymptotic tail coefficients
 scramble the uniform prefactor structure, and $S_{\min}^{\mathrm{even}}$,
 $S_{\min}^{\mathrm{odd}}$ live in a weight-$2$ multiple-zeta-value
-sector not spanned by products of standard Dirichlet-$L$ values.  A
-side-finding concerning the published numerical value of $S_{\min}$
-is under independent verification at the time of writing; the
-irreducibility claim is unaffected either way.
+sector not spanned by products of standard Dirichlet-$L$ values.
+$S_{\min}$ itself is computed to 200 verified digits in
+Paper~28~\cite{paper28}, its first 80 agreeing across three
+independent methods.
 
 \paragraph{SU(2) Wilson lattice gauge on $S^3 = \mathrm{SU}(2)$
 (Sprint~4, RH-Q).}  A Wilson lattice gauge theory with gauge group

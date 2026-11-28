@@ -267,6 +267,8 @@ GeoVac sprint records (in dependency order):
 - master sketch: CHANGELOG v2.27.3 (Track TS-A)
 (The ``proof_sketch_ref`` string default below still names the old L5 memo path;
 it is runtime data and is left unchanged.)
+
+Backs: Paper 38 (Lemma L4, Berezin reconstruction subsection).
 """
 
 from __future__ import annotations

@@ -427,8 +427,12 @@ def _compute_rk_numerical(
     P13 = _hydrogenic_R_numerical(n1, l1, r) * _hydrogenic_R_numerical(n3, l3, r) * r ** 2
     P24 = _hydrogenic_R_numerical(n2, l2, r) * _hydrogenic_R_numerical(n4, l4, r) * r ** 2
 
-    Q = np.cumsum(P24 * r ** k * dr)
-    T = np.cumsum((P24 * r ** (-(k + 1)) * dr)[::-1])[::-1]
+    # r_i is in both the inner and the outer sum: weight 1/2 in each
+    # (counting it fully in both double-counts the diagonal).
+    q_w = P24 * r ** k * dr
+    t_w = P24 * r ** (-(k + 1)) * dr
+    Q = np.cumsum(q_w) - 0.5 * q_w
+    T = np.cumsum(t_w[::-1])[::-1] - 0.5 * t_w
     integrand = P13 * (Q / r ** (k + 1) + T * r ** k)
     return trapezoid(integrand, r)
 

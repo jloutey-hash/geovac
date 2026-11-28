@@ -338,64 +338,64 @@ def lipschitz_norm_inf_y3(
     -------
     mpmath.mpf : sup |nabla Y^{(3)}_{N L M}|.
     """
-    mpmath.mp.dps = prec
-    chi = Symbol("chi", positive=True)
-    theta = Symbol("theta", positive=True)
-    phi = Symbol("phi", real=True)
+    with mpmath.workdps(prec):
+        chi = Symbol("chi", positive=True)
+        theta = Symbol("theta", positive=True)
+        phi = Symbol("phi", real=True)
 
-    Y = y3_avery_symbolic(N, L, M, chi, theta, phi)
-    # Take real part of the complex spherical harmonic for a clean
-    # scalar function.
-    Y_re = sp.re(Y)
-    Y_im = sp.im(Y)
+        Y = y3_avery_symbolic(N, L, M, chi, theta, phi)
+        # Take real part of the complex spherical harmonic for a clean
+        # scalar function.
+        Y_re = sp.re(Y)
+        Y_im = sp.im(Y)
 
-    # |grad Y|^2 = |grad Y_re|^2 + |grad Y_im|^2 (Cauchy-Riemann split)
-    def grad_sq(fn):
-        d_chi = diff(fn, chi)
-        d_theta = diff(fn, theta)
-        d_phi = diff(fn, phi)
-        return (
-            d_chi ** 2
-            + d_theta ** 2 / sin(chi) ** 2
-            + d_phi ** 2 / (sin(chi) ** 2 * sin(theta) ** 2)
-        )
+        # |grad Y|^2 = |grad Y_re|^2 + |grad Y_im|^2 (Cauchy-Riemann split)
+        def grad_sq(fn):
+            d_chi = diff(fn, chi)
+            d_theta = diff(fn, theta)
+            d_phi = diff(fn, phi)
+            return (
+                d_chi ** 2
+                + d_theta ** 2 / sin(chi) ** 2
+                + d_phi ** 2 / (sin(chi) ** 2 * sin(theta) ** 2)
+            )
 
-    grad2_re = grad_sq(Y_re)
-    grad2_im = grad_sq(Y_im)
-    grad2 = grad2_re + grad2_im
+        grad2_re = grad_sq(Y_re)
+        grad2_im = grad_sq(Y_im)
+        grad2 = grad2_re + grad2_im
 
-    # Numerically compute supremum over (chi, theta, phi).
-    # |Y|^2 is phi-independent for complex Y_{LM}, so we can fix phi=0.
-    # But |grad|^2 may include phi-dependence via dphi term. The dphi
-    # term gives M^2 * |Y|^2 / (sin chi sin theta)^2 in the squared
-    # modulus, which is phi-independent.
-    # Convert to mpmath.
-    grad2_func = lambdify((chi, theta, phi), grad2, modules="mpmath")
+        # Numerically compute supremum over (chi, theta, phi).
+        # |Y|^2 is phi-independent for complex Y_{LM}, so we can fix phi=0.
+        # But |grad|^2 may include phi-dependence via dphi term. The dphi
+        # term gives M^2 * |Y|^2 / (sin chi sin theta)^2 in the squared
+        # modulus, which is phi-independent.
+        # Convert to mpmath.
+        grad2_func = lambdify((chi, theta, phi), grad2, modules="mpmath")
 
-    # Sup search on a grid.
-    # Avoid polar singularities at chi = 0, pi and theta = 0, pi.
-    n_grid = 60
-    delta = mpmath.mpf("0.01")
-    chi_vals = [
-        delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
-        for k in range(n_grid + 1)
-    ]
-    theta_vals = [
-        delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
-        for k in range(n_grid + 1)
-    ]
-    # phi = 0 suffices for |.|^2 phi-independence
-    sup_grad2 = mpmath.mpf("0")
-    for c in chi_vals:
-        for t in theta_vals:
-            try:
-                v = grad2_func(c, t, mpmath.mpf("0"))
-                v = abs(mpmath.mpc(v))
-                if v > sup_grad2:
-                    sup_grad2 = v
-            except (TypeError, ValueError, ZeroDivisionError):  # pragma: no cover
-                continue
-    return mpmath.sqrt(sup_grad2)
+        # Sup search on a grid.
+        # Avoid polar singularities at chi = 0, pi and theta = 0, pi.
+        n_grid = 60
+        delta = mpmath.mpf("0.01")
+        chi_vals = [
+            delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
+            for k in range(n_grid + 1)
+        ]
+        theta_vals = [
+            delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
+            for k in range(n_grid + 1)
+        ]
+        # phi = 0 suffices for |.|^2 phi-independence
+        sup_grad2 = mpmath.mpf("0")
+        for c in chi_vals:
+            for t in theta_vals:
+                try:
+                    v = grad2_func(c, t, mpmath.mpf("0"))
+                    v = abs(mpmath.mpc(v))
+                    if v > sup_grad2:
+                        sup_grad2 = v
+                except (TypeError, ValueError, ZeroDivisionError):  # pragma: no cover
+                    continue
+        return mpmath.sqrt(sup_grad2)
 
 
 # ---------------------------------------------------------------------------
@@ -518,57 +518,57 @@ def lipschitz_norm_inf_test_function(
     times a real coefficient) we compute |grad f|^2 = |grad Re(f)|^2 +
     |grad Im(f)|^2 and take the square root.
     """
-    mpmath.mp.dps = prec
-    chi = Symbol("chi", positive=True)
-    theta = Symbol("theta", positive=True)
-    phi = Symbol("phi", real=True)
+    with mpmath.workdps(prec):
+        chi = Symbol("chi", positive=True)
+        theta = Symbol("theta", positive=True)
+        phi = Symbol("phi", real=True)
 
-    f_sym = sp.Integer(0)
-    for (N, L, M), c in f.coeff_dict.items():
-        f_sym = f_sym + complex(c) * y3_avery_symbolic(N, L, M, chi, theta, phi)
-    f_re = sp.re(f_sym)
-    f_im = sp.im(f_sym)
+        f_sym = sp.Integer(0)
+        for (N, L, M), c in f.coeff_dict.items():
+            f_sym = f_sym + complex(c) * y3_avery_symbolic(N, L, M, chi, theta, phi)
+        f_re = sp.re(f_sym)
+        f_im = sp.im(f_sym)
 
-    def grad_sq(fn):
-        d_chi = diff(fn, chi)
-        d_theta = diff(fn, theta)
-        d_phi = diff(fn, phi)
-        return (
-            d_chi ** 2
-            + d_theta ** 2 / sin(chi) ** 2
-            + d_phi ** 2 / (sin(chi) ** 2 * sin(theta) ** 2)
-        )
+        def grad_sq(fn):
+            d_chi = diff(fn, chi)
+            d_theta = diff(fn, theta)
+            d_phi = diff(fn, phi)
+            return (
+                d_chi ** 2
+                + d_theta ** 2 / sin(chi) ** 2
+                + d_phi ** 2 / (sin(chi) ** 2 * sin(theta) ** 2)
+            )
 
-    grad2 = grad_sq(f_re) + grad_sq(f_im)
-    grad2_func = lambdify((chi, theta, phi), grad2, modules="mpmath")
+        grad2 = grad_sq(f_re) + grad_sq(f_im)
+        grad2_func = lambdify((chi, theta, phi), grad2, modules="mpmath")
 
-    # Sup search on a grid.
-    n_grid = 36
-    n_phi = 8
-    delta = mpmath.mpf("0.02")
-    chi_vals = [
-        delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
-        for k in range(n_grid + 1)
-    ]
-    theta_vals = [
-        delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
-        for k in range(n_grid + 1)
-    ]
-    phi_vals = [
-        2 * mpmath.pi * mpmath.mpf(k) / n_phi for k in range(n_phi)
-    ]
-    sup_grad2 = mpmath.mpf("0")
-    for c in chi_vals:
-        for t in theta_vals:
-            for p in phi_vals:
-                try:
-                    v = grad2_func(c, t, p)
-                    v = abs(mpmath.mpc(v))
-                    if v > sup_grad2:
-                        sup_grad2 = v
-                except (TypeError, ValueError, ZeroDivisionError):  # pragma: no cover
-                    continue
-    return mpmath.sqrt(sup_grad2)
+        # Sup search on a grid.
+        n_grid = 36
+        n_phi = 8
+        delta = mpmath.mpf("0.02")
+        chi_vals = [
+            delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
+            for k in range(n_grid + 1)
+        ]
+        theta_vals = [
+            delta + (mpmath.pi - 2 * delta) * mpmath.mpf(k) / n_grid
+            for k in range(n_grid + 1)
+        ]
+        phi_vals = [
+            2 * mpmath.pi * mpmath.mpf(k) / n_phi for k in range(n_phi)
+        ]
+        sup_grad2 = mpmath.mpf("0")
+        for c in chi_vals:
+            for t in theta_vals:
+                for p in phi_vals:
+                    try:
+                        v = grad2_func(c, t, p)
+                        v = abs(mpmath.mpc(v))
+                        if v > sup_grad2:
+                            sup_grad2 = v
+                    except (TypeError, ValueError, ZeroDivisionError):  # pragma: no cover
+                        continue
+        return mpmath.sqrt(sup_grad2)
 
 
 # ---------------------------------------------------------------------------

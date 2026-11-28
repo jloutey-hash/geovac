@@ -173,7 +173,7 @@ truthful D_GV — a clean structural finding for paper documentation.
 M3 trivialization prediction (Sprint L0)
 =========================================
 
-Sprint L0 audit (`debug/lorentzian_l0_audit_memo.md` §4) predicted that
+Sprint L0 audit (`debug/lorentzian_l0_audit_memo.md` (debug/ snapshot, pruned over time) §4) predicted that
 the M3 sub-mechanism of the master Mellin engine (vertex-parity Hurwitz
 / Dirichlet L from the parity-split Camporesi-Higuchi sums; Paper 28 Thm 3)
 TRIVIALIZES on the chirality-symmetric Dirac spectrum at signature
@@ -237,11 +237,13 @@ References
     geovac/qed_vertex.py                 (D_even, D_odd Riemannian-side).
     papers/group1_operator_algebras/paper_32_spectral_triple.tex §IV.
     papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex.
-    debug/sprint_l2a_scoping_memo.md      (Sprint L2-A audit).
-    debug/sprint_l2_falsifiers.md          (Sprint L2-F catalogue).
-    debug/l2_b_krein_construction_memo.md  (Sprint L2-B).
-    debug/l2_c_lorentzian_dirac_memo.md    (Sprint L2-C).
-    debug/lorentzian_l0_audit_memo.md       (Sprint L0 audit, M3 prediction).
+    debug/sprint_l2a_scoping_memo.md (debug/ snapshot, pruned over time)      (Sprint L2-A audit).
+    debug/sprint_l2_falsifiers.md (debug/ snapshot, pruned over time)          (Sprint L2-F catalogue).
+    debug/l2_b_krein_construction_memo.md (debug/ snapshot, pruned over time)  (Sprint L2-B).
+    debug/l2_c_lorentzian_dirac_memo.md (debug/ snapshot, pruned over time)    (Sprint L2-C).
+    debug/lorentzian_l0_audit_memo.md (debug/ snapshot, pruned over time)       (Sprint L0 audit, M3 prediction).
+
+Backs: Paper 44 (relation to the Krein-carrier section); Paper 42 (sec:conclusion).
 """
 
 from __future__ import annotations

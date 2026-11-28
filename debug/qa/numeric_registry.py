@@ -602,6 +602,18 @@ MEASURED = {
                    "tests/test_avery_lih_l2.py::test_ladder_first_point_pin (slow); the fit itself is "
                    "record-only (debug data).",
         aliases={0.958: "fit over K >= 20", 1.25: "off-diagonal local exponent at the top (approx.)"}),
+    "p60_avery_h2_r10_nb3": dict(
+        value=0.53392, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 3 (six sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        q=None,
+        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
+    "p60_avery_h2_r10_nb4": dict(
+        value=0.67331, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 4 (ten sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        q=None,
+        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
+    "p60_avery_h2_r10_nb5": dict(
+        value=0.73794, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 5 (fifteen sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        q=None,
+        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
     "p60_avery_lih_r_matched_low": dict(
         value=49.95, convention="ratio r = lambda_T p / lambda_H at n_orb = 5 (K = 50), identity form, "
                                 "k = 1.70: the LOW end of the matched-accuracy range (energies within "
@@ -801,19 +813,19 @@ MEASURED = {
         provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
         aliases={}),
     "h2s_balanced_lambda": dict(
-        value=873.632, convention="non-identity 1-norm (Ha), at R = 2.534 bohr",
+        value=878.22, convention="non-identity 1-norm (Ha), at R = 2.534 bohr",
         q=60,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 873.632 (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "ph3_balanced_lambda": dict(
-        value=889.349, convention="non-identity 1-norm (Ha), at R = 2.680 bohr",
+        value=897.504, convention="non-identity 1-norm (Ha), at R = 2.680 bohr",
         q=70,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and pyramidal geometry fix: H-X-H angle now the intended C3v value). Was 889.349, at H-P-H = 78.06 deg (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "sih4_balanced_lambda": dict(
-        value=909.154, convention="non-identity 1-norm (Ha), at R = 2.800 bohr",
+        value=918.777, convention="non-identity 1-norm (Ha), at R = 2.800 bohr",
         q=80,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 909.154 (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "kh_balanced_lambda": dict(
         value=28.124, convention="non-identity 1-norm (Ha), at R = 4.243 bohr",
@@ -831,19 +843,19 @@ MEASURED = {
         provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
         aliases={}),
     "h2se_balanced_lambda": dict(
-        value=883.443, convention="non-identity 1-norm (Ha), at R = 2.760 bohr",
+        value=892.68, convention="non-identity 1-norm (Ha), at R = 2.760 bohr",
         q=60,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and the builder now honours the spec R, was the 2.764/2.862 generator default). Was 883.443, at R = 2.764 (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "ash3_balanced_lambda": dict(
-        value=885.248, convention="non-identity 1-norm (Ha), at R = 2.820 bohr",
+        value=901.25, convention="non-identity 1-norm (Ha), at R = 2.820 bohr",
         q=70,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and pyramidal geometry fix: H-X-H angle now the intended C3v value; builder now honours the spec R). Was 885.248, at R = 2.862 and H-As-H = 76.91 deg (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "geh4_balanced_lambda": dict(
-        value=874.833, convention="non-identity 1-norm (Ha), at R = 2.870 bohr",
+        value=895.339, convention="non-identity 1-norm (Ha), at R = 2.870 bohr",
         q=80,
-        provenance="MEASURED 2026-08-31, debug/qa/remeasure_balanced_lambda.py",
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 874.833 (real-harmonic V_ne added to complex-basis ERIs).",
         aliases={}),
     "nah_balanced_qwc": dict(
         value=68, convention="QWC groups, balanced", q=20,
@@ -856,11 +868,37 @@ MEASURED = {
                    "CaH2 partner is 873, NOT equal",
         aliases={}),
     "sih4_balanced_qwc": dict(
-        value=1577, convention="QWC groups, balanced", q=80,
-        provenance="MEASURED 2026-11-13 debug/qwc_tiebreak_audit.py (deterministic tie-break, v6.7.24; "
-                   "the 1551 held here before was the retired LiH-geometry value, the papers carried 1566); "
-                   "GeH4 partner is 1568, NOT equal",
+        value=1576, convention="QWC groups, balanced", q=80,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use); deterministic tie-break (v6.7.24). Was 1577; GeH4 partner is 1619, NOT equal",
         aliases={}),
+    "geh4_balanced_qwc": dict(
+        value=1619, convention="QWC groups, balanced", q=80,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 1568",
+        aliases={}),
+    "h2s_balanced_qwc": dict(
+        value=1291, convention="QWC groups, balanced", q=60,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 1295; H2Se ties at 1291",
+        aliases={}),
+    "ph3_balanced_qwc": dict(
+        value=1467, convention="QWC groups, balanced", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and pyramidal geometry fix: H-X-H angle now the intended C3v value). Was 1486",
+        aliases={}),
+    "ash3_balanced_qwc": dict(
+        value=1504, convention="QWC groups, balanced", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and pyramidal geometry fix: H-X-H angle now the intended C3v value; builder now honours the spec R). Was 1487",
+        aliases={}),
+    "h2s_balanced_pauli": dict(
+        value=13911, convention="Pauli terms INCLUDING identity, balanced", q=60,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 13863; H2Se identical (isostructural support)",
+        aliases={13910: "non-identity"}),
+    "ph3_balanced_pauli": dict(
+        value=18926, convention="Pauli terms INCLUDING identity, balanced", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use; and pyramidal geometry fix: H-X-H angle now the intended C3v value). Was 18854; AsH3 identical; unchanged by the angle fix itself",
+        aliases={18925: "non-identity"}),
+    "sih4_balanced_pauli": dict(
+        value=24841, convention="Pauli terms INCLUDING identity, balanced", q=80,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 24745; GeH4 identical",
+        aliases={24840: "non-identity"}),
 
     # ---- composed / balanced 1-norms, exact global-M_L rule -------------
     # Every entry here has an identity-included twin; the alias records it so
@@ -893,14 +931,18 @@ MEASURED = {
                    "(LiH's bond length); see debug/qa/balanced_lambda_geometry_finding.md.",
         aliases={323.427: 'including identity', 323.4: 'including identity'}),
     "h2o_balanced_lambda": dict(
-        value=1439.751, convention="non-identity 1-norm (Ha)", q=70,
-        provenance="MEASURED 2026-08-30, same route",
-        aliases={1612.010: "including identity", 1612: "including identity"}),
+        value=1442.474, convention="non-identity 1-norm (Ha)", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 1439.751 / 1612.010 incl. identity",
+        aliases={1614.734: "including identity", 1614.7: "including identity", 1615: "including identity"}),
 
     "h2o_balanced_pauli": dict(
-        value=19741, convention="non-identity Pauli terms", q=70,
-        provenance="MEASURED 2026-08-30, same route",
-        aliases={19742: "including identity"}),
+        value=19793, convention="non-identity Pauli terms", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use). Was 19741 / 19742",
+        aliases={19794: "including identity"}),
+    "h2o_balanced_qwc": dict(
+        value=1504, convention="QWC groups, balanced (identity-included operator)", q=70,
+        provenance="MEASURED 2026-11-27 after the complex-basis V_ne fix (real-harmonic cross-centre V_ne / screened V_ne / PK converted to the complex-m basis the ERIs use); deterministic tie-break. Was 1525",
+        aliases={}),
     "beh2_balanced_pauli": dict(
         value=8867, convention="non-identity Pauli terms", q=50,
         provenance="MEASURED 2026-08-30, same route",
@@ -1898,8 +1940,40 @@ RETIRED = {
     869.7:   ("hcl_balanced_lambda",  r"lambda|1-norm|HCl",  r"page|Rev\.|retired|LiH's"),
     110.5:   ("mgh2_balanced_lambda", r"lambda|1-norm|MgH",  r"page|Rev\.|retired"),
     879.6:   ("h2s_balanced_lambda",  r"lambda|1-norm|H\$_2\$S",  r"page|Rev\.|retired"),
-    895.3:   ("ph3_balanced_lambda",  r"lambda|1-norm|PH",   r"page|Rev\.|retired"),
+    # Same-line context since 2026-11-27: GeH4's live lambda_ni (895.339)
+    # also prints as 895.3, two table rows below PH3, inside the window.
+    895.3:   ("ph3_balanced_lambda",  r"PH(\$_3\$|3)[^\n]*895\.3|895\.3[^\n]*PH(\$_3\$|3)",   r"page|Rev\.|retired"),
     914.1:   ("sih4_balanced_lambda", r"lambda|1-norm|SiH",  r"page|Rev\.|retired"),
+    # Retired 2026-11-27: balanced off-axis values with real-harmonic V_ne added
+    # to complex-basis ERIs (and, PH3/AsH3, H-X-H 78.06/76.91 deg; AsH3/H2Se at
+    # the generator-default R).  Legal only in a sentence that says retired.
+    1439.751: ("h2o_balanced_lambda", r"lambda|1-norm|norm", r"retired|arXiv"),
+    1439.8:   ("h2o_balanced_lambda", r"lambda|1-norm|norm", r"retired|arXiv"),
+    1612.01:  ("h2o_balanced_lambda", r"lambda|1-norm|norm", r"retired|arXiv"),
+    1612:     ("h2o_balanced_lambda", r"lambda|1-norm|norm|Ha", r"retired|arXiv"),
+    19741:    ("h2o_balanced_pauli",  r"Pauli|terms|H\$_2\$O", r"retired|arXiv"),
+    19742:    ("h2o_balanced_pauli",  r"Pauli|terms|H\$_2\$O", r"retired|arXiv"),
+    1525:     ("h2o_balanced_qwc",    r"QWC|group", r"retired|arXiv"),
+    873.632:  ("h2s_balanced_lambda", r"lambda|1-norm|H\$_2\$S", r"retired|arXiv"),
+    873.6:    ("h2s_balanced_lambda", r"lambda|1-norm|H\$_2\$S", r"retired|arXiv"),
+    889.349:  ("ph3_balanced_lambda", r"lambda|1-norm|PH", r"retired|arXiv"),
+    889.3:    ("ph3_balanced_lambda", r"lambda|1-norm|PH", r"retired|arXiv"),
+    909.154:  ("sih4_balanced_lambda", r"lambda|1-norm|SiH", r"retired|arXiv"),
+    909.2:    ("sih4_balanced_lambda", r"lambda|1-norm|SiH", r"retired|arXiv"),
+    883.443:  ("h2se_balanced_lambda", r"lambda|1-norm|Se", r"retired|arXiv"),
+    883.4:    ("h2se_balanced_lambda", r"lambda|1-norm|Se", r"retired|arXiv"),
+    885.248:  ("ash3_balanced_lambda", r"lambda|1-norm|As", r"retired|arXiv"),
+    885.2:    ("ash3_balanced_lambda", r"lambda|1-norm|As", r"retired|arXiv"),
+    874.833:  ("geh4_balanced_lambda", r"lambda|1-norm|Ge", r"retired|arXiv"),
+    874.8:    ("geh4_balanced_lambda", r"lambda|1-norm|Ge", r"retired|arXiv"),
+    1577:     ("sih4_balanced_qwc",   r"QWC|group|SiH", r"retired|arXiv"),
+    1568:     ("geh4_balanced_qwc",   r"QWC|group|GeH", r"retired|arXiv"),
+    1295:     ("h2s_balanced_qwc",    r"QWC|group|H\$_2\$S", r"retired|arXiv"),
+    1486:     ("ph3_balanced_qwc",    r"QWC|group|PH", r"retired|arXiv"),
+    1487:     ("ash3_balanced_qwc",   r"QWC|group|AsH", r"retired|arXiv"),
+    13863:    ("h2s_balanced_pauli",  r"Pauli|terms|H\$_2\$S", r"retired|arXiv"),
+    18854:    ("ph3_balanced_pauli",  r"Pauli|terms|PH", r"retired|arXiv"),
+    24745:    ("sih4_balanced_pauli", r"Pauli|terms|SiH", r"retired|arXiv"),
     # tab:tc_composed, pre-exact-rule (exempted for passes by a marker 5
     # lines below the table -- see stage4_ledger_notes.md).
     334:     ("lih_composed_pauli",  r"Pauli|TC|standard",      r"page|Rev\."),

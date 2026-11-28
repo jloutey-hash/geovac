@@ -171,3 +171,67 @@ def test_cusp_h2_pes_warns_on_V_NN():
     E = np.array([-1.1, -1.17, -1.13, -1.0])
     with pytest.warns(UserWarning, match='V_NN'):
         cusp_correction_h2_pes(R, E, l_max=1, V_NN=1.0 / R)
+
+
+# ---------------------------------------------------------------------------
+# Unused-parameter audit, second pass (AST scan, 2026-11-27).  Three outcomes:
+# honoured (result changes), rejected (raises), or documented-as-inert and
+# PINNED here (a non-default value leaves the result bit-identical, so the
+# docstring's "UNUSED" claim cannot rot into a lie).
+# ---------------------------------------------------------------------------
+
+def test_compression_analysis_honours_n_fd_per_angle():
+    from geovac.n_electron_spectral import compression_analysis
+    base = compression_analysis([1], n_fd_per_angle=50)[0]
+    dflt = compression_analysis([1])[0]
+    big = compression_analysis([1], n_fd_per_angle=100)[0]
+    assert base == dflt
+    # FD dimension is n_ch * n_fd^3, so doubling n_fd multiplies it by 8.
+    assert big['4e_fd_dim'] == 8 * base['4e_fd_dim']
+    # the spectral dimension does not depend on the FD grid
+    assert big['4e_spectral_dim'] == base['4e_spectral_dim']
+
+
+def test_explicit_mu_lmax0_rejects_n_basis():
+    pytest.importorskip('sympy')
+    from geovac.algebraic_curve import explicit_mu_lmax0
+    with pytest.raises(NotImplementedError, match='n_basis'):
+        explicit_mu_lmax0(n_basis=2)
+
+
+def test_characteristic_polynomial_rejects_rationalize_false():
+    pytest.importorskip('sympy')
+    from geovac.algebraic_curve import characteristic_polynomial
+    with pytest.raises(NotImplementedError, match='rationalize'):
+        characteristic_polynomial(rationalize=False)
+
+
+def test_bare_coulomb_regression_rejects_n_max_e():
+    from geovac.cross_register_vne import bare_coulomb_regression
+    with pytest.raises(NotImplementedError, match='n_max_e'):
+        bare_coulomb_regression(n_max_e=3)
+
+
+def test_inert_params_are_inert_ee_repulsion_n_quad():
+    from geovac.level4_sigma_channel import _ee_repulsion_averaged
+    a = np.linspace(0.05, 1.5, 17)
+    np.testing.assert_array_equal(_ee_repulsion_averaged(a, 8),
+                                  _ee_repulsion_averaged(a, 64))
+
+
+def test_inert_params_are_inert_radial_split_n_grid():
+    from geovac.shibuya_wulfman import _radial_split_integral
+    args = (1.0, 2, 1, 2, 1, 2, 3.015)
+    assert _radial_split_integral(*args, n_grid=50) == \
+        _radial_split_integral(*args, n_grid=4000)
+
+
+def test_inert_params_are_inert_neon_core_r_min():
+    from geovac.neon_core import _solve_screened_radial_log
+    z1 = lambda r: np.full_like(np.atleast_1d(r), 1.0)
+    kw = dict(Z=1, l=0, n_target=1, n_grid=800, r_max=30.0,
+              z_eff_callable=z1, Z_origin=1.0)
+    e0, u0, _, R0 = _solve_screened_radial_log(**kw)
+    e1, u1, _, R1 = _solve_screened_radial_log(r_min=1e-3, **kw)
+    assert e0 == e1 and R0 == R1
+    np.testing.assert_array_equal(u0, u1)

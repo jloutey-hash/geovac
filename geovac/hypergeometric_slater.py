@@ -518,7 +518,7 @@ def _T_kernel_breit_float(a: int, b: int, alpha: float, beta: float,
 #     n=12 wrong sign + ~5 OoM
 # At n=12 the individual cancelling terms reach |T| ~ 1e+25 while the true
 # sum is ~1e+11 — a 14-order-cancellation that swamps float64's 15-digit
-# mantissa.  See ``debug/precision_catalogue_he_2s_singlet_triplet_memo.md``.
+# mantissa.  See ``debug/precision_catalogue_he_2s_singlet_triplet_memo.md`` (debug/ snapshot, pruned over time).
 #
 # Threshold is set at n=4 (float bit-exact) so that the entire ``n >= 5``
 # regime dispatches to the exact Fraction path and the regression test

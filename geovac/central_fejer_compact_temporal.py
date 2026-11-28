@@ -326,47 +326,47 @@ def gamma_rate_circle(
     """
     if N_t < 1:
         raise ValueError(f"N_t must be >= 1, got {N_t}")
-    mpmath.mp.dps = prec
+    with mpmath.workdps(prec):
 
-    K_max = _u1_K_max(N_t)
-    T_mp = mpmath.mpf(T)
+        K_max = _u1_K_max(N_t)
+        T_mp = mpmath.mpf(T)
 
-    def K_func(theta_val):
-        """K^{U(1)}_{N_t, T}(theta) numerically at theta_val."""
-        # K = (1/N_t T) |sum_{|k|<=K_max} e^{i 2 pi k theta / T}|^2
-        omega = 2 * mpmath.pi * theta_val / T_mp
-        s = mpmath.mpf(0)
-        for k in range(-K_max, K_max + 1):
-            s = s + mpmath.exp(1j * k * omega)
-        return abs(s) ** 2 / (N_t * T_mp)
+        def K_func(theta_val):
+            """K^{U(1)}_{N_t, T}(theta) numerically at theta_val."""
+            # K = (1/N_t T) |sum_{|k|<=K_max} e^{i 2 pi k theta / T}|^2
+            omega = 2 * mpmath.pi * theta_val / T_mp
+            s = mpmath.mpf(0)
+            for k in range(-K_max, K_max + 1):
+                s = s + mpmath.exp(1j * k * omega)
+            return abs(s) ** 2 / (N_t * T_mp)
 
-    def integrand(theta_val):
-        # Distance from 0 on S^1_T: min(theta, T - theta) for theta in [0, T]
-        dist = min(theta_val, T_mp - theta_val)
-        return K_func(theta_val) * dist
+        def integrand(theta_val):
+            # Distance from 0 on S^1_T: min(theta, T - theta) for theta in [0, T]
+            dist = min(theta_val, T_mp - theta_val)
+            return K_func(theta_val) * dist
 
-    # Integrate over [0, T] with Haar measure d theta / T already absorbed in K
-    # No wait: gamma = int K(theta) * dist(theta) * (dtheta / T) ?
-    # Actually we want: gamma = int_{S^1_T} K(theta) d_round(0, theta) Haar(dtheta)
-    # The Haar measure on S^1_T is dtheta / T (so total mass 1).
-    # K is normalized with integral K dtheta / T = 1, so K * dtheta = K_unnorm.
-    # Our K_func already includes the 1/T factor; integrand K * dist directly.
-    # But the Haar measure is dtheta / T; we need to include the 1/T?
-    # No: our K_func is K(theta) = (1/N_t T) |sum|^2; this IS the density
-    # against d theta (i.e. int K dtheta = N_t * (2 K_max + 1) / N_t = ... )
-    # Actually let me reformulate cleanly:
-    # Standard Fejer on S^1 (circumference 2 pi): F(theta) = (1/N) |D|^2,
-    # int_0^{2 pi} F(theta) dtheta / (2 pi) = 1.
-    # On S^1_T: F(theta) = (1/N) |D_T|^2, int_0^T F dtheta / T = 1.
-    # So K_func above with (1/N_t T) prefactor gives int_0^T K dtheta = 1.
-    # We want gamma = int_{S^1_T} K d theta dist(theta) under measure d theta / T
-    # Wait no: the SU(2) gamma uses the SU(2) Haar measure directly via
-    # K_su2 * (sin^2(chi/2) / pi) which integrates to 1.
-    # Here K_u1 is already the Haar density (int K dtheta = 1 over [0, T]),
-    # so we just integrate K * dist over [0, T] directly.
+        # Integrate over [0, T] with Haar measure d theta / T already absorbed in K
+        # No wait: gamma = int K(theta) * dist(theta) * (dtheta / T) ?
+        # Actually we want: gamma = int_{S^1_T} K(theta) d_round(0, theta) Haar(dtheta)
+        # The Haar measure on S^1_T is dtheta / T (so total mass 1).
+        # K is normalized with integral K dtheta / T = 1, so K * dtheta = K_unnorm.
+        # Our K_func already includes the 1/T factor; integrand K * dist directly.
+        # But the Haar measure is dtheta / T; we need to include the 1/T?
+        # No: our K_func is K(theta) = (1/N_t T) |sum|^2; this IS the density
+        # against d theta (i.e. int K dtheta = N_t * (2 K_max + 1) / N_t = ... )
+        # Actually let me reformulate cleanly:
+        # Standard Fejer on S^1 (circumference 2 pi): F(theta) = (1/N) |D|^2,
+        # int_0^{2 pi} F(theta) dtheta / (2 pi) = 1.
+        # On S^1_T: F(theta) = (1/N) |D_T|^2, int_0^T F dtheta / T = 1.
+        # So K_func above with (1/N_t T) prefactor gives int_0^T K dtheta = 1.
+        # We want gamma = int_{S^1_T} K d theta dist(theta) under measure d theta / T
+        # Wait no: the SU(2) gamma uses the SU(2) Haar measure directly via
+        # K_su2 * (sin^2(chi/2) / pi) which integrates to 1.
+        # Here K_u1 is already the Haar density (int K dtheta = 1 over [0, T]),
+        # so we just integrate K * dist over [0, T] directly.
 
-    val = mpmath.quad(integrand, [0, T_mp])
-    return val
+        val = mpmath.quad(integrand, [0, T_mp])
+        return val
 
 
 def joint_gamma_rate(

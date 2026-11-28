@@ -206,6 +206,8 @@ W. D. van Suijlekom, *Noncommutative Geometry and Particle Physics*,
 M. Marcolli & W. D. van Suijlekom, "Gauge networks in noncommutative
   geometry," J. Geom. Phys. 75 (2014), arXiv:1301.3480.
 C. I. Perez-Sanchez, arXiv:2401.03705 (2024), arXiv:2508.17338 (2025).
+
+Backs: Paper 32 (unification-targets passage naming this module).
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ machinery to :mod:`geovac.ihara_zeta` (Track RH-A).
 
 Motivation
 ----------
-Track RH-A (``debug/ihara_zeta_memo.md``) established that the scalar
+Track RH-A (``debug/ihara_zeta_memo.md`` (debug/ snapshot, pruned over time)) established that the scalar
 S^3 Coulomb graph and the S^5 Bargmann-Segal graph are both
 Ramanujan in the weak Kotani-Sunada sense. Paper 29 promotes that
 observation.  Track RH-C asks: **does the spin-ful graph inherit

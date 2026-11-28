@@ -331,7 +331,7 @@ def extract_channel_data(
         # the v2.7.0 composed_qubit refactor had dropped PK *here*, leaving the
         # inter-fiber angular eigenvectors PK-blind while F was PK-aware.  That
         # mismatch specifically broke the off-diagonal 1-RDM exchange
-        # (full_exchange mode, Paper 17 Eq. eq:full_exchange / BeH2 11.7%),
+        # (full_exchange mode, Paper 17 Eq. eq:full_exchange / BeH2 R_eq),
         # which depends on the PK-shaped l-channel mixing; monopole and
         # exchange (extract_origin_density / compute_overlap_diagnostic) were
         # left PK-blind until 2026-11-27; they are re-wired too (S_avg was
@@ -1098,21 +1098,27 @@ def slater_fk_integral(
     """
     dr = r_grid[1] - r_grid[0]
 
+    # The point r_i belongs to both the inner (r' <= r_i) and the outer
+    # (r' >= r_i) cumulative sum, so each carries it with weight 1/2;
+    # counting it fully in both double-counts the diagonal (first-order
+    # bias, +2% on F^0(1s,1s) at dr = 10/300).  Same defect as the one
+    # fixed in sturmian_solver (v6.20.0).
     if k == 0:
         # Optimized k=0 path (original slater_f0_integral)
-        Q_B = np.cumsum(P_B) * dr
+        Q_B = (np.cumsum(P_B) - 0.5 * P_B) * dr
         P_over_r = np.where(r_grid > 1e-12, P_B / r_grid, 0.0)
-        T_B = np.flip(np.cumsum(np.flip(P_over_r))) * dr
+        T_B = (np.flip(np.cumsum(np.flip(P_over_r))) - 0.5 * P_over_r) * dr
         phi_B = np.where(r_grid > 1e-12, Q_B / r_grid, 0.0) + T_B
         return float(np.sum(P_A * phi_B) * dr)
 
     # General k >= 1
     # Q_k(r) = integral_0^r P_B(r') r'^k dr'
-    Q_k = np.cumsum(P_B * r_grid**k) * dr
+    P_rk = P_B * r_grid**k
+    Q_k = (np.cumsum(P_rk) - 0.5 * P_rk) * dr
 
     # T_k(r) = integral_r^inf P_B(r') / r'^{k+1} dr'
     P_over_rk1 = np.where(r_grid > 1e-12, P_B / r_grid**(k + 1), 0.0)
-    T_k = np.flip(np.cumsum(np.flip(P_over_rk1))) * dr
+    T_k = (np.flip(np.cumsum(np.flip(P_over_rk1))) - 0.5 * P_over_rk1) * dr
 
     # phi_k(r) = Q_k(r) / r^{k+1} + T_k(r) * r^k
     phi_k = np.where(r_grid > 1e-12, Q_k / r_grid**(k + 1), 0.0) + T_k * r_grid**k

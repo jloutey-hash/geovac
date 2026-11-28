@@ -13,6 +13,8 @@ cross-center V_ne. PK is eliminated entirely.
 
 Author: GeoVac Development Team (Track CD)
 Date: April 2026
+
+Backs: Paper 19 (W1c-residual orthogonality wall subsection); Paper 17 (architectural note, two solvers).
 """
 
 from __future__ import annotations
@@ -33,7 +35,10 @@ from geovac.composed_qubit import (
 from geovac.cross_block_mp2 import compute_cross_block_eri
 from geovac.molecular_spec import MolecularSpec
 from geovac.qubit_encoding import build_fermion_op_from_integrals
-from geovac.shibuya_wulfman import compute_cross_center_vne
+from geovac.shibuya_wulfman import (
+    compute_cross_center_vne,
+    real_sh_matrix_to_complex,
+)
 from geovac.cross_center_screened_vne import (
     compute_screened_cross_center_vne,
     _detect_core_type,
@@ -47,6 +52,18 @@ from geovac.screened_valence_basis import (
 from geovac.cross_block_h1 import (
     compute_cross_block_h1_matrix,
 )
+
+
+def _real_if_no_imag(mat: np.ndarray, tol: float = 1e-14) -> np.ndarray:
+    """Return ``mat.real`` when its imaginary part is round-off, else ``mat``.
+
+    Cross-centre one-body blocks are complex in the complex-m basis only
+    when an off-centre point lies outside the xz plane (non-planar
+    molecules); planar and collinear builds keep a real h1.
+    """
+    if np.iscomplexobj(mat) and np.max(np.abs(mat.imag), initial=0.0) <= tol:
+        return np.ascontiguousarray(mat.real)
+    return mat
 
 
 def _get_block_geometry(spec: MolecularSpec) -> List[Dict[str, Any]]:
@@ -209,44 +226,43 @@ def _get_nuclei_for_h2s(
     ]
 
 
+def _c3v_pyramid(
+    Z_X: float, label_X: str, R: float, angle_HXH_deg: float,
+) -> List[Dict[str, Any]]:
+    """Pyramidal XH3 (C3v, X at origin, C3 axis = +z, H1 in the xz plane).
+
+    Each X-H bond makes polar angle theta with z; H2 and H3 are H1 rotated by
+    +-120 deg about z.  For two such bonds the H-X-H angle phi obeys
+    cos(phi) = cos^2(theta) + sin^2(theta) cos(120 deg) = 1 - (3/2) sin^2(theta),
+    so sin^2(theta) = (2/3)(1 - cos(phi)).  (Fixed 2026-11-27: the earlier
+    generators used theta = phi/2, which is the bent-XH2 rule and gave
+    H-X-H = 78.06 deg for PH3 and 76.91 deg for AsH3.)
+    """
+    phi = np.radians(angle_HXH_deg)
+    sin_t = np.sqrt((2.0 / 3.0) * (1.0 - np.cos(phi)))
+    cos_t = np.sqrt(1.0 - sin_t ** 2)
+    out: List[Dict[str, Any]] = [
+        {'Z': Z_X, 'position': (0.0, 0.0, 0.0), 'label': label_X},
+    ]
+    for k in range(3):
+        az = 2.0 * np.pi * k / 3.0
+        out.append({
+            'Z': 1.0,
+            'position': (
+                R * sin_t * np.cos(az),
+                R * sin_t * np.sin(az),
+                R * cos_t,
+            ),
+            'label': f'H{k + 1}',
+        })
+    return out
+
+
 def _get_nuclei_for_ph3(
     R_PH: float = 2.683, angle_HPH: float = 93.3,
 ) -> List[Dict[str, Any]]:
-    """Nuclear positions for pyramidal PH3 (P at origin, C3v in xz plane)."""
-    half_angle = np.radians(angle_HPH / 2.0)
-    # Place 3 H atoms symmetrically around z-axis
-    # The P-H bonds make angle theta with z-axis, where
-    # cos(angle_HPH) = 1 - 2*sin²(theta) => theta from geometry
-    # For simplicity, use the same planar arrangement as NH3:
-    # H1 in xz plane, H2/H3 rotated ±120°
-    sin_a = np.sin(half_angle)
-    cos_a = np.cos(half_angle)
-    return [
-        {'Z': 15.0, 'position': (0.0, 0.0, 0.0), 'label': 'P'},
-        {
-            'Z': 1.0,
-            'position': (R_PH * sin_a, 0.0, R_PH * cos_a),
-            'label': 'H1',
-        },
-        {
-            'Z': 1.0,
-            'position': (
-                R_PH * sin_a * np.cos(2.0 * np.pi / 3.0),
-                R_PH * sin_a * np.sin(2.0 * np.pi / 3.0),
-                R_PH * cos_a,
-            ),
-            'label': 'H2',
-        },
-        {
-            'Z': 1.0,
-            'position': (
-                R_PH * sin_a * np.cos(4.0 * np.pi / 3.0),
-                R_PH * sin_a * np.sin(4.0 * np.pi / 3.0),
-                R_PH * cos_a,
-            ),
-            'label': 'H3',
-        },
-    ]
+    """Nuclear positions for pyramidal PH3 (P at origin, C3 axis along z)."""
+    return _c3v_pyramid(15.0, 'P', R_PH, angle_HPH)
 
 
 def _get_nuclei_for_sih4(R_SiH: float) -> List[Dict[str, Any]]:
@@ -295,23 +311,8 @@ def _get_nuclei_for_geh4(R_GeH: float) -> List[Dict[str, Any]]:
 def _get_nuclei_for_ash3(
     R_AsH: float = 2.862, angle_HAsH: float = 91.8,
 ) -> List[Dict[str, Any]]:
-    """Nuclear positions for pyramidal AsH3 (As at origin)."""
-    half_angle = np.radians(angle_HAsH / 2.0)
-    sin_a, cos_a = np.sin(half_angle), np.cos(half_angle)
-    return [
-        {'Z': 33.0, 'position': (0.0, 0.0, 0.0), 'label': 'As'},
-        {'Z': 1.0, 'position': (R_AsH * sin_a, 0.0, R_AsH * cos_a), 'label': 'H1'},
-        {'Z': 1.0, 'position': (
-            R_AsH * sin_a * np.cos(2 * np.pi / 3),
-            R_AsH * sin_a * np.sin(2 * np.pi / 3),
-            R_AsH * cos_a,
-        ), 'label': 'H2'},
-        {'Z': 1.0, 'position': (
-            R_AsH * sin_a * np.cos(4 * np.pi / 3),
-            R_AsH * sin_a * np.sin(4 * np.pi / 3),
-            R_AsH * cos_a,
-        ), 'label': 'H3'},
-    ]
+    """Nuclear positions for pyramidal AsH3 (As at origin, C3 axis along z)."""
+    return _c3v_pyramid(33.0, 'As', R_AsH, angle_HAsH)
 
 
 def _get_nuclei_for_h2se(
@@ -446,7 +447,7 @@ def build_balanced_hamiltonian(
         molecule at LiH's geometry.  That put the published balanced
         lambda column of Papers 14/20 at the wrong R for all six
         second-row molecules (2026-08-31; see
-        debug/qa/balanced_lambda_geometry_finding.md).  The bond length is
+        debug/qa/balanced_lambda_geometry_finding.md (debug/ snapshot, pruned over time)).  The bond length is
         free-side calibration data, so a fictitious one makes the
         projected quantity unfalsifiable -- it describes no physical
         system.  Structural columns (Pauli count, QWC groups) are
@@ -631,7 +632,10 @@ def build_balanced_hamiltonian(
     # 3. Add cross-center V_ne (the balanced part — NEW in Track CD)
     # ------------------------------------------------------------------
     h1_balanced = h1_no_pk.copy()
-    h1_cross_vne = np.zeros((M, M))
+    # Complex accumulator: the direction-path V_ne is returned in REAL
+    # harmonics and is converted to the complex-m basis of the ERIs below
+    # (2026-11-27).  It is cast back to real when no imaginary part survives.
+    h1_cross_vne = np.zeros((M, M), dtype=complex)
 
     # Get sub-block geometry and nuclei
     sub_blocks = _get_block_geometry(spec)
@@ -645,7 +649,7 @@ def build_balanced_hamiltonian(
         elif name in ('beh2', 'beh₂'):
             nuclei_list = _get_nuclei_for_beh2(R)
         elif name in ('h2o', 'h₂o'):
-            nuclei_list = _get_nuclei_for_h2o()
+            nuclei_list = _get_nuclei_for_h2o(R)
         elif name in ('nah',):
             nuclei_list = _get_nuclei_for_nah(R)
         elif name in ('mgh2', 'mgh₂'):
@@ -665,9 +669,9 @@ def build_balanced_hamiltonian(
         elif name in ('geh4', 'geh₄'):
             nuclei_list = _get_nuclei_for_geh4(R)
         elif name in ('ash3', 'ash₃'):
-            nuclei_list = _get_nuclei_for_ash3()
+            nuclei_list = _get_nuclei_for_ash3(R)
         elif name in ('h2se', 'h₂se'):
-            nuclei_list = _get_nuclei_for_h2se()
+            nuclei_list = _get_nuclei_for_h2se(R)
         elif name in ('hbr',):
             nuclei_list = _get_nuclei_for_hbr(R)
         else:
@@ -729,7 +733,7 @@ def build_balanced_hamiltonian(
             elif name in ('beh2', 'beh₂'):
                 nuclei_at_spec_R = _get_nuclei_for_beh2(spec_R)
             elif name in ('h2o', 'h₂o'):
-                nuclei_at_spec_R = _get_nuclei_for_h2o()
+                nuclei_at_spec_R = _get_nuclei_for_h2o(spec_R)
             elif name in ('nah',):
                 nuclei_at_spec_R = _get_nuclei_for_nah(spec_R)
             elif name in ('mgh2', 'mgh₂'):
@@ -748,6 +752,10 @@ def build_balanced_hamiltonian(
                 nuclei_at_spec_R = _get_nuclei_for_cah2(spec_R)
             elif name in ('geh4', 'geh₄'):
                 nuclei_at_spec_R = _get_nuclei_for_geh4(spec_R)
+            elif name in ('ash3', 'ash₃'):
+                nuclei_at_spec_R = _get_nuclei_for_ash3(spec_R)
+            elif name in ('h2se', 'h₂se'):
+                nuclei_at_spec_R = _get_nuclei_for_h2se(spec_R)
             elif name in ('hbr',):
                 nuclei_at_spec_R = _get_nuclei_for_hbr(spec_R)
             else:
@@ -903,6 +911,8 @@ def build_balanced_hamiltonian(
                     direction=direction,
                     multi_zeta_basis=sb_multi_zeta,
                 )
+            # Real-SH -> complex-m basis, to match the ERIs (2026-11-27).
+            vne_matrix = real_sh_matrix_to_complex(vne_matrix, states)
 
             # Add to h1
             n_states = len(states)
@@ -921,14 +931,15 @@ def build_balanced_hamiltonian(
                 'R_AB': R_AB,
                 'n_nonzero': nz,
                 'max_magnitude': float(np.max(np.abs(vne_matrix))),
-                'trace': float(np.trace(vne_matrix)),
+                'trace': float(np.trace(vne_matrix).real),
             })
 
+    h1_cross_vne = _real_if_no_imag(h1_cross_vne)
     h1_balanced = h1_no_pk + h1_cross_vne
 
     if verbose:
         print(f"[balanced] Cross-center V_ne terms: {cross_vne_count}")
-        print(f"[balanced] V_ne trace (total): {np.trace(h1_cross_vne):.4f} Ha")
+        print(f"[balanced] V_ne trace (total): {np.trace(h1_cross_vne).real:.4f} Ha")
         for d in cross_vne_details:
             print(f"  {d['sub_block']} <-- Z_nuc={d['Z_nuc']}: "
                   f"{d['n_nonzero']} terms, max={d['max_magnitude']:.4f}, "
@@ -937,7 +948,7 @@ def build_balanced_hamiltonian(
     # ------------------------------------------------------------------
     # 3b. Add Phillips-Kleinman cross-center barrier (W1b-residual closure)
     # ------------------------------------------------------------------
-    h1_pk_cross = np.zeros((M, M))
+    h1_pk_cross = np.zeros((M, M), dtype=complex)
     pk_count = 0
     pk_details: List[Dict[str, Any]] = []
     if pk_cross_center:
@@ -967,6 +978,8 @@ def build_balanced_hamiltonian(
                     E_valence_ref=pk_E_valence_ref,
                     direction=direction,
                 )
+                # Real-SH -> complex-m basis, to match the ERIs (2026-11-27).
+                pk_matrix = real_sh_matrix_to_complex(pk_matrix, states)
                 n_states = len(states)
                 nz = 0
                 for i in range(n_states):
@@ -982,13 +995,14 @@ def build_balanced_hamiltonian(
                     'R_AB': R_AB,
                     'n_nonzero': nz,
                     'max_magnitude': float(np.max(np.abs(pk_matrix))),
-                    'trace': float(np.trace(pk_matrix)),
+                    'trace': float(np.trace(pk_matrix).real),
                 })
 
+        h1_pk_cross = _real_if_no_imag(h1_pk_cross)
         h1_balanced = h1_balanced + h1_pk_cross
         if verbose:
             print(f"[balanced] PK cross-center barrier terms: {pk_count}")
-            print(f"[balanced] PK trace (total): {np.trace(h1_pk_cross):.4e} Ha")
+            print(f"[balanced] PK trace (total): {np.trace(h1_pk_cross).real:.4e} Ha")
             for d in pk_details:
                 print(f"  PK {d['sub_block']} <-- Z_nuc={d['Z_nuc']}: "
                       f"{d['n_nonzero']} terms, max={d['max_magnitude']:.4e}, "

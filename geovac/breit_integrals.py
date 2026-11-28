@@ -94,7 +94,7 @@ bipolar(0,2,K=2) direct = M^0_dir_Region_I + M^2_dir_Region_II, which is
 NOT proportional to M^2_dir_total. This confirms that Drake's rational
 coefficients (3/50, -2/5) are a convention-dependent combining identity
 rather than a direct Racah-algebra output; a fully symbolic closed-form
-derivation remains open. (See debug/dv_drake_bipolar_memo.md.)
+derivation remains open. (See debug/dv_drake_bipolar_memo.md (debug/ snapshot, pruned over time).)
 
 Track DP (Sprint 6, 2026) independently confirmed the combining rationals
 via NIST extraction: the three NIST He 2^3P splittings were solved as a
@@ -112,6 +112,8 @@ integral orbital ordering, not wavefunction antisymmetrization exchange.
 Author: GeoVac Development Team (Track BF, April 2026; J-pattern Racah
 derivation in Track DD, April 2026; bipolar structure characterization
 in Track DV, April 2026; NIST confirmation in Track DP, April 2026)
+
+Backs: Paper 14 (Scope and Tier 3 outlook); Paper 34 (two-body Dirac / Breit retardation).
 """
 
 from __future__ import annotations

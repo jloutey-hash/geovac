@@ -60,7 +60,7 @@ Architecture (locked decisions from Sprint L2-A scoping memo Section 4.7,
         K_alpha spectrum regardless of D choice.
 
 The construction is the LOAD-BEARING falsifier of Sprint L2-E (L2E-FALS-1
-and L2E-FALS-2 per debug/sprint_l2_falsifiers.md):
+and L2E-FALS-2 per debug/sprint_l2_falsifiers.md (debug/ snapshot, pruned over time)):
 
     sigma_{2*pi}^{L, alpha}(O)  =  O          (BW-alpha period closure)
     sigma_{2*pi}^{L, TT}(O)     =  O          (BW-gamma Tomita closure)
@@ -143,17 +143,19 @@ References
     papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex
 
   Sprint L2 architecture:
-    debug/sprint_l2a_scoping_memo.md            Section 4.7, 5.4
-    debug/sprint_l2_falsifiers.md              Section 3 L2E-*
-    debug/l2_b_krein_construction_memo.md       Krein conventions
-    debug/l2_c_lorentzian_dirac_memo.md         D_L construction
-    debug/l2_d_connes_axiom_audit_31_memo.md    R1+R2 resolution
+    debug/sprint_l2a_scoping_memo.md (debug/ snapshot, pruned over time)            Section 4.7, 5.4
+    debug/sprint_l2_falsifiers.md (debug/ snapshot, pruned over time)              Section 3 L2E-*
+    debug/l2_b_krein_construction_memo.md (debug/ snapshot, pruned over time)       Krein conventions
+    debug/l2_c_lorentzian_dirac_memo.md (debug/ snapshot, pruned over time)         D_L construction
+    debug/l2_d_connes_axiom_audit_31_memo.md (debug/ snapshot, pruned over time)    R1+R2 resolution
 
   GeoVac code:
     geovac/krein_space_construction.py    (L2-B Krein space)
     geovac/lorentzian_dirac.py            (L2-C Lorentzian Dirac)
     geovac/connes_axiom_audit_31.py       (L2-D BBB audit, J_L)
     geovac/modular_hamiltonian.py         (Riemannian Paper 42 template)
+
+Backs: Paper 42 (Krein-carrier extension at finite cutoff); Paper 44 (sec:wedge); Paper 34 (Wick rotation / signature change).
 """
 
 from __future__ import annotations

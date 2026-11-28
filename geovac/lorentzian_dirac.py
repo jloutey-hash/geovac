@@ -87,7 +87,7 @@ wall (Dirichlet zero outside the grid) over the alternatives because:
         slice.  The Riemannian-limit check (L2C-FALS-3) is therefore
         independent of boundary condition choice.
 
-Falsifiers (Sprint L2-F catalogue, debug/sprint_l2_falsifiers.md Sec 3)
+Falsifiers (Sprint L2-F catalogue, debug/sprint_l2_falsifiers.md (debug/ snapshot, pruned over time) Sec 3)
 =======================================================================
 
   L2C-FALS-1  Krein-self-adjointness  D_L^x = D_L      (residual <= 1e-12)
@@ -193,11 +193,13 @@ References
   GeoVac internal:
     papers/group1_operator_algebras/paper_32_spectral_triple.tex Section III (D_GV).
     papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex.
-    debug/sprint_l2a_scoping_memo.md  (Sprint L2-A audit).
-    debug/sprint_l2_falsifiers.md     (Sprint L2-F catalogue).
-    debug/l2_b_krein_construction_memo.md  (Sprint L2-B).
+    debug/sprint_l2a_scoping_memo.md (debug/ snapshot, pruned over time)  (Sprint L2-A audit).
+    debug/sprint_l2_falsifiers.md (debug/ snapshot, pruned over time)     (Sprint L2-F catalogue).
+    debug/l2_b_krein_construction_memo.md (debug/ snapshot, pruned over time)  (Sprint L2-B).
     geovac/krein_space_construction.py     (Krein space + J + gammas).
     geovac/full_dirac_operator_system.py   (Camporesi-Higuchi D_GV).
+
+Backs: Paper 44 (relation to the Krein-carrier section); Paper 42 (sec:conclusion).
 """
 
 from __future__ import annotations

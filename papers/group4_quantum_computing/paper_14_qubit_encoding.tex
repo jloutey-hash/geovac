@@ -1441,7 +1441,7 @@ simulation cost from those that affect only energy accuracy:
   makes the comparison conservative for GeoVac.
 \item \textbf{$R_{\mathrm{eq}}$ error measures PES shape, not
   single-point quality:} The reported $R_{\mathrm{eq}}$ errors
-  (5.3\% for LiH, 11.7\% for BeH$_2$, 19.4\% for H$_2$O;\ Paper~17) reflect
+  (5.3\% for LiH, about 18\% for BeH$_2$, 19.4\% for H$_2$O;\ Paper~17) reflect
   the equilibrium distance of the composed PES, not the energy
   accuracy at any particular geometry.  For quantum simulation at
   a fixed nuclear configuration---the standard use case in
@@ -1762,7 +1762,12 @@ Composed~$\lambda$ values are electronic-only 1-norms
 implemented in \texttt{geovac/pk\_partitioning.py} per CLAUDE.md~\S~7).
 Balanced~$\lambda$ values include cross-center $V_{ne}$ (no PK).
 Paper~20's resource table reports the same systems with the identity
-term \emph{in}, which is why its cells are larger.}
+term \emph{in}, which is why its cells are larger.
+(Re-measured 2026-11-27: the balanced builder had added the off-axis
+cross-centre $V_{ne}$, computed in the real spherical-harmonic basis, to
+ERIs in the complex-$m$ basis; it is now converted first.  Only the
+non-collinear H$_2$O row moved; its retired cells were $19{,}741$ and
+$1{,}439.8$.)}
 \label{tab:balanced}
 \begin{ruledtabular}
 \begin{tabular}{lrrrrr}
@@ -1772,7 +1777,7 @@ System & $Q$ & \multicolumn{2}{c}{Pauli terms}
 \hline
 LiH     &  30 &    837 & 2{,}725 &  27.7 &   75.2 \\
 BeH$_2$ &  50 &  1{,}395 & 8{,}867 &  54.3 &  286.9 \\
-H$_2$O  &  70 &  1{,}953 & 19{,}741 & 186.8 & 1{,}439.8 \\
+H$_2$O  &  70 &  1{,}953 & 19{,}793 & 186.8 & 1{,}442.5 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -1784,7 +1789,7 @@ builders, re-measured 2026-09-01 at BeH$_2$'s own bond length
 $R = 2.502$~bohr --- $323.4$ vs.\ $374.9$~Ha, both
 identity-included, since the composed-with-PK total is only available
 that way) where PK's $Z^2$-scaled barrier is costly.  For H$_2$O,
-the balanced 1-norm ($1{,}612.0$~Ha) is $17.4\times$ lower than the
+the balanced 1-norm ($1{,}614.7$~Ha, identity-included) is $17.4\times$ lower than the
 full composed 1-norm with PK ($28{,}061.9$~Ha).  Composed and balanced
 are thus complementary encoding strategies: composed is cheaper for
 VQE (Pauli-count dominated), balanced is cheaper for QPE on heavy
@@ -1864,7 +1869,14 @@ for six second-row molecules at $n_{\max} = 2$.
   for H$_2$S/PH$_3$/SiH$_4$.  QWC re-measured 2026-11-13 with ties in
   $|$coefficient$|$ broken by the Pauli string, so the count no longer
   depends on float round-off (Sec.~\ref{sec:measurement}); the
-  round-off-ordered values were $69$/$903$/$1{,}173$/$1{,}264$/$1{,}427$/$1{,}566$.)}
+  round-off-ordered values were $69$/$903$/$1{,}173$/$1{,}264$/$1{,}427$/$1{,}566$.)
+  (Re-measured 2026-11-27 for the three non-collinear rows: the builder had
+  added cross-centre $V_{ne}$ computed in the real spherical-harmonic basis
+  to ERIs in the complex-$m$ basis, and had placed the PH$_3$ hydrogens at
+  H--P--H $= 78.1^\circ$ instead of $93.3^\circ$.  Retired cells, Pauli /
+  $\lambda_{\text{ni}}$ / QWC: H$_2$S $13{,}863/873.6/1{,}295$, PH$_3$
+  $18{,}854/889.3/1{,}486$, SiH$_4$ $24{,}745/909.2/1{,}577$.  The collinear
+  rows did not move.)}
 \label{tab:second_row}
 \begin{ruledtabular}
 \begin{tabular}{lrrrrrr}
@@ -1875,9 +1887,9 @@ Molecule & $Q$ & $R$ (bohr) & \multicolumn{2}{c}{Pauli terms}
 NaH      &  20 & 3.566 &    559 &    575 &  19.6 &    68 \\
 MgH$_2$  &  40 & 3.261 & 1{,}117 & 4{,}861 & 111.8 &   875 \\
 HCl      &  50 & 2.409 & 1{,}396 & 9{,}824 & 866.1 & 1{,}212 \\
-H$_2$S   &  60 & 2.534 & 1{,}675 & 13{,}863 & 873.6 & 1{,}295 \\
-PH$_3$   &  70 & 2.680 & 1{,}954 & 18{,}854 & 889.3 & 1{,}486 \\
-SiH$_4$  &  80 & 2.800 & 2{,}233 & 24{,}745 & 909.2 & 1{,}577 \\
+H$_2$S   &  60 & 2.534 & 1{,}675 & 13{,}911 & 878.2 & 1{,}291 \\
+PH$_3$   &  70 & 2.680 & 1{,}954 & 18{,}926 & 897.5 & 1{,}467 \\
+SiH$_4$  &  80 & 2.800 & 2{,}233 & 24{,}841 & 918.8 & 1{,}576 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -3368,7 +3380,8 @@ To quantify the 1-norm comparison directly, we compute Gaussian raw
 Jordan--Wigner baselines from published molecular integrals.
 For LiH~STO-3G (6~spatial orbitals, $Q = 12$, FCI $E = -7.881$~Ha),
 the raw JW Hamiltonian has \gvq{lih_sto3g_raw}{631}~Pauli terms (identity
-included), $\lambda = \gvq{lih_sto3g_lambda}{16.48}$~Ha, and
+included), $\lambda = \gvq{lih_sto3g_lambda}{16.48}$~Ha (identity included, as is the composed
+figure below), and
 \gvq{lih_sto3g_qwc}{177}~QWC groups (re-measured 2026-11-13 with ties in $|$coefficient$|$ broken by the Pauli string; it was 179).  The composed GeoVac LiH ($Q = 30$, electronic-only
 with PK partitioned classically) has \gvq{lih_composed_pauli}{838}~Pauli terms,
 $\lambda = \gvq{lih_composed_lambda}{34.0}$~Ha, and 64~QWC groups.

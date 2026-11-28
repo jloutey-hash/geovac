@@ -157,7 +157,10 @@ loading cost is computed.  \textbf{[MEASURED]} On LiH (one geometry, one basis, 
 grows as $K^{\gvq{p60_avery_lih_onenorm_exponent}{0.970}}$ over $K=6$--$105$, its sublinear part being the diagonal, and at matched accuracy, on
 the same orbitals and under a stated cost model, Avery's form costs $\gvq{p60_avery_lih_r_matched_low}{50}$--$\gvq{p60_avery_lih_r_matched_high}{64}\times$ the $1$-norm of the
 standard Jordan--Wigner Hamiltonian, the ratio rising with the orbital count, while using fewer qubits;\ there the
-sublinear growth in $K$ is not a cost advantage over the standard posing.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
+sublinear growth in $K$ is not a cost advantage over the standard posing.  \textbf{[MEASURED]} On $\mathrm{H}_2$, whose
+configuration count grows only as about the square of the orbital count, the ratio falls below $1$ at $7$ to $9$
+$\sigma$ orbitals, but the crossing moves out as the one-electron basis grows (ratio \gvq{p60_avery_h2_r10_nb3}{0.53}, \gvq{p60_avery_h2_r10_nb4}{0.67}, \gvq{p60_avery_h2_r10_nb5}{0.74} at ten
+orbitals with six, ten and fifteen functions per center), so it is not shown to survive a complete basis.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
 \emph{standard} block-encoding $1$-norm growing polynomially ($\sim n_{\rm orb}^{2.2}$), with no
 sublinear behavior for that construction.  The measured molecular savings are the metric levers (the band-Toeplitz
 preconditioner, the gerade sector, large separation)
@@ -1661,7 +1664,8 @@ configurations, and in the orbital count the norm is polynomial;\ $N$ is not sym
 $1$-norm of $N^{-1}T$ measures a matrix's size, not the block-encoding cost of a Hermitian operator, and
 applying $N^{-1}$ is itself a solve;\ no qubit encoding and no loading cost is computed (guard \texttt{tests/test\_paper60\_avery\_molecular\_onenorm.py});\
 growth below linear in $K$ is a property of the matrix, not a cost comparison with the standard posing, which
-on LiH (below) costs less at matched accuracy on the same orbitals.
+on LiH (below) costs less at matched accuracy on the same orbitals;\ the comparison on H$_2$ itself follows the
+LiH one below.
 
 \textbf{[MEASURED]} \emph{LiH in Avery and Avery's molecular-Sturmian form, measured.}  We extended the
 construction to LiH ($R=3.015$~bohr, charges $3$ and $1$;\ $\sigma$ functions $n\le4$, $\ell<n$, on each
@@ -1708,6 +1712,26 @@ one basis, $\sigma$ only;\ dropping the factor $p_\kappa$ leaves $r$ between $3.
 \texttt{docs/predictions/2026-11-27\_avery\_lih\_L3.md};\ guard \texttt{tests/test\_avery\_lih\_l3.py}
 (the Jordan--Wigner ground state in the four-electron singlet sector equals the CI energy to $4\times10^{-14}$;\
 $\lambda_H$ by two independent Jordan--Wigner routes to $7\times10^{-16}$ relative).
+
+\textbf{[MEASURED, pre-registered decision rule]} \emph{The same comparison on H$_2$.}  With the same cost model,
+on the H$_2$ ladders above ($n_{\rm orb}=2$--$10$, $K=2$ to $31$;\ standard side the lowest $n_{\rm orb}$ $\sigma$
+orbitals of one-$k$ bases of the same family, $k$ chosen by the $n_{\rm orb}=10$ energy), the ratio $r$ falls at
+every step, from about $4.5$ at $n_{\rm orb}=2$, and drops below $1$:\ at $n_{\rm orb}=7$ at $R=1.4$~bohr with six
+$\sigma$ functions per center, at $8$ at $R=2.0$ and with ten per center, and at $9$ with fifteen per center.  At
+$n_{\rm orb}=10$ it is \gvq{p60_avery_h2_r10_nb3}{0.53}, $0.52$, \gvq{p60_avery_h2_r10_nb4}{0.67} and \gvq{p60_avery_h2_r10_nb5}{0.74}.  The registered verdict is a crossing, in both forms (the
+faithful form, computed to $n_{\rm orb}=6$, tracks the identity form within $1.3\%$) and at the neighbouring $k$.
+The difference from LiH is the configuration count:\ with two electrons $K$ grows as about $n_{\rm orb}^2/3$, so
+$\lambda_T p_\kappa\sim n_{\rm orb}^{1.45}$, while $\lambda_H$ grows as $n_{\rm orb}^{2.6}$ to $n_{\rm orb}^{2.8}$;\ with
+four electrons $\lambda_T p_\kappa\sim n_{\rm orb}^{4.0}$.  Energies are matched within $20$~mHa for
+$n_{\rm orb}\ge3$;\ where Avery's form is the cheaper posing, the standard CI lies $1$ to $8$~mHa below it, and both
+lie $14$ to $21$~mHa above the exact energy ($\sigma$ only).  A pre-registered control at fifteen functions per
+center found the crossing weakened by its stated rule:\ as the one-electron basis grows, $\lambda_H$ flattens
+(exponent $2.80$, $2.66$, $2.59$ at six, ten and fifteen functions per center), the crossing moves out by about one
+orbital per step and $r$ at $n_{\rm orb}=10$ rises (\gvq{p60_avery_h2_r10_nb3}{0.53}, \gvq{p60_avery_h2_r10_nb4}{0.67}, \gvq{p60_avery_h2_r10_nb5}{0.74}).  Part of that drift is the standard
+side's chosen $k$, which rises with the basis.  \emph{Caps:}\ whether a crossing survives in a complete basis is
+open;\ one molecule, two geometries, $\sigma$ only;\ the cost model is stated, not compiled;\ at the crossing the
+cheaper posing is also slightly the less accurate one.  Records \texttt{docs/predictions/2026-11-27\_avery\_h2\_L3.md}
+and \texttt{2026-11-27\_avery\_h2\_L3\_span.md};\ guard \texttt{tests/test\_avery\_h2\_l3.py}.
 
 \textbf{[SYMBOLIC + MEASURED]} A $k$-electron configuration is a Slater determinant of one-electron molecular
 orbitals, so its configuration-space overlap is the $k$-th compound matrix~\cite{lowdin1955,prosser_hagstrom1968,king1967,burton2021} of the one-electron
@@ -1841,7 +1865,11 @@ the faithful form's metric is not symmetric, and no qubit encoding or loading co
 geometry, one basis, $\sigma$ only;\ Sec.~\ref{sec:manyelectron}) that norm grows as $K^{\gvq{p60_avery_lih_onenorm_exponent}{0.970}}$ over
 $K=6$--$105$, and at matched accuracy, on the same orbitals and under the stated cost model, Avery's form costs
 $\gvq{p60_avery_lih_r_matched_low}{50}$--$\gvq{p60_avery_lih_r_matched_high}{64}\times$ the $1$-norm of the standard Jordan--Wigner Hamiltonian, rising with the orbital count, on fewer
-qubits:\ the sublinear growth in $K$ is a property of the matrix, not a cost advantage over the standard posing.
+qubits.  On $\mathrm{H}_2$ the ratio falls below $1$ at $7$ to $9$ $\sigma$ orbitals, so at the top of that range
+Avery's form is the cheaper posing, by a margin that shrinks as the one-electron basis grows ($r=$\,\gvq{p60_avery_h2_r10_nb3}{0.53},
+\gvq{p60_avery_h2_r10_nb4}{0.67}, \gvq{p60_avery_h2_r10_nb5}{0.74} at ten orbitals and $R=1.4$~bohr, with six, ten and fifteen functions per center), while the
+standard CI there lies $1$ to $8$~mHa lower;\ on neither molecule is the sublinear growth in $K$ shown to be a
+cost advantage beyond the range measured.
 
 We have not run the algorithm on hardware, and we do not claim a resource
 advantage over production quantum chemistry: the systems where the encoding is

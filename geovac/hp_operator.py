@@ -2,7 +2,7 @@
 Hilbert-Polya operator reconstruction module (Track RH-N, Sprint 4).
 ====================================================================
 
-Sprint 3 Track RH-M (``debug/spectral_zero_stats_memo.md``) found that the
+Sprint 3 Track RH-M (``debug/spectral_zero_stats_memo.md`` (debug/ snapshot, pruned over time)) found that the
 complex zeros of the Dirac Dirichlet series
     ``D(s) = 2·ζ(s-2, 3/2) - (1/2)·ζ(s, 3/2)``
 and its χ_{-4}-parity-split companions ``D_even(s)`` and ``D_odd(s)`` on the
@@ -53,6 +53,8 @@ which would measure how close ``H`` is to a "deformed Dirac operator"
 in the sense of Berry–Keating or the Connes-esque programs.
 
 Author: Track RH-N, April 2026
+
+Backs: Paper 29 (Open Questions section naming this module).
 """
 from __future__ import annotations
 

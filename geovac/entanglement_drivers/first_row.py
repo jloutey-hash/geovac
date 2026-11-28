@@ -116,7 +116,7 @@ def compute_single_orbital_entropies(ci_vector: np.ndarray, sd_basis: Sequence[T
     This now delegates to ``compute_subsystem_entropy``, which builds the
     full reduced density matrix with fermionic phase bookkeeping and
     diagonalizes it.  The two agree to machine precision wherever the
-    coherence vanishes.  See debug/sprint_eri_evaluator_defects_memo.md.
+    coherence vanishes.  See CHANGELOG v5.1.12.
     """
     return np.array([
         compute_subsystem_entropy(ci_vector, sd_basis, [orb_i], n_spinorb)

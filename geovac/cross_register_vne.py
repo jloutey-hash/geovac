@@ -80,6 +80,8 @@ References
 
 Author: GeoVac Development Team (Phase C-W1a-physics)
 Date: May 2026
+
+Backs: Paper 23 (cross-register V_eN subsection); Paper 34 (multipole / Gaunt termination subsection).
 """
 
 from __future__ import annotations
@@ -1179,6 +1181,11 @@ def bare_coulomb_regression(
       'errors_at_each_lam_n'  : list (relative error)
       'converges_to_classical': bool
     """
+    if n_max_e != 2:
+        raise NotImplementedError(
+            f"bare_coulomb_regression checks the (1s|1s) element only; "
+            f"n_max_e={n_max_e} is not implemented (default 2 is nominal)"
+        )
     if lam_n_test_values is None:
         lam_n_test_values = [10.0, 100.0, 1000.0, 10000.0, 100000.0]
 

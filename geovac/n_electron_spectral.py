@@ -111,6 +111,7 @@ def four_electron_spectral_dimensions(
     n_basis_per_angle: int = 5,
     homonuclear: bool = False,
     sigma_only: bool = False,
+    n_fd_per_angle: int = 50,
 ) -> Dict:
     """Compute spectral dimensions for 4-electron angular problem.
 
@@ -133,6 +134,9 @@ def four_electron_spectral_dimensions(
         If True, imposes sum(l_i) even constraint.
     sigma_only : bool
         If True, restricts to all m_i = 0.
+    n_fd_per_angle : int
+        FD grid points per hyperangle for the FD reference dimension
+        (default 50).
     """
     # Channel count
     if sigma_only:
@@ -163,7 +167,7 @@ def four_electron_spectral_dimensions(
 
     # FD reference: discretize each of 3 hyperangles with n_grid points
     # and n_ch channels -> n_ch * n_grid^3
-    n_grid = 50  # conservative FD grid per angle
+    n_grid = n_fd_per_angle  # default 50: conservative FD grid per angle
     fd_dim = n_ch * n_grid ** 3
     fd_dim_antisym = n_ch_antisym_exact * n_grid ** 3
 
@@ -561,6 +565,7 @@ def compression_analysis(
             n_basis_per_angle=n_basis_per_angle,
             homonuclear=False,  # LiH
             sigma_only=True,
+            n_fd_per_angle=n_fd_per_angle,
         )
 
         # Level 4 reference (2-electron, homonuclear H2)
@@ -572,6 +577,7 @@ def compression_analysis(
             n_basis_per_angle=n_basis_per_angle,
             homonuclear=False,
             sigma_only=False,
+            n_fd_per_angle=n_fd_per_angle,
         )
 
         results.append({

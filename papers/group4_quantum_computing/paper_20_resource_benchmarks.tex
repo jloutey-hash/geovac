@@ -328,10 +328,12 @@ VQE default), the composed electronic-only 1-norm ($68.8$~Ha,
 Table~\ref{tab:resources}) is far lower.
 
 For H$_2$O ($Q=70$), FCI is infeasible (10 electrons), but the
-Hamiltonian metrics are available: $19{,}742$ Pauli terms,
-$1{,}612.0$~Ha 1-norm, $1{,}525$ QWC groups (re-measured 2026-08-30, grouping 2026-11-13; the
-retired pre-exact-rule figures were $5{,}798$ / $1{,}511$ / $168$, the
-Pauli count low by $3.4\times$).  The balanced 1-norm is $0.057\times$ the
+Hamiltonian metrics are available: $19{,}794$ Pauli terms,
+$1{,}614.7$~Ha 1-norm, $1{,}504$ QWC groups (re-measured 2026-11-27, after the
+builder was found adding cross-centre $V_{ne}$ in the real spherical-harmonic
+basis to ERIs in the complex-$m$ basis; the retired figures were
+$19{,}742$ / $1{,}612.0$ / $1{,}525$, and the pre-exact-rule ones
+$5{,}798$ / $1{,}511$ / $168$, the Pauli count low by $3.4\times$).  The balanced 1-norm is $0.058\times$ the
 composed total (which is dominated by the PK barrier at $Z_{\text{eff}}=6$),
 and $4.3\times$ the composed electronic-only 1-norm.
 
@@ -476,7 +478,10 @@ Gaussian raw Jordan-Wigner baselines.
   $Q^{3.9\text{--}4.3}$ Gaussian-scaling exponents are GeoVac's own log-log
   fit of the published reduced counts.  Balanced QWC counts re-measured
   2026-11-13 with a deterministic tie-break (Table~\ref{tab:molecules});
-  they were 629/1{,}494/1{,}220.  The STO-3G group count, re-measured
+  they were 629/1{,}494/1{,}220.  The H$_2$O balanced row was re-measured
+  again 2026-11-27, after its off-axis cross-centre $V_{ne}$ was converted
+  from the real spherical-harmonic basis to the complex-$m$ basis of the
+  ERIs (retired: $19{,}742$ / $1{,}612$ / $1{,}525$).  The STO-3G group count, re-measured
   the same way from a rebuild of its integrals, was 179.
   ``---'' indicates data not available.}
 \label{tab:resources}
@@ -486,15 +491,15 @@ System & Method/Basis & $Q$ & Pauli terms & 1-norm (Ha)
   & QWC groups & Advantage$^a$ \\
 \colrule
 \multirow{5}{*}{LiH}
- & GeoVac composed & 30 & 838 & 34.0 & 64 & --- \\
- & GeoVac balanced & 30 & \gvq{lih_balanced_pauli}{2{,}726} & 78.2 & 631 & --- \\
+ & GeoVac composed & 30 & 838 & \gvq{lih_composed_lambda}{34.0} & 64 & --- \\
+ & GeoVac balanced & 30 & \gvq{lih_balanced_pauli}{2{,}726} & \gvq{lih_balanced_lambda}{78.2} & 631 & --- \\
  & Gaussian STO-3G & 12 & \gvq{lih_sto3g_raw}{631} & \gvq{lih_sto3g_lambda}{16.5} & \gvq{lih_sto3g_qwc}{177} & $0.75\times$ Pauli, $2.8\times$ QWC \\
  & Gaussian 6-31G  & 20 & 5{,}851 & --- & --- & $7.0\times$ Pauli \\
  & Gaussian cc-pVDZ & 36 & \gvq{lih_ccpvdz_pauli}{63{,}519} & --- & --- & $76\times$ Pauli \\
 \colrule
 \multirow{4}{*}{H$_2$O}
  & GeoVac composed & 70 & 1{,}954 & 372 & 64 & --- \\
- & GeoVac balanced & 70 & 19{,}742 & 1{,}612 & 1{,}525 & --- \\
+ & GeoVac balanced & 70 & 19{,}794 & 1{,}615 & 1{,}504 & --- \\
  & Gaussian STO-3G & 12 & 551 & --- & --- & $0.28\times$ Pauli \\
  & Gaussian cc-pVDZ & 46 & \gvq{h2o_ccpvdz_pauli}{107{,}382} & --- & --- & $55\times$ Pauli \\
 \colrule
@@ -517,7 +522,7 @@ Table~\ref{tab:molecules}.}
 For the small-molecule minimal-basis case, the composed LiH Hamiltonian
 has more Pauli terms than Gaussian STO-3G---\gvq{lih_composed_pauli}{838} terms vs.\ STO-3G's
 \gvq{lih_sto3g_raw}{631} (raw JW, $1.33\times$ more) and $3.0\times$ more than the 276
-(qubit-reduced)---and about twice its 1-norm (34.0 vs.\ \gvq{lih_sto3g_lambda}{16.5}~Ha),
+(qubit-reduced)---and about twice its 1-norm (\gvq{lih_composed_lambda}{34.0} vs.\ \gvq{lih_sto3g_lambda}{16.5}~Ha, both identity included),
 while using more qubits (30 vs.\ 10--12).  It needs $2.8\times$ fewer
 QWC measurement groups (64 vs.\ \gvq{lih_sto3g_qwc}{177}).  The minimal-basis comparison is
 therefore not the framework's load-bearing advantage.  That advantage
@@ -812,8 +817,8 @@ $d$-orbital valence blocks spanning $Z = 21$--30.
   the Pauli column, by contrast, \emph{includes} the identity term.
   Isostructural pairs (rows 2--3) produce identical Pauli counts --- but
   \emph{not} identical QWC group counts (MgH$_2$ $875$ vs.\ CaH$_2$ $873$;
-  SiH$_4$ $1{,}577$ vs.\ GeH$_4$ $1{,}568$; only NaH/KH and H$_2$S/H$_2$Se
-  tie).  The greedy grouper sorts terms by descending $|$coefficient$|$
+  PH$_3$ $1{,}467$ vs.\ AsH$_3$ $1{,}504$; SiH$_4$ $1{,}576$ vs.\ GeH$_4$
+  $1{,}619$; only NaH/KH and H$_2$S/H$_2$Se tie).  The greedy grouper sorts terms by descending $|$coefficient$|$
   before insertion (\texttt{geovac/measurement\_grouping.py}), so partners
   with identical Pauli \emph{support} but different coefficients are visited
   in different orders.  The invariance is a property of the support, and QWC
@@ -848,7 +853,18 @@ $d$-orbital valence blocks spanning $Z = 21$--30.
   (\texttt{tests/test\_paper20\_geometry\_independence.py}).  This also
   reverses the 2026-08-30 note that had ``corrected'' NaH
   $19.6 \to 20.6$ and HCl $866.1 \to 869.7$: those two cells were right
-  before that pass, which had re-measured them at the wrong geometry.)}
+  before that pass, which had re-measured them at the wrong geometry.)
+  (Re-measured 2026-11-27 for the six non-collinear Ne and Ar rows.  The
+  builder had added cross-centre $V_{ne}$ computed in the real
+  spherical-harmonic basis to ERIs in the complex-$m$ basis; it had placed
+  the PH$_3$ and AsH$_3$ hydrogens at H--X--H $= 78.1^\circ$ and $76.9^\circ$
+  instead of $93.3^\circ$ and $91.8^\circ$; and it had evaluated AsH$_3$ and
+  H$_2$Se at its own default bond lengths ($2.862$, $2.764$~bohr) rather
+  than the stated ones.  The collinear rows did not move.  Retired cells,
+  Pauli / $\lambda_{\text{ni}}$ / QWC: H$_2$S $13{,}863/873.6/1{,}295$,
+  PH$_3$ $18{,}854/889.3/1{,}486$, SiH$_4$ $24{,}745/909.2/1{,}577$,
+  H$_2$Se $13{,}863/883.4/1{,}295$, AsH$_3$ $18{,}854/885.2/1{,}487$,
+  GeH$_4$ $24{,}745/874.8/1{,}568$.)}
 \label{tab:molecules}
 \begin{ruledtabular}
 \begin{tabular}{llrrrrr}
@@ -864,16 +880,16 @@ CH$_4$   & He   & 90 & 2.050 & 2{,}512 & 135.4 & 64 \\
 NaH      & Ne   & 20 & 3.566 &    575 &  19.6 &    68 \\
 MgH$_2$  & Ne   & 40 & 3.261 & 4{,}861 & 111.8 &   875 \\
 HCl      & Ne   & 50 & 2.409 & 9{,}824 & 866.1 & 1{,}212 \\
-H$_2$S   & Ne   & 60 & 2.534 & 13{,}863 & 873.6 & 1{,}295 \\
-PH$_3$   & Ne   & 70 & 2.680 & 18{,}854 & 889.3 & 1{,}486 \\
-SiH$_4$  & Ne   & 80 & 2.800 & 24{,}745 & 909.2 & 1{,}577 \\
+H$_2$S   & Ne   & 60 & 2.534 & 13{,}911 & 878.2 & 1{,}291 \\
+PH$_3$   & Ne   & 70 & 2.680 & 18{,}926 & 897.5 & 1{,}467 \\
+SiH$_4$  & Ne   & 80 & 2.800 & 24{,}841 & 918.8 & 1{,}576 \\
 \colrule
 KH       & Ar   & 20 & 4.243 &    575 &  28.1 &    68 \\
 CaH$_2$  & Ar   & 40 & 3.807 & 4{,}861 & 123.8 &   873 \\
 HBr      & Ar$d$ & 50 & 2.670 & 9{,}824 & 875.3 & 1{,}207 \\
-H$_2$Se  & Ar$d$ & 60 & 2.760 & 13{,}863 & 883.4 & 1{,}295 \\
-AsH$_3$  & Ar$d$ & 70 & 2.820 & 18{,}854 & 885.2 & 1{,}487 \\
-GeH$_4$  & Ar$d$ & 80 & 2.870 & 24{,}745 & 874.8 & 1{,}568 \\
+H$_2$Se  & Ar$d$ & 60 & 2.760 & 13{,}911 & 892.7 & 1{,}291 \\
+AsH$_3$  & Ar$d$ & 70 & 2.820 & 18{,}926 & 901.3 & 1{,}504 \\
+GeH$_4$  & Ar$d$ & 80 & 2.870 & 24{,}841 & 895.3 & 1{,}619 \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}

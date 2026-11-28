@@ -112,15 +112,16 @@ class TestSlaterIntegrals:
         # Known value from Fraction computation: 0.037271499633789
         assert abs(val - 0.037271499634) < 1e-10
 
-    def test_float_algebraic_beats_grid(self):
-        """Float algebraic is more accurate than grid quadrature."""
-        # R^0(4s,3p; 4s,3p) — grid has ~0.4% error
+    def test_float_algebraic_matches_grid(self):
+        """Grid fallback agrees with the exact float route on R^0(4s,3p; 4s,3p).
+
+        Until 2026-11-27 this test asserted the two DIFFER by > 1e-6: the grid's
+        ~0.4% error here was the doubled-diagonal defect in _compute_rk_numerical,
+        not truncation. With the diagonal weighted 1/2 the relative error is
+        5.9e-7 (measured). Rejects the doubled diagonal (0.4%)."""
         val_float = compute_rk_float(4, 0, 3, 1, 4, 0, 3, 1, 0)
         val_grid = _compute_rk_numerical(4, 0, 3, 1, 4, 0, 3, 1, 0)
-        # Float algebraic should differ from grid (grid has truncation error)
-        assert abs(val_float - val_grid) > 1e-6, (
-            "Float and grid should differ (grid has truncation error)"
-        )
+        assert abs(val_float - val_grid) / val_float < 1e-5
 
 
 # ========================================================================

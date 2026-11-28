@@ -6034,7 +6034,7 @@ REGISTRY = [
     },
     {
         "id": "composed-req-range-26pct",
-        # The composed R_eq error range is 5.3-19.4% (LiH 5.3, BeH2 11.7, H2O 19.4; Paper 17). The '26%' upper end was H2O's earlier 1.34-bohr value, superseded by solver evolution (Paper 17, H2O PES paragraph). Distinct from the 5-26% Z^2-scaled PK-PARAMETER errors (SCOPE_BOUNDARY, atomic_classifier), which are a different quantity and stay. 2026-10-02, PI-directed.
+        # The composed R_eq error range is 5.3-19.4% (LiH 5.3, BeH2 ~18 [was 11.7; see beh2-composed-req-11p7], H2O 19.4; Paper 17). The '26%' upper end was H2O's earlier 1.34-bohr value, superseded by solver evolution (Paper 17, H2O PES paragraph). Distinct from the 5-26% Z^2-scaled PK-PARAMETER errors (SCOPE_BOUNDARY, atomic_classifier), which are a different quantity and stay. 2026-10-02, PI-directed.
         # widened 2026-10-02 (self-check #3): per-molecule forms ('26% for H2O', 'H2O carries a 26%')
         "pattern": r"5(\.3)?\s*(--|\u2013|-)\s*26\s*\\?\s*%|26\s*\\?%\s*for\s+H|H\$?_?\{?2\}?\$?O[^.;]{0,30}26\s*\\?%",
         "require_nearby": r"R_?\{?\\?(rm\s*)?eq|R_eq|equilibrium|geometry|bond length|composed",
@@ -13062,6 +13062,41 @@ REGISTRY = [
             "docs/outreach/*.tex",
         ],
         "cited_by": {},
+    },
+    {
+        "id": "beh2-composed-req-11p7",
+        # Paper 17 BeH2 composed R_eq with full 1-RDM inter-fiber exchange: "2.80 bohr / 11.7%" was the argmin of a
+        # step-0.1 grid on a PES flat to ~4 mHa over 2.80-3.10 bohr with +-5-10 mHa angular-FD jitter (2.80 beat 3.00
+        # by 0.49 mHa; argmin moves 2.74-3.10 with grid offset).  Every fit reading (cubic/Morse, step 0.02, old and
+        # fixed F^k, n_alpha 100/150) gives 2.95 +- 0.03 bohr, ~18% (16.9-18.0%); 11.7% was never a fit reading.  The
+        # "matches the single-parameter fitted model (12%)" claim retires with it.  Context is pattern-internal
+        # (scan_entry does not read require_nearby): BeH2 in the same sentence, the Paper 17 table row, or the
+        # residual/remaining sentences -- so Paper 42 Sec. 11.7 refs and Paper 14's "PK contributes only 11.7% of
+        # the 1-norm" (a different quantity) stay silent.  2026-11-27, PI-directed re-reading.
+        "pattern": r"BeH(?:[^.;]|\d\.\d){0,120}?11\.7\s*\\?\s*%|11\.7\s*\\?\s*%(?:[^.;]|\d\.\d){0,90}?BeH|2\.80\s*&\s*11\.7|(?:residual|remaining)\s+11\.7\s*\\?\s*%|1-RDM(?:[^.;]|\d\.\d){0,80}?11\.7\s*\\?\s*%|fitted\s+model[^.;]{0,40}zero\s+free\s+parameters|matches\s+the\s+single-parameter\s+fitted",
+        "exempt_if_nearby": withdrawal_marker("beh2-composed-req-11p7"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-27 (BeH2 R_eq re-read from PES fits: 2.95 bohr / ~18%, not 2.80 / 11.7%).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/geovac_positioning.md",
+            "docs/atlas.md",
+            "docs/geovac_story.md",
+        ],
+        "cited_by": {
+            "papers/group2_quantum_chemistry/paper_19_coupled_composition.tex": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.125 PK-bottleneck motivation; abstract range 5.3-19.4% still holds",
+            "papers/group2_quantum_chemistry/paper_58_abelian_residue.tex": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.248 generation-1 comparison; 'only modestly' deleted (10.0% vs ~18%)",
+            "papers/group4_quantum_computing/paper_14_qubit_encoding.tex": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.1444 R_eq list; l.1245 PK 1-norm share is a different quantity, unchanged",
+            "papers/group6_precision_observations/paper_34_projection_taxonomy.tex": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.3992 catalogue row",
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.104, 195, 610 (fitted-model clause deleted), 1274",
+            "README.md": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- results table + paper list",
+            "docs/geovac_positioning.md": "remediated 2026-11-27 (PM, BeH2 R_eq re-read) -- l.39 accuracy sentence",
+        },
     },
 ]
 

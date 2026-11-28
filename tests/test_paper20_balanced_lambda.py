@@ -61,16 +61,26 @@ _BALANCED_TABLE = [
     ('NaH',  nah_spec,  None,    575,  19.6,   68),
     ('MgH2', mgh2_spec, None,   4861, 111.8,  875),
     ('HCl',  hcl_spec,  None,   9824, 866.1, 1212),
-    ('H2S',  h2s_spec,  None,  13863, 873.6, 1295),
-    ('PH3',  ph3_spec,  None,  18854, 889.3, 1486),
-    ('SiH4', sih4_spec, None,  24745, 909.2, 1577),
+    ('H2S',  h2s_spec,  None,  13911, 878.2, 1291),
+    ('PH3',  ph3_spec,  None,  18926, 897.5, 1467),
+    ('SiH4', sih4_spec, None,  24841, 918.8, 1576),
     ('KH',   kh_spec,   None,    575,  28.1,   68),
     ('CaH2', cah2_spec, None,   4861, 123.8,  873),
     ('HBr',  hbr_spec,  None,   9824, 875.3, 1207),
-    ('H2Se', h2se_spec, None,  13863, 883.4, 1295),
-    ('AsH3', ash3_spec, None,  18854, 885.2, 1487),
-    ('GeH4', geh4_spec, None,  24745, 874.8, 1568),
+    ('H2Se', h2se_spec, None,  13911, 892.7, 1291),
+    ('AsH3', ash3_spec, None,  18926, 901.3, 1504),
+    ('GeH4', geh4_spec, None,  24841, 895.3, 1619),
 ]
+# RE-PINNED 2026-11-27 for the six non-collinear rows (collinear rows did not
+# move), to values measured on the fixed builder: (i) off-axis cross-centre
+# V_ne / screened V_ne / PK are now converted from the real-SH basis to the
+# complex-m basis of the ERIs (real_sh_matrix_to_complex); (ii) PH3/AsH3
+# hydrogens now sit at the intended H-X-H angle (93.3 / 91.8 deg; the old
+# generator gave 78.06 / 76.91); (iii) AsH3/H2Se are evaluated at the spec R
+# (2.820 / 2.760), not the generator defaults 2.862 / 2.764.  Retired cells
+# (Pauli / lambda_ni / QWC): H2S 13863/873.6/1295, PH3 18854/889.3/1486,
+# SiH4 24745/909.2/1577, H2Se 13863/883.4/1295, AsH3 18854/885.2/1487,
+# GeH4 24745/874.8/1568.
 
 # Retired rule-A cells (must never re-surface as live values): NaH/KH 239,
 # MgH2/CaH2 1501, HCl/HBr 2936, H2S/H2Se 4119, PH3/AsH3 5582, SiH4/GeH4 7273.

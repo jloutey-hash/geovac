@@ -38,10 +38,17 @@ def test_composed_lih_one_norm_headline_pinned() -> None:
 
 @pytest.mark.slow
 def test_beh2_h2o_qpe_regime_one_norms_pinned() -> None:
-    """P20 SBeH2-H2O + P14 tab:balanced cells (8th-cert backfill): the
-    lambda convention here INCLUDES the identity coefficient (the QPE
-    encoding cost); the BeH2 composed-with-PK 354.9 vintage came from the
-    deprecated legacy builder path (live 373.4)."""
+    """P20 SBeH2-H2O + tab:resources, P19 tab:balanced_census, P14
+    tab:balanced prose: the lambda convention here INCLUDES the identity
+    coefficient (the QPE encoding cost).  Each molecule at its own R
+    (spec default: BeH2 2.502, H2O 1.809).
+
+    Repointed 2026-11-27 to the owner values.  It had pinned the retired
+    pair-diagonal cells 2652 / 306.4 / 5798 / 1511.1 / 28055.2 at the
+    pre-2026-08-31 geometries (R = 2.539 / 1.808) and failed on the live
+    builder; the H2O balanced row also moved 2026-11-27 with the
+    real-SH -> complex-m V_ne fix (retired 19742 / 1612.0).
+    """
     from geovac.molecular_spec import beh2_spec, h2o_spec
     from geovac.balanced_coupled import build_balanced_hamiltonian
     from geovac.composed_qubit import build_composed_hamiltonian
@@ -49,18 +56,19 @@ def test_beh2_h2o_qpe_regime_one_norms_pinned() -> None:
     def lam_all(op):
         return sum(abs(c) for c in op.terms.values())
 
-    bal_beh2 = build_balanced_hamiltonian(beh2_spec(), R=2.539)['qubit_op']
-    assert len(bal_beh2.terms) == 2652
-    assert abs(lam_all(bal_beh2) - 306.4) < 0.5, lam_all(bal_beh2)
+    bal_beh2 = build_balanced_hamiltonian(beh2_spec())['qubit_op']
+    assert len(bal_beh2.terms) == 8868
+    assert abs(lam_all(bal_beh2) - 323.4) < 0.1, lam_all(bal_beh2)
 
-    bal_h2o = build_balanced_hamiltonian(h2o_spec(), R=1.808)['qubit_op']
-    assert len(bal_h2o.terms) == 5798
-    assert abs(lam_all(bal_h2o) - 1511.1) < 1.5, lam_all(bal_h2o)
+    bal_h2o = build_balanced_hamiltonian(h2o_spec())['qubit_op']
+    assert len(bal_h2o.terms) == 19794
+    assert abs(lam_all(bal_h2o) - 1614.7) < 0.1, lam_all(bal_h2o)
 
-    comp_beh2 = build_composed_hamiltonian(beh2_spec())['qubit_op']
-    assert abs(lam_all(comp_beh2) - 373.4) < 0.5, lam_all(comp_beh2)
+    comp_beh2 = build_composed_hamiltonian(beh2_spec(), pk_in_hamiltonian=True)['qubit_op']
+    assert abs(lam_all(comp_beh2) - 374.9) < 0.1, lam_all(comp_beh2)
     # the QPE-regime direction: balanced strictly cheaper than composed+PK
     assert lam_all(bal_beh2) < lam_all(comp_beh2)
 
-    comp_h2o = build_composed_hamiltonian(h2o_spec())['qubit_op']
-    assert abs(lam_all(comp_h2o) - 28055.2) < 5.0, lam_all(comp_h2o)
+    comp_h2o = build_composed_hamiltonian(h2o_spec(), pk_in_hamiltonian=True)['qubit_op']
+    assert abs(lam_all(comp_h2o) - 28061.9) < 0.1, lam_all(comp_h2o)
+    assert lam_all(bal_h2o) < lam_all(comp_h2o)

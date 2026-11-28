@@ -1,23 +1,34 @@
-"""State-resolved QED vertex correction on the native Dirac graph.
+"""Two-point (scalar) vertex sum on S³, looped over the states of a DiracLattice.
 
-Computes the one-loop vertex correction (the diagram that gives g-2)
-by summing over individual Dirac states |n, κ, m_j⟩ on S³, rather
-than degenerate shells with g(n) = 2(n+1)(n+2).
+Computes Paper 28's shell-level two-insertion vertex sum (the m_j-independent
+Λ(n_ext) of Paper 28 eq:vertex_correction, the same object as
+``qed_self_energy.vertex_correction_spectral``), but with the internal sum
+written as a loop over the individual states of ``DiracLattice(mode='s3')``
+instead of a factor g(n) = 2(n+1)(n+2):
 
-The vertex correction for an external state (n_ext, κ_ext, m_j_ext) is:
+    Λ(ext) = Σ_{int states, q1, q2} W(n_ext, n_int, q1) · W(n_int, n_ext, q2)
+             × d_{q1}^T d_{q2}^T / (|λ_int|^{2s_e} · μ_{q1}^{s_γ} · μ_{q2}^{s_γ})
 
-    Λ(ext) = Σ_{int, q1, q2} C(ext→int, q1) · C(int→ext, q2)
-             × 1/(|λ_int|^{2s_e} · μ_{q1}^{s_γ} · μ_{q2}^{s_γ})
+W is the shell-level SO(4) channel count (``qed_vertex.so4_channel_count``),
+which depends on the shell indices only.  No Clebsch-Gordan coefficient and no
+κ or m_j label of either state enters the summand, so every state of a shell
+contributes the same term.
 
-where the sum runs over ALL internal Dirac states (n_int, κ_int, m_j_int)
-and photon modes q1, q2.
+What this module does NOT compute: the anomalous magnetic moment.  This sum is
+m_j-blind, and its m_j-resolved version is m_j-independent anyway (B = 0 by
+the SO(4) Wigner-Eckart theorem, Paper 28 eq:B_zero_two_point).  The Pauli
+form factor F_2 needs the m_j-resolved three-point function with a probe
+photon and four Clebsch-Gordan coefficients per vertex; that is computed in
+``geovac.qed_anomalous_moment`` (Paper 28 Sec. sec:anomalous_moment).  The
+``ratio_to_schwinger`` reported below divides a unit-coupling sum by
+α/(2π); it is not an anomalous moment.
 
-At the SO(4) level (before resolving m_j-dependent CG coefficients),
-each state in a shell contributes equally, so the state-resolved sum
-must equal the shell-summed version. This is the structural validation.
-
-The m_j-dependent piece — which IS the anomalous magnetic moment —
-enters through the angular CG coefficients C(κ_ext, m_j_ext; κ_int, m_j_int; q).
+What ``validate_state_resolved`` checks: because the summand depends only on
+n_int, the state-resolved sum equals the shell sum exactly when the lattice
+holds g(n) states per shell and the q loop bounds agree (the q_max cap
+2 n_max_CH + 1 is never active, since q <= n_ext + n_int <= 2 n_max_CH).  It is
+a state-count and loop-bound consistency check, nearly tautological by
+construction; it does not test any m_j or κ dependence.
 """
 
 from __future__ import annotations
@@ -179,12 +190,13 @@ def vertex_correction_shell_summed(
 
 
 def validate_state_resolved(n_max: int = 3, mode: str = 's3') -> Dict[str, object]:
-    """Validate that each state-resolved value equals shell-summed.
+    """Check that each state-resolved value equals the shell-summed one.
 
-    shell_summed gives the per-external-state vertex correction (it
-    includes g_int for the internal sum, which is per-state by SO(4)).
-    state_resolved sums over individual internal states and should
-    reproduce this exactly for every external state.
+    shell_summed carries the internal degeneracy as an explicit factor g_int;
+    state_resolved loops over the lattice's internal states with a summand
+    that depends on n_int only.  Agreement therefore confirms the lattice's
+    per-shell state count and matching loop bounds, not any m_j or κ physics
+    (see the module docstring).
 
     Returns a dict with per-state results and max relative error.
     """

@@ -280,6 +280,8 @@ GeoVac sprint records:
         ``geovac/full_dirac_operator_system.py``
   - This sprint: CHANGELOG v2.31.0 (Phase C-W2b-easy; backing test
     tests/test_gh_convergence_tensor.py)
+
+Backs: Paper 39 (sec:numerical).
 """
 
 from __future__ import annotations

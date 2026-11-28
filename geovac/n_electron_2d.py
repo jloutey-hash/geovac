@@ -22,7 +22,7 @@ Key differences from Level 4:
 References:
   - Level 4 2D solver: geovac/level4_multichannel.py (solve_direct_2d)
   - N-electron adiabatic solver: geovac/n_electron_solver.py
-  - Track AP scoping: debug/track_ap/analysis.md
+  - Track AP scoping: debug/track_ap/analysis.md (debug/ snapshot, pruned over time)
   - Track AO failure analysis: debug/track_ao/results.txt
 """
 

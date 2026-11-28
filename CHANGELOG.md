@@ -7,6 +7,99 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.3] - 2026-11-27
+
+**H2 Avery L3 banked in Paper 60 (a crossing that moves out with the basis); weave follow-ups worked; four
+integral and geometry bugs fixed in the inter-fiber and balanced builders. Published numbers move: BeH2 composed
+R_eq error 11.7% -> about 18% (a grid-argmin misreading, not the bug fix), and the off-axis balanced Pauli counts,
+1-norms and QWC groups in Papers 14/19/20. Bumped as a patch; a MINOR is the PI's call.**
+
+### Records
+- H2 Avery L3 (docs/predictions/2026-11-27_avery_h2_L3.md, committed 2ce3743d): MIXED / CROSSING in all three
+  setups. Span-edge control (2026-11-27_avery_h2_L3_span.md, pre-registered 6c9272d7; R = 1.4, N_b = 5, 30
+  functions, 29 kept): SPa (JW routes 3e-15), SPb (SC 1.7e-9), SPc (N_b = 5 below N_b = 4 at every n_orb) HELD.
+  Span rule: CROSSING WEAKENED -- r(10) = 0.738 > 0.673; across N_b = 3, 4, 5 r(10) = 0.534, 0.673, 0.738, the
+  crossing moves 6-7 -> 7-8 -> 8-9, lambda_H exponent 2.80 -> 2.66 -> 2.59; part of the drift is the standard
+  side's k_best (1.45 -> 2.25). Where Avery's form is cheaper the standard CI is 1-8 mHa lower.
+- BeH2 R_eq re-measurement (no record; measured diagnostic): the full 1-RDM exchange PES is flat to ~4 mHa over
+  2.80-3.10 bohr with +-5-10 mHa angular-grid (n_alpha) jitter. The printed 2.80 / 11.7% was a step-0.1 grid argmin
+  (2.80 beat 3.00 by 0.49 mHa); every fit reading (cubic, Morse; old and fixed F^k; n_alpha 100 and 150) gives
+  2.95 +- 0.03 bohr, ~18%. 11.7% was never a fit reading. The "fitted model (-K S) 2.81 / 12%" row does not
+  reproduce on the current PES.
+
+### Fixed (code)
+- geovac/inter_fiber_coupling.slater_fk_integral: diagonal grid point counted fully in both cumulative sums
+  (F^0 +2%, first order in dr; same defect as sturmian_solver, v6.20.0). Half-weight fix, k = 0 and general k.
+  Moves BeH2 Morse R_eq by +0.005-0.008 bohr; H2O lone-pair couplings -27.6 -> -25.9 Ha, -15.3 -> -13.7 Ha.
+  Same fix in dead code casimir_ci._compute_rk_numerical; tests/test_casimir_ci.py's test that pinned the grid
+  error (> 1e-6) replaced by test_float_algebraic_matches_grid (5.9e-7).
+- geovac/shibuya_wulfman._build_rotation_matrix_real_sh: phase exp(-i m phi) -> exp(+i m phi) (a nucleus off
+  the xz plane was treated at its mirror image).
+- geovac/balanced_coupled + shibuya_wulfman: the cross-centre V_ne, screened V_ne and PK barrier come out of the
+  direction path in real harmonics and were added unconverted to complex-m h1/ERIs. Now converted
+  (real_sh_matrix_to_complex, V_c = U^T V_r U*); non-planar molecules get a complex Hermitian h1, Pauli
+  coefficients real. One-centre proof: energy direction-independent to 4e-15 (n <= 2 and n <= 3); the bug gave
+  0.6-1.8 mHa. z-axis molecules unchanged bit-for-bit in counts.
+- geovac/balanced_coupled: PH3/AsH3 H-X-H was 78.06/76.91 deg (half-angle rule of bent XH2) -> 93.30/91.80
+  (_c3v_pyramid); the builder ignored the R passed for AsH3, H2Se, H2O (used generator defaults 2.862, 2.764).
+- mpmath precision leaks: 13 sites in five modules scoped with mp.workdps (26 outputs bit-identical);
+  tests/test_mpmath_no_function_leak.py. Silent kwargs: compression_analysis(n_fd_per_angle) honoured; three now
+  raise (explicit_mu_lmax0 n_basis != 1, characteristic_polynomial rationalize=False, bare_coulomb_regression
+  n_max_e != 2); four documented unused; Hylleraas alpha_init documented unused; 7 cases in
+  test_no_silent_kwargs.py. Consumer regression 489 passed, 0 failed.
+- Docstrings (AST unchanged): debug/ pointers repointed to CHANGELOG versions (6 modules), "(debug/ snapshot,
+  pruned over time)" in ~23, "Backs: Paper N" in 19; geovac/dirac_vertex.py docstring corrected.
+
+### Changed (papers)
+- Paper 60 sec:manyelectron: H2 cost paragraph (crossing at n_orb 7-9, span dependence, caps); abstract and
+  conclusion one sentence each; \gvq p60_avery_h2_r10_nb{3,4,5}.
+- Paper 17: BeH2 table and every restatement re-read from fits (3.27/30%, 4.05/62%, 2.98/19%, 2.95/18%; fitted
+  model row and "matches the fitted model with zero free parameters" deleted; off-diagonal 1-RDM terms credited
+  with 2.98 -> 2.95 only; fit-reading note); block-diagonal 32% -> 30% at two inconsistent loci; H2O lone-pair
+  couplings -28 -> -26 Ha, -15 -> -14 Ha. Restatements: Papers 14, 19, 34, 58, group2 synthesis, README,
+  docs/geovac_positioning.md. C16 entry beh2-composed-req-11p7 (fires on 18 HEAD loci, 0 in the tree).
+- Papers 14, 19, 20: off-axis balanced rows (H2O 19,742 / 1,612.0 / 1,525 -> 19,794 / 1,614.7 / 1,504; H2S, PH3,
+  SiH4, H2Se, AsH3, GeH4); Paper 19 method text gains the real->complex step; "~B^1.24" was a two-endpoint slope
+  -> least-squares 1.23; Paper 20 isostructural QWC sentence restated (SiH4 1,576 vs GeH4 1,619). Registry keys
+  updated / added, 27 old values in RETIRED. Paper 14 MPO panel rerun: statement stands (committed JSON had been
+  stale, July values).
+- Paper 28: F2 1.2596e-3 -> 1.2595e-3; tab:mode_dependence n_ext = 3 B 1.296e-4 -> 1.290e-4; convergence wording
+  (four figures from n_max = 8, five from 9).
+- Paper 26 Limitations: composed 3d block MI now [MEASURED] (test_paper26_dblock_mi.py, slow, 12 tests).
+- Papers 14/20: LiH 1-norms labelled identity-included; \gvq lih_composed_lambda / lih_balanced_lambda.
+- Papers 29, 32, 38, 40, 50 (group1): KW monotonicity answered by Paper 38; Fejer b sentence rescoped; SU(3)
+  Cesaro taper [MEASURED] (test_paper40_su3_taper.py); stale "open" sentences restated; Paper 50 citations and
+  catalogue row. group1 synthesis: tapered general-G [OPEN] for a proof, SU(3) measured.
+- Papers 31, 34, 54-57 (group3/6): CLAUDE.md citations -> Paper 57 / CHANGELOG / ledger; multi-focal wall
+  instances "seven ... Paper 57"; four-witness wording aligned across 24, 31, 42.
+
+### Tests
+- New: test_avery_h2_l3.py (fire-tested 5/5), test_weave_twin_routes_3.py (integral twins; xfails removed after
+  the fixes), test_weave_twin_routes_dirac_qed.py (9/9 --slow), test_paper26_dblock_mi.py, test_paper40_su3_taper.py,
+  test_mpmath_no_function_leak.py, test_balanced_vne_basis.py (18 tests; nine plants fire; the phase plant first slept, closed by a nucleus-direction test), test_1rdm_exchange rebuilt on a fit
+  reading (rejects the retired argmin, off-diagonal sign flip, no coupling, PK-blind eigenvectors; cannot reject S.F0
+  alone, diagonal-only or the old F^k -- within the grid jitter).
+- Re-pinned with measured values: test_paper20_balanced_lambda (six non-collinear rows);
+  test_paper20_library::test_beh2_h2o_qpe_regime_one_norms_pinned (was the retired pair-diagonal 2652/5798; now
+  Paper 20's own values).
+- Regression: consumers of the 12 code-changed modules (78 files incl. the 18 S3 proofs), -n 6: 1803 passed,
+  223 skipped, 0 failed. Earlier per-fix runs: 489 (mpmath/kwargs), 924 + 92 (integral fixes), 1088 + 117 --slow
+  (basis and geometry fixes).
+
+### Gates
+- C13, C16 (525/525 + new entry), C19, C21, C22, C25 PASS; C17 family paper60-molecular-lambda-exponent exempts
+  lambda_T / lambda_H exponents (fires on a planted 2.5 at the validated-CI locus).
+
+### Leads (not acted on)
+- SU(3) Fejer rate slope ~1.58 per log Lambda vs SU(2)'s 2/pi in one normalisation (Paper 40 universality);
+  needs its own pre-registration.
+- Paper 29 RH-P S^diff irreducibility: PSLQ recheck with t-values and ln 2.
+- Paper 50 / Paper 34 bibitems citing a memory file (external_input_three_class_partition) need a home.
+- Paper 50 S^5 Weyl-labelling open.
+- extended_tapering / symmetry_adapted_basis atom-swap stabilizers on non-planar balanced builds permute H
+  blocks without rotating heavy-atom orbitals (unchecked).
+- tests/test_paper20_geometry_independence.py comment block quotes round-off-era QWC figures (prose only).
+
 ## [v6.21.2] - 2026-11-27
 
 **LiH in Avery's molecular-Sturmian form completed (plateau diagnostic, L3) and banked in Paper 60: at matched

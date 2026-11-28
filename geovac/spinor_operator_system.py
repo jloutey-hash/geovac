@@ -129,7 +129,7 @@ R. Camporesi & A. Higuchi, "On the eigenfunctions of the Dirac operator
 on spheres and real hyperbolic spaces", J. Geom. Phys. 20 (1996) 1-18.
 
 GeoVac sprint records:
-- WH1-R3.1 memo: debug/wh1_r31_avery_wen_avery_memo.md
+- WH1-R3.1 memo: debug/wh1_r31_avery_wen_avery_memo.md (debug/ snapshot, pruned over time)
 - Dirac-on-S^3 Tier 1 D1 module: geovac/dirac_s3.py
 - Operator system: geovac/operator_system.py
 """

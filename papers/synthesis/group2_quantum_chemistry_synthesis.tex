@@ -101,7 +101,7 @@ the molecule-frame hyperspherical treatment---two routes to the same
 system, not a matched pair, and $\mathrm{H}_2$'s natural geometry is the
 prolate spheroid---and---in the
 composed architecture, whose accuracy bottleneck is the
-Phillips--Kleinman pseudopotential---$5.3\%$, $11.7\%$, and $19.4\%$
+Phillips--Kleinman pseudopotential---$5.3\%$, ${\sim}18\%$, and $19.4\%$
 equilibrium-bond-length error for LiH, $\mathrm{BeH}_2$, and
 $\mathrm{H}_2\mathrm{O}$ respectively.  The classical-solver
 investigation is complete:\ its accuracy ceilings are characterized,
@@ -192,7 +192,7 @@ Level & System (centers, electrons) & Natural geometry & Headline result & Paper
 4 & $\mathrm{H}_2$ (2, 2) & molecule-frame hyperspherical & $96.0\%$ of $D_e$ ($l_{\max}=6$, 61 channels, inner wall $R_{e,\min}=0.3$~bohr, not converged) & \cite{loutey_paper15} \\
 4N & LiH (2, 4) & full mol-frame ($SO(12)$) & $R_{\mathrm{eq}}\approx 63.5\%$ ($l_{\max}=2$, 2D variational; unbound $D_e$, no PK) & \cite{loutey_paper17} \\
 5 & LiH (core+valence) & composed (L3 $\oplus$ L4) & $R_{\mathrm{eq}}$ $5.3\%$ ($l$-dependent PK) & \cite{loutey_paper17} \\
-5 & $\mathrm{BeH}_2$ (polyatomic) & composed $+$ 1-RDM exchange & $R_{\mathrm{eq}}$ $11.7\%$ & \cite{loutey_paper17} \\
+5 & $\mathrm{BeH}_2$ (polyatomic) & composed $+$ 1-RDM exchange & $R_{\mathrm{eq}}$ ${\sim}18\%$ & \cite{loutey_paper17} \\
 5 & $\mathrm{H}_2\mathrm{O}$ (triatomic) & composed (five-block, uncoupled) & $R_{\mathrm{eq}}$ $19.4\%$ & \cite{loutey_paper17} \\
 \bottomrule
 \end{tabular}
@@ -607,9 +607,9 @@ variant, which restricts the projector to the $l=0$ core channels,
 reduces the bond-length error to $5.3\%$~\cite{loutey_paper17}.  The
 same formula, with no per-molecule tuning, transfers to $\mathrm{BeH}_2$ and
 $\mathrm{H}_2\mathrm{O}$:\ with full one-reduced-density-matrix
-inter-fiber exchange, $\mathrm{BeH}_2$ reaches $11.7\%$
-bond-length error (matching a single-parameter fitted exchange model at
-zero free parameters), and the uncoupled $\mathrm{H}_2\mathrm{O}$
+inter-fiber exchange, $\mathrm{BeH}_2$ reaches about $18\%$
+bond-length error (from $30\%$ block-diagonal, almost all of the gain
+already in the diagonal exchange term), and the uncoupled $\mathrm{H}_2\mathrm{O}$
 construction reaches $19.4\%$ (improved from $26\%$ by general solver evolution---\emph{not}
 by the PK-consistency fix, which the uncoupled PES does not invoke) with a correct qualitative
 surface~\cite{loutey_paper17}.
@@ -1271,7 +1271,7 @@ coordinates for $\mathrm{H}_2$ ($96.0\%$ of $D_e$ on an unconverged inner
 wall)~\cite{loutey_paper15}---though $\mathrm{H}_2$'s natural
 geometry is the prolate spheroid, where an explicit-$r_{12}$ CI reaches
 $99.97\%$ ($0.053$~mHa)~\cite{loutey_paper12}---and composed fiber bundles for
-core--valence and polyatomic systems ($5.3\%$, $11.7\%$, $19.4\%$
+core--valence and polyatomic systems ($5.3\%$, ${\sim}18\%$, $19.4\%$
 bond-length error for LiH, $\mathrm{BeH}_2$,
 $\mathrm{H}_2\mathrm{O}$)~\cite{loutey_paper17}.  The arc is held
 together by an algebraic-first discipline---exact angular coupling,

@@ -2,7 +2,7 @@
 integrated ANALYTICALLY and R-ACCURATELY in the two-center prolate coordinate
 system -- i.e. WITHOUT the R-dependent tight-core grid wall that killed increment 7
 (isolated Li core swung 0.36 Ha across the bond range; see
-debug/track_logs/prolate_native_lih.md, increment 7 + graded-grid cycle)?
+CHANGELOG v5.15.7, increment 7 + graded-grid cycle)?
 
 A Li-centered 1s STO is  chi = e^{-zeta r_A},  r_A = (R/2)(xi+eta), so
     |chi|^2 = e^{-zeta R xi} e^{-zeta R eta}      (xi- AND eta-exponentials)

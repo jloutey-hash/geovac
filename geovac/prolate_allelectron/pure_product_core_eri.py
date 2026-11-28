@@ -1,4 +1,4 @@
-r"""Analysis #4 (debug/sprint_product_basis_tradeoff_scoping_memo.md): can a PURE prolate
+r"""Analysis #4 (debug/sprint_product_basis_tradeoff_scoping_memo.md (debug/ snapshot, pruned over time)): can a PURE prolate
 product basis (xi-Laguerre x eta-Legendre, one shared alpha, as in Papers 11/12) carry the
 Li 1s core on the TWO-BODY side, so that Route C's atom-centred STO core is unnecessary?
 
@@ -317,58 +317,58 @@ def gate() -> bool:
     reproduced from Route C's own orbital objects through eri_rho."""
     from geovac.prolate_allelectron import mixed_eri as pmx
     ok = True
-    mp.mp.dps = 50
-    rng = np.random.default_rng(1)
-    log("GATE G1: eri_rho vs corpus X tables (random rho, p<=5, q<=5)")
-    for (a1, a2) in [(0.8, 0.8), (0.8, 1.3)]:
-        r1 = [[mp.mpf(float(x)) for x in rng.standard_normal(5)] for _ in range(4)]
-        r2 = [[mp.mpf(float(x)) for x in rng.standard_normal(5)] for _ in range(4)]
-        R = mp.mpf(2.0)
-        mine = eri_rho(r1, 2 * a1, r2, 2 * a2, R)
-        l_hi, p_max = 6, 5
-        caps = {(0, 0): l_hi}
-        if a1 == a2:
-            Xt = pr._build_Xtab_mp([(0, 0)], l_hi, p_max, a1, caps)
-        else:
-            Xt = pmx.build_Xtab_pair([(0, 0)], l_hi, p_max, a1, a2, caps)
-        tot = mp.mpf(0)
-        for l in range(l_hi + 1):
-            X = Xt[(l, 0, 0)]
-            for sg1, dP1, dQ1 in [(1, 2, 0), (-1, 0, 2)]:
-                for sg2, dP2, dQ2 in [(1, 2, 0), (-1, 0, 2)]:
-                    for p1 in range(4):
-                        for q1 in range(5):
-                            y1 = Ymom(l, q1 + dQ1)
-                            if y1 == 0:
-                                continue
-                            for p2 in range(4):
-                                for q2 in range(5):
-                                    y2 = Ymom(l, q2 + dQ2)
-                                    if y2 == 0:
-                                        continue
-                                    tot += (sg1 * sg2 * (2 * l + 1) * r1[p1][q1] * r2[p2][q2]
-                                            * X[p1 + dP1][p2 + dP2] * y1 * y2)
-        ref = (2 / R) * (R / 2) ** 6 * (2 * mp.pi) ** 2 * tot
-        rel = float(abs(mine - ref) / abs(ref))
-        log(f"  alpha=({a1},{a2}): mine={mp.nstr(mine, 20)} corpus={mp.nstr(ref, 20)} rel={rel:.1e}")
-        ok &= rel < 1e-35
-    log("GATE G2: Route C orbitals through eri_rho vs cached Route C ERIs (R=3.015)")
-    d = np.load(os.path.join(DEBUG_DATA, "prolate_separation_constant_stageC_ints.npz"))
-    eri = d["eri"]
-    R = mp.mpf("3.015")
-    core = pmx.sto_orbital(pmx.ZC_LI, R, is_core=True)
-    bond = pmx.valence_prolate_orbital(0, 0, mp.mpf("1.0"))
-    Kc, Kb = orbital_K(core), orbital_K(bond)
-    for name, (Ka, aa, Kb_, ab), (Kc_, ac, Kd, ad), ref in [
-            ("(cc|vv)", (Kc, core.alpha, Kc, core.alpha), (Kb, bond.alpha, Kb, bond.alpha), eri[0, 0, 3, 3]),
-            ("(cv|cv)", (Kc, core.alpha, Kb, bond.alpha), (Kc, core.alpha, Kb, bond.alpha), eri[0, 3, 0, 3]),
-            ("(cc|cc)", (Kc, core.alpha, Kc, core.alpha), (Kc, core.alpha, Kc, core.alpha), eri[0, 0, 0, 0])]:
-        val = eri_rho(conv2(Ka, Kb_), aa + ab, conv2(Kc_, Kd), ac + ad, R)
-        log(f"  {name}: eri_rho={mp.nstr(val, 16)}  RouteC cache={ref:.16f}  diff={float(val) - ref:+.2e}")
-        if name != "(cc|cc)":
-            ok &= abs(float(val) - ref) < 1e-12
-    log(f"GATE {'PASS' if ok else 'FAIL'}")
-    return ok
+    with mp.mp.workdps(50):
+        rng = np.random.default_rng(1)
+        log("GATE G1: eri_rho vs corpus X tables (random rho, p<=5, q<=5)")
+        for (a1, a2) in [(0.8, 0.8), (0.8, 1.3)]:
+            r1 = [[mp.mpf(float(x)) for x in rng.standard_normal(5)] for _ in range(4)]
+            r2 = [[mp.mpf(float(x)) for x in rng.standard_normal(5)] for _ in range(4)]
+            R = mp.mpf(2.0)
+            mine = eri_rho(r1, 2 * a1, r2, 2 * a2, R)
+            l_hi, p_max = 6, 5
+            caps = {(0, 0): l_hi}
+            if a1 == a2:
+                Xt = pr._build_Xtab_mp([(0, 0)], l_hi, p_max, a1, caps)
+            else:
+                Xt = pmx.build_Xtab_pair([(0, 0)], l_hi, p_max, a1, a2, caps)
+            tot = mp.mpf(0)
+            for l in range(l_hi + 1):
+                X = Xt[(l, 0, 0)]
+                for sg1, dP1, dQ1 in [(1, 2, 0), (-1, 0, 2)]:
+                    for sg2, dP2, dQ2 in [(1, 2, 0), (-1, 0, 2)]:
+                        for p1 in range(4):
+                            for q1 in range(5):
+                                y1 = Ymom(l, q1 + dQ1)
+                                if y1 == 0:
+                                    continue
+                                for p2 in range(4):
+                                    for q2 in range(5):
+                                        y2 = Ymom(l, q2 + dQ2)
+                                        if y2 == 0:
+                                            continue
+                                        tot += (sg1 * sg2 * (2 * l + 1) * r1[p1][q1] * r2[p2][q2]
+                                                * X[p1 + dP1][p2 + dP2] * y1 * y2)
+            ref = (2 / R) * (R / 2) ** 6 * (2 * mp.pi) ** 2 * tot
+            rel = float(abs(mine - ref) / abs(ref))
+            log(f"  alpha=({a1},{a2}): mine={mp.nstr(mine, 20)} corpus={mp.nstr(ref, 20)} rel={rel:.1e}")
+            ok &= rel < 1e-35
+        log("GATE G2: Route C orbitals through eri_rho vs cached Route C ERIs (R=3.015)")
+        d = np.load(os.path.join(DEBUG_DATA, "prolate_separation_constant_stageC_ints.npz"))
+        eri = d["eri"]
+        R = mp.mpf("3.015")
+        core = pmx.sto_orbital(pmx.ZC_LI, R, is_core=True)
+        bond = pmx.valence_prolate_orbital(0, 0, mp.mpf("1.0"))
+        Kc, Kb = orbital_K(core), orbital_K(bond)
+        for name, (Ka, aa, Kb_, ab), (Kc_, ac, Kd, ad), ref in [
+                ("(cc|vv)", (Kc, core.alpha, Kc, core.alpha), (Kb, bond.alpha, Kb, bond.alpha), eri[0, 0, 3, 3]),
+                ("(cv|cv)", (Kc, core.alpha, Kb, bond.alpha), (Kc, core.alpha, Kb, bond.alpha), eri[0, 3, 0, 3]),
+                ("(cc|cc)", (Kc, core.alpha, Kc, core.alpha), (Kc, core.alpha, Kc, core.alpha), eri[0, 0, 0, 0])]:
+            val = eri_rho(conv2(Ka, Kb_), aa + ab, conv2(Kc_, Kd), ac + ad, R)
+            log(f"  {name}: eri_rho={mp.nstr(val, 16)}  RouteC cache={ref:.16f}  diff={float(val) - ref:+.2e}")
+            if name != "(cc|cc)":
+                ok &= abs(float(val) - ref) < 1e-12
+        log(f"GATE {'PASS' if ok else 'FAIL'}")
+        return ok
 
 
 # ----------------------------------------------------------------------- runs
@@ -380,26 +380,26 @@ def run_cc(sizes: Sequence[int] = (10, 15, 20), Rs: Sequence[float] = (2.5, 3.01
             for R in Rs:
                 al = 0.5 * R if amode == "R/2" else 1.2
                 use_dps = dps or (40 + 8 * N)
-                mp.mp.dps = use_dps
-                _YCACHE.clear()
-                t0 = time.time()
-                K, E, cS = core_orbital(N, N, mp.mpf(al), mp.mpf(R), mp.mpf(Z))
-                t1 = time.time()
-                rho = conv2(K, K)
-                J = eri_rho(rho, 2 * mp.mpf(al), rho, 2 * mp.mpf(al), mp.mpf(R))
-                t2 = time.time()
-                exact = 5 * mp.mpf(Z) / 8
-                err = float(J - exact)
-                row = dict(N=N, alpha=amode, R=R, dps=use_dps, E1s_err=E + Z * Z / 2,
-                           cc=float(J), err_mHa=err * 1e3, t_1body=t1 - t0, t_eri=t2 - t1,
-                           condS=cS)
-                res.append(row)
-                log(f"  N={N:2d}x{N:<2d} alpha={amode:4s} R={R:5.3f} dps={use_dps}: "
-                    f"E1s+Z^2/2={E + Z * Z / 2:+.2e}  (cc|cc)={mp.nstr(J, 14)}  "
-                    f"err={err * 1e3:+.3e} mHa  [1b {t1 - t0:.1f}s, eri {t2 - t1:.1f}s]")
-                if out:
-                    with open(out, "w") as f:
-                        json.dump(res, f, indent=1)
+                with mp.mp.workdps(use_dps):
+                    _YCACHE.clear()
+                    t0 = time.time()
+                    K, E, cS = core_orbital(N, N, mp.mpf(al), mp.mpf(R), mp.mpf(Z))
+                    t1 = time.time()
+                    rho = conv2(K, K)
+                    J = eri_rho(rho, 2 * mp.mpf(al), rho, 2 * mp.mpf(al), mp.mpf(R))
+                    t2 = time.time()
+                    exact = 5 * mp.mpf(Z) / 8
+                    err = float(J - exact)
+                    row = dict(N=N, alpha=amode, R=R, dps=use_dps, E1s_err=E + Z * Z / 2,
+                               cc=float(J), err_mHa=err * 1e3, t_1body=t1 - t0, t_eri=t2 - t1,
+                               condS=cS)
+                    res.append(row)
+                    log(f"  N={N:2d}x{N:<2d} alpha={amode:4s} R={R:5.3f} dps={use_dps}: "
+                        f"E1s+Z^2/2={E + Z * Z / 2:+.2e}  (cc|cc)={mp.nstr(J, 14)}  "
+                        f"err={err * 1e3:+.3e} mHa  [1b {t1 - t0:.1f}s, eri {t2 - t1:.1f}s]")
+                    if out:
+                        with open(out, "w") as f:
+                            json.dump(res, f, indent=1)
     return res
 
 
@@ -418,40 +418,40 @@ def run_cross(sizes: Sequence[int] = (10, 15, 20), dps: int | None = None,
         for amode in ("R/2", "1.2"):
             al = 0.5 * R if amode == "R/2" else 1.2
             use_dps = dps or (40 + 8 * N)
-            mp.mp.dps = use_dps
-            _YCACHE.clear()
-            Rm = mp.mpf(R)
-            t0 = time.time()
-            K, E, cS = core_orbital(N, N, mp.mpf(al), Rm, mp.mpf(Z))
-            rcc = conv2(K, K)
-            ac = mp.mpf(al)
-            Jcc = eri_rho(rcc, 2 * ac, rcc, 2 * ac, Rm)
-            row = dict(N=N, alpha=amode, dps=use_dps, E1s_err=E + Z * Z / 2,
-                       cc=float(Jcc), cc_err_mHa=float(Jcc - 5 * mp.mpf(Z) / 8) * 1e3)
-            for vname, orb, idx in (("bond", pmx.valence_prolate_orbital(0, 0, mp.mpf("1.0")), 3),
-                                    ("H1s", paf.sto_orbital_B(mp.mpf("1.0"), Rm), 2)):
-                Kv = orbital_K(orb)
-                av = orb.alpha
-                rvv = conv2(Kv, Kv)
-                rcv = conv2(K, Kv)
-                ccvv = eri_rho(rcc, 2 * ac, rvv, 2 * av, Rm)
-                cvcv = eri_rho(rcv, ac + av, rcv, ac + av, Rm)
-                d1 = float(ccvv) - eri[0, 0, idx, idx]
-                d2 = float(cvcv) - eri[0, idx, 0, idx]
-                row[f"ccvv_{vname}"] = float(ccvv)
-                row[f"cvcv_{vname}"] = float(cvcv)
-                row[f"dccvv_{vname}_mHa"] = d1 * 1e3
-                row[f"dcvcv_{vname}_mHa"] = d2 * 1e3
-                log(f"  N={N:2d} alpha={amode:4s} v={vname:4s}: (cc|vv)={float(ccvv):.10f} "
-                    f"(RouteC {eri[0, 0, idx, idx]:.10f}, d={d1 * 1e3:+.3e} mHa)  "
-                    f"(cv|cv)={float(cvcv):.10f} (RouteC {eri[0, idx, 0, idx]:.10f}, d={d2 * 1e3:+.3e} mHa)")
-            row["t_total"] = time.time() - t0
-            log(f"  N={N:2d} alpha={amode:4s} Z=2.6875: E1s err {E + Z * Z / 2:+.2e}  "
-                f"(cc|cc)-5Z/8 = {row['cc_err_mHa']:+.3e} mHa   [{row['t_total']:.1f}s]")
-            res.append(row)
-            if out:
-                with open(out, "w") as f:
-                    json.dump(res, f, indent=1)
+            with mp.mp.workdps(use_dps):
+                _YCACHE.clear()
+                Rm = mp.mpf(R)
+                t0 = time.time()
+                K, E, cS = core_orbital(N, N, mp.mpf(al), Rm, mp.mpf(Z))
+                rcc = conv2(K, K)
+                ac = mp.mpf(al)
+                Jcc = eri_rho(rcc, 2 * ac, rcc, 2 * ac, Rm)
+                row = dict(N=N, alpha=amode, dps=use_dps, E1s_err=E + Z * Z / 2,
+                           cc=float(Jcc), cc_err_mHa=float(Jcc - 5 * mp.mpf(Z) / 8) * 1e3)
+                for vname, orb, idx in (("bond", pmx.valence_prolate_orbital(0, 0, mp.mpf("1.0")), 3),
+                                        ("H1s", paf.sto_orbital_B(mp.mpf("1.0"), Rm), 2)):
+                    Kv = orbital_K(orb)
+                    av = orb.alpha
+                    rvv = conv2(Kv, Kv)
+                    rcv = conv2(K, Kv)
+                    ccvv = eri_rho(rcc, 2 * ac, rvv, 2 * av, Rm)
+                    cvcv = eri_rho(rcv, ac + av, rcv, ac + av, Rm)
+                    d1 = float(ccvv) - eri[0, 0, idx, idx]
+                    d2 = float(cvcv) - eri[0, idx, 0, idx]
+                    row[f"ccvv_{vname}"] = float(ccvv)
+                    row[f"cvcv_{vname}"] = float(cvcv)
+                    row[f"dccvv_{vname}_mHa"] = d1 * 1e3
+                    row[f"dcvcv_{vname}_mHa"] = d2 * 1e3
+                    log(f"  N={N:2d} alpha={amode:4s} v={vname:4s}: (cc|vv)={float(ccvv):.10f} "
+                        f"(RouteC {eri[0, 0, idx, idx]:.10f}, d={d1 * 1e3:+.3e} mHa)  "
+                        f"(cv|cv)={float(cvcv):.10f} (RouteC {eri[0, idx, 0, idx]:.10f}, d={d2 * 1e3:+.3e} mHa)")
+                row["t_total"] = time.time() - t0
+                log(f"  N={N:2d} alpha={amode:4s} Z=2.6875: E1s err {E + Z * Z / 2:+.2e}  "
+                    f"(cc|cc)-5Z/8 = {row['cc_err_mHa']:+.3e} mHa   [{row['t_total']:.1f}s]")
+                res.append(row)
+                if out:
+                    with open(out, "w") as f:
+                        json.dump(res, f, indent=1)
     return res
 
 
@@ -499,21 +499,21 @@ def contract_stored(X: Dict[int, List[List[mp.mpf]]], rho1: Sequence[Sequence[mp
 
 def run_timing(N: int = 20, dps: int = 120) -> None:
     """Measured cost split: one-time X_l build vs per-ERI contraction (single alpha)."""
-    mp.mp.dps = dps
-    R = mp.mpf("3.015")
-    al = R / 2
-    K, E, cS = core_orbital(N, N, al, R, mp.mpf(3))
-    rho = conv2(K, K)
-    p_max, l_hi = 2 * N, 2 * N
-    t0 = time.time()
-    X = xtab_single_rate(2 * al, p_max, l_hi)
-    t1 = time.time()
-    J = contract_stored(X, rho, rho, R, p_max, l_hi)
-    t2 = time.time()
-    J2 = eri_rho(rho, 2 * al, rho, 2 * al, R)
-    log(f"TIMING N={N} dps={dps}: X_l build (once) {t1 - t0:.1f}s; per-ERI contraction "
-        f"(incl. w vectors) {t2 - t1:.2f}s; stored-X (cc|cc)={mp.nstr(J, 15)} vs eri_rho "
-        f"{mp.nstr(J2, 15)} (rel {float(abs(J - J2) / J2):.1e}); overlap cond {cS:.2e}")
+    with mp.mp.workdps(dps):
+        R = mp.mpf("3.015")
+        al = R / 2
+        K, E, cS = core_orbital(N, N, al, R, mp.mpf(3))
+        rho = conv2(K, K)
+        p_max, l_hi = 2 * N, 2 * N
+        t0 = time.time()
+        X = xtab_single_rate(2 * al, p_max, l_hi)
+        t1 = time.time()
+        J = contract_stored(X, rho, rho, R, p_max, l_hi)
+        t2 = time.time()
+        J2 = eri_rho(rho, 2 * al, rho, 2 * al, R)
+        log(f"TIMING N={N} dps={dps}: X_l build (once) {t1 - t0:.1f}s; per-ERI contraction "
+            f"(incl. w vectors) {t2 - t1:.2f}s; stored-X (cc|cc)={mp.nstr(J, 15)} vs eri_rho "
+            f"{mp.nstr(J2, 15)} (rel {float(abs(J - J2) / J2):.1e}); overlap cond {cS:.2e}")
 
 
 def run_dps_check(N: int = 20) -> None:

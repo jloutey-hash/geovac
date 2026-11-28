@@ -19,6 +19,8 @@ For R_B along z-axis, the angular integral simplifies:
 
 Author: GeoVac Development Team (Track CD, Phase 1A)
 Date: April 2026
+
+Backs: Paper 19 (W1c-residual orthogonality wall); Paper 60 (molecular frontier, Shibuya-Wulfman section); Paper 23; Paper 34 (multipole / Gaunt termination).
 """
 
 from math import factorial
@@ -87,6 +89,79 @@ def _small_wigner_d_element(l: int, m1: int, m2: int, beta: float) -> float:
     return result
 
 
+def _real_from_complex_sh_unitary(l: int) -> np.ndarray:
+    """Unitary U with Y^real_{l,m_r} = sum_m U[m_r, m] Y_{l,m} (Condon-Shortley).
+
+    Rows and columns are ordered m = -l, ..., l.
+        m > 0 (cosine-like):  U[m_r, -|m|] = 1/sqrt(2),  U[m_r, +|m|] = (-1)^m / sqrt(2)
+        m = 0:                U[0, 0] = 1
+        m < 0 (sine-like):    U[m_r, -|m|] = i/sqrt(2),  U[m_r, +|m|] = -i*(-1)^|m| / sqrt(2)
+    """
+    dim = 2 * l + 1
+    U = np.zeros((dim, dim), dtype=complex)
+    for idx, m_r in enumerate(range(-l, l + 1)):
+        if m_r > 0:
+            idx_neg = l - m_r   # column for complex m = -|m_r|
+            idx_pos = l + m_r   # column for complex m = +|m_r|
+            U[idx, idx_neg] = 1.0 / np.sqrt(2)
+            U[idx, idx_pos] = (-1) ** m_r / np.sqrt(2)
+        elif m_r == 0:
+            U[idx, l] = 1.0
+        else:
+            M = abs(m_r)
+            idx_neg = l - M
+            idx_pos = l + M
+            U[idx, idx_neg] = 1j / np.sqrt(2)
+            U[idx, idx_pos] = -1j * (-1) ** M / np.sqrt(2)
+    return U
+
+
+def real_sh_matrix_to_complex(
+    mat_real: np.ndarray,
+    states: List[Tuple[int, int, int]],
+) -> np.ndarray:
+    """Convert a one-body matrix from the real-SH basis to the complex-m basis.
+
+    The direction path of :func:`compute_cross_center_vne` (and of the
+    screened and PK cross-centre kernels, which share
+    :func:`_build_block_rotation_matrix`) returns its matrix in REAL
+    spherical harmonics.  The composed/balanced ERIs
+    (``composed_qubit._build_eri_block``) are in the COMPLEX-m basis
+    (selection m_a + m_b = m_c + m_d), and the ERIs are not invariant
+    under the real <-> complex change of basis, so a real-basis one-body
+    block must be converted before it is added to a complex-basis h1.
+
+    With |real_a> = sum_p U_ap |complex_p>, the conversion is
+    V_c = U^T V_r U^*, block-diagonal over (n, l) shells.  The result is
+    Hermitian; it is real when every off-centre point lies in the xz
+    plane, and complex otherwise.  A matrix that is m-diagonal with
+    V(m) = V(-m) (the z-axis case) is returned unchanged up to round-off.
+    """
+    N = len(states)
+    # Exact short-circuit: a matrix that couples only equal m and is
+    # symmetric under m -> -m (every collinear z-axis build) is invariant
+    # under the change of basis; return it untouched so those builds stay
+    # bit-identical instead of picking up V/2 + V/2 round-off.
+    ms_arr = np.array([m for _, _, m in states])
+    if not np.any(mat_real[ms_arr[:, None] != ms_arr[None, :]]):
+        idx = {st: k for k, st in enumerate(states)}
+        flip = np.array([idx[(n, l, -m)] for (n, l, m) in states])
+        if np.array_equal(mat_real, mat_real[np.ix_(flip, flip)]):
+            return np.array(mat_real, dtype=complex)
+    Ufull = np.zeros((N, N), dtype=complex)
+    i = 0
+    while i < N:
+        _, l, _ = states[i]
+        dim = 2 * l + 1
+        actual_ms = [states[i + k][2] for k in range(dim)]
+        assert actual_ms == list(range(-l, l + 1)), (
+            f"Expected m={list(range(-l, l + 1))} at index {i}, got {actual_ms}"
+        )
+        Ufull[i:i + dim, i:i + dim] = _real_from_complex_sh_unitary(l)
+        i += dim
+    return Ufull.T @ mat_real @ Ufull.conj()
+
+
 def _build_rotation_matrix_real_sh(
     l: int, theta: float, phi: float,
 ) -> np.ndarray:
@@ -122,29 +197,12 @@ def _build_rotation_matrix_real_sh(
     # 1. Complex Wigner D-matrix: D^l_{m1,m2} = e^{-i*m1*phi} * d^l_{m1,m2}(theta)
     D_cplx = np.zeros((dim, dim), dtype=complex)
     for i, m1 in enumerate(range(-l, l + 1)):
-        phase = np.exp(-1j * m1 * phi)
+        phase = np.exp(1j * m1 * phi)  # sign fixed 2026-11-27: -1j put the nucleus at (n_x, -n_y, n_z)
         for j, m2 in enumerate(range(-l, l + 1)):
             D_cplx[i, j] = phase * _small_wigner_d_element(l, m1, m2, theta)
 
     # 2. Unitary transformation U: Y^real = U @ Y^complex
-    #    m > 0 (cosine-like):  U[m_r, -|m|] = 1/sqrt(2),  U[m_r, +|m|] = (-1)^m / sqrt(2)
-    #    m = 0:                U[0, 0] = 1
-    #    m < 0 (sine-like):    U[m_r, -|m|] = i/sqrt(2),   U[m_r, +|m|] = -i*(-1)^|m| / sqrt(2)
-    U = np.zeros((dim, dim), dtype=complex)
-    for idx, m_r in enumerate(range(-l, l + 1)):
-        if m_r > 0:
-            idx_neg = l - m_r   # column for complex m = -|m_r|
-            idx_pos = l + m_r   # column for complex m = +|m_r|
-            U[idx, idx_neg] = 1.0 / np.sqrt(2)
-            U[idx, idx_pos] = (-1) ** m_r / np.sqrt(2)
-        elif m_r == 0:
-            U[idx, l] = 1.0
-        else:
-            M = abs(m_r)
-            idx_neg = l - M
-            idx_pos = l + M
-            U[idx, idx_neg] = 1j / np.sqrt(2)
-            U[idx, idx_pos] = -1j * (-1) ** M / np.sqrt(2)
+    U = _real_from_complex_sh_unitary(l)
 
     # 3. R_real = U @ D_complex @ U^dagger
     R_real = U @ D_cplx @ U.conj().T
@@ -788,7 +846,7 @@ def compute_cross_center_vne(
         Sprint alpha-PES Step 2 (2026-05-23) named target: replace the
         Z_orb=1 hydrogenic Na valence basis with the physical-fit
         multi-zeta expansion from ``get_physical_valence_orbitals(11)``.
-        See ``debug/sprint_alpha_3_pes_test_memo.md`` for the M-Y
+        See ``debug/sprint_alpha_3_pes_test_memo.md`` (debug/ snapshot, pruned over time) for the M-Y
         bimodule diagnostic motivation.
 
     Returns

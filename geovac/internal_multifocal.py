@@ -74,7 +74,7 @@ Honest scope (Phase B first-pass)
 References
 ----------
 
-* Track 4 memo: ``debug/he_oscillator_v1_memo.md`` (the diagnosis this
+* Track 4 memo: ``debug/he_oscillator_v1_memo.md`` (debug/ snapshot, pruned over time) (the diagnosis this
   module addresses).
 * Architectural template: ``geovac/cross_register_vne.py``.
 * Shibuya-Wulfman radial machinery: ``geovac/shibuya_wulfman.py``.
@@ -83,6 +83,8 @@ References
 
 Author: GeoVac Development Team (Phase A/B/C internal multi-focal sprint)
 Date: 2026-05-09
+
+Backs: Paper 34 (helium 2 1P -> 1 1S oscillator-strength subsection).
 """
 
 from __future__ import annotations

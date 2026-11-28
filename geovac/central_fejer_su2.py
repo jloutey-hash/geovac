@@ -523,26 +523,26 @@ def gamma_rate(
     Returns:
         mpmath.mpf value of gamma_{n_max}.
     """
-    mpmath.mp.dps = prec
-    if use_cesaro:
-        K_sym = cesaro_2_kernel_su2(n_max, _chi)
-    else:
-        K_sym = central_fejer_kernel_su2(n_max, _chi)
+    with mpmath.workdps(prec):
+        if use_cesaro:
+            K_sym = cesaro_2_kernel_su2(n_max, _chi)
+        else:
+            K_sym = central_fejer_kernel_su2(n_max, _chi)
 
-    K_func = sp.lambdify(_chi, K_sym, modules="mpmath")
+        K_func = sp.lambdify(_chi, K_sym, modules="mpmath")
 
-    def integrand(chi_val):
-        return (
-            K_func(chi_val)
-            * chi_val
-            * mpmath.sin(chi_val / 2) ** 2
-            / mpmath.pi
-        )
+        def integrand(chi_val):
+            return (
+                K_func(chi_val)
+                * chi_val
+                * mpmath.sin(chi_val / 2) ** 2
+                / mpmath.pi
+            )
 
-    # Use Gaussian quadrature on [0, 2 pi]; sin^2(chi/2) factor is smooth,
-    # K_func is a polynomial in characters. Default mpmath.quad is robust.
-    val = mpmath.quad(integrand, [0, mpmath.mpf("2") * mpmath.pi])
-    return val
+        # Use Gaussian quadrature on [0, 2 pi]; sin^2(chi/2) factor is smooth,
+        # K_func is a polynomial in characters. Default mpmath.quad is robust.
+        val = mpmath.quad(integrand, [0, mpmath.mpf("2") * mpmath.pi])
+        return val
 
 
 def gamma_rate_table(
@@ -929,18 +929,18 @@ def T_n_via_sum_rule(
     """
     if n_max < 1:
         raise ValueError(f"n_max must be >= 1, got {n_max}")
-    mpmath.mp.dps = prec
-    total = mpmath.mpf(0)
-    for k1 in range(1, n_max + 1):
-        for k2 in range(k1 + 1, n_max + 1):
-            if (k1 + k2) % 2 == 0:
-                continue
-            term = mpmath.sqrt(k1 * k2) * (
-                mpmath.mpf(1) / (k1 - k2) ** 2
-                - mpmath.mpf(1) / (k1 + k2) ** 2
-            )
-            total += 2 * term  # k1 <-> k2 symmetry doubles
-    return total
+    with mpmath.workdps(prec):
+        total = mpmath.mpf(0)
+        for k1 in range(1, n_max + 1):
+            for k2 in range(k1 + 1, n_max + 1):
+                if (k1 + k2) % 2 == 0:
+                    continue
+                term = mpmath.sqrt(k1 * k2) * (
+                    mpmath.mpf(1) / (k1 - k2) ** 2
+                    - mpmath.mpf(1) / (k1 + k2) ** 2
+                )
+                total += 2 * term  # k1 <-> k2 symmetry doubles
+        return total
 
 
 def gamma_n_via_sum_rule(n_max: int, prec: int = 60) -> mpmath.mpf:
@@ -962,10 +962,10 @@ def gamma_n_via_sum_rule(n_max: int, prec: int = 60) -> mpmath.mpf:
     """
     if n_max < 1:
         raise ValueError(f"n_max must be >= 1, got {n_max}")
-    mpmath.mp.dps = prec
-    Z = mpmath.mpf(n_max * (n_max + 1)) / 2
-    T = T_n_via_sum_rule(n_max, prec=prec)
-    return mpmath.pi - 4 * T / (mpmath.pi * Z)
+    with mpmath.workdps(prec):
+        Z = mpmath.mpf(n_max * (n_max + 1)) / 2
+        T = T_n_via_sum_rule(n_max, prec=prec)
+        return mpmath.pi - 4 * T / (mpmath.pi * Z)
 
 
 def asymptotic_rate_constant() -> sp.Expr:
@@ -1025,10 +1025,10 @@ def doubling_estimator(n: int, prec: int = 50) -> mpmath.mpf:
     """
     if n < 1:
         raise ValueError(f"n must be >= 1, got {n}")
-    mpmath.mp.dps = prec
-    g_n = gamma_n_via_sum_rule(n, prec=prec)
-    g_2n = gamma_n_via_sum_rule(2 * n, prec=prec)
-    return (2 * n * g_2n - n * g_n) / mpmath.log(2)
+    with mpmath.workdps(prec):
+        g_n = gamma_n_via_sum_rule(n, prec=prec)
+        g_2n = gamma_n_via_sum_rule(2 * n, prec=prec)
+        return (2 * n * g_2n - n * g_n) / mpmath.log(2)
 
 
 def N0_for_constant(C: float) -> int | None:

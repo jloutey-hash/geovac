@@ -190,10 +190,10 @@ factorization.
 Z. Wen & J. Avery, "Some properties of hyperspherical harmonics," J. Math.
 Phys. 26, 396-403 (1985), for the closed-form 3-Y integral on S^d.
 
-Round-1 mapping memo: debug/wh1_connes_vs_mapping_memo.md (with PDF-erratum
+Round-1 mapping memo: debug/wh1_connes_vs_mapping_memo.md (debug/ snapshot, pruned over time) (with PDF-erratum
 at top, 2026-05-03).
 
-Round-1 PDF verification: debug/wh1_connes_vs_pdf_verification.md
+Round-1 PDF verification: debug/wh1_connes_vs_pdf_verification.md (debug/ snapshot, pruned over time)
 (2026-05-03).
 """
 

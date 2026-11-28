@@ -70,6 +70,9 @@ I_2 = np.eye(2, dtype=complex)
 def verify_gamma_algebra_2d(tol: float = 1e-14) -> Dict[str, float]:
     """Verify the Cl(2, 0) gamma algebra identities.
 
+    ``tol`` is UNUSED (accepted for API compatibility): the function only
+    reports the residuals; the caller applies the threshold.
+
     Returns
     -------
     dict
@@ -318,7 +321,7 @@ class DiscreteWedgeDirac:
 # ---------------------------------------------------------------------
 #
 # Per the v3.20.0 task #28 finding and the G4-6a first-move reframing
-# (debug/g4_6a_multi_substrate_uv_first_move_memo.md):
+# (debug/g4_6a_multi_substrate_uv_first_move_memo.md (debug/ snapshot, pruned over time)):
 # the FD azimuthal Laplacian underestimates the UV target 1/(24*pi*t)
 # by factor ~1/(4*pi^2) at the truncation edge. The spectral (DST/Fourier)
 # discretization replaces the FD eigenvalue

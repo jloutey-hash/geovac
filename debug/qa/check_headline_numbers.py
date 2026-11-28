@@ -1091,7 +1091,9 @@ REGISTRY = [
         "capture": r"n_\{\\rm\s+orb\}\^\{(\d\.\d+)\}",
         "canonical": "2.2",
         "require_nearby": r"block-encoding|polynomial|1-norm|\\lambda|sublinear",
-        "exempt_if_nearby": r"historical|stale|previously|retired|was",
+        # lambda_T / lambda_H exponents (the Avery cost comparison, LiH and H2) are different quantities
+        # (added 2026-11-27; discrimination proved against a planted 2.5 at the validated-CI locus).
+        "exempt_if_nearby": r"historical|stale|previously|retired|was|\\lambda_T|\\lambda_H",
         "files": ["papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex"],
     },
 ]

@@ -122,7 +122,7 @@ effective repulsive barrier.
 
 PK is the framework's accuracy bottleneck.  At $l_{\max} = 2$ (the
 optimal operating point), LiH achieves 5.3\% $R_{\rm eq}$ error;
-BeH$_2$ gives 11.7\%; H$_2$O gives 19.4\%.  These errors are
+BeH$_2$ gives about 18\%; H$_2$O gives 19.4\%.  These errors are
 structural, not numerical: the $l_{\max}$ divergence
 ($+0.30$--$0.37$~bohr per unit $l_{\max}$, Paper~17) is confirmed to
 originate in PK overcounting, not in the adiabatic approximation
@@ -1366,7 +1366,7 @@ System & Blocks & $Q$ & Composed & Balanced & Pauli & $\lambda_\text{comp}$ & $\
 \hline
 LiH    & 2 & 30 & 838   & 2,726 & 3.25$\times$ & 38.6  & 78.2  \\
 BeH$_2$ & 3 & 50 & 1,396 & 8,868 & 6.35$\times$ & 374.9 & 323.4 \\
-H$_2$O & 5 & 70 & 1,954 & 19,742 & 10.10$\times$ & 372.5$^\dagger$ / 28,061.9 & 1,612.0 \\
+H$_2$O & 5 & 70 & 1,954 & 19,794 & 10.13$\times$ & 372.5$^\dagger$ / 28,061.9 & 1,614.7 \\
 \hline
 \end{tabular}
 \caption{Balanced coupled resource census, re-measured 2026-09-01
@@ -1375,7 +1375,11 @@ equilibrium geometry.  Pauli counts include the identity term and
 1-norms are identity-inclusive (the composed-with-PK total is only
 available that way).  $^\dagger$H$_2$O composed electronic-only (PK
 partitioned).  Retired pair-diagonal figures: LiH $334/878/37.3/74.1$,
-BeH$_2$ $556/2{,}652/354.9/304.7$, H$_2$O $778/5{,}798/361/28{,}053/1{,}509.3$.}
+BeH$_2$ $556/2{,}652/354.9/304.7$, H$_2$O $778/5{,}798/361/28{,}053/1{,}509.3$.
+The H$_2$O balanced cells were re-measured 2026-11-27, after the builder
+was found adding its off-axis cross-centre $V_{ne}$ in the real
+spherical-harmonic basis to ERIs in the complex-$m$ basis; retired:
+$19{,}742$ Pauli, $1{,}612.0$~Ha.  The collinear rows did not move.}
 \label{tab:balanced_census}
 \end{table}
 
@@ -1392,7 +1396,14 @@ $D$-matrix rotation of the real spherical harmonic basis: compute
 $V_{ne}$ in the $z$-frame aligned with each bond vector, then rotate
 via block-diagonal $D \cdot V_z \cdot D^T$ where $D$ is the rotation
 matrix for real spherical harmonics (identity for $l = 0$, Cartesian
-rotation permuted to $m = (-1, 0, 1)$ ordering for $l = 1$).  FCI is
+rotation permuted to $m = (-1, 0, 1)$ ordering for $l = 1$), and finally
+transform the rotated block from the real to the complex-$m$ basis,
+$U^{\mathsf T} V U^{*}$ with $U$ the unitary that expands each real
+harmonic in complex ones, $|{\rm real}_a\rangle = \sum_p U_{ap}|{\rm complex}_p\rangle$, because the
+orbital labels and the ERIs are in the complex-$m$ basis.  (That last
+step was missing until 2026-11-27, so the real-basis $V_{ne}$ was added to
+complex-basis ERIs for every non-collinear molecule; for H$_2$O it moved
+the Pauli count by $52$ terms and the 1-norm by $0.17\%$.)  FCI is
 infeasible for H$_2$O (10 electrons, $Q = 70$).  The lone pair
 $V_{ne}$ integrals are well-behaved: all traces are below 3~Ha per
 nucleus, confirming that the multipole expansion does not produce
@@ -1400,11 +1411,12 @@ unphysical couplings for lone pair blocks.
 
 The Pauli ratio (balanced/composed) grows with block count:
 $3.25\times$ (2-block LiH) $\to$ $6.35\times$ (3-block BeH$_2$)
-$\to$ $10.10\times$ (5-block H$_2$O), because each block pair adds
+$\to$ $10.13\times$ (5-block H$_2$O), because each block pair adds
 cross-block ERIs and cross-center $V_{ne}$ terms.  The growth is
 sub-\emph{quadratic} in the block count over these three systems
-($\sim B^{1.24}$---slightly super-linear;\ the per-block increment
-\emph{decelerates}, $3.10$ then $1.88$ per block), so an $O(B^2)$ envelope
+($\sim B^{1.23}$, a least-squares log--log fit to the three points;
+the two-endpoint slope is $1.24$---slightly super-linear;\ the per-block increment
+\emph{decelerates}, $3.10$ then $1.89$ per block), so an $O(B^2)$ envelope
 is an upper bound rather than the measured trend.
 
 The 1-norm advantage is regime-dependent.  For VQE/NISQ applications
@@ -1414,7 +1426,7 @@ the 1-norm determines the number of Trotter steps, the balanced
 framework eliminates PK entirely.  This is decisive for molecules
 with large nuclear charges: H$_2$O's PK contributed 98.7\% of the
 total composed 1-norm (28,061.9~Ha), and the balanced 1-norm
-(1,612.0~Ha) is $17.4\times$ cheaper.  Even compared to the
+(1,614.7~Ha) is $17.4\times$ cheaper.  Even compared to the
 electronic-only composed 1-norm (372.5~Ha, with PK classically
 partitioned), the balanced 1-norm is $4.33\times$ higher---but the
 balanced Hamiltonian does not require the classical 1-RDM post-processing

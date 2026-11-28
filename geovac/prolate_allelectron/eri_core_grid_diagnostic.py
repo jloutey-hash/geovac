@@ -128,52 +128,52 @@ def run(N_grid: int, xi_max: float, log: IO[str]) -> Dict[str, List[float]]:
         print(s, flush=True)
         log.write(s + "\n")
 
-    mp.dps = 40
-    ex_cccc = float(mpf(5) * mpf(ZC) / 8)
-    ex_vvvv = float(mpf(5) * mpf(ZV) / 8)
-    ex_ccvv = float(exact_cross(ZC, ZV))
-    ex_cvcv = float(exact_overlap_self(ZC, ZV))
+    with mp.workdps(40):
+        ex_cccc = float(mpf(5) * mpf(ZC) / 8)
+        ex_vvvv = float(mpf(5) * mpf(ZV) / 8)
+        ex_ccvv = float(exact_cross(ZC, ZV))
+        ex_cvcv = float(exact_overlap_self(ZC, ZV))
 
-    out(f"=== ERI core-grid R-accuracy diagnostic  (N_grid={N_grid}, xi_max={xi_max}) ===")
-    out(f"  zc={ZC:.4f} (tight Li core)   zv={ZV:.4f} (diffuse valence)")
-    out(f"  EXACT refs (R-independent):  (cc|cc)={ex_cccc:.6f}  (cc|vv)={ex_ccvv:.6f}"
-        f"  (cv|cv)={ex_cvcv:.6f}  (vv|vv)={ex_vvvv:.6f}  Ha")
-    out("")
-    hdr = (f"  {'R':>6} | {'(cc|cc)':>11} {'d_exact':>9} | {'(cc|vv)':>11} | "
-           f"{'(cv|cv)':>11} | {'(vv|vv)':>11} | {'gridN_c':>9} {'gridN_v':>8}")
-    out(hdr)
-    out("  " + "-" * (len(hdr) - 2))
+        out(f"=== ERI core-grid R-accuracy diagnostic  (N_grid={N_grid}, xi_max={xi_max}) ===")
+        out(f"  zc={ZC:.4f} (tight Li core)   zv={ZV:.4f} (diffuse valence)")
+        out(f"  EXACT refs (R-independent):  (cc|cc)={ex_cccc:.6f}  (cc|vv)={ex_ccvv:.6f}"
+            f"  (cv|cv)={ex_cvcv:.6f}  (vv|vv)={ex_vvvv:.6f}  Ha")
+        out("")
+        hdr = (f"  {'R':>6} | {'(cc|cc)':>11} {'d_exact':>9} | {'(cc|vv)':>11} | "
+               f"{'(cv|cv)':>11} | {'(vv|vv)':>11} | {'gridN_c':>9} {'gridN_v':>8}")
+        out(hdr)
+        out("  " + "-" * (len(hdr) - 2))
 
-    vals = {k: [] for k in ('cccc', 'ccvv', 'cvcv', 'vvvv', 'Nc', 'Nv')}
-    for R in R_LIST:
-        c = sto_orbital(ZC, R, N_grid, xi_max)
-        v = sto_orbital(ZV, R, N_grid, xi_max)
-        cccc, ccvv, cvcv, vvvv = eri_classes(c, v)
-        Nc, Nv = grid_norm(c), grid_norm(v)
-        for k, x in zip(('cccc', 'ccvv', 'cvcv', 'vvvv', 'Nc', 'Nv'),
-                        (cccc, ccvv, cvcv, vvvv, Nc, Nv)):
-            vals[k].append(x)
-        d_cccc = (cccc - ex_cccc) * 1e3   # mHa dev from exact
-        out(f"  {R:6.3f} | {cccc:11.6f} {d_cccc:8.2f}m | {ccvv:11.6f} | "
-            f"{cvcv:11.6f} | {vvvv:11.6f} | {Nc:9.5f} {Nv:8.5f}")
+        vals = {k: [] for k in ('cccc', 'ccvv', 'cvcv', 'vvvv', 'Nc', 'Nv')}
+        for R in R_LIST:
+            c = sto_orbital(ZC, R, N_grid, xi_max)
+            v = sto_orbital(ZV, R, N_grid, xi_max)
+            cccc, ccvv, cvcv, vvvv = eri_classes(c, v)
+            Nc, Nv = grid_norm(c), grid_norm(v)
+            for k, x in zip(('cccc', 'ccvv', 'cvcv', 'vvvv', 'Nc', 'Nv'),
+                            (cccc, ccvv, cvcv, vvvv, Nc, Nv)):
+                vals[k].append(x)
+            d_cccc = (cccc - ex_cccc) * 1e3   # mHa dev from exact
+            out(f"  {R:6.3f} | {cccc:11.6f} {d_cccc:8.2f}m | {ccvv:11.6f} | "
+                f"{cvcv:11.6f} | {vvvv:11.6f} | {Nc:9.5f} {Nv:8.5f}")
 
-    out("")
-    out("  R-SPREAD (max-min):")
-    labels = {'cccc': '(cc|cc)', 'ccvv': '(cc|vv)', 'cvcv': '(cv|cv)', 'vvvv': '(vv|vv)'}
-    exed = {'cccc': ex_cccc, 'ccvv': ex_ccvv, 'cvcv': ex_cvcv, 'vvvv': ex_vvvv}
-    for k in ('cccc', 'ccvv', 'cvcv', 'vvvv'):
-        arr = np.array(vals[k])
-        spread_mHa = (arr.max() - arr.min()) * 1e3
-        mean_dev_mHa = (arr.mean() - exed[k]) * 1e3
-        flag = ">> NEEDS ANALYTIC" if spread_mHa > 1.0 else ("ok(<0.1)" if spread_mHa < 0.1 else "borderline")
-        out(f"    {labels[k]:>9}:  spread = {spread_mHa:9.3f} mHa   "
-            f"mean_dev_from_exact = {mean_dev_mHa:9.3f} mHa   [{flag}]")
-    nc = np.array(vals['Nc']); nv = np.array(vals['Nv'])
-    out(f"    grid-norm chi_c: {nc.min():.5f}..{nc.max():.5f}  spread={float(nc.max()-nc.min()):.2e}"
-        f"   (analytic norm = 1; deviation = grid mis-resolution of the tight core)")
-    out(f"    grid-norm chi_v: {nv.min():.5f}..{nv.max():.5f}  spread={float(nv.max()-nv.min()):.2e}")
-    out("")
-    return vals
+        out("")
+        out("  R-SPREAD (max-min):")
+        labels = {'cccc': '(cc|cc)', 'ccvv': '(cc|vv)', 'cvcv': '(cv|cv)', 'vvvv': '(vv|vv)'}
+        exed = {'cccc': ex_cccc, 'ccvv': ex_ccvv, 'cvcv': ex_cvcv, 'vvvv': ex_vvvv}
+        for k in ('cccc', 'ccvv', 'cvcv', 'vvvv'):
+            arr = np.array(vals[k])
+            spread_mHa = (arr.max() - arr.min()) * 1e3
+            mean_dev_mHa = (arr.mean() - exed[k]) * 1e3
+            flag = ">> NEEDS ANALYTIC" if spread_mHa > 1.0 else ("ok(<0.1)" if spread_mHa < 0.1 else "borderline")
+            out(f"    {labels[k]:>9}:  spread = {spread_mHa:9.3f} mHa   "
+                f"mean_dev_from_exact = {mean_dev_mHa:9.3f} mHa   [{flag}]")
+        nc = np.array(vals['Nc']); nv = np.array(vals['Nv'])
+        out(f"    grid-norm chi_c: {nc.min():.5f}..{nc.max():.5f}  spread={float(nc.max()-nc.min()):.2e}"
+            f"   (analytic norm = 1; deviation = grid mis-resolution of the tight core)")
+        out(f"    grid-norm chi_v: {nv.min():.5f}..{nv.max():.5f}  spread={float(nv.max()-nv.min()):.2e}")
+        out("")
+        return vals
 
 
 if __name__ == '__main__':

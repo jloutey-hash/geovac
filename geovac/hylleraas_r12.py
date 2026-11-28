@@ -2096,6 +2096,11 @@ def optimize_alpha_for_state(
     basis : list of HylleraasBasisFn
     Z : float
     alpha_init : float
+        UNUSED -- accepted for API compatibility only. The minimiser is scipy's bounded
+        Brent method over ``alpha_range`` (``bounds=``), which has no start point: it begins
+        from its own golden-section interior point, so this value never changes the result
+        (a local minimum inside the bracket, not seeded by this value). Changing it changes
+        nothing; the bracket is what steers the optimum.
     alpha_range : (float, float)
     state_index : int
 
@@ -2339,7 +2344,11 @@ def compute_he_ground_state(
     Z : int
         Nuclear charge.
     alpha_init : float
-        Initial alpha guess.
+        Initial alpha guess. UNUSED -- accepted for API compatibility only. The minimiser is scipy's bounded
+        Brent method over ``alpha_range`` (``bounds=``), which has no start point: it begins
+        from its own golden-section interior point, so this value never changes the result
+        (a local minimum inside the bracket, not seeded by this value). Changing it changes
+        nothing; the bracket is what steers the optimum.
 
     Returns
     -------
@@ -2377,6 +2386,11 @@ def compute_he_2s_singlet_triplet(
         "omega_N" (total degree N).
     Z : int
     alpha_init : float
+        UNUSED -- accepted for API compatibility only. The minimiser is scipy's bounded
+        Brent method over ``alpha_range`` (``bounds=``), which has no start point: it begins
+        from its own golden-section interior point, so this value never changes the result
+        (a local minimum inside the bracket, not seeded by this value). Changing it changes
+        nothing; the bracket is what steers the optimum.
 
     Returns
     -------
@@ -2451,6 +2465,11 @@ def _solve_he_triplet(
     basis_specs : list of (l, m, n) for the triplet basis.
     Z : float
     alpha_init : float
+        UNUSED -- accepted for API compatibility only. The minimiser is scipy's bounded
+        Brent method over ``alpha_range`` (``bounds=``), which has no start point: it begins
+        from its own golden-section interior point, so this value never changes the result
+        (a local minimum inside the bracket, not seeded by this value). Changing it changes
+        nothing; the bracket is what steers the optimum.
 
     Returns
     -------

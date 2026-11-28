@@ -4,8 +4,8 @@
     "M": 15,
     "Q": 30,
     "R": 3.015,
-    "n_pauli_composed": 334,
-    "n_pauli_balanced": 878,
+    "n_pauli_composed": 838,
+    "n_pauli_balanced": 2726,
     "sub_block_boundaries": [
       10,
       20
@@ -14,14 +14,14 @@
       {
         "cut": 10,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       },
       {
         "cut": 20,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       }
     ]
   },
@@ -30,8 +30,8 @@
     "M": 25,
     "Q": 50,
     "R": 2.539,
-    "n_pauli_composed": 556,
-    "n_pauli_balanced": 2652,
+    "n_pauli_composed": 1396,
+    "n_pauli_balanced": 8868,
     "sub_block_boundaries": [
       10,
       20,
@@ -42,26 +42,26 @@
       {
         "cut": 10,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       },
       {
         "cut": 20,
         "chi_composed": 2,
-        "chi_balanced": 16,
-        "lift": 14
+        "chi_balanced": 32,
+        "lift": 30
       },
       {
         "cut": 30,
         "chi_composed": 2,
-        "chi_balanced": 16,
-        "lift": 14
+        "chi_balanced": 32,
+        "lift": 30
       },
       {
         "cut": 40,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       }
     ]
   },
@@ -70,8 +70,8 @@
     "M": 35,
     "Q": 70,
     "R": 1.808,
-    "n_pauli_composed": 778,
-    "n_pauli_balanced": 5798,
+    "n_pauli_composed": 1954,
+    "n_pauli_balanced": 19794,
     "sub_block_boundaries": [
       10,
       20,
@@ -84,38 +84,38 @@
       {
         "cut": 10,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       },
       {
         "cut": 20,
         "chi_composed": 2,
-        "chi_balanced": 16,
-        "lift": 14
+        "chi_balanced": 32,
+        "lift": 30
       },
       {
         "cut": 30,
         "chi_composed": 2,
-        "chi_balanced": 16,
-        "lift": 14
+        "chi_balanced": 32,
+        "lift": 30
       },
       {
         "cut": 40,
         "chi_composed": 2,
-        "chi_balanced": 16,
-        "lift": 14
+        "chi_balanced": 32,
+        "lift": 30
       },
       {
         "cut": 50,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       },
       {
         "cut": 60,
         "chi_composed": 2,
-        "chi_balanced": 9,
-        "lift": 7
+        "chi_balanced": 17,
+        "lift": 15
       }
     ]
   }

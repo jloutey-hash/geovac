@@ -179,7 +179,8 @@ def characteristic_polynomial(
     n_quad : int
         Quadrature points for coupling matrix.
     rationalize : bool
-        If True, attempt to rationalize matrix entries.
+        Must be True (default): rationalization is always attempted, with an
+        automatic float fallback. False raises NotImplementedError.
     tol : float
         Tolerance for rationalization.
 
@@ -201,6 +202,11 @@ def characteristic_polynomial(
     """
     if not HAS_SYMPY:
         raise ImportError("SymPy is required for algebraic curve computation")
+    if not rationalize:
+        raise NotImplementedError(
+            "characteristic_polynomial always rationalizes (float fallback is "
+            "automatic per entry); rationalize=False is not implemented"
+        )
 
     R_sym = Symbol('R')
     mu_sym = Symbol('mu')
@@ -434,6 +440,10 @@ def explicit_mu_lmax0(
     """
     if not HAS_SYMPY:
         raise ImportError("SymPy is required")
+    if n_basis != 1:
+        raise NotImplementedError(
+            f"explicit_mu_lmax0 is the n_basis=1 closed form only; got n_basis={n_basis}"
+        )
 
     R_sym = Symbol('R')
 

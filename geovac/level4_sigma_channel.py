@@ -125,7 +125,9 @@ def _ee_repulsion_averaged(
     alpha : ndarray of shape (n_alpha,)
         Correlation angle grid points.
     n_quad : int
-        Quadrature points per angular dimension.
+        UNUSED -- accepted for signature symmetry with the nuclear-attraction
+        helper. The l1=l2=0 projection is the closed form 1/max(cos a, sin a),
+        so no quadrature is performed and this value never affects the result.
 
     Returns
     -------

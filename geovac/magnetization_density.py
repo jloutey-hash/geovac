@@ -142,10 +142,12 @@ References
 * Phase B-W1b-diag, Phase C-W1a-physics and Phase C-W1b-operator records
   (CHANGELOG v2.31.0; backing test tests/test_magnetization_density.py)
 * W1b recoil-mixing extension (May 2026): CHANGELOG v2.32.1
-* Calc Track rZG-Extended diagnostic (debug/calc_track_rZG_extended_memo.md)
+* Calc Track rZG-Extended diagnostic (debug/calc_track_rZG_extended_memo.md (debug/ snapshot, pruned over time))
 
 Author: GeoVac Development Team (Phase C-W1b-operator + recoil-mixing extension)
 Date: May 2026
+
+Backs: Paper 34 (nuclear charge-density correction); Paper 23 (cross-register V_eN subsection).
 """
 
 from __future__ import annotations

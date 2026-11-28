@@ -8,7 +8,7 @@ chirality chains (j = l + 1/2 AND j = l - 1/2).
 Motivation
 ==========
 
-WH1-R3.2 (debug/wh1_r32_spinor_lift_memo.md) lifted the truncated
+WH1-R3.2 (CHANGELOG v2.27.3) lifted the truncated
 operator system from scalar to the Weyl sector of the Camporesi-Higuchi
 spinor bundle on S^3 and found two obstructions of that model:
 
@@ -254,11 +254,13 @@ R. Camporesi & A. Higuchi, "On the eigenfunctions of the Dirac operator
 on spheres and real hyperbolic spaces", J. Geom. Phys. 20 (1996) 1-18.
 
 GeoVac sprint records:
-- R3.2 memo: debug/wh1_r32_spinor_lift_memo.md
+- R3.2 record: CHANGELOG v2.27.3
 - TS-A GH-convergence sketch: CHANGELOG v2.27.3 (R3.5 closure also v2.27.3)
 - Paper 32 §3.3: papers/group1_operator_algebras/paper_32_spectral_triple.tex
 - Operator system: geovac/operator_system.py
 - Spinor (Weyl) operator system: geovac/spinor_operator_system.py
+
+Backs: Paper 32 (the Dirac operator D_GV subsection).
 """
 
 from __future__ import annotations

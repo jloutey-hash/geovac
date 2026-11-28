@@ -133,10 +133,12 @@ References
    GeoVac internal:
      papers/group1_operator_algebras/paper_32_spectral_triple.tex  Section III (def:H_GV)
      papers/group1_operator_algebras/paper_42_modular_hamiltonian_four_witness.tex
-     debug/sprint_l2a_scoping_memo.md   (Sprint L2-A audit)
-     debug/lorentzian_l0_audit_memo.md  (28-projection partition)
+     debug/sprint_l2a_scoping_memo.md (debug/ snapshot, pruned over time)   (Sprint L2-A audit)
+     debug/lorentzian_l0_audit_memo.md (debug/ snapshot, pruned over time)  (28-projection partition)
      geovac/full_dirac_operator_system.py  (spatial H_GV)
      geovac/modular_hamiltonian.py     (Riemannian Tomita J_TT, BW-alpha)
+
+Backs: Paper 44 (relation to the Krein-carrier section); Paper 42 (sec:conclusion).
 """
 
 from __future__ import annotations

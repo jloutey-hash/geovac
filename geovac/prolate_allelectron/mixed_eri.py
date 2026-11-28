@@ -1,7 +1,7 @@
 r"""Route C / C2 (the ONE hard new primitive): analytic, R-accurate two-center
 prolate core-valence ERIs for all-electron LiH.
 
-The C2 diagnostic (debug/track_logs/prolate_native_lih.md; debug/eri_core_grid_diagnostic.py)
+The C2 diagnostic (CHANGELOG v5.15.7; debug/eri_core_grid_diagnostic.py)
 showed grid ERIs are R-INACCURATE for tight-core densities: (cc|cc) swings 26 mHa
 across the bond range and sits +132 mHa off exact, (cc|vv)/(cv|cv) ~4 mHa / +21 mHa.
 That kills the all-electron increment-7 route (0.36 Ha core wall). C1 already showed
