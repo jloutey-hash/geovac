@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.21.5] - 2026-11-28
+
+Owed-list round: two guards built, Paper 8 QA criteria frozen, debug/ back under budget.
+
+### Added
+- `tests/test_paper62_fno_baseline.py` (slow, ~15 s): recomputes Paper 62's FNO point by an independent route (PySCF
+  integrals/RHF/MP2/CCSD(T), OpenFermion JW; no driver code): n* = 14 from both sides, E(14) to 2e-5 Ha, 39,535 Pauli
+  terms, 1-norm 419.0, and <HF|H_JW|HF> = RHF to 1e-8 (catches the core-fold constant and K scale the count is
+  blind to). Fire-tested 10 plants. PySCF 2.15.1 installed (official wheel); the test skips without it.
+- `tests/test_paper58_polyatomic_scope.py` (slow, ~7 min): reruns the noci_engine for Paper 58's polyatomic scope
+  numbers (M=7 RHF to two decimals, FCI anchors, M=19 BeH2/H2O R_eq and H2O angle within 0.1 of the printed values);
+  replaces the OWED archived-driver backing. Fire-tested 4 plants; second decimals at M=19 stay driver-only (they
+  depend on the fit bracket).
+- `docs/qa/paper_8.done.md` frozen (PI); `paper_8` gate scope + aliases in `debug/qa/qa_scopes.py`.
+
+### Fixed
+- `qa_scopes.py` selftest: `papers/synthesis/period_ladder.tex` belonged to no scope (invisible to every gate since
+  v6.7.45); added to the `synthesis` scope. Selftest PASS.
+- debug/ archive sweep (`debug/archive_sweep_2026_11_28.py`, cutoff 2026-11-24): 135 files to debug/archive/<arc>/,
+  nothing deleted, manifest `debug/archive/sweep_manifest_2026_11_28.json`; top level 669 -> 534 (budget 600). No
+  test or geovac file references a moved file; C14, C22 PASS; 13,135 tests collect.
+- Paper 62 Backing names the FNO guard; claim-matrix rows for both guards updated.
+
 ## [v6.21.4] - 2026-11-28
 
 Literature scan; Paper 62 matched-accuracy claim deflated by a pre-registered strongest-baseline test; credit fixes in

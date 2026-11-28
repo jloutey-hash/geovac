@@ -142,6 +142,8 @@ SCOPES: Dict[str, Dict[str, Sequence]] = {
             "synthesis/group4_quantum_computing_synthesis.tex",
             "synthesis/group5_qed_gauge_synthesis.tex",
             "synthesis/group6_precision_observations_synthesis.tex",
+            # added 2026-11-28: the period-ladder front door (v6.7.45) belonged to no scope
+            "synthesis/period_ladder.tex",
         ],
     },
     # Single-paper targets.  Paper 58's C9 target is its promotions in the
@@ -180,10 +182,15 @@ SCOPES: Dict[str, Dict[str, Sequence]] = {
     "paper_61": {"papers": [59, 61],
                  "extra": ["synthesis/group3_foundations_synthesis.tex",
                            "synthesis/group2_quantum_chemistry_synthesis.tex"]},
+    # Paper 8 (2026-11-28, PI-frozen DoD docs/qa/paper_8.done.md): a single-paper target that
+    # stays in group2; the group2 synthesis carries its footprint (C9 target).
+    "paper_8": {"papers": [8],
+                "extra": ["synthesis/group2_quantum_chemistry_synthesis.tex"]},
 }
 
 # Convenience aliases matching how the PI types the target.
 ALIASES = {
+    "paper 8": "paper_8", "paper8": "paper_8", "p8": "paper_8",
     "paper 58": "paper_58", "paper58": "paper_58", "p58": "paper_58",
     "paper 59": "paper_59", "paper59": "paper_59", "p59": "paper_59",
     "paper 60": "paper_60", "paper60": "paper_60", "p60": "paper_60",
