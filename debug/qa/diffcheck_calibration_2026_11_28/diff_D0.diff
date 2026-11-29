@@ -1,0 +1,354 @@
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -43,7 +43,8 @@
+ the cost of a documented binding failure for second-row diatomics
+ (the W1e wall, Papers~19/20~\cite{loutey_paper19,loutey_paper20}).
+ 
+-We settle the question of whether that trade was necessary.  Using exact
++We settle whether that trade could be avoided by using the genuine tensor
++untransformed.  Using exact
+ rational two-center machinery (Mulliken auxiliary functions $A_n$/$B_n$
+ for overlaps; a hydrogenic eigen-trick for cross-center one-body terms,
+ certified by an exact bra/ket identity holding entrywise), we census the
+@@ -84,7 +85,7 @@
+ rather than at spectroscopic level splittings---together with the census
+ that quantifies it.
+ 
+-Two re-readings follow.  First, the density previously attributed to
++Two re-readings follow.  First \textbf{[OBSERVATION]}, the density previously attributed to
+ L\"owdin orthogonalization need not have been orthogonalization's price: the
+ genuine tensor's own permitted density inflates by $\sim 15\times$ before any
+ transformation, so L\"owdin was paying a bill that was at least partly already owed.  Second \textbf{[OBSERVATION]}, four previously attempted
+@@ -126,7 +127,7 @@
+ radial integral at the core of the two-center direct-Coulomb $(AA|BB)$
+ repulsion closes in elementary form, as is classical (weight one, $\pi$-free, no
+ dilogarithm), so that block is not merely counted but \emph{decided}---all $195$
+-permitted entries proven nonzero by Lindemann--Weierstrass separation.
++permitted entries on the census configuration proven nonzero by Lindemann--Weierstrass separation.
+ \end{abstract}
+ 
+ \maketitle
+@@ -373,15 +374,17 @@
+ integral's closed form carries $E_1$, $\ln$ and Euler's $\gamma$
+ (Refs.~\cite{lesiuk2014a,lesiuk2014b}, which attribute the general exchange form to
+ Maslen and Trefry;\ for $1s$, Refs.~\cite{sugiura1927,ruedenberg1951}).  Those
+-references evaluate the hybrid class by one-dimensional quadrature;\ we did not find
+-its closed form stated.  What this paper adds is the census use:\ the
++Ref.~\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class by
++one-dimensional quadrature, to avoid the digital erosion of the analytical formulae,
++which exist~\cite{barnett_coulson1951}.  What this paper adds is the census use:\ the
+ classes decide which entries vanish.
+ 
+-\textbf{[SYMBOLIC]} Each class also obeys a linear differential equation in $R$
+-with integer polynomial coefficients;\ the transcendentals live only in its
++\textbf{[SYMBOLIC]} On the integrals computed below, each class also obeys a linear
++differential equation in $R$ with polynomial coefficients, integer at rational exponents;\ the transcendentals live only in its
+ solutions.  A differential equation in the internuclear distance is prior
+ art for the two-electron integrals:\ Pachucki obtains the master integral
+-with correlated exponentials from a second-order one~\cite{pachucki2009}.
++(exponentials in the electron--nucleus distances, single inverse powers of all
++distances) from a second-order one~\cite{pachucki2009}.
+ What is recorded here is the homogeneous operator of each class, its order
+ and its singular points.  For $1s$ orbitals on a panel of exponents, the operator's order is
+ the number of distinct decay rates of the closed form, counting the rate $0$ of
+@@ -389,7 +392,7 @@
+ $(R^2+3R+3)\,d/dR+R(R+1)$, and $(AA|BB)$ has order $2$ at equal exponents and
+ $3$ otherwise.  In every case $R=0$ is a regular singular point with integer
+ exponents, $R=\infty$ is irregular of rank one with the decay rates as its
+-characteristic roots, and every other finite singular point is apparent.  The
++characteristic roots, and every other finite singular point reads as apparent.  The
+ solution of the $(AA|BB)$ operator analytic at $R=0$ and normalized to $5/8$
+ reproduces, from the operator alone, the odd terms $(2/315)R^7+(16/14175)R^9$, members of the second, non-even
+ family of terms that Ref.~\cite{silverstone1967} identified.  Only the exchange class has a
+@@ -402,8 +405,8 @@
+ and degree $16$ at both pairs.  It annihilates the exact series on $121$ orders the fit did not
+ use, it is recovered by an independent fit on a further prime, and its Frobenius solution
+ matches the exchange integral computed independently to $10^{-81}$ at $R=1.4$ and $3.015$.  Its
+-singular structure is the equal-exponent one, split.  Every finite nonzero singular point is
+-apparent.  $R=0$ is regular singular with exponents $-1$ (twice), $0$, $1$, $2$, $3$, $4$, $6$, $9$, and
++singular structure is the equal-exponent one, split.  Every finite nonzero singular point
++reads as apparent.  $R=0$ is regular singular with exponents $-1$ (twice), $0$, $1$, $2$, $3$, $4$, $6$, $9$, and
+ the integral carries $(8/3375)\,a^5b^5R^9\ln R$:\ the equal-exponent coefficient with
+ $\zeta^{10}$ replaced by $a^5b^5$ (predicted before computing).  The rates at infinity are
+ $-(a+b)$, $2a$, $2b$, $0$ (twice), $-2a$ and $-2b$ (twice each).  The rates that coincide at
+@@ -497,7 +500,7 @@
+ spans them (an exact, $\gamma_E$-free determinant), so the order is exactly $4$ at every $a=b$,
+ for $1s$ and for each of the six integrals of this and the next paragraph.  At $(a,b)=(1,2)$ the order is $9$, as for $1s$.  Only the degree rises:\ $16$ and $9$ at $(1,1)$ and $34$ and $25$ at $(1,2)$, against $8$ at
+ $(1,1)$ and $16$ at $(1,2)$ for $1s$.  The rates at infinity are the $1s$ ones, with no rate $\pm(a-b)$, and every
+-finite nonzero singular point is apparent.  At $R=0$ the logarithm starts at $R^{11}\ln R$,
++finite nonzero singular point reads as apparent.  At $R=0$ the logarithm starts at $R^{11}\ln R$,
+ and its coefficient at $(1,2)$ is exactly $32$ times that at $(1,1)$ in both families,
+ the factor $b^5$ of the scaling $a^7b^5$ suggested before computing ($a=1$ at both
+ pairs, so the power of $a$ is untested).  Each operator is reconstructed over
+@@ -565,7 +568,7 @@
+ \texttt{tests/test\_paper58\_hybrid\_every\_ratio.py} and
+ \texttt{tests/test\_paper58\_hybrid\_every\_ratio\_panel.py}).  Every operator is regular singular at
+ $R = 0$ with integer exponents, irregular of rank one at infinity with the rates as
+-characteristic roots, and apparent at every other finite singular point;\ no integral
++characteristic roots, and reads as apparent at every other finite singular point;\ no integral
+ carries $\ln R$ at $R = 0$.  The operator of a hybrid that carries $E_1$ does have one
+ logarithmic solution there (the $E_1$ atom's own), so the absence of a logarithm is a
+ property of the integral, not of its operator.  \textbf{[PRIOR ART]} The one-electron
+@@ -580,7 +583,8 @@
+ the Neumann series does not terminate there), for $1s$, one $2p$ or $3d$ orbital against $1s$,
+ and $2p$ on both centres;\
+ the order is proved least for exchange (exactly $9$ for every $a\neq b$ in the seven cases above,
+-exactly $4$ at $a=b$), for every exponential-only integral, for every $L\ge1$ hybrid of the panel at every exponent;\ the finite singular points are read modulo primes, with the log test run only on linear
++exactly $4$ at $a=b$), for every exponential-only integral, for every $L\ge1$ hybrid of the panel at every exponent
++(six of the ten without a separate review);\ the finite singular points are read modulo primes, with the log test run only on linear
+ factors (\texttt{tests/test\_paper58\_r\_operators.py},
+ \texttt{tests/test\_paper58\_row8\_l2.py}, \texttt{tests/test\_paper58\_exact\_order.py},
+ \texttt{tests/test\_paper58\_minimal\_order.py}).
+@@ -602,14 +606,14 @@
+ any $\sigma$ tested.  So the seed sets above form a weight-one filtration
+ for every Neumann term, and for the whole integral at equal exponents, where the
+ exchange series stops.  At unequal exponents it does not stop, and the sum
+-carries the two-center master integral $f_0$.  \textbf{[SYMBOLIC PROOF]} For $0<a<b$ it is a
+-two-fold iterated integral,
++carries the two-center master integral $f_0$.  By Pachucki's Eqs.~(62)--(63)~\cite{pachucki2009},
++for $0<a<b$ it is a two-fold iterated integral,
+ \begin{equation*}
+ f_0(R)=c\sum_{i=1}^{6}k_i\int_R^\infty e^{\lambda_is}\,\mathrm{Ei}(\mu_is)\,\frac{ds}{s}
+ +c\ln\frac{a+b}{b-a}\,\bigl[E_1(2bR)-E_1(2aR)\bigr],\qquad c=\frac{1}{2(a^2-b^2)},
+ \end{equation*}
+-with the six $(k_i,\lambda_i,\mu_i)$ of Pachucki's equation for its derivative~\cite{pachucki2009},
+-and each term has an explicit closed form in $\mathrm{Ein}$, $\sum_k x^k/(k^2k!)$ and the double
++with the six $(k_i,\lambda_i,\mu_i)$ of his Eq.~(63).  \textbf{[SYMBOLIC PROOF]} Each term
++has an explicit closed form in $\mathrm{Ein}$, $\sum_k x^k/(k^2k!)$ and the double
+ series $\sum_{j\ge0,k\ge1}x^jy^k/(j!\,k\,k!\,(j+k))$, plus a constant in $\gamma_E$, $\pi^2$ and
+ dilogarithm values (with $\ln R$ and $\ln^2R$);\ the constants cancel, because $f_0(0)=0$.  It is not a linear
+ combination, with coefficients rational in $R$, of $e^{\omega R}$, $e^{\omega R}\ln R$ and
+@@ -650,7 +654,7 @@
+ the same separation the $S$ and $h$ rows are decided by, applied to a
+ class that now has the closed form to support it.
+ 
+-The hybrid and exchange classes do not follow: they carry
++The hybrid class with an $L\ge1$ same-centre pair and the exchange class do not follow:\ they carry
+ $\{E_1, \ln\}$ and, per Neumann term, $\{E_1, \ln, \gamma\}$ respectively, and would need an
+ independence argument over those seeds' values at fixed $R$, which we have not attempted.
+ 
+@@ -728,12 +732,12 @@
+ separates at any algebraic $R$.  The cross classes carry $E_1(\mu R)$ (hybrid
+ and exchange) and, for the exchange class, a standalone Euler $\gamma$ that
+ survives assembly at every $\tau$.  Deciding an entry's vanishing at a fixed
+-$R$ then requires those seed \emph{values} to be linearly independent---and
+-$E_1$-value independence at algebraic points is an open problem of
+-transcendence theory, while $\gamma$ is not known even to be irrational.
+-That is a genuine obstruction in principle, not ordinary work, and it draws
+-a \emph{categorical} line---$(AA|BB)$ decidable, the $E_1/\gamma$ classes
+-not---rather than the gradient the weight-one filtration alone suggests.
++$R$ splits in two.  A nonzero entry can be certified nonzero by a bounded
++evaluation;\ certifying an exact zero requires those seed \emph{values} to be
++linearly independent---and $E_1$-value independence at algebraic points is an
++open problem of transcendence theory, while $\gamma$ is not known even to be
++irrational.  So for the $E_1/\gamma$ classes the obstruction bites only on an
++entry that is exactly zero.
+ 
+ What \emph{is} available now is one rung weaker and unconditional.  The seed
+ \emph{functions} $\{1, e^{-\lambda R}, E_1(\mu R), \ln R\}$ are linearly
+@@ -747,12 +751,15 @@
+ special $R$;\ at unequal exponents the seven exchange integrals of Sec.~\ref{sec:census} lie
+ in the nine-function span, whose members are independent, so the same holds for them.  With the Gaussian corroboration above already showing the
+ permitted entries generically nonzero, the honest position for the cross
+-classes is: functionally nonvanishing (unconditional, within that scope), generically nonzero
++classes is: functionally nonvanishing unless an entry's grouped coefficients vanish
++(not checked entry by entry), generically nonzero
+ (measured), and pointwise-\textsc{decidable} only \emph{conditional} on a
+ Schanuel-type independence hypothesis for the $E_1$ and $\gamma$ values (and, for exchange at
+ unequal exponents, the values of the master integral $f_0$, not classified here).  That
+-is materially better than counted, and blocked from decided by open
+-transcendence rather than by missing labour.
++is materially better than counted.  Deciding the block at the census
++configuration needs a certified evaluation of each cross-class entry, not
++done here;\ open transcendence would block it only at an entry that is exactly
++zero.
+ 
+ \emph{Beyond two centres (scope).}  The two-body
+ three-centre integral $(XY|XZ)$---two two-centre densities sharing one centre
+@@ -771,10 +778,10 @@
+ core leaves the polylogarithm hierarchy for genus-one elliptic transcendentals;\ at two
+ centres the exchange integrals still close term by term, while for $(XY|XZ)$,
+ as a function of the bond angle, the integrated value leaves the two-centre class, assuming its constants linearly independent (Paper~59).
+-  It is reported here as scope; the method and the
+-elliptic identification are numerical (momentum-space evaluation validated
+-against an independent Gaussian reference to $\sim\!10^{-14}$, and the elliptic
+-period verified to $31$ digits), not a closed form.
++  It is reported here as scope;\ the elliptic identification is Paper~59's, and
++the momentum-space evaluation (validated against an independent Gaussian
++reference to $\sim\!10^{-14}$, the elliptic period verified to $31$ digits) is
++numerical, not a closed form.
+ 
+ What the build does settle is narrower, and worth stating because it is
+ exactly the sector this paper's mechanism concerns.  The classes in which
+@@ -791,7 +798,7 @@
+ 
+ \emph{The two halves compose.}  The census machinery of
+ Sec.~\ref{sec:census} supplies exact two-centre $S$ and $h$---the
+-Mulliken/Ruedenberg auxiliary route and the hydrogenic eigen-trick---and
++Mulliken/Roothaan auxiliary route and the hydrogenic eigen-trick---and
+ named the missing two-centre electron-repulsion engine as its one gap.
+ With that engine supplied, the three ingredients now compose into a
+ complete calculation carrying no Gaussian fit anywhere.  Verified on
+@@ -873,9 +880,7 @@
+ scale:\ the largest overlap is $0.52$ and the largest one-body entry is
+ $0.80$~Ha.  These are \emph{maxima}, not a range---the census block also
+ contains much smaller entries (the smallest overlap is $0.011$, on the
+-$(2p_{0}, 2p_{0})$ pair).  An earlier statement of them as intervals
+-$0.08$--$0.52$ and $0.19$--$0.80$ took its lower ends from an inconsistent
+-subset of the census pairs and was incorrect.  For
++$(2p_{0}, 2p_{0})$ pair).  For
+ scale, the entire NaH bond is under $2$~eV, so individual entries in the
+ dense part of the tensor exceed the binding energy being computed.  They
+ are not droppable as small corrections---an independent quantification of
+@@ -913,7 +918,8 @@
+ \item[(ii)] No $l$-selection rule holds between basis functions on
+ different centers.  More strongly, the cross-center support is \emph{full}
+ in $l$ at fixed $m$:\ the re-expansion does not terminate, so every
+-admissible $l$ couples.
++admissible $l$ couples generically in $R$ (an exact zero occurs only at
++isolated $R$).
+ \item[(iii)] Of the per-center $SO(3)$ labels, only those of the common
+ axial subgroup $U(1) \cong SO(2)$ survive cross-center; by Pontryagin
+ duality its characters are the integers, so the surviving \emph{cross-center}
+@@ -1026,8 +1032,9 @@
+ 
+ \begin{corollary}[Sparsity budget from the point group]
+ \label{cor:point_group}
+-For a molecule with point group $G$, label-generated angular sparsity is
+-bounded by the grading available from the abelian structure of $G$.
++For a molecule with point group $G$, cross-center label-generated angular
++sparsity among the continuous per-center labels is bounded by the grading
++available from the abelian structure of $G$.
+ Linear molecules ($C_{\infty v}$, $D_{\infty h}$) carry a continuous
+ $U(1)$ and therefore a $\mathbb{Z}$ grading, worth a multiplicative
+ factor.  Bent molecules carry only a finite point group and therefore a
+@@ -1067,9 +1074,9 @@
+ we did not anticipate, reported as
+ Observation~\ref{obs:permutation_cost} below.
+ 
+-The measured factors of $3.4$ and $5.4$ for the $m$-rule at the bases of
+-Sec.~\ref{sec:census} are the $\mathbb{Z}$-grading case of
+-Corollary~\ref{cor:point_group}.  They are exact and structural, and they are
++The measured factors of $3.4$ and $5.4$ at the bases of
++Sec.~\ref{sec:census} combine the cross-center $m$-rule, the $\mathbb{Z}$-grading
++case of Corollary~\ref{cor:point_group}, with same-center Gaunt selection.  They are exact and structural, and they are
+ constant factors---not the exactly-linear-in-$Q$ Pauli-count story
+ ($N_{\mathrm{Pauli}} = 27.90 \times Q$ across molecules at fixed
+ basis, Paper~14) the framework's qubit results rest on.
+@@ -1087,8 +1094,9 @@
+ symmetry statement this is the continuous breaking of the united-atom
+ $O(4)$ degeneracy;\ the continuous adiabatic terms of the two-center
+ Coulomb problem are the subject of Solov'ev's hidden-crossings
+-program~\cite{solovev2005,grozdanov_solovev1991}, which connects the
+-united- and separated-atom limits through that same $O(4)$ symmetry.
++program~\cite{solovev2005,grozdanov_solovev1991}, which treats the
++united- and separated-atom limits of dynamical adiabatic states, using the
++$O(4)$ symmetry of Coulomb bound states in the separated-atom limit.
+ What the front below adds to that program is a \emph{metric} for the
+ transition---a projector-commutator criterion and a measured decay-length
+ law---not the qualitative fact of a continuous connection.)  This section
+@@ -1329,12 +1337,8 @@
+ genuine tensor's own permitted-density inflation over the builder is
+ $\sim 15\times$ (a counted permitted-entry ratio on a $Z_A = 3$/$Z_B = 1$
+ hydrogenic census) before any transformation, so that inflation need not
+-have been orthogonalization's price:\ the untransformed tensor never
+-possessed the sparsity L\"owdin was said to destroy.
+-
+-This matters because it removes an entire class of proposed remedies.
+-Any scheme whose premise is ``avoid the transformation and keep the
+-sparsity'' is answering a question that was mis-posed.
++have been orthogonalization's price:\ L\"owdin was paying a bill that was
++at least partly already owed.
+ 
+ \subsection{Cost conservation}
+ 
+@@ -1356,8 +1360,8 @@
+ exactly this relocation:\ the direct map produces up to $M^{3}$ (one-body)
+ and $M^{6}$ (two-body) Pauli strings against the orthogonal
+ $M^{2}$/$M^{4}$, and a biorthogonal reformulation recovers $M^{2}$/$M^{4}$
+-only by proliferating non-Hermitian, asymmetric integrals to compute and
+-store---the cost moved, not removed;
++at a slightly higher overhead of non-symmetric integrals to compute and
++store;
+ \item into a \textbf{high-symmetry embedding} (hyperspherical Level~4N):
+ angular basis requirement explodes---LiH at $63.5\%$ $R_{\rm eq}$ error
+ with $l_{\max} = 2$ genuinely insufficient;
+@@ -1448,18 +1452,17 @@
+ were FCI and DMRG in an orthogonal second-quantized space, whereas this is
+ three non-orthogonal determinants.  That asymmetry is what makes the
+ inference go through---binding appears with \emph{less} correlation, so
+-correlation cannot have been what was missing.
++on this system correlation cannot have been what was missing.
+ 
+ The construction is all-electron 12-electron NaH with
+ $\mathrm{Na}\{1s, 2s, 2p \times 3, 3s\}$ and $\mathrm{H}\{1s\}$
+ ($M = 7$ spatial orbitals), non-orthogonal determinants built from
+-fragment-native orbitals~\cite{thom2009, sundstrom2014}, and general-$N$
++fragment-native orbitals (a non-orthogonal CI~\cite{thom2009, sundstrom2014}), and general-$N$
+ non-orthogonal Slater--Condon evaluation by L\"owdin
+ cofactors~\cite{lowdin1955}.  Orbital exponents were optimized on
+ the \emph{isolated} Na atom only ($E(\mathrm{Na}) = -161.0845$~Ha with
+-these expansions;\ the $35$~mHa gap to a Clementi minimal-STO reference of
+-$\approx -161.12$ is the expansions, not the exponents, since converged
+-least-squares fits at the same exponents give $-161.119$~Ha), with
++these expansions;\ converged least-squares fits at the same exponents give
++$-161.119$~Ha, so the gap is the expansions, not the exponents), with
+ hydrogen at $\zeta = 1$, so the molecular curve is a fragment prediction
+ rather than a fit.  \textbf{[MEASURED]} The shape choice moves the
+ non-orthogonal rows of Table~\ref{tab:nah} by about a percent, the
+@@ -1525,7 +1528,7 @@
+ The L\"owdin comparators are the informative rows.  Orthogonalizing the
+ orbitals and truncating to the \emph{same} number of determinants retains
+ $11.6\%$ of the binding, and the two-determinant case is destroyed
+-outright.  Because the complete space is bit-identically the same either
++outright.  Because the complete space agrees to machine precision either
+ way, the damage is specific to \emph{truncated} spaces.  The four-electron
+ LiH case replicates this at $15.0\%$ and destroyed, respectively.
+ 
+@@ -1533,19 +1536,19 @@
+ \label{obs:truncation}
+ Orthogonalization is span-preserving and therefore harmless on the
+ complete space, and severely harmful on truncated subspaces built from
+-physically meaningful fragment structures.  A qubit register only ever
+-represents a truncated space.
++physically meaningful fragment structures, such as a few-determinant
++ansatz.
+ \end{observation}
+ 
+ Observation~\ref{obs:truncation} holds at four and twelve electrons,
+-first and second row, with and without $p$ orbitals---the four-electron
+-leg pinned by test, the twelve-electron leg on the exploratory driver.  We
++first and second row, with and without $p$ orbitals---both legs pinned by
++test.  We
+ expect it to generalize, and it is cheap to falsify.
+ 
+ The mechanism is also visible at \emph{fixed} geometry, without reference
+ to a dissociation limit, which makes it the cleanest form to check.  On
+ LiH at $R = 3.25\,a_0$ in a three-orbital fitted-Slater basis, against a
+-complete-space FCI of $-8.887049$~Ha: three fragment-native determinants
++complete-space electronic FCI of $-8.887049$~Ha: three fragment-native determinants
+ land $+1.32$~mHa above it, while the \emph{same three} determinants built
+ on L\"owdin-orthogonalized orbitals land $+40.52$~mHa above---a
+ $30.6\times$ larger error at identical determinant count.  At two
+@@ -1677,7 +1680,7 @@
+ does not claim the qubit-resource results of Paper~14 are wrong; it
+ clarifies that they are measured on the builder, whose neglected overlap
+ is the subject here.  And it does not claim a route around the
+-obstruction: the census closes the one route the roadmap had left---%
++obstruction: the counted census (corroborated at $n_{\max}=2$) closes the one route the roadmap had left---%
+ untransformed bare-tensor use---while
+ Observation~\ref{obs:cost_conservation} records only that the five
+ relocations attempted so far each moved the cost without reducing it.
+@@ -1685,9 +1688,9 @@
+ A distinction worth naming explicitly, because it bounds any scaling
+ ambition.  \emph{Symmetry sparsity}---exact zeros forced by conservation
+ laws, knowable from labels---is what this framework has, and
+-Theorem~\ref{thm:abelian_residue} shows it is an atomic-sector property
+-that degrades to an abelian residue at two centers and to a finite
+-grading when linearity is lost.  \emph{Distance sparsity}---approximate
++Theorem~\ref{thm:abelian_residue} shows that across centers, among the
++continuous per-center labels, it degrades to an abelian residue;
++Corollary~\ref{cor:point_group} reads a finite grading when linearity is lost.  \emph{Distance sparsity}---approximate
+ near-zeros from spatial locality, exploited by screening, density
+ fitting, and density-matrix truncation---is what linear-scaling
+ electronic structure runs on, and it \emph{improves} with system size.

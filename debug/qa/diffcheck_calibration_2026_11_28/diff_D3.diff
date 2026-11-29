@@ -1,0 +1,59 @@
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -385,7 +385,8 @@
+ art for the two-electron integrals:\ Pachucki obtains the master integral
+ from a second-order one~\cite{pachucki2009}.
+ What is recorded here is the homogeneous operator of each class, its order
+-and its singular points.  For $1s$ orbitals on a panel of exponents, the operator's order is
++and its singular points.  For the exponential-only $1s$ integrals (the overlap and
++$(AA|BB)$) on a panel of exponents, the operator's order is
+ the number of distinct decay rates of the closed form, counting the rate $0$ of
+ a $1/R$ tail:\ the overlap at $\zeta=1$, $(1+R+R^2/3)e^{-R}$, is annihilated by
+ $(R^2+3R+3)\,d/dR+R(R+1)$, and $(AA|BB)$ has order $2$ at equal exponents and
+@@ -856,10 +857,10 @@
+ $n_{\max} = 2$ figure is numerically corroborated above.
+ 
+ Two further measurements matter for interpretation.  First, same-center
+-Gaunt selection (the $L$-overlap) removes $5.6\%$ of entries at $n_{\max} = 2$ and
++Gaunt selection (the $L$-overlap) removes $5.6\%$ of the $m$-permitted entries at $n_{\max} = 2$ and
+ $6.3\%$ at $n_{\max} = 3$, beyond what the $m$-rule already removes, and the three cross classes
+ $(AA|AB) + (AB|AB) + (AB|BB)$ account for $79.5\%$ of the genuine tensor at $n_{\max}=2$ ($80.0\%$ at $n_{\max}=3$).
+-The residual $l$-selection is therefore confined to the one-center classes
++By construction of the count, the residual $l$-selection is confined to the one-center classes
+ $(AA|AA)$ and $(BB|BB)$;\ with $(AA|BB)$ they are the classes carrying a
+ same-center distribution on each side, together $20.5\%$ of the genuine
+ tensor, and the three genuinely cross classes carry none.  Second, magnitudes
+@@ -932,10 +933,10 @@
+ about a \emph{specific} center.  Rotations about $A$ and rotations about
+ $B$ are distinct subgroups of the Euclidean group whose intersection is
+ precisely the axial subgroup.  A function that is an $l$-eigenfunction
+-about $B$, re-expanded about $A$, has support on all $l$: the two-center
+-re-expansion does not terminate.  Hence no $l$-selection between cross-center
++about $B$, re-expanded about $A$, has support on infinitely many $l \ge |m|$:\ the
++two-center re-expansion does not terminate.  Hence no $l$-selection between cross-center
+ pairs.  (The same-center blocks retain Gaunt selection, consistent with
+-the $5.6\%$--$6.3\%$ residual measured in Sec.~\ref{sec:census}.)
++the $5.6\%$--$6.3\%$ residual counted in Sec.~\ref{sec:census}.)
+ 
+ For (iii): the intersection in (ii) is $SO(2) \cong U(1)$, abelian.
+ Abelian compact groups have one-dimensional irreducibles labeled by
+@@ -1020,8 +1021,8 @@
+ 
+ $\mathrm{H_2O}$ has point group $C_{2v}$, which is order four and
+ \emph{abelian}, isomorphic to $\mathbb{Z}_2 \times \mathbb{Z}_2$; all its
+-irreducibles are one-dimensional, so Corollary~\ref{cor:point_group}
+-predicts a two-bit spatial grading---two qubits, not a multiplicative
++irreducibles are one-dimensional, so Prediction~\ref{pred:angular} (below)
++would give a two-bit spatial grading---two qubits, not a multiplicative
+ factor.  We attempted to test this and could not, for a reason that is
+ itself a structural finding.
+ 
+@@ -1034,7 +1035,7 @@
+ The composed $\mathrm{H_2O}$ Hamiltonian therefore does not represent
+ $C_{2v}$ at all, and the framework's reported $\mathrm{H_2O}$ geometry
+ error is a purely radial coordinate with no angular degree of freedom.
+-Corollary~\ref{cor:point_group} is consequently \emph{not well posed} on
++Prediction~\ref{pred:angular} is consequently \emph{not well posed} on
+ this builder in the bent case; supplying hand-built bent nuclei would
+ test a symmetry the Hamiltonian does not encode.
+ \end{observation}

@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Read', detail: 'three fresh Opus claims-reviewers, one lens each, whole paper' },
     { title: 'Locate', detail: 'Sonnet: confirm each quote exists, attach paragraph and cited backing (no judgment)' },
-    { title: 'Diffcheck', detail: 'fresh Opus claims-reviewer on the fix diff only' },
+    { title: 'Diffcheck', detail: 'fresh Sonnet claims-reviewer on the fix diff only', model: 'sonnet' },
   ],
 }
 
@@ -122,7 +122,8 @@ if (A.mode === 'diffcheck') {
     'For EVERY added or changed sentence in the diff: state in plain words what it now claims, open the backing it rests on (in the paper or the repo) and give a verdict: MATCHES; OVERSTATES (quantifier, scope or tier beyond the backing); UNDERSTATES (below what the body proves); UNBACKED; CONTRADICTS (another sentence or table of the paper). ' +
     'Also read the paragraph around each edit and report BREAKS-NEIGHBOUR when a deletion removed an antecedent (a dangling This/Those), left a summary that no longer matches, or exposed a neighbouring sentence that now reads as a stronger claim. ' +
     'You did not write these fixes and owe them nothing. Return every row, MATCHES included.',
-    { label: 'diffcheck', phase: 'Diffcheck', agentType: 'claims-reviewer', schema: DIFFCHECK },
+    // Sonnet by default: matched Opus on the Paper 58 replay (8/21 vs 6/21 caught, blind judge, 2026-11-28).
+    { label: `diffcheck:${A.model || 'sonnet'}${A.tag ? ':' + A.tag : ''}`, phase: 'Diffcheck', agentType: 'claims-reviewer', schema: DIFFCHECK, model: A.model || 'sonnet' },
   )
   const rows = (r && r.rows) || []
   log(`diffcheck: ${rows.length} rows, ${rows.filter(x => x.verdict !== 'MATCHES').length} not MATCHES`)

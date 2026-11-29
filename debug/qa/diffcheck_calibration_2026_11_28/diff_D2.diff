@@ -1,0 +1,201 @@
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -50,8 +50,8 @@
+ certified by an exact bra/ket identity holding entrywise), we census the
+ \emph{genuine} bare tensor $(S, h, g)$ for a real fragment pair and find:
+ \textbf{[MEASURED]} the Gaunt $l$-selection rule does not survive
+-cross-center evaluation, while the axial $m$-rule does; cross-center
+-one-body entries reach $0.80$~Ha---bond scale, not perturbative.
++cross-center evaluation, while the axial $m$-rule does; one-body entries
++between orbitals on different centers reach $0.80$~Ha---bond scale, not perturbative.
+ \textbf{[COUNTED]} the symmetry-\emph{permitted} electron-repulsion density
+ inflates $13.8\times$ over the builder at $n_{\max} = 2$ and $15.0\times$
+ at $n_{\max} = 3$; the $n_{\max} = 2$ figure is independently corroborated
+@@ -377,14 +377,13 @@
+ Ref.~\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class by
+ one-dimensional quadrature, to avoid the digital erosion of the analytical formulae,
+ which exist~\cite{barnett_coulson1951}.  What this paper adds is the census use:\ the
+-closed forms decide which $(AA|BB)$ and one-center entries vanish.
++closed forms decide which $(AA|BB)$ entries vanish.
+ 
+ \textbf{[SYMBOLIC]} On the integrals computed below, each class also obeys a linear
+ differential equation in $R$ with polynomial coefficients, integer at rational exponents;\ the transcendentals live only in its
+ solutions.  A differential equation in the internuclear distance is prior
+ art for the two-electron integrals:\ Pachucki obtains the master integral
+-(exponentials in the electron--nucleus distances, single inverse powers of all
+-distances) from a second-order one~\cite{pachucki2009}.
++from a second-order one~\cite{pachucki2009}.
+ What is recorded here is the homogeneous operator of each class, its order
+ and its singular points.  For $1s$ orbitals on a panel of exponents, the operator's order is
+ the number of distinct decay rates of the closed form, counting the rate $0$ of
+@@ -392,7 +391,8 @@
+ $(R^2+3R+3)\,d/dR+R(R+1)$, and $(AA|BB)$ has order $2$ at equal exponents and
+ $3$ otherwise.  In every case $R=0$ is a regular singular point with integer
+ exponents, $R=\infty$ is irregular of rank one with the decay rates as its
+-characteristic roots, and every other finite singular point reads as apparent.  The
++characteristic roots, and every other finite singular point reads as apparent
++(read modulo primes).  The
+ solution of the $(AA|BB)$ operator analytic at $R=0$ and normalized to $5/8$
+ reproduces, from the operator alone, the odd terms $(2/315)R^7+(16/14175)R^9$, members of the second, non-even
+ family of terms that Ref.~\cite{silverstone1967} identified.  Only the exchange class has a
+@@ -659,8 +659,8 @@
+ needs a certified evaluation of each entry, not done here, and an independence argument
+ over those seeds' values only at an entry that is exactly zero.
+ 
+-\emph{Consequence for this paper's own sector.}  The classes carrying
+-residual $l$-selection---$(AA|AA)$, $(BB|BB)$, $(AA|BB)$---are precisely
++\emph{Consequence for this paper's own sector.}  The classes carrying a
++same-center distribution on each side---$(AA|AA)$, $(BB|BB)$, $(AA|BB)$---are precisely
+ the ones that are now zero-\emph{decidable}: the one-centre classes
+ trivially---they are algebraic, rationals times square roots of rationals:\ the
+ square roots come from the radial normalizations when principal quantum numbers mix
+@@ -674,8 +674,7 @@
+ roots of $m_a$ and $m_b$, times $\sqrt{(k-q)!\,(k+q)!}$ with $q=m_a-m_b$ (the triangle
+ coefficient enters squared).  The partner $c^k(l_dm_d,l_cm_c)$ carries the same $q$,
+ so the only $k$-dependent root squares out.  Real harmonics pair $m$ with $-m$, whose
+-factorial roots agree, so they keep the form.  So the sector that Theorem~\ref{thm:abelian_residue} makes a
+-positive prediction about is no longer merely counted but decidable.
++factorial roots agree, so they keep the form.
+ 
+ \emph{And the decision has now been run on $(AA|BB)$.}  On the census
+ configuration, that block holds $625$ entries of which the counting rules
+@@ -715,8 +714,7 @@
+ confirms there is no over-permissiveness here to find.
+ 
+ The $g$ row's overall tier is nonetheless unchanged, because $(AA|BB)$ and
+-the one-centre classes together are only the $20.5\%$ that carries
+-residual $l$-selection.  The three genuinely cross classes---$79.5\%$ of the
++the one-centre classes together are only $20.5\%$ of the tensor.  The three genuinely cross classes---$79.5\%$ of the
+ tensor---remain counted:\ no certified evaluation of their entries has been run.
+ 
+ We state the outlook carefully, because both natural readings are wrong.
+@@ -732,8 +730,8 @@
+ and exchange) and, for the exchange class, a standalone Euler $\gamma$ that
+ survives assembly at every $\tau$.  Deciding an entry's vanishing at a fixed
+ $R$ splits in two.  A nonzero entry can be certified nonzero by a bounded
+-evaluation;\ certifying an exact zero requires those seed \emph{values} to be
+-linearly independent---and $E_1$-value independence at algebraic points is an
++evaluation;\ deciding an entry that evaluates to zero requires knowing the
++linear relations among those seed \emph{values}---and $E_1$-value independence at algebraic points is an
+ open problem of transcendence theory, while $\gamma$ is not known even to be
+ irrational.  So for the $E_1/\gamma$ classes the obstruction bites only on an
+ entry that is exactly zero.
+@@ -751,10 +749,8 @@
+ in the nine-function span, whose members are independent, so the same holds for them.  With the Gaussian corroboration above already showing the
+ permitted entries generically nonzero, the honest position for the cross
+ classes is: functionally nonvanishing unless an entry's grouped coefficients vanish
+-(not checked entry by entry), generically nonzero
+-(measured), and pointwise-\textsc{decidable} only \emph{conditional} on a
+-Schanuel-type independence hypothesis for the $E_1$ and $\gamma$ values (and, for exchange at
+-unequal exponents, the values of the master integral $f_0$, not classified here).  Deciding the block at the census
++(not checked entry by entry), and generically nonzero
++(measured).  Deciding the block at the census
+ configuration needs a certified evaluation of each cross-class entry, not
+ done here;\ open transcendence would block it only at an entry that is exactly
+ zero.
+@@ -781,18 +777,10 @@
+ reference to $\sim\!10^{-14}$, the elliptic period verified to $31$ digits) is
+ numerical, not a closed form.
+ 
+-What the build does settle is narrower, and worth stating because it is
+-exactly the sector this paper's mechanism concerns.  The classes in which
+-the residual $l$-selection survives---$(AA|AA)$, $(BB|BB)$ and
+-$(AA|BB)$, together $20.5\%$ of the genuine tensor---are now exactly
+-computable in closed form and carry no transcendental seed whatever.  An
+-$l$-selection census restricted to those classes is therefore no longer
+-gated on the missing engine.  That is the sharpest thing the build
+-supplies for this paper: the sector where
+-Theorem~\ref{thm:abelian_residue} predicts residual $l$-selection to
+-survive is now exactly computable, and computable with no transcendental
+-seed at all, so a census over it would test the theorem's positive content
+-directly rather than by counting.
++What the build does settle is narrower.  The classes carrying a same-center
++distribution on each side---$(AA|AA)$, $(BB|BB)$ and $(AA|BB)$, together
++$20.5\%$ of the genuine tensor---are now exactly computable in closed form,
++with no $E_1$, $\ln$ or $\gamma$.
+ 
+ \emph{The two halves compose.}  The census machinery of
+ Sec.~\ref{sec:census} supplies exact two-centre $S$ and $h$---the
+@@ -862,25 +850,23 @@
+ converges to the finite limit $R_\infty = 289777/18471 \approx 15.69$
+ (both parity branches share the leading coefficient, so the limit is
+ single-valued):\ the two-center angular-sparsity penalty \emph{saturates}
+-rather than diverging with basis size, the measured $13.8\times$ and
++rather than diverging with basis size, the counted $13.8\times$ and
+ $15.0\times$ being the steep early rise of a curve that reaches $15.66\times$
+ by $n_{\max} = 10$.  Both tabulated figures are counted; only the
+-$n_{\max} = 2$ figure is numerically corroborated below.
+-
+-Two further measurements matter for interpretation.  First, per-side
+-Gaunt feasibility removes $5.6\%$ of entries at $n_{\max} = 2$ and
++$n_{\max} = 2$ figure is numerically corroborated above.
++
++Two further measurements matter for interpretation.  First, same-center
++Gaunt selection (the $L$-overlap) removes $5.6\%$ of entries at $n_{\max} = 2$ and
+ $6.3\%$ at $n_{\max} = 3$, beyond what the $m$-rule already removes, and the three cross classes
+ $(AA|AB) + (AB|AB) + (AB|BB)$ account for $79.5\%$ of the genuine tensor at $n_{\max}=2$ ($80.0\%$ at $n_{\max}=3$).
+-The residual $l$-selection is therefore confined to the classes carrying a
+-same-center distribution on each side---$(AA|AA)$, $(BB|BB)$ and
+-$(AA|BB)$---together $20.5\%$ of the genuine tensor; the three genuinely
+-cross classes carry none.  Second, cross-center magnitudes reach bond
+-scale:\ the largest overlap is $0.52$ and the largest one-body entry is
+-$0.80$~Ha.  These are \emph{maxima}, not a range---the census block also
++The residual $l$-selection is therefore confined to the one-center classes
++$(AA|AA)$ and $(BB|BB)$;\ with $(AA|BB)$ they are the classes carrying a
++same-center distribution on each side, together $20.5\%$ of the genuine
++tensor, and the three genuinely cross classes carry none.  Second, magnitudes
++between orbitals on different centers reach bond scale:\ the largest overlap
++is $0.52$ and the largest one-body entry is $0.80$~Ha.  These are \emph{maxima}, not a range---the census block also
+ contains much smaller entries (the smallest overlap is $0.011$, on the
+-$(2p_{0}, 2p_{0})$ pair).  For
+-scale, the entire NaH bond is under $2$~eV, so individual entries in the
+-dense part of the tensor exceed the binding energy being computed.  They
++$(2p_{0}, 2p_{0})$ pair).  They
+ are not droppable as small corrections---an independent quantification of
+ the W1d/W1e diagnosis.
+ 
+@@ -1025,14 +1011,11 @@
+ prediction, because the largest common abelian symmetry is readable from
+ the molecular point group before any integral is computed.
+ 
+-\begin{corollary}[Sparsity budget from the point group]
++\begin{corollary}[Sparsity budget for linear molecules]
+ \label{cor:point_group}
+-For a molecule with point group $G$, cross-center label-generated angular
+-sparsity is bounded by the grading available from the abelian structure of $G$.
+ Linear molecules ($C_{\infty v}$, $D_{\infty h}$) carry a continuous
+ $U(1)$ and therefore a $\mathbb{Z}$ grading, worth a multiplicative
+-factor.  Bent molecules carry only a finite point group and therefore a
+-finite grading.
++factor.
+ \end{corollary}
+ 
+ $\mathrm{H_2O}$ has point group $C_{2v}$, which is order four and
+@@ -1327,7 +1310,7 @@
+ heterogeneous-nested experiment, as the price of orthogonalization, and
+ orthogonalization was accordingly treated as the sparsity-destroying move.
+ 
+-The census undercuts this reading.  The
++\textbf{[OBSERVATION]} The
+ genuine tensor's own permitted-density inflation over the builder is
+ $\sim 15\times$ (a counted permitted-entry ratio on a $Z_A = 3$/$Z_B = 1$
+ hydrogenic census) before any transformation, so that inflation need not
+@@ -1348,8 +1331,7 @@
+ representation it reappears as an $S^{-1}$ contraction, and the dual
+ creation/annihilation operators cease to be Hermitian
+ conjugates~\cite{artacho1991}---but whether that $S^{-1}$ is
+-\emph{dense} is a property of the two-center Slater basis, measured here
+-rather than imported.  A contemporaneous nonorthogonal Jordan--Wigner
++\emph{dense} is a property of the two-center Slater basis.  A contemporaneous nonorthogonal Jordan--Wigner
+ encoding for valence-bond quantum computing~\cite{marruzzo2025} reports up to
+ $M^{3}$ (one-body) and $M^{6}$ (two-body) Pauli strings for the direct map
+ against the orthogonal $M^{2}$/$M^{4}$, recovered by a biorthogonal
+@@ -1683,7 +1665,7 @@
+ laws, knowable from labels---is what this framework has, and
+ Theorem~\ref{thm:abelian_residue} shows that across centers, among the
+ continuous per-center labels, it degrades to an abelian residue;
+-Corollary~\ref{cor:point_group} reads a finite grading when linearity is lost.  \emph{Distance sparsity}---approximate
++Prediction~\ref{pred:angular} reads a finite grading when linearity is lost.  \emph{Distance sparsity}---approximate
+ near-zeros from spatial locality, exploited by screening, density
+ fitting, and density-matrix truncation---is what linear-scaling
+ electronic structure runs on, and it \emph{improves} with system size.

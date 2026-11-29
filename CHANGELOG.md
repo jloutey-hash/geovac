@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.23.0] - 2026-11-28
+
+The /qa diff check now runs on Sonnet, calibrated on replayed Paper 58 fix diffs (PI-directed; /qa skill change, automatic MINOR).
+
+### Measured
+- The fix diffs handed to rounds 1-4 of Paper 58 loop run 1 were rebuilt from the session record: the session's Edit calls, replayed from 70b073ba, reproduce the committed paper through round 6. The diffs carry 14 OWNER-LARGE that the next whole-paper round found in or beside the fix text. They ran through the shipped diff-check prompt, two runs each on D0, and a blind Opus judge scored them against the round reports.
+- Sonnet caught 8 of 21 run-target pairs and Opus 6 of 21; at the right locus for a weaker reason, 3 and 4; false alarms, 0 and 1. That is parity.
+- What the check catches: near-field defects, such as a fixed sentence contradicting its unchanged neighbour, or a citation undercutting its own item. What it misses: far-field defects, meaning distant restatements of a theorem or corollary the fix narrowed, and a number the fix wrote that does not appear where it is attributed.
+- An added "far-field" instruction to chase every `\ref` and restatement of each edited object gave Sonnet 8 of 21 again, so it was removed.
+
+### Changed
+- `.claude/workflows/qa-round.js`: the diff check defaults to Sonnet, with `args.model` as an override.
+- `.claude/commands/qa.md` (c′): the step runs on Sonnet, with the calibration on record. The prediction was revised before any run, from these measurements: the diff check removes about a third to a half of fix-introduced LARGEs, and convergence in 4 rounds or fewer still stands.
+
+### Added
+- `debug/qa/diffcheck_calibration_2026_11_28/`: the diffs, the reviewer reports, the results and the tally script, re-runnable when the prompt or model changes.
+
 ## [v6.22.0] - 2026-11-28
 
 /qa L1 round reshaped: three parallel lens reviewers and a diff check on every round of fixes (PI-approved; /qa skill change, automatic MINOR).

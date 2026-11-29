@@ -1,0 +1,122 @@
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -373,11 +373,11 @@
+ integral over Slater orbitals reduces to elementary functions, and the exchange
+ integral's closed form carries $E_1$, $\ln$ and Euler's $\gamma$
+ (Refs.~\cite{lesiuk2014a,lesiuk2014b}, which attribute the general exchange form to
+-Maslen and Trefry;\ for $1s$, Refs.~\cite{sugiura1927,ruedenberg1951}).  Those
++Maslen and Trefry;\ for $1s$, Refs.~\cite{sugiura1927,ruedenberg1951}).
+ Ref.~\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class by
+ one-dimensional quadrature, to avoid the digital erosion of the analytical formulae,
+ which exist~\cite{barnett_coulson1951}.  What this paper adds is the census use:\ the
+-classes decide which entries vanish.
++closed forms decide which $(AA|BB)$ and one-center entries vanish.
+ 
+ \textbf{[SYMBOLIC]} On the integrals computed below, each class also obeys a linear
+ differential equation in $R$ with polynomial coefficients, integer at rational exponents;\ the transcendentals live only in its
+@@ -655,8 +655,9 @@
+ class that now has the closed form to support it.
+ 
+ The hybrid class with an $L\ge1$ same-centre pair and the exchange class do not follow:\ they carry
+-$\{E_1, \ln\}$ and, per Neumann term, $\{E_1, \ln, \gamma\}$ respectively, and would need an
+-independence argument over those seeds' values at fixed $R$, which we have not attempted.
++$\{E_1, \ln\}$ and, per Neumann term, $\{E_1, \ln, \gamma\}$ respectively;\ deciding them
++needs a certified evaluation of each entry, not done here, and an independence argument
++over those seeds' values only at an entry that is exactly zero.
+ 
+ \emph{Consequence for this paper's own sector.}  The classes carrying
+ residual $l$-selection---$(AA|AA)$, $(BB|BB)$, $(AA|BB)$---are precisely
+@@ -716,9 +717,7 @@
+ The $g$ row's overall tier is nonetheless unchanged, because $(AA|BB)$ and
+ the one-centre classes together are only the $20.5\%$ that carries
+ residual $l$-selection.  The three genuinely cross classes---$79.5\%$ of the
+-tensor---remain counted, and will until an independence argument over
+-$\{E_1, \ln, \gamma\}$ is available (and, for exchange at unequal exponents, over the values
+-of the master integral $f_0$, which are not classified here).
++tensor---remain counted:\ no certified evaluation of their entries has been run.
+ 
+ We state the outlook carefully, because both natural readings are wrong.
+ The pessimistic one---that the seed set escalates---is wrong term by term:\ every
+@@ -739,7 +738,7 @@
+ irrational.  So for the $E_1/\gamma$ classes the obstruction bites only on an
+ entry that is exactly zero.
+ 
+-What \emph{is} available now is one rung weaker and unconditional.  The seed
++What \emph{is} available now is the independence of the seed functions.  The seed
+ \emph{functions} $\{1, e^{-\lambda R}, E_1(\mu R), \ln R\}$ are linearly
+ independent over $\mathbb{Q}(R)$---\textbf{[SYMBOLIC (proof-by-argument)]} a
+ special case of the independence over $\mathbb{C}(R)$, for real rates, of the atoms
+@@ -755,8 +754,7 @@
+ (not checked entry by entry), generically nonzero
+ (measured), and pointwise-\textsc{decidable} only \emph{conditional} on a
+ Schanuel-type independence hypothesis for the $E_1$ and $\gamma$ values (and, for exchange at
+-unequal exponents, the values of the master integral $f_0$, not classified here).  That
+-is materially better than counted.  Deciding the block at the census
++unequal exponents, the values of the master integral $f_0$, not classified here).  Deciding the block at the census
+ configuration needs a certified evaluation of each cross-class entry, not
+ done here;\ open transcendence would block it only at an entry that is exactly
+ zero.
+@@ -916,10 +914,7 @@
+ $\langle ab | \hat{O} | cd \rangle = 0$ unless
+ $m_a + m_b = m_c + m_d$.
+ \item[(ii)] No $l$-selection rule holds between basis functions on
+-different centers.  More strongly, the cross-center support is \emph{full}
+-in $l$ at fixed $m$:\ the re-expansion does not terminate, so every
+-admissible $l$ couples generically in $R$ (an exact zero occurs only at
+-isolated $R$).
++different centers.
+ \item[(iii)] Of the per-center $SO(3)$ labels, only those of the common
+ axial subgroup $U(1) \cong SO(2)$ survive cross-center; by Pontryagin
+ duality its characters are the integers, so the surviving \emph{cross-center}
+@@ -1033,8 +1028,7 @@
+ \begin{corollary}[Sparsity budget from the point group]
+ \label{cor:point_group}
+ For a molecule with point group $G$, cross-center label-generated angular
+-sparsity among the continuous per-center labels is bounded by the grading
+-available from the abelian structure of $G$.
++sparsity is bounded by the grading available from the abelian structure of $G$.
+ Linear molecules ($C_{\infty v}$, $D_{\infty h}$) carry a continuous
+ $U(1)$ and therefore a $\mathbb{Z}$ grading, worth a multiplicative
+ factor.  Bent molecules carry only a finite point group and therefore a
+@@ -1074,10 +1068,10 @@
+ we did not anticipate, reported as
+ Observation~\ref{obs:permutation_cost} below.
+ 
+-The measured factors of $3.4$ and $5.4$ at the bases of
+-Sec.~\ref{sec:census} combine the cross-center $m$-rule, the $\mathbb{Z}$-grading
+-case of Corollary~\ref{cor:point_group}, with same-center Gaunt selection.  They are exact and structural, and they are
+-constant factors---not the exactly-linear-in-$Q$ Pauli-count story
++The counted dense-over-permitted ratios of the $g$ row at the bases of
++Sec.~\ref{sec:census} ($3.4$ and $5.4$) combine the cross-center $m$-rule, the $\mathbb{Z}$-grading
++case of Corollary~\ref{cor:point_group}, with same-center Gaunt selection.  They are
++not the exactly-linear-in-$Q$ Pauli-count story
+ ($N_{\mathrm{Pauli}} = 27.90 \times Q$ across molecules at fixed
+ basis, Paper~14) the framework's qubit results rest on.
+ 
+@@ -1356,12 +1350,11 @@
+ conjugates~\cite{artacho1991}---but whether that $S^{-1}$ is
+ \emph{dense} is a property of the two-center Slater basis, measured here
+ rather than imported.  A contemporaneous nonorthogonal Jordan--Wigner
+-encoding for valence-bond quantum computing~\cite{marruzzo2025} exhibits
+-exactly this relocation:\ the direct map produces up to $M^{3}$ (one-body)
+-and $M^{6}$ (two-body) Pauli strings against the orthogonal
+-$M^{2}$/$M^{4}$, and a biorthogonal reformulation recovers $M^{2}$/$M^{4}$
+-at a slightly higher overhead of non-symmetric integrals to compute and
+-store;
++encoding for valence-bond quantum computing~\cite{marruzzo2025} reports up to
++$M^{3}$ (one-body) and $M^{6}$ (two-body) Pauli strings for the direct map
++against the orthogonal $M^{2}$/$M^{4}$, recovered by a biorthogonal
++reformulation at a slightly higher integral overhead;\ those are dense-count
++scalings and do not test label sparsity;
+ \item into a \textbf{high-symmetry embedding} (hyperspherical Level~4N):
+ angular basis requirement explodes---LiH at $63.5\%$ $R_{\rm eq}$ error
+ with $l_{\max} = 2$ genuinely insufficient;
+@@ -1462,7 +1455,7 @@
+ cofactors~\cite{lowdin1955}.  Orbital exponents were optimized on
+ the \emph{isolated} Na atom only ($E(\mathrm{Na}) = -161.0845$~Ha with
+ these expansions;\ converged least-squares fits at the same exponents give
+-$-161.119$~Ha, so the gap is the expansions, not the exponents), with
++$-161.119$~Ha, so the $0.035$~Ha difference between the two is the expansions, not the exponents), with
+ hydrogen at $\zeta = 1$, so the molecular curve is a fragment prediction
+ rather than a fit.  \textbf{[MEASURED]} The shape choice moves the
+ non-orthogonal rows of Table~\ref{tab:nah} by about a percent, the
