@@ -839,8 +839,8 @@ def test_decided_census_aabb_block_has_no_accidental_zeros():
     zeros the counting missed. So the counted density is exactly the true
     density on this block.
 
-    Sampled here (the full 195-entry sweep is ~110 s and lives in
-    debug/step2_decided_census.py); the sample is chosen to include l>0 on both
+    Sampled here (the full 195-entry decision, ~150 s, is
+    tests/test_paper58_decided_census_full.py); the sample is chosen to include l>0 on both
     sides and m != 0, where an accidental cancellation would be most likely.
     """
     from geovac.two_center_eri import aabb_closed_form, R_s

@@ -129,3 +129,57 @@ Open SMALLs:
 - tests/test_paper58_nah_ladder.py docstring still says "the 35 mHa gap to Clementi".
 - Upgrade candidates: certified evaluation of the cross-class entries at the census configuration (would decide
   most of the 79.5%); the s-pair hybrids are exponential-only, so Lindemann-decidable.
+
+## Loop run 2 (2026-11-28) -- L0a/L0b SMALLs (not fixed in the cycle; edit bar)
+
+- L0a: ruedenberg1951 credited (l.376) for the 1s exchange closed form; primary unreachable, secondary sources credit Ruedenberg with the Neumann-expansion scheme only. Safe form: Sugiura alone for the 1s closed form. (UNREADABLE, not WRONG.)
+- l.40-42 abstract: 838 (identity-included) beside "exactly linear in Q" (non-identity 27.90 x 30 = 837). NIT, mixed convention.
+- l.236-239 "a replacement for it rather than a correction to it" reads stronger than sec:nah's demonstration-only scope (W5).
+- l.329 "the zeros come from symmetry": same-centre S zeros include radial-orthogonality zeros.
+- l.349 "partially supplied" vs l.358 "All four classes therefore have closed-form machinery".
+- l.367 table, l.725, l.749: the Eq. (16) condition on the m != 0 exchange pair dropped (owner l.582, 624, 1712 carry it).
+- l.703-709 n_max=3 sample described as "195/195" (the test docstring separates it); grid backed by a debug driver only (also run-1 S4).
+- l.717-719 20.5%/79.5% "of the tensor": of permitted entries (l.862 says so).
+- l.792-802 Gaussian convergence sequence and S/g agreement figures: no test pins them; "exact in-basis" corroborated to ~1e-6.
+- l.804 "Subject to that distinction": dangling referent.
+- l.1043-1046 Prediction "abelian of order 2^k ... k-bit": needs "elementary abelian (Z_2^k)" (C4, S4 give one Z_2).
+- l.1485-1487 NaH 45% deficit called minimal-basis incompleteness: about 5 points of it is 3-det vs FCI truncation.
+- l.1683 tab:backing caption points corroboration to sec:scope (it is in sec:census).
+- Abstract l.115-119 quadrature-free H2: drops sec:qfd's prior-art qualifier (Sugiura).
+- Scope l.1662-1664, intro l.227-229, intro l.171: tier tag / credit not carried on the restatement (NITs; each names its owner).
+- Group2 synthesis l.750 "abelian residue of the molecular point group": looser than Thm 1(iii)'s common axial subgroup (C_inf_v is non-abelian).
+
+## Loop run 2 (2026-11-28) -- recurring SMALLs from L1 and the prose follow-up (edit bar; not fixed in the cycle)
+
+Raised in three or more rounds (fix these first in the sweep):
+- Abstract NaH tag [PANEL-VERIFIED]: the body and tab:backing say MEASURED/MEAS. (minima live for the 3-det row
+  only). Headline 5 in the frozen criteria uses PANEL-VERIFIED, so the fix is a criteria re-word as well (PM, standing rule).
+- Abstract "This localizes W1e to the Hamiltonian specification" vs intro l.~159-162 (Papers 19/20 localized it; this
+  paper corroborates on NaH). Also "once the integrals are genuine": the demonstration changes basis as well.
+- Intro l.~144-150 Paper 14 restatement: no matched-qubits condition; the basis exponent (a small-basis fit) led with
+  in O() notation instead of the exact Q-linearity.
+- Intro l.~235-238 "a replacement for it rather than a correction": drops "on this system".
+- Abstract l.~114 "the diatomic integrals are made quadrature-free": shown for minimal s-type bases only.
+- Abstract/body LiH "30 digits net of an explicit tail bound": the bound rests on measured monotone tau-ratios.
+- Abstract l.~40 838 (identity-included) beside "exactly linear in Q" (27.90 x 30 = 837, non-identity).
+- Intro l.~231 "The sparsity was never a discovered property ...; it was a property of declining to evaluate the bond":
+  the m-rule and same-centre Gaunt survive.
+- l.~184 "GeoVac adds nothing to that continuous apparatus": understates (the order-9 proof, f0, Pachucki weighted master).
+- l.~178 the two-centre practice credited to Avery's Coulomb-Sturmian programme; this paper's lineage is
+  Mulliken/Roothaan/Ruedenberg/Barnett-Coulson.
+- Abstract l.~57 / l.~848: "the n_max = 2 figure is independently corroborated" (the corroboration is of the genuine
+  density, in a different basis, not of the builder count or the 13.8x ratio).
+
+Once each:
+- l.~402 "no logarithm survives there" referent reads as the exchange equal-exponent case.
+- l.~775 "narrower" has lost its antecedent.
+- l.~1369 area (permutation): fine now; l.~1648 linear-scaling sentence uncited (textbook).
+- l.~767 "two linked densities ... leave the polylogarithm hierarchy": Paper 59's wording; check against its scope.
+- Citations UNREADABLE at the primary (secondary support consistent): artacho1991 (S^-1 clause unsourced), bethe1929,
+  herring1962 / herring_flicker1964 ("rather than by any mean radius" is our gloss), sugiura1927 formula content.
+- tests/test_paper58_eri_census.py docstring: mention the >75% cross-centre assertion; "generically" -> "at this
+  configuration". tests/test_paper58_decided_census_full.py is conditional on aabb_closed_form (disclosed).
+- docs/failed_approaches_ledger.md row "Non-orthogonal fermionic encoding": "densifies as badly (M^2/M^4)" misreads
+  Marruzzo (M^2/M^4 is the orthogonal count the biorthogonal form recovers).
+- Group2 synthesis l.~89, l.~1082 and Paper 58 l.~228 "only the axial m-rule survives": scope to the per-centre labels.
+- Workflow note: qa-round's lookup dropped a finding on a markup variant (fixed: now kept and flagged).

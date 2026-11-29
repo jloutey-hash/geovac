@@ -756,11 +756,10 @@ L\"owdin orthogonalization was at least partly a bill already owed
 it in cross classes neither builder forms, is present before any
 transformation, so orthogonalization need not be the cause of the
 density blamed on it.  Second \textbf{[OBSERVATION]}, four earlier relocations of the non-orthogonality each moved
-the cost without reducing it, and equivalent-atom-swap tapering \emph{reduces}
-the qubit saving while inflating the Pauli count, because identifying
-blocks by permutation destroys the per-block abelian labels that generate
-the sparsity.  The sparsity-versus-binding trade is a conservation law,
-not a defeat.
+the cost, three of them demonstrably without reducing it.  Separately, measured on the builder,
+equivalent-atom-swap tapering \emph{reduces}
+the qubit saving while inflating the Pauli count, because the
+swap rotation merges per-block abelian gradings into joint stabilizers.
 
 The corresponding gain is a panel-verified demonstration.  All-electron
 twelve-electron NaH---the framework's hardest documented binding failure,
@@ -784,12 +783,11 @@ block of the census from \emph{counted} to \emph{decided}:\ all $195$
 symmetry-permitted entries are proven genuinely nonzero by
 Lindemann--Weierstrass separation, with no accidental zeros and none
 missed by the counting.  For the three genuinely cross classes---$79.5\%$ of the tensor---Paper~58
-states a three-rung position:\
+states its position:\
 the seed functions $\{1, e^{-\lambda R}, E_1(\mu R), \ln R\}$ are linearly
 independent over $\mathbb{Q}(R)$, so every permitted entry whose closed form lies in
 those functions is \emph{functionally} nonvanishing (unless its grouped
-coefficients vanish, not checked entry by entry) and generically
-nonzero (measured).
+coefficients vanish, not checked entry by entry).
 A nonzero entry can be certified by a bounded evaluation, so deciding the
 block needs a certified evaluation of each cross-class entry (not done in
 Paper~58);\ open transcendence would block it only at an entry that is exactly
@@ -941,8 +939,8 @@ For the guardrail above this is the operative datum:\ the method
 ordinary closed-shell calculation binds a minimal-basis $\mathrm{H}_2$ at
 $E_{\rm tot}\approx-1.09$~Ha, in a common-scale basis---because the genuine overlap supplies the
 $R$-dependence the single-$n$ approximation lacked.  What it does not do
-is recover GeoVac's angular sparsity, which is the trade Paper~58 states
-as a conservation law.
+is recover GeoVac's angular sparsity, which is the trade Paper~58
+documents.
 
 \subsection{Water at equal basis size:\ what the exponential bricks buy (Paper~62)}
 
@@ -1219,8 +1217,7 @@ survives---so closing
 the bond requires forming the two-center orbital products that destroy
 it.  W1e is thereby relocated, on NaH, from the correlation treatment (a DMRG
 cross-check reproduces FCI bit-identically without binding) to the
-Hamiltonian specification itself, and the sparsity-versus-binding trade
-is a conservation law rather than a missing integral.  What remains open
+Hamiltonian specification itself.  What remains open
 is quantitative:\ how much of the residual a genuine-integral
 construction recovers across a range of systems, of which NaH ($+4.8\%$)
 is the first data point.

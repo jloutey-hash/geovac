@@ -7,9 +7,11 @@ substantial build.  These tests narrow that gap using the validated
 McMurchie-Davidson engine over fitted Slater shapes.
 
 What this settles / does not settle:
-  SETTLES  -- that the symmetry-PERMITTED entries are generically nonzero (the
-              cross-center tensor really is dense, 29.8% measured vs 29.4%
-              counted), and that the surviving symmetry is axial and ONLY axial.
+  SETTLES  -- at the 1e-10 threshold, entry by entry, that the entries above it
+              are exactly those the real-Cartesian symmetry rules permit
+              (2,976 = 29.8%; the paper's complex-m count is 29.4%), so the
+              permitted entries are generically nonzero there; and that the
+              surviving symmetry is axial and ONLY axial.
   DOES NOT -- decide exact zeros.  Gaussian-fitted floats, so zeros here are
               threshold decisions.  Exact decidability still needs the Neumann
               build; the g row stays COUNTED rather than becoming MEASURED.
@@ -138,7 +140,7 @@ def _real_cartesian_permitted_mask(recipes, side) -> np.ndarray:
 
 @pytest.mark.slow
 def test_paper58_eri_density_matches_symmetry_count():
-    """Permitted ERI entries are generically nonzero: 29.8% vs 29.4% counted.
+    """Entries above 1e-10 are exactly the real-Cartesian permitted set (2,976).
 
     The paper's g row asserts the cross-center tensor is dense.  If the
     symmetry-permitted entries were mostly accidentally zero, that claim would

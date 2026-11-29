@@ -210,8 +210,8 @@ def test_paper58_swap_null_control():
 
 
 # ===========================================================================
-# Thm. 1 (angular selection survives molecularization only in the abelian
-# sector).  Two independent legs, matching the two halves of the proof.
+# Thm. 1 (of the per-center angular labels, only the axial one survives
+# across centers).  Two independent legs, matching the two halves of the proof.
 #
 # Leg (i) -- why m survives: L_z is the SAME operator about every point on the
 # internuclear axis, so m is a label the two centers share.  Proved by

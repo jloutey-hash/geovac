@@ -13142,6 +13142,78 @@ REGISTRY = [
         },
     },
     {
+        "id": "p58-overclaims-loop2",
+        # /qa paper_58 loop run 2, L0b (2026-11-28).  (a) Thm 1(ii) "No l-selection rule holds between basis
+        # functions on different centers" for any symmetry-invariant O is false (L_A^2 is C_inf_v-invariant and
+        # annihilates 1s_A); the proof shows only that the symmetry forces none.  (b) The Gaussian corroboration
+        # was restated unscoped ("generically nonzero (measured)", "not an artifact of over-permissive counting",
+        # placed "above" its section).  CORRECTION (same run, L3): test_paper58_eri_density_matches_symmetry_count
+        # pins the nonzero PATTERN entry by entry in the real-Cartesian basis at 1e-10, so "generically nonzero" is
+        # measured there; the paper now says so, scoped to that basis and threshold.  These patterns block only the
+        # unscoped forms.
+        "pattern": r"No\s+\$l\$-selection\s+rule\s+holds\s+between"
+                   r"|Hence\s+no\s+\$l\$-selection\s+between"
+                   r"|not\s+an\s+artifact\s+of\s+over-permissive\s+counting"
+                   r"|already\s+showing\s+the\s+permitted\s+entries\s+generically\s+nonzero"
+                   r"|generically\s+nonzero\s+\(measured\)"
+                   r"|SETTLES\s+--\s+that\s+the\s+symmetry-PERMITTED\s+entries\s+are\s+generically\s+nonzero"
+                   # round 1: theorem title's wide reading (same-centre Gaunt survives); the forcing lead-in;
+                   # unbacked "densifies comparably"; grid/n_max=3 "195/195 at every point"; framework verdict.
+                   r"|Angular\s+selection\s+survives\s+molecularization\s+only"
+                   r"|census\s+result\s+is\s+not\s+an\s+accident\s+of\s+the\s+chosen\s+configuration"
+                   r"|densifies\s+comparably"
+                   r"|returns\s+\$195/195\$\s+nonzero\s+at\s+every"
+                   r"|structurally,\s+a\s+small-system\s+framework"
+                   # round 2: four-of-four cost conservation with the dual basis open; unbacked mixed-n,
+                   # NaH-deficit attribution, LiH well-minimum percentages; the unbacked non-termination step.
+                   r"|each\s+moved\s+the\s+cost\s+without\s+reducing\s+it"
+                   r"|each\s+succeeded\s+in\s+moving\s+it\s+and\s+failed\s+to\s+reduce\s+it"
+                   r"|near-orthogonal\s+at\s+every\s+\$R\$"
+                   r"|reproduces\s+the\s+pattern\s+of\s+the\s+four-electron\s+LiH"
+                   r"|replicates\s+this\s+at\s+\$15\.0"
+                   r"|has\s+support\s+on\s+infinitely\s+many\s+\$l"
+                   # round-2 diff check: the Observation's title and count; the synthesis "conservation law"
+                   # restatements of a framing the owner deleted in loop run 1.
+                   r"|Relocating\s+the\s+metric\s+does\s+not\s+reduce\s+it"
+                   r"|pattern\s+across\s+four\s+instances"
+                   r"|trade[^.]{0,60}conservation\s+law"
+                   # round 3: the classical exchange seed set credited to this paper, Sugiura as corroboration.
+                   r"|corroborating\s+this\s+paper's"
+                   # round 4: the round-1 retitle still read "only in the abelian sector" (C_inf_v's sigma_v
+                   # label survives); the abstract's "surviving cross-center angular rule"; uncited Luscher credit.
+                   r"|angular\s+selection\s+survives\s+only\s+in\s+the\s+abelian"
+                   r"|surviving\s+\\emph\{cross-center\}\s+angular\s+rule"
+                   r"|finite-volume\s+corrections\s+in\s+lattice\s+field\s+theory"
+                   # round 5: generation 2 "keeps l-selection" (its cross-center V_ne imposes only the m-rule);
+                   # the general abelian/non-abelian "asymmetry" principle (false: U(1)->Z_n, Bethe descent).
+                   r"|the\s+\$l\$-selection\s+rule\s+still\s+holds"
+                   r"|exact\s+for\s+them\s+by\s+construction"
+                   r"|selection\s+survives\s+subgroup\s+restriction"
+                   # prose follow-up 1: the "target" novelty (point-group integral symmetry is standard; the
+                   # paper's own Peng paragraph credits M_L block structure as a resource); untagged permutation link.
+                   r"|(new\s+here|ours)\s+is\s+the\s+\\emph\{target\}"
+                   r"|rather\s+than\s+at\s+spectroscopic\s+level\s+splittings"
+                   r"|consistent\s+with\s+Theorem~\\ref\{thm:abelian_residue\}\s+rather\s+than\s+incidental"
+                   # prose follow-up 2: the abstract/synthesis general permutation law (owner is builder-scoped).
+                   r"|destroys\s+the\s+per-block\s+(abelian\s+)?labels"
+                   # prose follow-up 3: the Lowdin subsection heading (owner: "at least partly already owed").
+                   r"|paying\s+an\s+honest\s+bill",
+        "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-28 (/qa paper_58 loop run 2, L0b inventory).  The 'three-rung position' restatement in the group2 synthesis was found by this entry and fixed.",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/atlas.md",
+            "tests/test_paper58_*.py",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p58-hybrid-closed-form-unstated",
         # Paper 58 said the two-centre hybrid class (AA|AB) closed form was not found stated in prior art.  Lesiuk-
         # Moszynski I (arXiv:1410.6112), the cited source, evaluates it by 1-D quadrature "to avoid severe digital

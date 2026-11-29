@@ -4,7 +4,7 @@ export const meta = {
   whenToUse: 'Called by /qa loop mode. args.mode = "round" (L1 read) or "diffcheck" (after the PM applies a round of fixes). The PM still verifies and fixes in the main session.',
   phases: [
     { title: 'Read', detail: 'three fresh Opus claims-reviewers, one lens each, whole paper' },
-    { title: 'Locate', detail: 'Sonnet: confirm each quote exists, attach paragraph and cited backing (no judgment)' },
+    { title: 'Locate', detail: 'one batched Sonnet lookup per lens: confirm quotes, attach paragraph and cited backing (no judgment)', model: 'sonnet' },
     { title: 'Diffcheck', detail: 'fresh Sonnet claims-reviewer on the fix diff only', model: 'sonnet' },
   ],
 }
@@ -89,20 +89,27 @@ if ((A.mode || 'round') === 'round') {
     lens => agent(`${COMMON}\n\n${lens.text}`, {
       label: `read:${lens.key}`, phase: 'Read', agentType: 'claims-reviewer', schema: FINDINGS,
     }),
-    (res, lens) => {
+    // One batched Sonnet lookup per lens (round 1 of P58 run 2 used one agent per finding: 44 agents).
+    async (res, lens) => {
       const fs = (res && res.findings) || []
-      return parallel(fs.map(f => () =>
-        agent(
-          `Mechanical lookup, no judgment of merit. In ${A.paper}, find this quote (it may be off by whitespace or line wrap; reported near line ${f.line}):\n"${f.quote}"\n` +
-          `Return found=false if it is not in the file. Otherwise return its actual line, the full paragraph containing it verbatim, and the verbatim text of the backing it names ("${f.backing}") if that is a locus you can find in the paper or the repo (equation, theorem, test function, bibitem); else "".`,
-          { label: `locate:${lens.key}:${f.line}`, phase: 'Locate', model: 'sonnet', effort: 'low', schema: LOCATED },
-        ).then(loc => ({ ...f, lens: lens.key, loc })),
-      ))
+      if (!fs.length) return []
+      const list = fs.map((f, i) => `[${i}] near line ${f.line}; backing named: "${f.backing}"\nQUOTE: ${f.quote}`).join('\n\n')
+      const out = await agent(
+        `Mechanical lookup, no judgment of merit. In ${A.paper}, find each quote below (it may be off by whitespace or line wrap). ` +
+        'For each, in the same order, return found=false if it is not in the file; otherwise its actual line, the full paragraph containing it verbatim, and the verbatim text of the backing it names if that is a locus you can find in the paper or the repo (equation, theorem, test function, bibitem), else "".\n\n' + list,
+        { label: `locate:${lens.key}`, phase: 'Locate', model: 'sonnet', effort: 'low',
+          schema: { type: 'object', properties: { items: { type: 'array', items: LOCATED } }, required: ['items'] } },
+      )
+      const items = (out && out.items) || []
+      return fs.map((f, i) => ({ ...f, lens: lens.key, loc: items[i] || null }))
     },
   )
   const flat = all.filter(Boolean).flat().filter(Boolean)
+  // A quote not found is KEPT and flagged, never discarded: in P58 run 2 round 6 a real finding was
+  // "not found" only because the paper writes \textsc{GeoVac}.  The PM verifies it like any other.
   const dropped = flat.filter(f => !f.loc || !f.loc.found)
-  const kept = flat.filter(f => f.loc && f.loc.found)
+  for (const f of dropped) f.loc = { found: false, line: f.line, paragraph: '', backing_excerpt: '', note: (f.loc && f.loc.note) || 'lookup failed' }
+  const kept = flat
   // Merge across lenses by line (within 2 lines) — plain code; keep every lens's reason.
   const merged = []
   for (const f of kept.sort((a, b) => a.loc.line - b.loc.line)) {
@@ -110,9 +117,9 @@ if ((A.mode || 'round') === 'round') {
     if (m) { m.lenses.push(f.lens); m.reasons.push(`[${f.lens}/${f.severity}/${f.klass}] ${f.why}`); if (f.severity === 'OWNER-LARGE') m.severity = 'OWNER-LARGE' }
     else merged.push({ line: f.loc.line, quote: f.quote, severity: f.severity, lenses: [f.lens], reasons: [`[${f.lens}/${f.severity}/${f.klass}] ${f.why}`], backing: f.backing, paragraph: f.loc.paragraph, backing_excerpt: f.loc.backing_excerpt })
   }
-  if (dropped.length) log(`${dropped.length} finding(s) dropped: quote not found in the paper (listed in result.dropped)`)
+  if (dropped.length) log(`${dropped.length} finding(s) not located verbatim: kept and flagged (result.unlocated); verify by hand`)
   log(`round ${A.round || '?'}: ${merged.length} merged findings, ${merged.filter(m => m.severity === 'OWNER-LARGE').length} claimed OWNER-LARGE (unverified)`)
-  return { mode: 'round', round: A.round || null, findings: merged, dropped: dropped.map(d => ({ lens: d.lens, line: d.line, quote: d.quote, note: d.loc ? d.loc.note : 'locate failed' })) }
+  return { mode: 'round', round: A.round || null, findings: merged, unlocated: dropped.map(d => ({ lens: d.lens, line: d.line, severity: d.severity, quote: d.quote, note: d.loc.note })) }
 }
 
 if (A.mode === 'diffcheck') {

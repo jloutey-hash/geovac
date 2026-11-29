@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.24.0] - 2026-11-28
+
+/qa paper_58 loop run 2 = OFF-RAMP 3 (prose follow-up), no verdict. First run on the new L1 shape. L1 converged clean (5, 1, 1, 1, 2, 0, 0); the convergence prediction failed (7 rounds against <= 4). /qa skill change, automatic MINOR.
+
+### Run (PI-invoked)
+- L0 deterministic 15/15 PASS. L0a: changed citations only, 0 WRONG/OVERSTATED. L0b: Theorem 1(ii) "No l-selection rule holds" for every symmetry-invariant operator is false (L_A^2 is C_inf_v-invariant and annihilates 1s_A); it now reads "the molecular symmetry group forces no l-selection rule", matching the proof.
+- L1, verified OWNER-LARGE per round: **5, 1, 1, 1, 2, 0, 0 -> CLEAN.** Loop run 1 reached the 8-round cap. Fixes:
+  - Theorem 1 retitled, twice. The first retitle still read "only in the abelian sector"; it now copies Part (iii).
+  - The cost-conservation Observation: three of the four relocations are demonstrated and the dual basis is open. Fixed in the abstract, the body, Scope and the synthesis.
+  - Generation 2 keeps l-selection only in its two-body tensor.
+  - The general abelian/non-abelian "asymmetry" principle is deleted (false: U(1) restricts to Z_n; Bethe descent).
+  - The classical exchange seed set is no longer credited to this paper.
+  - The unbacked mixed-n, NaH-deficit and LiH well-minimum statements are deleted, as is the uncited lattice-field-theory credit.
+  - The synthesis's three "conservation law" restatements of a framing the owner dropped in run 1 are fixed.
+- Diff check (Sonnet) after every round's fixes: 9 runs; 6 near-field defects in the PM's own fixes caught before the next round. One diff-check row was rejected, then re-raised independently by all three round-2 lenses. The rejection was wrong.
+- L2, new guards, each fire-tested and guard-reviewed:
+  - `tests/test_paper58_certificate_census.py`: the bra/ket certificate on all 22 cross-centre census entries, both orientations; 7/7 plants.
+  - `tests/test_paper58_decided_census_full.py`: all 195 (AA|BB) entries decided nonzero with a 60-digit positive witness. It replaces `debug/step2_decided_census.py` as backing for headline 3.
+- L3: citations 0 findings (Silverstone 1967 and Curie 1894 confirmed from source text). Docstring check: 2 SMALL, then 0.
+- **Correction, applied under the standing rule (strengthening).** L0b had graded the g-row Gaussian corroboration as aggregate-only. `test_paper58_eri_density_matches_symmetry_count` in fact pins the nonzero pattern entry by entry (real Cartesian, 1e-10). A sentence scoped to that basis and threshold was restored. The PM had accepted the reviewer's description without opening the assertion, which breaks the check-before-writing rule.
+- Prose follow-up 1, 1, 1 -> **off-ramp 3**:
+  - The "target" novelty, contradicted by the paper's own Peng credit; it is now the census.
+  - The general permutation law in the abstract and synthesis. The PM had scoped only the body locus the round before: a family not closed.
+  - The "honest bill" heading, graded LARGE under "when in doubt, grade an owner finding LARGE". Loop run 1 had graded it a NIT.
+- C16 `p58-overclaims-loop2`: about 25 phrasings, each discrimination-tested. It found two siblings the readers missed: a group2 synthesis restatement and a test comment.
+- Coverage 0/15 (no stamps this cycle). SMALL debt appended to `docs/qa/paper_58.debt.md`.
+
+### Measured: the new L1 shape
+- **Cost per round.** The original locate step (one Sonnet agent per finding) cost 47 agents and ~5.7M tokens in round 1. Batched per lens, it cost 6 agents and ~0.9M tokens.
+- **Diff check.** It caught near-field fix defects every round, as calibrated. It did not catch two far-field families (the abstract's permutation law; the synthesis restatements), which the lens readers or C16 found a round later.
+- **Prediction.** Convergence in <= 4 rounds: **failed**. Most of rounds 3-5 were pre-existing defects, so the pool was larger than one reader per round had been sampling. The fix-introduced share was 2 of 11 L1 LARGEs (the R4 retitle; R2 exposed), against all 7 of loop run 1's round 1.
+
+### Changed
+- `.claude/workflows/qa-round.js` and `.claude/commands/qa.md`: one batched Sonnet lookup per lens. A quote not found verbatim is kept and flagged, never dropped; in round 6 a finding was lost to `\textsc{GeoVac}` markup.
+
 ## [v6.23.0] - 2026-11-28
 
 The /qa diff check now runs on Sonnet, calibrated on replayed Paper 58 fix diffs (PI-directed; /qa skill change, automatic MINOR).

@@ -317,3 +317,24 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   and headline 7 (Lowdin baseline). New guard tests/test_paper58_census_maxima.py (fire-tested 6 plants, reviewed).
   C16 `p58-overclaims-loop1` (22 phrasings, each discrimination-tested). SMALL debt appended to paper_58.debt.md.
   Coverage 0/16 (no stamps). Path: a fresh loop run (the remaining pool looked like single residuals per round).
+- 2026-11-28 -- **/qa loop run 2 (PI-invoked) = OFF-RAMP 3 in the prose follow-up, no verdict.** First run on the
+  v6.22-6.23 L1 shape (three parallel lens readers via `.claude/workflows/qa-round.js`; Sonnet diff check after every
+  round's fixes). L0 deterministic 15/15 PASS. L0a (changed citations only): 0 WRONG/OVERSTATED; ruedenberg1951 1s
+  credit UNREADABLE (debt). L0b (changed sections + absences + narrowed objects): 1 verified OWNER-LARGE family fixed
+  (Thm 1(ii) "No l-selection rule holds" for any invariant O, false by L_A^2; now "the symmetry forces no ..."), plus the
+  g-row corroboration overstatement (see the correction below). L1 rounds: **5, 1, 1, 1, 2, 0, 0** verified OWNER-LARGE
+  (origin: R1 2 pre-existing + 2 exposed + 1 family; R2 exposed by an R1 deletion; R3 pre-existing; R4 fix-introduced
+  (the R1 retitle); R5 2 pre-existing; R6, R7 none) -> **L1 CLEAN** at round 7. Diff checks after every round: 9 runs,
+  caught 6 near-field defects in the fixes (Scope scaling clause; cost-conservation title and count; an orphaned
+  referent; the permutation sentence twice) and the round-2 synthesis "conservation law" restatements; one row rejected
+  then re-raised by round 2 (cost conservation) -- the rejection was wrong. L2: tests/test_paper58_certificate_census.py
+  (22 census entries, 7/7 plants) and tests/test_paper58_decided_census_full.py (all 195 (AA|BB) entries decided, 60-digit
+  witness; replaces the debug driver), each guard-reviewed and strengthened. L3: citations 0 findings (Silverstone,
+  Curie confirmed from source); docstring check 2 SMALL then 0. **Correction:** the L0b grading of the g-row
+  corroboration as aggregate-only was wrong -- the test pins the nonzero pattern entry by entry (real Cartesian, 1e-10);
+  a scoped sentence was restored under the standing rule (strengthening backed by the test). Prose follow-up: **1, 1, 1**
+  ("target" novelty contradicted by the paper's own Peng credit; the abstract/synthesis general permutation law -- a
+  family the PM failed to close in the previous round; the "honest bill" heading, graded LARGE under "when in doubt") ->
+  off-ramp 3. All fixed; C16 `p58-overclaims-loop2` (~25 phrasings, each discrimination-tested). Prediction on record
+  (converge in <= 4 rounds) FAILED: L1 took 7. Coverage 0/15 (no stamps). Path: a fresh short run (L5 directly if a
+  claim-search DELTA comes back clean).
