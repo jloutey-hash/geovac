@@ -109,9 +109,12 @@ zero-parameter asserted as exactly that.
 - **W2 — no QC advantage from the engine [framing-zombie].** QC-1 tested NEGATIVE
   (contraction is free in qubit terms ⇒ no qubit/Pauli advantage; N3b sparsity also
   negative). The paper must not claim the engine reopens sparsity or yields a
-  qubit-resource edge. The honest ceiling is the "advantages contract with system size"
-  small-system line. Any qubit/Pauli/sparsity advantage attributed to the closed form
-  = MATERIAL.
+  qubit-resource edge. The honest ceiling is the Scope distinction: the framework's
+  label-generated sparsity is symmetry sparsity, not the distance sparsity that improves
+  with system size. ~~The honest ceiling is the "advantages contract with system size"
+  small-system line.~~ (re-frozen 2026-11-29, PM under the PI's standing rule: run 2 deleted
+  the unbacked small-system sentence; the criterion now names the ceiling the paper states.)
+  Any qubit/Pauli/sparsity advantage attributed to the closed form = MATERIAL.
 - **W3 — counted vs decided [C8/C3].** The `g`-row OVERALL tier stays **COUNTED**; only
   `(AA|BB)` + one-center (20.5%) are **DECIDED** (195/195, 0 accidental, 0 missed). The
   80% cross bulk stays COUNTED pending an `{E₁, ln, γ}` independence argument. No prose
@@ -340,3 +343,21 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   off-ramp 3. All fixed; C16 `p58-overclaims-loop2` (~25 phrasings, each discrimination-tested). Prediction on record
   (converge in <= 4 rounds) FAILED: L1 took 7. Coverage 0/15 (no stamps). Path: a fresh short run (L5 directly if a
   claim-search DELTA comes back clean).
+- 2026-11-29 -- **/qa loop run 3 (PI-invoked) = OFF-RAMP 3 (non-convergence: rounds 1, 2, 3), no verdict.** First run with
+  the v6.25.0 consequence reader. L0 deterministic 15/15 PASS. L0a: nothing to re-read. L0b (scoped to the 33 hunks since
+  the run-1 inventory, plus absences and later records): 3 OWNER-LARGE fixed (the decided-census Gaunt-zero row had lost
+  its "forced" disclosure; "no symmetry forces" beyond Thm 1(ii); the NaH demonstration carried its basis scope only in a
+  caption, W5), W2 re-frozen. L1 rounds **1, 2, 3** verified OWNER-LARGE, **all pre-existing or exposed, none
+  fix-introduced**: R1 the Delta-lambda law placed in Herring's class beside "we do not attribute it"; R2 the abstract's
+  "once the integrals are genuine" (the basis changed too) with "This localizes W1e" (Papers 19/20 localized it), and the
+  many-electron "only by changing the decay length"; R3 Thm 1(iii)/title "survive" over every invariant O (an l=0 projector
+  on A keeps an l-rule; the proof shows forcing), the DLMF lead "fixes its rate" (the note: verified numerically), and
+  "one-percent"/"sub-percent" against the printed -1.2%. UNBACKED: S(R) monotone "for every t" -> MEASURED at the ratios
+  tested; uncited Sugiura dating deleted; QFD "what is new" -> "what this section adds"; l.249 polyatomic and l.398
+  Silverstone rejected (backed). Consequence reader, rounds 1-3: caught the PM's own wrong word ("of this basis"; the
+  census section counts 176 same-centre removals), the wrong "minimal basis" label (Na minimal includes 3p), five
+  synthesis restatements (panel-verified; localizes; two "relocated, on NaH"; the survive premise), and the deleted
+  exclusivity the next paragraph needed; diff checks 7 runs. SURFACE-LARGE converted: 5, all into C16
+  `p58-overclaims-loop2` (now ~50 phrasings; every run-3 pattern fires on the retired text, silent corpus-wide).
+  Off-ramp reason, stated plainly: the pool is still draining (0 fix-introduced in three rounds), but two steps without
+  a decrease is the rule. Coverage 0/15.

@@ -13197,7 +13197,44 @@ REGISTRY = [
                    # prose follow-up 2: the abstract/synthesis general permutation law (owner is builder-scoped).
                    r"|destroys\s+the\s+per-block\s+(abelian\s+)?labels"
                    # prose follow-up 3: the Lowdin subsection heading (owner: "at least partly already owed").
-                   r"|paying\s+an\s+honest\s+bill",
+                   r"|paying\s+an\s+honest\s+bill"
+                   # loop run 3, L0b: "no symmetry forces" (owner Thm 1(ii): the molecular symmetry group); the
+                   # decided-census Gaunt-zero row without its "forced" disclosure (the 0 is a property of the basis).
+                   r"|no\s+symmetry\s+forces"
+                   r"|vanishing\s+Gaunt\s+coefficient\s+\(none\s+of\s+the"
+                   # loop run 3, round 1: the Delta-lambda law placed in Herring's class beside the sentence saying it
+                   # is not attributed; S(R) monotone "for every t" (tested at four t); uncited H2-CI dating credit.
+                   r"|exchange-splitting\s+class\s+of\s+Herring"
+                   r"|monotone\s+decreasing\s+for\s+every\s+\$t\$"
+                   r"|as\s+old\s+as\s+Sugiura's\s+integral"
+                   # round-1 consequence reader: the synthesis kept "panel-verified" after headline 5 -> MEASURED.
+                   r"|panel-verified\s+demonstration"
+                   # round 2: NaH binding credited to the integrals (the basis changed too) and W1e's localization
+                   # credited to this paper (Papers 19/20 localized it); many-body "only by changing the decay
+                   # length" (two-electron s-only tests, shape term reported); QFD "what is new" with no search.
+                   r"|once\s+the\s+integrals\s+are\s+genuine"
+                   r"|This\s+localizes\s+W1e"
+                   r"|the\s+wall\s+was\s+the\s+atomic-sector\s+construction"
+                   r"|many-body\s+physics\s+can\s+move\s+the\s+one-electron\s+front"
+                   r"|what\s+is\s+new\s+is\s+their\s+\\emph\{status"
+                   # round-2 consequence reader: synthesis credits Paper 58 with relocating W1e (owner: Papers
+                   # 19/20 localized it; Paper 58 corroborates on NaH); the bold front summary unscoped.
+                   r"|relocated,\s+on\s+NaH"
+                   r"|textbf\{Screening\s+moves\s+the\s+front"
+                   # round 3: Thm 1(iii)/title "survive" quantified over every invariant O (an l=0 projector on A is
+                   # C_inf_v-invariant and keeps an l-rule; the proof shows forcing); DLMF lead "fixes its rate" (the
+                   # paper's note: verified numerically on the branch); "one-percent"/"sub-percent" vs H2 FCI -1.2%.
+                   r"|only\s+the\s+axial\s+one\s+survives"
+                   r"|axial\s+subgroup\s+\$U\(1\)\s+\\cong\s+SO\(2\)\$\s+survive"
+                   r"|reducing\s+the\s+group\s+destroys\s+them"
+                   r"|the\s+one\s+surviving\s+\\emph\{cross-center\}"
+                   r"|and\s+this\s+fixes\s+its\s+rate"
+                   r"|nothing\s+else\s+does\s+at\s+the\s+one-percent"
+                   r"|sub-percent\s+residual\s+is\s+a\s+shape"
+                   # round-3 consequence reader: the mechanism premise "abelian rules ... survive" beside the
+                   # narrowed "forced" conclusion; the front residual attributed wholly to shape (H2 HF -> FCI moves it).
+                   r"|conservation\s+and\s+survive"
+                   r"|That\s+residual\s+is\s+a\s+shape\s+term",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

@@ -210,7 +210,7 @@ def test_paper58_swap_null_control():
 
 
 # ===========================================================================
-# Thm. 1 (of the per-center angular labels, only the axial one survives
+# Thm. 1 (of the per-center angular labels, only the axial one is forced
 # across centers).  Two independent legs, matching the two halves of the proof.
 #
 # Leg (i) -- why m survives: L_z is the SAME operator about every point on the

@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.25.1] - 2026-11-29
+
+/qa paper_58 loop run 3 = OFF-RAMP 3 (non-convergence; L1 rounds 1, 2, 3), no verdict. Every L1 LARGE was pre-existing or exposed; none was fix-introduced. First live use of the consequence reader.
+
+### Run (PI-invoked)
+- L0 deterministic gates 15/15 PASS; the plan froze the unit set. L0a: no citation sentence changed. L0b covered the 33 hunks since the run-1 inventory, plus absences and later records:
+  - 3 OWNER-LARGE fixed.
+  - The decided-census Gaunt-zero row had lost its "forced" disclosure in run 2. `test_paper58_zero_gaunt_zeros_is_forced_not_measured` asserts that no m-conserving quartet of the block is Gaunt-forbidden.
+  - "No symmetry forces" is now "the molecular symmetry group forces", matching Thm 1(ii).
+  - The NaH demonstration carried its basis scope only in a caption (criterion W5). It now reads "in a seven-orbital basis"; "minimal basis" was wrong, since a minimal Na basis includes 3p.
+  - W2 is re-frozen to the Scope distinction, because run 2 deleted its small-system line (standing rule).
+- L1, verified OWNER-LARGE per round: **1, 2, 3**.
+  - Round 1: the Δλ splitting law was placed in Herring's class beside the sentence saying it is not attributed.
+  - Round 2: the abstract's "once the integrals are genuine" (the basis changed too) and "This localizes W1e" (Papers 19/20 localized it; Paper 58 corroborates, on this system); and the many-electron "only by changing the decay length", which rests on two-electron s-only tests with a reported shape term.
+  - Round 3: Thm 1(iii) and its title said "survive" over every invariant O. An l = 0 projector on A is C∞v-invariant and keeps an l-rule, and the proof shows forcing, so "survive" became "forced". Also the DLMF lead "fixes its rate", where the paper's own note says the bound is verified numerically; and "one-percent" / "sub-percent" against the printed −1.2%.
+- UNBACKED dispositions:
+  - S(R) monotone "for every t" is now TIER: MEASURED at the four ratios tested.
+  - The uncited "H2 CI as old as Sugiura's integral" is deleted, replaced by a pointer to Sec. census's prior art.
+  - QFD "what is new" now reads "what this section adds".
+  - The polyatomic numbers (`test_paper58_polyatomic_scope.py`) and the Silverstone credit (confirmed in run 2's L3) were rejected as already backed.
+- Consequence reader (new in v6.25.0), rounds 1-3. Its candidates included three things the diff check missed:
+  - the PM's own wrong word: "no m-conserving quartet of this basis", where the census section counts 176 same-centre removals in that basis;
+  - the "minimal basis" label;
+  - five synthesis restatements: "panel-verified", "localizes", two "relocated, on NaH", and the "survive" premise. It also flagged the exclusivity the PM's round-3 edit removed but the next paragraph needed.
+  It also returned candidates the PM rejected: census-level "survives" statements that are measured and true.
+- SURFACE-LARGE: 5, all converted into C16 `p58-overclaims-loop2`. Every run-3 pattern fires on the retired text and is silent corpus-wide. (The PM's first discrimination script matched case-sensitively and per file, unlike the gate. That let one pattern fire on its own fix and another on Paper 18; both are now anchored, and the script matches the gate's flags and scope.) The full gate then found one sibling the script's paper-only scan missed: a section comment in `tests/test_paper58_abelian_residue.py` that copied the old theorem title. It now copies the new title.
+- Coverage 0/15 (no stamps). SMALL debt appended to `docs/qa/paper_58.debt.md`.
+
+### Measured
+- Off-ramp reason: two consecutive round-to-round steps without a decrease. The pool is draining rather than stalling: 0 fix-introduced across three rounds, against 2 of 11 in run 2 and 7 of 7 in run 1's first round.
+
 ## [v6.25.0] - 2026-11-28
 
 /qa L1 gains a whole-paper consequence reader after every round of fixes, calibrated on held-out Paper 58 rounds (PI-approved; /qa skill change, automatic MINOR). Paper 58's NaH criterion is re-frozen at the paper's own tier.

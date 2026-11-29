@@ -183,3 +183,43 @@ Once each:
   Marruzzo (M^2/M^4 is the orthogonal count the biorthogonal form recovers).
 - Group2 synthesis l.~89, l.~1082 and Paper 58 l.~228 "only the axial m-rule survives": scope to the per-centre labels.
 - Workflow note: qa-round's lookup dropped a finding on a markup variant (fixed: now kept and flagged).
+
+## Loop run 3 (2026-11-29) -- L0b SMALLs and NITs (edit bar; not fixed in the cycle)
+- A3: swap row (abstract l.95-99, body ~1335): BeH2 Hopf+l 12->9 pinned only in sign, Pauli ratios 2.3-3.6x only as ">",
+  the "because ... merges into joint stabilizers" mechanism untested; tab:backing says MEASURED live.
+- A24: l.~1546 "Every integral matches an independent literature closed form to ~1e-61": only the exchange integral (Sugiura,
+  test at 1e-38; certified record 3.1e-61); S, T, V better than 1e-40; no literature check for (AA|BB) or hybrids.
+- B-b: abstract QFD paragraph carries no prior-art credit (body l.~1593 does).
+- B-c: Theorem 1 environment has no inline [INTERNAL THEOREM] tag.
+- B-d: Scope l.~1633 and Intro l.~169 restate the mechanism without the Curie/Bethe/Pontryagin credit.
+- NITs: l.705-706 tense "finds ... attributed" and a logic slip (29.8% measured > 29.4% counted); l.810 "generically" understates
+  the entry-wise result; l.1210-1215 [SYMBOLIC] on "monotone for every t" sampled at four t; Obs. title "has not reduced it" vs
+  item 2 open; "What is new here is the census" reads as exclusive; +4.8% vs 3.736/3.5667 = +4.75% (check the unrounded R_eq);
+  l.981-989 shibuya_wulfman corroboration is same-centre pairs with an off-centre nucleus, not cross-centre functions.
+- Run 3 L1 round 1 SMALLs (verified SMALL; lines as of 2026-11-29): title "Angular Sparsity Is an Atomic-Sector Property" vs
+  Thm 1(i) axial survival (16); novelty statements disagree across 83 / 1104 / 1593 (83); abstract swap figures vs unnamed
+  Hopf+l baseline (95); W1e localization credited to this paper (109; recurring); Paper 14 restatement without matched-qubits
+  (144; recurring); "the framework neglects the overlap" (builders only, 162); "GeoVac adds nothing to that continuous apparatus"
+  understates Sec. census (181); "sparsity was never a discovered property" (229); intro NaH drops minimal basis (232); weight-one
+  filtration "for every Neumann term" untagged (606); "the build" / "that distinction" dangling (773, 796); "only axial" vs sigma_v
+  (823); R_inf = 289777/18471 as "Hence" from a fitted polynomial (840); shibuya_wulfman corroboration is same-centre (981);
+  continuity heading states the rate bound the paragraph calls numerical (1124); front "only by changing the decay length" (1226);
+  coherence front numbers 0.006 / 23% / 9% not asserted by the quick-mode test (1242, 1254); "exactly one place" (1271);
+  NaH = "item 4" of cost conservation (device-measured, 1397); FCI D_e "not at all" (1417); orthogonalization Observation stated
+  universally on two systems (1481); QFD "did not previously exist in the engine" vs l.537 (1519); tau-tail "explicit" bound
+  rests on extrapolated ratios (1550).
+- Run 3 L1 round 2 SMALLs (new ones; recurring ones above): "Every previous GeoVac molecular builder" vs Papers 11/12/60 (192);
+  W1e re-read generally from one NaH run (236); "Every pi cancels" for the class on three integrals (648); decided census
+  "no threshold is involved anywhere" beside a 1e-40 positive witness (701; the decision itself is exact); exchange closed
+  form at unequal exponents is term-by-term (716); stale "the exact statement still awaits the engine" (815; engine supplied,
+  l.358/783); "the +-1" with no visible term (837); undefined "W1d" (862); "decay-length law" credited as an addition vs
+  "inherited, not new here" (1059); DLMF 30.3.4 downgraded on the oblate branch (1147); slope "rises" from -1.69 to -1.89
+  (1168); cited identity and a measured collapse "both pinned" alike (1175); "inputs ... uses neither" and t_c as "fitted"
+  (1217); item 3's backing is an R_eq error, not a measured cost (1322); Scope pointer to the corroboration (1648); polyatomic
+  scope numbers backed by test_paper58_polyatomic_scope.py but no tab:backing row, and "matched minimal basis" is size-class
+  only (249).
+- Run 3 L1 round 3 SMALLs (new ones): "The answer is no" rests on a COUNTED census (169; Scope l.~1620 same reach); a_d, a_c
+  used before definition (401); credit sentence points to proof step (i) for the descent reading, which is step (iii) (947);
+  l.976 drops "cross-center"; "the framework's reported H2O geometry error" vs the 106.3 deg angular build (1016); the
+  many-electron front paragraph names no backing and its test is slow, debug-driver, skip-if-missing (1235); "~15x" mixes the
+  n_max=2 (13.8x) and n_max=3 (15.0x) counts (1291).

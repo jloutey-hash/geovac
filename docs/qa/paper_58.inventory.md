@@ -76,3 +76,20 @@ S7 (electronic label), S16, S17. All other SMALLs (A2, A4, A5 D_e caveat, A8, A9
 S2, S4, S8-S15, NITs) go to `docs/qa/paper_58.debt.md`. Upgrade candidates logged there: A24 certified evaluation
 of the cross-class entries; A20 s-type hybrids decidable; A9; (AA|BB) DECIDED row in tab:backing.
 Criteria note: headline 2 freezes "0.19-0.80 Ha" as a range; the paper states maxima. Re-frozen (see done file).
+
+## L0b scoped re-inventory (2026-11-29, loop run 3; one fresh Opus claims reviewer; the 33 hunks changed since loop run 1 + absences + later records)
+
+MATCHES: 79 rows across 25 touched paragraphs (abstract x4, generation-2 bullet, decided block, seed independence,
+Gaussian corroboration, Thm 1 and proof of (ii), prior art, front criterion, Obs. cost_conservation, NaH table text, QFD,
+Scope). NaH fixed-geometry percentages recompute from test_paper58_nah_ladder.py; 63.5% matches Paper 17.
+
+Non-MATCHES, verified by the PM:
+- A7 (l.691) OVERSTATES, LARGE, fixed: the Gaunt-zero row lost its "forced" disclosure in run 2
+  (test_paper58_zero_gaunt_zeros_is_forced_not_measured asserts no m-conserving quartet of the basis is Gaunt-forbidden).
+- A11 (l.881) OVERSTATES, LARGE, fixed: "no symmetry forces" -> "the molecular symmetry group forces no" (Thm 1(ii)).
+- B-a (abstract l.101, body l.1405) LARGE under W5, fixed: the NaH demonstration carried "minimal-basis" only in a caption.
+- B-e: W2's "small-system line" was deleted in run 2; W2 re-frozen to the Scope distinction (standing rule).
+- SMALL to debt: A3 (swap Pauli ratios and mechanism untested), A24 ("every integral" at 1e-61; exchange only),
+  B-b (abstract QFD no credit), B-c (Thm 1 no inline tier tag), B-d (Scope/Intro mechanism without credit), NITs.
+- Source-note correction (run 3, round 3): silverstone1967 is not UNREADABLE for the odd-term family; loop run 2's L3 citation
+  check confirmed it from the source text (CHANGELOG v6.24.0). The round-3 UNBACKED on l.398 was rejected on that record.
