@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.3] - 2026-11-29
+
+/qa paper_58 loop run 4 = **OFF-RAMP 3** (second L5 failure), no verdict. The second claim-search DELTA found 2 OWNER-LARGE; both were fixed before this checkpoint.
+
+### Run (PI-invoked, end of run 4)
+- **Second L5 claim-search DELTA** (fresh reviewers), owner read: 2 OWNER-LARGE.
+  - l.229-231: "the $l$-rule sparsity … was a property of declining to evaluate the bond". The census keeps every l-rule zero; what the builder lacks is the two-center span. This was the PM's own wording from the first L5 fix, so it is fix-introduced. Deleted.
+  - l.970-980: the correlation-diagram symmetry "is exactly the surviving axial character m", "the same axial U(1)". But σ/π/δ labels |m|, paired by σ_v, and Σ± is also needed; the paper's own l.909-913 says so. Narrowed: "includes"; "is the axial label the σ/π/δ bookkeeping … uses".
+- **Family searches:** no OWNER-LARGE. Paper 58 is clean on the NaH/W1e, DLMF, two-electron-front and builder-generation families.
+  - 1 SURFACE-LARGE: synthesis "the census measures … inflates 13.8×". The 13.8× is [COUNTED]; it now reads "counts". Converted to C16.
+  - NITs fixed: stale test docstrings ("BOUNDED and converges"; "many-electron front"; "claim of Paper 60").
+  - The W1e correlation-wall reading also survives in the dated W1e paragraphs of Papers 17 and 34. This widens the Paper 19 PI item (forward stamps on co-owner records are a PI call).
+- C16 `p58-overclaims-loop2` gains the run's last phrasings, each fired on its retired text and silent corpus-wide.
+- **Run 4 totals:**
+  - L0b 3 OWNER + 4 SURFACE.
+  - L1 3, 0, 0.
+  - First L5 DEFECTS (5 OWNER, about 12 SURFACE).
+  - Return to L1 1, 1, 1, 0, 0.
+  - Second L5 2 OWNER, then off-ramp.
+  - Fix-introduced owner LARGEs: L1 0; the return to L1 0 (one family member, l.845); second L5 1 (l.229).
+- **Decisions under the standing rule:**
+  - W2 is not re-opened.
+  - Retitle (v6.26.2).
+  - The done-file scope re-frozen to the new title.
+  - The inflation limit re-tiered [COUNTED] on the fit.
+- Coverage 0/15.
+- Next: a fresh `/qa paper_58` should start at L5. The owner text is now read clean twice in L1, and the remaining pool is single residuals per full read.
+
 ## [v6.26.2] - 2026-11-29
 
 /qa paper_58 loop run 4: L5 claim-search DELTA #1 = DEFECTS; return to L1 CLEAN (1, 1, 1, 0, 0); L2 two guards; checkpoint before the second L5.

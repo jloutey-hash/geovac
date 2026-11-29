@@ -292,3 +292,22 @@ Once each:
   Hopf-only and Hopf + l baselines (96); 838 identity-included beside 27.90 Q identity-excluded (40; recurring);
   [COUNTED] tag on the fit extrapolation (842; NIT); 1579 Newton precision statement tier; synthesis l.993 keeps
   "angular sparsity" for the one-centre asset (legitimate; NIT).
+- Run 4 second L5 SMALLs/NITs: synthesis l.1213 "lost under genuine two-center evaluation, where only the abelian (m)
+  residue survives" (scope to the cross-center per-center labels); title "$l$-Selection Sparsity" vs the h block,
+  where one-center products also lose l-selection (true for g and S; scope "two-body and overlap" if retitled again);
+  README l.249, geovac_positioning l.21, Paper 20 l.141 "the genuine cross-centre tensor is l-dense" (counted; same-
+  centre residual); synthesis l.90 "abelian residue of the molecular point group" (recurring); synthesis l.1172 "small
+  systems"; certified_reference_values l.895 "60-digit claim is campaign-level" (test now pins 1e-55; understated);
+  Paper 57 l.356 "explicit non-selection theorem ... the W1e period-class diagnostic" vs its own l.696 "empirical"
+  (Paper 57's own sentence); test_paper58_coherence_front quick test |dcos| <= 0.01 at one R vs the prose 0.006 and
+  four residuals (recurring; test owed); DLMF 30.3(ii) cited on the oblate branch while 30.3.4 is withheld (see the
+  Hellmann-Feynman PI item).
+- PI item (3), widened from (1): the W1e "deep / multi-determinant correlation wall" reading survives in the dated
+  W1e paragraphs of Paper 17 (l.913-923, 939-942), Paper 34 (l.7160-7167, 8090-8093, 8135-8136, 8169-8171) and Paper 19
+  (l.2164, 2193-2195, 2360-2364), none pointing to Paper 20 l.1156's localization or Paper 58's NaH result. Co-owner
+  historical records outside the paper_58 target: whether to add forward stamps is a PI call.
+- For the next run's L0b (found by the final consequence reader, after the off-ramp): l.165 "its same-center
+  construction ... is what preserves the sparsity" and synthesis l.774 "the sparsity and the atomic-sector evaluation
+  are the same choice" are kin of the deleted "declining to evaluate the bond" sentence (the m-rule and same-centre
+  Gaunt sparsity survive genuine evaluation); test_paper58_coherence_front comment now says the quick test checks the
+  pointwise claim at 0.01 while the paper states 0.006 with a >1% support condition (test owed).

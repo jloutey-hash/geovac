@@ -1,4 +1,4 @@
-"""Backing test for Paper 58 Sec. "The continuous side" (the many-electron
+"""Backing test for Paper 58 Sec. "The continuous side" (the two-electron
 front) -- the coherence-front paragraph, relocated here from Paper 60 on
 2026-09-06 (it is bonding physics, not encoding cost).
 
@@ -61,7 +61,7 @@ def test_m2_measured_point_needs_the_amplification():
 
 # ---------------------------------------------------------------------------
 # Slow: drive the correlation ladder in its --quick mode (one R per molecule,
-# no basis doubling) and check the pointwise residual claim of Paper 60:
+# no basis doubling) and check the pointwise residual claim of Paper 58 (the two-electron front):
 # the occupied-space principal-angle cosine matches the 1s-1s law at the
 # empirical zeta_eff to |Delta cos| <= 0.01 at both rungs, both molecules.
 # The wrong answer this rejects: a front that moves under correlation by

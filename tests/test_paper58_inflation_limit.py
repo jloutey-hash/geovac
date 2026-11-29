@@ -1,5 +1,6 @@
 r"""Backing test for Paper 58 sec:census g-row: the permitted-density inflation
-factor R(n_max) is BOUNDED and converges to R_inf = 289777/18471 ~ 15.69.
+factor R(n_max) is bounded on n_max <= 12 and, extrapolating the per-parity fit,
+tends to R_inf = 289777/18471 ~ 15.69.
 
 Companion to tests/test_paper58_census.py (which pins the counts at n_max=2,3).
 This test pins the CLOSED-FORM result added in the v5.12.4 investigation:

@@ -13337,6 +13337,18 @@ REGISTRY = [
                    r"|is\s+\\emph\{bounded\},\s+and\s+the\s+three\s+counts"
                    r"|is\s+a\s+period-\$2\$\s+degree-\$11\$\s+quasi-polynomial"
                    r"|15\.69\s+\(closed\s+form\)"
+                   # second L5 (run 4): "the (l-rule) sparsity ... was a property of declining to evaluate the bond"
+                   # (the census keeps every l-rule zero; the builder lacks the two-center span); the correlation-
+                   # diagram symmetry "is exactly the surviving axial character" and "the same axial U(1)" (sigma/pi/
+                   # delta labels |m|, paired by sigma_v; Sigma+/- also needed); the synthesis "census measures ...
+                   # inflates" (the 13.8x is COUNTED); stale test docstrings.
+                   r"|declining\s+to\s+evaluate\s+the\s+bond"
+                   r"|symmetry\s+is\s+exactly\s+the\s+surviving\s+axial"
+                   r"|are\s+the\s+same\s+axial\s+\$U\(1\)\$\s+seen"
+                   r"|census\s+measures\s+that[^.]{0,200}inflates"
+                   r"|BOUNDED\s+and\s+converges\s+to\s+R_inf"
+                   r"|pointwise\s+residual\s+claim\s+of\s+Paper\s+60"
+                   r"|\(the\s+many-electron\s+front\)"
                    r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",

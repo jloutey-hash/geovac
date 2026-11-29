@@ -380,3 +380,10 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   and 20 localize" (Paper 20's). Return to L1: 1, 1, 1, 0, 0 (title retitled "$l$-Selection Sparsity ...", standing
   rule; 13.8x attribution; inflation limit [COUNTED] on the fit). L2: R(10) and FCI R_eq guards, fire-tested, reviewed
   SOUND. L3 clean. Coverage 0/15. Next: second L5 (an OWNER-LARGE there is off-ramp).
+- 2026-11-29 -- **loop run 4 = OFF-RAMP 3 (second L5 failure), no verdict (v6.26.3).** Second claim-search DELTA, fresh
+  reviewers: owner read 2 OWNER-LARGE (l.229 "the l-rule sparsity ... declining to evaluate the bond", the PM's own
+  first-L5 wording, deleted; l.970 correlation-diagram symmetry "exactly the surviving axial character" / "the same axial
+  U(1)" against l.909-913, narrowed). Family searches: no OWNER-LARGE; 1 SURFACE-LARGE (synthesis "census measures ...
+  inflates", 13.8x is COUNTED) fixed + C16; the W1e correlation-wall reading in Papers 17/34/19 dated paragraphs is a PI
+  item. Run totals: L0b 3+4S; L1 3,0,0; L5#1 DEFECTS; return 1,1,1,0,0; L5#2 2 -> off-ramp. Coverage 0/15. Path: a fresh
+  run starting at L5.
