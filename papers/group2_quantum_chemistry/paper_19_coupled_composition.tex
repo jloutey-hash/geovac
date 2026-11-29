@@ -2083,7 +2083,7 @@ closes W1e on its own;\ individually they account for at most
 ${\sim}10\%$ and ${\sim}26\%$ of the wall and jointly for ${\sim}36\%$, leaving the
 ${\sim}65$--$90\%$ itemized below---the spread reflecting whether one or both
 closable mechanisms are counted---as
-genuinely-deep correlation requiring architectural lifts beyond
+a residual requiring architectural lifts beyond
 sprint scale.}
 
 \textbf{F4 --- bonding-orbital PK extension RULED OUT
@@ -2107,9 +2107,8 @@ to the 2-electron FCI's dominant correlation channels at small $R$
 OTHER than the bonding-pair doubly-occupied state, and a
 rank-1 perturbation on the bonding orbital does not lift those
 configurations. \textbf{W1e is therefore NOT a single-particle
-Pauli-orthogonality wall} (the working hypothesis F3 named); it is
-a multi-determinant FCI correlation effect that rank-1 PK cannot
-suppress.
+Pauli-orthogonality wall} (the working hypothesis F3 named), and
+rank-1 PK cannot suppress it.
 
 \textbf{F5 --- explicit-core Hartree treatment RULED OUT
 ($25.7\%$ closure ceiling at 2-point level).} The Step~1 algebraic
@@ -2126,9 +2125,8 @@ $D_e \approx 0.075$~Ha, well outside the prespecified
 $2\times$ closure window $[0.0375, 0.150]$~Ha. \textbf{The F4
 precedent applies: F5 saturation at higher Hartree strengths would
 probably reach $30$--$50\%$ closure, structurally insufficient.}
-W1e reclassified from ``FCI correlation channels addressable by
-explicit cores'' to \textbf{``deep correlation effect beyond
-Hartree-level core-bonding J -- K interaction.''}
+\textbf{W1e is not closed by Hartree-level core-bonding
+$J - K$ interaction ($25.7\%$ predicted ceiling).}
 
 \textbf{F6 --- valence basis enlargement to max\_n=4 RULED OUT
 ($10.2\%$ PES closure ceiling; 2-point gate overestimates by 2.5$\times$).}
@@ -2161,7 +2159,7 @@ each with a measured closure ceiling within sprint-scale reach:
   at max\_n=2 2-point level (F5, predicted from cross-block 2-body
   Coulomb $J - K$ Hartree mean-field); 2-pt-vs-PES caveat from F6
   suggests PES-level closure may be lower than the 2-pt prediction.
-\item \textbf{W1e-deep-correlation-residual:} ${\sim}65$--$90\%$ of
+\item \textbf{W1e-residual:} ${\sim}65$--$90\%$ of
   the wall remains beyond mean-field + single-determinant +
   basis-enlargement architecture. Closure candidates: Schmidt
   orthogonalization at the basis-construction level (beyond sprint
@@ -2190,9 +2188,12 @@ a 2-pt value (R=3.5/R=10); the corresponding F3 PES well depth at
 $R_\text{min}=2.0$ is likely larger (untested but expected by analogy
 to F6).
 
-\textbf{Net W1e closure verdict after F4--F6: deep correlation that
+\textbf{Net W1e closure verdict after F4--F6: a residual that
 resists basis-truncation, single-particle PK, and mean-field
-Hartree-class closure at scales reachable within sprint-scale compute.}
+Hartree-class closure at scales reachable within sprint-scale compute;}
+the residual was later localized to the Hamiltonian specification rather than the
+correlation treatment (Paper~20), and Paper~58 binds NaH outside the composed
+construction, at the cost of the sparsity.
 The chemistry arc's forward direction shifts from ``find the right
 closure mechanism'' to ``characterize the framework's
 structural-skeleton scope limits empirically for second-row hydride
@@ -2251,9 +2252,10 @@ saturation ceiling), F5 mean-field Hartree $J - K$ ($25.7\%$
 predicted ceiling), F6 basis enlargement at $n_{\max} = 4$
 ($10.2\%$ PES closure), basis-level Schmidt orthogonality
 ($0.2\%$ closure), [Ne] core correlation
-($\sim 10^{-3}$--$10^{-2}$ of wall). The W1e wall is deep
-multi-determinant correlation at the heavy-atom valence/core
-boundary in the second-row regime; closure candidates beyond
+($\sim 10^{-3}$--$10^{-2}$ of wall). The W1e wall lies
+beyond these mechanisms in the second-row regime, and Paper~20
+localizes it to the Hamiltonian specification rather than the
+correlation treatment; closure candidates beyond
 sprint scale are major architectural commitments
 (self-consistent $Z_\text{eff}$ depending on cross-center
 electronic density; fully-correlated all-electron treatment
@@ -2321,7 +2323,7 @@ substantial open program, with a calibration-external residual
 whose magnitude depends on the Reading A vs Reading B verdict (since
 resolved: Reading B;\ Sprint B.1 note below).} The three sub-sub-mechanisms
 identified at F4-F6 (basis-truncation $\sim 10.2\%$ / Hartree-pressure
-$\sim 25.7\%$ / deep-correlation-residual $65$--$90\%$) stack to
+$\sim 25.7\%$ / residual $65$--$90\%$) stack to
 $\sim 35$--$45\%$ combined ceiling at sprint scale; the question is
 whether implementation beyond sprint scale pushes this to $\sim 85$--$95\%$
 (Reading A: active-space deficit, well-defined CCSD-class closure)
@@ -2361,12 +2363,12 @@ members HF-3, HF-4 (operator-level largely closed by W1b extension).
 density-matrix manifold beyond the zero-entropy class; chemistry-methods
 on the correlation submanifold; ambiguous between Reading A
 framework-internal-extendable and Reading B
-architecturally-scoped) --- member W1e. The diagnostic-before-engineering
+architecturally-scoped) --- its chemistry candidate W1e is localized to the
+Hamiltonian specification rather than the correlation treatment (Paper~20). The diagnostic-before-engineering
 implication: don't propose Class-2 closure mechanisms (single-particle PK,
 mean-field Hartree, magnetization extensions) for Class-3 walls --- they
 project onto the zero-entropy density-matrix submanifold and saturate
-below the wall, as F4-F6 + Schmidt + core correlation empirically
-demonstrated.
+below the wall, as F4-F6 + Schmidt + core correlation did on W1e.
 
 %% ========================================================================
 \section{Discussion}

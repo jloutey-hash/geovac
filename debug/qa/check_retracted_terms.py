@@ -13349,6 +13349,26 @@ REGISTRY = [
                    r"|BOUNDED\s+and\s+converges\s+to\s+R_inf"
                    r"|pointwise\s+residual\s+claim\s+of\s+Paper\s+60"
                    r"|\(the\s+many-electron\s+front\)"
+                   # 2026-11-29 (PI-approved strengthening): the DLMF rate bound is now PROVED on the oblate branch
+                   # (Hellmann-Feynman: dA/d(c^2) = <eta^2> in (0,1) for every real c^2).  These patterns block the
+                   # superseded weaker forms (mirror direction), so no restatement is left at "verified numerically".
+                   r"|verified\s+numerically\s+on\s+(that|the\s+oblate)\s+branch"
+                   r"|not\s+proved\s+on\s+the\s+oblate\s+branch"
+                   r"|rather\s+than\s+cited\s+as\s+proved\s+there"
+                   # 2026-11-29 (PI delegated): the W1e "deep / multi-determinant correlation wall" reading in the
+                   # co-owner records (Papers 17, 19, 34), superseded by Paper 20's localization to the Hamiltonian
+                   # specification (DMRG = FCI without a minimum) and Paper 58's NaH binding with less correlation.
+                   r"|multi-mechanism\s+deep-correlation\s+wall"
+                   r"|it\s+is\s+a\s+multi-determinant\s+FCI\s+correlation\s+effect"
+                   r"|deep-correlation-residual"
+                   r"|characterized\s+as\s+deep\s+multi-determinant\s+correlation"
+                   r"|closure\s+verdict\s+after\s+F4--F6:\s+deep\s+correlation"
+                   r"|because\s+multi-determinant\s+correlation\s+lives"
+                   r"|``deep\s+multi-determinant\s+correlation\s+requiring"
+                   r"|architecturally-scoped\)\s+---\s+member\s+W1e"
+                   r"|genuinely-deep\s+correlation"
+                   r"|deep\s+correlation\s+effect\s+beyond\s+Hartree"
+                   r"|wall\s+is\s+deep\s+multi-determinant\s+correlation"
                    r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",

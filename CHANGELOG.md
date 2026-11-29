@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.4] - 2026-11-29
+
+Paper 58: the DLMF rate bound is now proved (PI-approved strengthening). W1e correlation-wall readings in Papers 17/19/34 now point to Paper 20 (PI-delegated).
+
+### Changed
+- **Paper 58, "The continuity is analytic" [SYMBOLIC PROOF]** (PI-approved strengthening, off-ramp-2 class).
+  - A(c²) is an eigenvalue of M(c²) = −K + c²η², with K the positive Legendre operator.
+  - The problem is 1-D Sturm–Liouville with bounded end conditions, so the eigenvalue is simple. The perturbation is bounded, so each branch is real-analytic.
+  - Hellmann–Feynman then gives dA/d(c²) = ⟨η²⟩ ∈ (0, 1) for every real c², with or without the m² term.
+  - So 0 < dA/d(c²) < 1 holds on the oblate branch and no longer rests on the domain of DLMF 30.3.4. It was previously "verified numerically on that branch".
+  - The analyticity bullet is proved the same way, and tab:backing gains a SYMBOLIC PROOF row.
+  - The mirror-direction sweep (gate-first; C16 blocks the weaker forms) raised Paper 57 J2, `docs/forced_free_seam.md`, the claim matrix and the test docstrings.
+- **New guard:** `tests/test_paper58_dlmf_spheroidal.py::test_rate_is_the_expectation_of_eta_squared`.
+  - It builds M by Gauss–Legendre quadrature of normalised `lpmv` functions, independent of the solver's ν recursion.
+  - It checks that the solver's eigenvalue matches to 1e-8, and that its finite-difference slope equals ⟨η²⟩ from the independent eigenvector to 1e-6, for 8 modes at 4 values of c².
+  - Fire-tested 5/5, including one plant in `geovac/molecular_sturmian.py`. A fresh Opus review rated the proof and the guard SOUND.
+  - Caveat: the prolate side (c² < 0) is proved but not checked, because the solver clamps c² ≥ 0.
+- **W1e pointer sweep (PI-delegated).**
+  - The "deep / multi-determinant correlation wall" verdicts in Papers 17, 19 and 34 now give Paper 20's localization to the Hamiltonian specification and Paper 58's NaH result. Their dated F4–F6 measurements are unchanged.
+  - Every phrase was gate-first and discrimination-tested: 15 loci, 3 more than the reviewer had listed.
+  - Paper 19's Class-3 partition, which W1e witnessed, is that paper's own argument and is logged for its own `/qa`.
+
 ## [v6.26.3] - 2026-11-29
 
 /qa paper_58 loop run 4 = **OFF-RAMP 3** (second L5 failure), no verdict. The second claim-search DELTA found 2 OWNER-LARGE; both were fixed before this checkpoint.

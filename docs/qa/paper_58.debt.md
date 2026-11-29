@@ -311,3 +311,10 @@ Once each:
   are the same choice" are kin of the deleted "declining to evaluate the bond" sentence (the m-rule and same-centre
   Gaunt sparsity survive genuine evaluation); test_paper58_coherence_front comment now says the quick test checks the
   pointwise claim at 0.01 while the paper states 0.006 with a >1% support condition (test owed).
+- 2026-11-29 W1e pointer sweep (PI delegated, decision 2): the stale "deep / multi-determinant correlation" verdicts in
+  Papers 17, 19 and 34 now give Paper 20's localization and Paper 58's NaH result. Left for Paper 19's own /qa (its
+  argument, not a pointer): the Class-3 "multi-determinant correlation" partition (l.2360-2372) whose only chemistry
+  witness was W1e, with its "because they project onto the zero-entropy submanifold" rule; the closure candidates
+  "fully-correlated all-electron treatment" and "acceptance of scope" (l.2257-2262); l.2065-2067 "addressed only by F4"
+  vs F4 RULED OUT; the H1-class reading (l.2298). Paper 34 l.7170 "the bridge to W1e is the deepest cross-domain
+  pattern in the multi-focal-composition arc" and l.8169 "second-row binding energetics" as calibration data.

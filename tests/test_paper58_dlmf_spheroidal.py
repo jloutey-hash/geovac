@@ -10,8 +10,9 @@ term by term:
 
 Claims backed here:
   1. DLMF 30.3.3  lambda^m_n(0) = n(n+1)        ->  A(c^2=0) = -n(n+1).
-  2. DLMF 30.3.4  -1 < dlambda/dgamma^2 < 0     ->  0 < dA/d(c^2) < 1, checked
-     numerically on the oblate branch gamma^2 = -c^2 (8 modes x 12 c^2).
+  2. DLMF 30.3.4  -1 < dlambda/dgamma^2 < 0     ->  0 < dA/d(c^2) < 1, proved on
+     the oblate branch by Hellmann-Feynman (dA/d(c^2) = <eta^2>, see
+     test_rate_is_the_expectation_of_eta_squared); checked on 8 modes x 12 c^2.
   3. Independent route: A = -obl_cv(m, n, c) (scipy), asserted by the
      molecular_sturmian docstring but previously untested.
 
@@ -50,7 +51,7 @@ def test_dlmf_rate_bound_on_separation_constant(m: int, n_sph: int) -> None:
     """DLMF 30.3.4 via the dictionary: 0 < dA/d(c^2) < 1, strictly.
 
     On this grid the rate of l-decompactification stays strictly between
-    0 and 1 (checked here, not proved on the oblate branch).
+    0 and 1 (the proof is the Hellmann-Feynman identity, guarded below).
     """
     h = 1e-4
     slopes = []
@@ -143,3 +144,46 @@ def test_monotone_increasing_across_front_sweep() -> None:
     c2s = [(-R ** 2 * E / 2.0) for R in (1.0, 2.0, 4.0, 8.0, 16.0)]
     vals = [_A(c2, 0, 0) for c2 in c2s]
     assert all(b > a for a, b in zip(vals, vals[1:])), vals
+
+
+def _hf_basis(m: int, n_basis: int = 40):
+    """Orthonormal associated-Legendre basis on [-1, 1] by Gauss-Legendre
+    quadrature (scipy lpmv), independent of the solver's nu recursion.
+    Returns l-values, the eta^2 matrix, quadrature nodes/weights and the
+    basis functions sampled at the nodes."""
+    from math import factorial
+    from scipy.special import lpmv
+    x, w = np.polynomial.legendre.leggauss(160)
+    ls = np.arange(m, m + n_basis)
+    P = np.array([np.sqrt((2 * l + 1) / 2.0 * factorial(l - m) / factorial(l + m))
+                  * lpmv(m, l, x) for l in ls])
+    X2 = (P * (w * x * x)) @ P.T
+    return ls, X2, P
+
+
+@pytest.mark.parametrize("m,n_sph", MODES)
+def test_rate_is_the_expectation_of_eta_squared(m: int, n_sph: int) -> None:
+    """Paper 58 sec:continuous, the rate bound proved (Hellmann-Feynman).
+
+    A(c^2) is an eigenvalue of M(c^2) = -K + c^2 eta^2 (K the associated
+    Legendre operator, eigenvalues l(l+1)); the branch is simple and analytic,
+    so dA/d(c^2) = <eta^2> for the normalized eigenfunction, which lies in
+    (0, 1) because 0 <= eta^2 <= 1 on [-1, 1].
+
+    Two routes: the eigenvalue and eigenvector of M built here by quadrature,
+    and the finite-difference slope of the production solver.  Wrong answers
+    rejected: dA/d(c^2) = <1 - eta^2> (the prolate-sign form), a slope that is
+    not an expectation value, and a matrix that disagrees with the solver.
+    """
+    ls, X2, _P = _hf_basis(m)
+    h = 1e-4
+    for c2 in (0.5, 5.0, 20.0, 60.0):
+        H = -np.diag(ls * (ls + 1.0)) + c2 * X2
+        evals, evecs = np.linalg.eigh(H)
+        k = len(ls) - 1 - n_sph
+        assert evals[k] == pytest.approx(_A(c2, m, n_sph), abs=1e-8)
+        v = evecs[:, k]
+        expect = float(v @ X2 @ v)
+        slope = (_A(c2 + h, m, n_sph) - _A(c2 - h, m, n_sph)) / (2.0 * h)
+        assert 0.0 < expect < 1.0
+        assert slope == pytest.approx(expect, abs=1e-6), (c2, slope, expect)

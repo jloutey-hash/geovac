@@ -1139,8 +1139,13 @@ eigenvalue in disguise.  Four consequences follow:
   which the separation constant degenerates to the Legendre label---the
   $R \to 0$ end of the correlation diagram, now pinned to a
   special-function identity rather than asserted.
-\item DLMF~\S30.3(ii), analyticity of $\lambda^m_n$ in the real variable
-  $\gamma^2$, upgrades ``continuous in $R$'' to \emph{analytic} in $c^2$.
+\item Analyticity (DLMF~\S30.3(ii), and directly:\ $A$ is an
+  eigenvalue of $M(c^2) = -K + c^2\eta^2$, with
+  $K = -\frac{d}{d\eta}(1-\eta^2)\frac{d}{d\eta}$ (plus $m^2/(1-\eta^2)$)
+  the positive Legendre operator of eigenvalues $l(l+1)$;\ the problem is a
+  one-dimensional Sturm--Liouville problem with bounded end conditions, so
+  $A$ is simple, and $c^2\eta^2$ is a bounded perturbation, so each branch is
+  real-analytic in $c^2$) upgrades ``continuous in $R$'' to \emph{analytic} in $c^2$.
   The Boolean/continuous split of this section is therefore sharper than
   measurement alone establishes:\ the label is discontinuous at $R = 0$
   while the separation constant is real-analytic throughout.
@@ -1149,9 +1154,17 @@ eigenvalue in disguise.  Four consequences follow:
     0 < \frac{dA}{d(c^2)} < 1
     \label{eq:dlmf_rate_bound}
   \end{equation}
-  under Eq.~\eqref{eq:dlmf_dictionary}.  Measured over eight modes at twelve
-  values of $c^2 \in [0.25, 60]$, the slope lies strictly between $0$ and $1$.  On that grid the decompactification of $l$ proceeds at a rate
-  that is strictly positive and strictly bounded above.
+  under Eq.~\eqref{eq:dlmf_dictionary}, and \textbf{[SYMBOLIC PROOF]} holds
+  on the branch this problem occupies:\ by Hellmann--Feynman on the simple,
+  analytic branch of $M(c^2)$, $dA/d(c^2) = \langle\eta^2\rangle$ for the
+  normalized eigenfunction, which lies strictly in $(0, 1)$ because
+  $0 \le \eta^2 \le 1$ with equality only at isolated points.  This holds for
+  every real $c^2$, with or without the $m^2/(1-\eta^2)$ term, which does not
+  depend on $c^2$.  Checked:\ the slope lies strictly between $0$ and $1$ over
+  eight modes at twelve values of $c^2 \in [0.25, 60]$, and equals
+  $\langle\eta^2\rangle$ computed from an independently built eigenvector to
+  $10^{-6}$ at four values.  The decompactification of $l$ therefore proceeds
+  at a rate that is strictly positive and strictly bounded above.
 \item DLMF~(30.3.1), $\lambda^m_m < \lambda^m_{m+1} < \cdots$, holds at
   every $c^2$ tested, and following it to large $c^2$ reaches the
   \emph{other} end of the correlation diagram.  The levels collapse into
@@ -1175,11 +1188,10 @@ eigenvalue in disguise.  Four consequences follow:
   the map from $\Delta\lambda$ to the physical $\sigma_g/\sigma_u$ energy
   splitting runs through the radial equation.
 \end{itemize}
-Two honesty notes.  DLMF states (30.3.4) for the real variable $\gamma^2$
-without an explicit domain restriction, and the branch this problem
-occupies is $\gamma^2 = -c^2 < 0$ (the oblate branch);\ we therefore report
-the bound as \emph{verified numerically} on that branch rather than cited
-as proved there.  Second, the check doubles as an independent-route
+Two notes.  First, the bound does not rest on DLMF's statement of (30.3.4), whose
+domain is not stated explicitly for the branch this problem occupies,
+$\gamma^2 = -c^2 < 0$ (the oblate branch):\ the argument above proves it
+there directly.  Second, the check doubles as an independent-route
 validation of the angular solver itself:\ its eigenvalues agree with
 \texttt{scipy}'s oblate spheroidal characteristic values at the
 $10^{-9}$ level at five values of $c^2$, a correspondence the module docstring
@@ -1655,6 +1667,7 @@ Pred.~\ref{pred:angular} & UNTESTABLE & (needs angular build) \\
 Obs.~\ref{obs:cost_conservation} & OBSERVATION & CHANGELOG v4.73.x \\
 Correlation-diagram reading & OBSERVATION & Thm.~\ref{thm:abelian_residue}(i) \\
 Sec.~\ref{sec:continuous} front, exponent & MEASURED & \textsc{live} \\
+Eq.~\eqref{eq:dlmf_rate_bound}, $dA/d(c^2) = \langle\eta^2\rangle$ & SYMBOLIC PROOF & \textsc{live} \\
 Eq.~\eqref{eq:tail_geometric}, $t_c$ & MEASURED / SYMB. & \textsc{live} \\
 Obs.~\ref{obs:permutation_cost} & MEASURED & \textsc{live} \\
 Tab.~\ref{tab:nah}, fixed $R$ & MEAS. & \textsc{live} \\
