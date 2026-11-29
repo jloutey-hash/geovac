@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.22.0] - 2026-11-28
+
+/qa L1 round reshaped: three parallel lens reviewers and a diff check on every round of fixes (PI-approved; /qa skill change, automatic MINOR).
+
+### Diagnosis
+- The loop's tail is an equilibrium, not slow convergence. Paper 58 loop run 1 went 7, 2, 3, 2, 1, 1, 1; its log records every round-1 OWNER-LARGE as fix-introduced and later rounds as mostly pre-existing text the fixes exposed. Paper 59 and 63 runs show the same mix. A run of 1s is where fixes inject defects about as fast as one reviewer (recall roughly one half) finds them. More rounds cannot move that level; lower injection or higher recall can.
+
+### Changed
+- `.claude/commands/qa.md` L1 (a): three fresh Opus `claims-reviewer`s per round, one lens each (scope and quantifiers; tier and backing; credit and internal consistency), plus a Sonnet quote-lookup per finding (mechanical, no judgment). Findings merged by line.
+- L1 (c′) new: a fresh Opus `claims-reviewer` checks only the diff of the round's fixes (claim vs backing per changed sentence, plus BREAKS-NEIGHBOUR); repeated on its own fixes to none, cap 3. Not a stop-rule round; never certifies.
+- L1 (b): findings tagged fix-introduced / exposed / pre-existing; per-round record adds lens and diff-check counts.
+- Prediction on record: fix-introduced share near zero and convergence in 4 rounds or fewer on the next run (Paper 58); re-examined if it fails.
+
+### Added
+- `.claude/workflows/qa-round.js`: the saved workflow implementing (a) (`mode: "round"`) and (c′) (`mode: "diffcheck"`). The PM still verifies and fixes in the main session.
+
 ## [v6.21.5] - 2026-11-28
 
 Owed-list round: two guards built, Paper 8 QA criteria frozen, debug/ back under budget.

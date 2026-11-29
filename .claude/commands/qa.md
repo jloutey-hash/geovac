@@ -217,17 +217,18 @@ One invocation takes an owner paper from its current state to a certifying verdi
 **Check before writing (every fix, added 2026-11-23, PI-directed).** Before any replacement sentence goes in, the PM opens the backing that sentence rests on (the test, the proof, the cited table) and confirms its quantifiers, scope and tier do not exceed it. **Copied owner wording is not exempt:** the copy rule assumes the body is right, and in run 2 a copied body sentence carried its overstatement into the Conclusion. If the body sentence fails the check, it is the same family and is fixed with it. Each fix records the backing locus it was checked against in the round record.
 
 **L1 Prose loop.** Each round:
-- **(a) Read.** A **fresh** Opus `claims-reviewer` reads the **whole** owner paper in full against the criteria (enumeration and internal-consistency mandates; chunk it if it is too long for one read).
-  - It is never shown an earlier round's findings.
-  - It is given the loci the loop has edited so far, so those are weighted.
-  - It is given the claims queued for test building, so it does not re-report them.
-  - It reports OWNER-LARGE, OWNER-SMALL and UNBACKED claims (no derivation, test or citation).
-- **(b) Verify.** The PM verifies every finding against the text. The round's count is the number of verified OWNER-LARGE. Each one is marked *fix-introduced* (in text the loop wrote) or *pre-existing*.
+- **(a) Read — three lenses in parallel (revised 2026-11-28, PI-approved; workflow `.claude/workflows/qa-round.js`, `mode: "round"`).** Three **fresh** Opus `claims-reviewer`s each read the **whole** owner paper, one lens each: *scope and quantifiers*; *tier and backing*; *credit and internal consistency*. A Sonnet lookup per finding confirms the quote exists and attaches its paragraph and cited backing (mechanical, no judgment; a quote not found is dropped and logged). Findings are merged by line in plain code. *Why:* one reviewer finds roughly half of what is there and reports the worst few; independent lenses compound recall (two at one half reach three quarters), so the pool drains in fewer rounds. Running it as a workflow keeps the reviewers structurally separate from the PM that writes the fixes.
+  - No reviewer is shown an earlier round's findings.
+  - Each is given the loci the loop has edited so far, so those are weighted.
+  - Each is given the claims queued for test building, so it does not re-report them.
+  - They report OWNER-LARGE, OWNER-SMALL and UNBACKED claims (no derivation, test or citation).
+- **(b) Verify.** The PM verifies every merged finding against the text. The round's count is the number of verified OWNER-LARGE. Each one is marked *fix-introduced* (in text the loop wrote), *exposed* (pre-existing text a fix led the reviewer into: the same or the next paragraph as an edit), or *pre-existing*.
 - **(c) Fix.**
   - LARGE findings are fixed under the families rule (gate-first C16/C25 entry, every locus it names) and the edit bar, and every replacement passes the check-before-writing rule above.
   - The inventory rows of every edited sentence are updated.
   - UNBACKED claims go through the test-or-tier rule below.
   - A SMALL is fixed only inside a unit a LARGE fix opened; every other SMALL goes to the debt file.
+- **(c′) Diff check (added 2026-11-28, PI-approved; `qa-round.js`, `mode: "diffcheck"`).** Write the round's fixes as a unified diff to the scratchpad and pass it. A **fresh** Opus `claims-reviewer` that did not write the fixes reads only the diff, the paragraphs around it, and the backing: for every added or changed sentence, what it now claims and whether its backing carries it (MATCHES / OVERSTATES / UNDERSTATES / UNBACKED / CONTRADICTS), plus BREAKS-NEIGHBOUR for a removed antecedent, a summary left mismatched, or a neighbour that now reads stronger. The PM verifies each non-MATCHES row and fixes it before the next round; repeat the diff check on those fixes until it returns none (cap 3). It is not a round of the stop rule and never certifies. *Why:* Paper 58's loop run 1 went 7, 2, 3, 2, 1, 1, 1; every round-1 LARGE was fix-introduced and later rounds were mostly text the fixes exposed. A run of 1s is the level where fixes add defects as fast as reviewers find them, and the guard-writing rule's reason applies to fixes too: a check written in the same head as the fix inherits its belief. Catching it on the diff costs a fraction of a whole-paper round.
 - **(d) Gates.** Run C16, C19, C25 and C11, and compile every touched paper. A red gate is fixed before the next round.
 
 **Stop rule.**
@@ -241,7 +242,7 @@ One invocation takes an owner paper from its current state to a certifying verdi
   - a second rise (a step of +2; fluctuations excluded);
   - fix-introduced findings forming the majority of two consecutive rounds (the loop is reading its own edits).
 - **Cap:** 8 rounds. Reaching it is an off-ramp.
-- **Record per round:** OWNER-LARGE count (fix-introduced / pre-existing), SURFACE entries converted, and words added and removed.
+- **Record per round:** OWNER-LARGE count (fix-introduced / exposed / pre-existing), which lens(es) found each, the diff check's non-MATCHES count, SURFACE entries converted, and words added and removed. **Prediction on record (2026-11-28):** with (a) and (c′), the fix-introduced share falls near zero and a loop run converges in 4 rounds or fewer; the first run under this text (Paper 58) scores it, and if it fails the change is re-examined, not kept by default.
 
 **Test-or-tier rule (UNBACKED claims; the PM decides, never the PI).** Each UNBACKED claim gets one disposition.
 - **BUILD** when all four hold:
