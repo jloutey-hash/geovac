@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.0] - 2026-11-29
+
+/qa stop rule: a draining pool does not trip "no decrease" (PI-approved; /qa skill change, automatic MINOR).
+
+### Changed
+- `.claude/commands/qa.md` L1 stop rule gains **Draining pool**: a step between two rounds that both have zero fix-introduced OWNER-LARGE is not counted toward the "no decrease" off-ramp. The "second rise" off-ramp (a +2 step) and the 8-round cap still apply.
+- *Why:* Paper 58's run 3 (v6.25.1) went 1, 2, 3 with 0 fix-introduced in every round and stopped on "no decrease". That off-ramp exists to catch a loop feeding on its own edits; rising counts with a zero fix share are old defects surfacing.
+
 ## [v6.25.1] - 2026-11-29
 
 /qa paper_58 loop run 3 = OFF-RAMP 3 (non-convergence; L1 rounds 1, 2, 3), no verdict. Every L1 LARGE was pre-existing or exposed; none was fix-introduced. First live use of the consequence reader.
