@@ -82,6 +82,7 @@ P0 = "papers/group3_foundations/Paper_0_Geometric_Packing.tex"
 P2 = "papers/group5_qed_gauge/paper_2_alpha.tex"
 P55 = "papers/group3_foundations/paper_55_periods_of_geovac.tex"
 P60 = "papers/group2_quantum_chemistry/paper_60_sturmian_secular_quantum.tex"
+P58 = "papers/group2_quantum_chemistry/paper_58_abelian_residue.tex"
 
 CLAIMS = {
     "pi-source-case-exhaustion": dict(
@@ -786,6 +787,37 @@ CLAIMS = {
         overclaim=r"molecul[^.;|]{0,40}(always|necessarily|must|unavoidabl)[^.;|]{0,30}(metric|generali)|"
                   r"no\s+metric-free\s+(molecular\s+)?posing|encoding\s+requirement\s+alone",
         load_bearing=True, changed="2026-11-24"),
+    # 2026-11-29 (/qa paper_58 loop run 4, L5 claim-search DELTA, gate-first): the two Paper 58 families
+    # whose wording moved in loop runs 3-4.  Registered so the DELTA's claim search has a locus list.
+    "p58-abelian-residue": dict(
+        statement="Of the per-center angular labels, only the common axial U(1)'s (additive m-conservation) is "
+                  "FORCED cross-center by the molecular symmetry group; the group forces no l-rule between "
+                  "centers (Thm 1, [INTERNAL THEOREM]; ingredients classical: Curie, Bethe, Pontryagin). Not "
+                  "everything that survives: same-center Gaunt and C_inf_v's sigma_v label structure persist.",
+        owner=P58, owner_anchor=r"We give the mechanism",
+        owner_tier=r"\[INTERNAL THEOREM\]", tier="INTERNAL THEOREM", owner_window=2,
+        mention=r"abelian residue|only the axial|common axial subgroup|axial \$?U\(1\)",
+        qualifier=r"forced|per-cent|cross-cent|continuous|common axial|m-rule|\$m\$",
+        overclaim=r"surviving\s+cross-center\s+sparsity\s+is\s+the\s+abelian|"
+                  r"abelian\s+selection\s+rules\s+(are|stay|survive)|"
+                  r"selection\s+survives\s+subgroup\s+restriction|"
+                  r"survives\s+only\s+in\s+the\s+abelian|only\s+the\s+axial\s+one\s+survives",
+        load_bearing=False, changed="2026-11-29"),
+    "p58-nah-corroboration": dict(
+        statement="All-electron NaH binds [MEASURED] in a seven-orbital basis with three fragment-native "
+                  "determinants (fewer correlation degrees of freedom than the failing FCI/DMRG runs); the "
+                  "integrals AND the basis changed. This corroborates, on this system, Paper 20's "
+                  "localization of W1e to the Hamiltonian specification (Paper 19 records the failed closure "
+                  "attempts); the demonstration forfeits the sparsity.",
+        owner=P58, owner_anchor=r"This corroborates, on this system",
+        owner_tier=r"\[MEASURED\]", tier="MEASURED", owner_window=8,
+        mention=r"NaH[^.;]{0,80}\bbinds?\b|W1e[^.;]{0,60}(locali[sz]|corroborat)",
+        qualifier=r"seven-orbital|corroborat|on this system|forfeit|cost of the sparsity|in-basis|"
+                  r"Papers?~?\s?(19|20)",
+        overclaim=r"Paper~?\s?58\s+locali[sz]es|This\s+locali[sz]es\s+W1e|once\s+the\s+integrals\s+are\s+genuine|"
+                  r"supplying\s+genuine\s+end-to-end\s+integrals\s+should\s+bind|relocated,\s+on\s+NaH|"
+                  r"hardest\s+documented",
+        load_bearing=False, changed="2026-11-29"),
 }
 
 TIER_TAGS = ["SYMBOLIC PROOF", "MEASURED", "PANEL-VERIFIED", "INTERNAL THEOREM", "CONDITIONAL",

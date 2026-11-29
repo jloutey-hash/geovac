@@ -265,3 +265,30 @@ Once each:
 - Run 4 L1 round 3 SMALLs (new ones): "fewer correlation degrees of freedom than the runs that failed" vs the
   single-determinant explicit-core HF among them (106; sec:nah limits it to FCI/DMRG); "The framework neglects the
   overlap" drops "the builder" (161); l.372, 658, 1108, 1126, 1507, 1659 consistency NITs (see round-3 record).
+- Run 4 L5 DELTA SMALLs/NITs: matrix row 595 "Argument tier, not theorem tier" vs the owner's [INTERNAL THEOREM] with
+  proof (no test either way); l.873 "surviving abelian and dying non-abelian parts" (loose); synthesis l.89 "abelian
+  residue of the molecular point group"; synthesis l.60/1081 "only the axial m label is exact (Paper 0)" vs Paper 11's
+  exact separation constant (Paper 0 claim, out of family); l.236 "replacement rather than correction" from one system;
+  l.1024 Pred. angular "k-bit grading" holds for Z2^k only (C4, S4 cyclic); abstract "net of an explicit tail bound"
+  (measured monotone tau-ratios); l.797 restore "counted"; tab:backing has no Thm 1(iii) row; test_paper58_nah_ladder
+  l.25 "percentage figures are quoted against" experiment (caption: in-basis FCI); test_paper58_qfd l.22-24 "reproducing
+  it in-suite is too slow" (test_paper58_lih_certified.py does); Paper 18 l.328 / Paper 34 l.1307 "native closed-form
+  evaluation of all four" without "classical"; synthesis l.1068 NaH sentence without basis or cost.
+- PI items (not PM calls): (1) Paper 19's dated W1e subsections (l.2164, 2193-2195, 2360-2364) still give the
+  pre-localization "deep / multi-determinant correlation" diagnosis with no pointer to Paper 20 l.1156's localization;
+  Paper 19 is out of this target. (2) DLMF 30.3.4 on the oblate branch: Hellmann-Feynman gives dlambda/dgamma^2 =
+  <z^2> - 1 in (-1, 0) for every real gamma^2, so the rate bound could move from "verified numerically" to proved, with
+  dA/d(c^2) = <eta^2>; a new proof, so it needs the PI and a guard test first.
+- Run 4 return-to-L1 round 1 SMALLs (new ones): exchange row tagged [PRIOR ART] "known" includes this paper's weight-two
+  master-integral clause (372); 743, 774, 836, 844 (inflation limit tier; recurring), 982, 1115, 1126, 1388, 1504, 1639,
+  1656 consistency/tier NITs (see round record).
+- Run 4 return-to-L1 rounds 2-5 SMALLs (new ones; recurring 61/144/169/236/797/1183/1473/1542/1640 above): abstract
+  same-centre Gaunt "persists" without "in g and S" (h keeps only m) (75); Lowdin re-reading abstract generalizes to the
+  heterogeneous-nested experiment the body does not address (87); "which attribute" credits Maslen-Trefry to both
+  Lesiuk papers (376; only lesiuk2014b); "GeoVac adds nothing to that continuous apparatus" under-claims the body's
+  exchange-order and weight-two results (182; two-way); polyatomic comparison does not state the bases (M = 7 FCI vs
+  Paper 17's composed basis) (248); "six of the ten" vs "every L >= 1 hybrid of the panel" (588); gamma assigned to
+  exchange only, hybrids carry gamma_E + ln R at a_d = a_c and Ei at a_d > a_c (725); abstract swap numbers mix the
+  Hopf-only and Hopf + l baselines (96); 838 identity-included beside 27.90 Q identity-excluded (40; recurring);
+  [COUNTED] tag on the fit extrapolation (842; NIT); 1579 Newton precision statement tier; synthesis l.993 keeps
+  "angular sparsity" for the one-centre asset (legitimate; NIT).

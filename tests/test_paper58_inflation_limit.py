@@ -117,6 +117,18 @@ def test_inflation_monotone_increasing_and_bounded():
     assert Rs[-1] > Fraction(1567, 100)                       # n_max=12 > 15.67
 
 
+def test_inflation_at_nmax_10_is_the_printed_value():
+    """Paper 58 sec:census: the counted curve "reaches 15.66x by n_max = 10".
+
+    An exact enumerated count (genuine / builder at n_max = 10), not a value of
+    the fit.  Wrong answers rejected: the limit 15.69 printed in its place; a
+    curve that is still near the n_max = 3 value (15.0) at n_max = 10.
+    """
+    R10 = Fraction(genuine(10), builder(10))
+    assert float(R10) == pytest.approx(15.663, abs=5e-4)
+    assert f"{float(R10):.2f}" == "15.66"
+
+
 def test_limit_arithmetic_from_leading_coefficients():
     """R_inf = 1 + 7 * lead(one_center)/lead(builder)."""
     assert 1 + 7 * LEAD_ONE_CENTER / LEAD_BUILDER == R_INF

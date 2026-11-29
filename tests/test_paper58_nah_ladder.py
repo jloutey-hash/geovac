@@ -341,3 +341,29 @@ def test_paper58_nah_shape_sensitivity_is_percent_level():
     assert r12["Dl"] == pytest.approx(0.163, abs=2e-3)
     assert 100 * r12["Dl"] / r12["Dfci"] == pytest.approx(13.9, abs=0.15)
     assert r12["Dfci"] == pytest.approx(1.175, abs=1e-3)
+
+
+@pytest.mark.slow
+def test_paper58_nah_fci_well_minimum_reproduces():
+    """Table II FCI row: R_eq = 3.595 a0, i.e. +0.8% of experiment (3.5667 a0).
+
+    Same method as the three-determinant well minimum above (the table's
+    Slater-shape expansions, 0.25-a0 grid, 3-point parabola through the grid
+    minimum), applied to the in-basis FCI on Loewdin-orthogonalized integrals.
+    Wrong answers rejected: the three-determinant minimum 3.736 standing in
+    for the FCI one; an FCI minimum at the experimental bond length (+0.0%);
+    a PES whose grid minimum is not at R = 3.5.
+    """
+    sh = _shapes()
+    grid = np.arange(2.0, 6.01, 0.25)
+    ys = []
+    for R in grid:
+        s, h, g, vnn = _nah_integrals(float(R), sh)
+        ht, gt = E.transform_integrals(E.lowdin_orbitals(s), h, g)
+        ys.append(E.fci_ground(ht, gt, 12) + vnn)
+    ys = np.array(ys)
+    assert grid[int(ys.argmin())] == pytest.approx(3.5), "FCI grid minimum moved"
+    r_eq, _e_min = _parabola_min(grid, ys)
+    assert r_eq == pytest.approx(3.595, abs=3e-3), f"FCI R_eq = {r_eq:.4f} vs Table II 3.595"
+    pct = 100.0 * (r_eq / 3.5667 - 1.0)
+    assert round(pct, 1) == 0.8, f"FCI R_eq is {pct:+.2f}% of experiment, paper prints +0.8%"

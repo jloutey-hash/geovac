@@ -1,4 +1,4 @@
-"""Backing tests for Paper 58 (Angular Sparsity Is an Atomic-Sector Property).
+"""Backing tests for Paper 58 ($l$-Selection Sparsity Is an Atomic-Sector Property).
 
 Covers the two observations MEASURED for the first time in the Paper-58 work,
 which exist in no other backing:

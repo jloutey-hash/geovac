@@ -57,8 +57,9 @@
 
 **Scope (single-paper):**
 - **Paper 58** — `papers/group2_quantum_chemistry/paper_58_abelian_residue.tex`
-  ("Angular Sparsity Is an Atomic-Sector Property: The Abelian Residue of
-  Multi-Center Bonding").
+  ("$l$-Selection Sparsity Is an Atomic-Sector Property: The Abelian Residue of
+  Multi-Center Bonding"; ~~"Angular Sparsity Is an Atomic-Sector Property: ..."~~ (re-frozen 2026-11-29, PM under
+  the PI's standing rule: retitled in loop run 4; the axial m-rule, an angular rule, survives cross-center)).
 - **C9 target** = the **Paper-58 promotions in the group2 synthesis**
   (`papers/synthesis/group2_quantum_chemistry_synthesis.tex`, the 2026-08-14 edits:
   the new "abelian residue" subsection + the W1e/NaH corrections + the
@@ -372,3 +373,10 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   symmetry. UNBACKED: bond-order-collapse identification DELETED; "hardest documented failure" and Cor. point_group
   "multiplicative factor" TIERED (corollary retitled "Axial grading for linear molecules"). L2 none; L3 docstring check
   clean, citation check CORRECT. Coverage 0/15. Next: L5.
+- 2026-11-29 -- **loop run 4, continued (v6.26.2): L5 claim-search DELTA #1 = DEFECTS; return to L1 CLEAN.** C25 gained
+  p58-abelian-residue and p58-nah-corroboration. DELTA: 5 OWNER-LARGE (l.976 surviving sparsity = axial U(1); l.229
+  sparsity never discovered; many-electron [MEASURED] on two electrons; two DLMF driver numbers beyond the test) + ~12
+  SURFACE-LARGE (Papers 57/60, field guide, synthesis, matrix, test docstrings, front door) + the PM's own "Papers 19
+  and 20 localize" (Paper 20's). Return to L1: 1, 1, 1, 0, 0 (title retitled "$l$-Selection Sparsity ...", standing
+  rule; 13.8x attribution; inflation limit [COUNTED] on the fit). L2: R(10) and FCI R_eq guards, fire-tested, reviewed
+  SOUND. L3 clean. Coverage 0/15. Next: second L5 (an OWNER-LARGE there is off-ramp).

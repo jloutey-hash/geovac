@@ -7,6 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.2] - 2026-11-29
+
+/qa paper_58 loop run 4: L5 claim-search DELTA #1 = DEFECTS; return to L1 CLEAN (1, 1, 1, 0, 0); L2 two guards; checkpoint before the second L5.
+
+### Run (PI-invoked, continued from v6.26.1)
+- **L5 claim-search DELTA #1 = DEFECTS.**
+  - C25 now registers `p58-abelian-residue` and `p58-nah-corroboration` (gate-first, probes added). They caught two front-door rows: INDEX:112 lacked the "forced" qualifier, and claims_register:30 credited NaH's binding to the integrals alone.
+  - 5 OWNER-LARGE:
+    - l.976 "the sparsity that survives molecularization … the same axial U(1)", against the owner's l.905 "the wider reading is false";
+    - l.229 "The sparsity was never a discovered property" (the m-rule sparsity is molecular);
+    - "[MEASURED] … extends to many electrons", where only H2 and HeH+ were tested;
+    - two DLMF sentences quoting an archived driver's 12 decimals and 9×40 grid, against the test's 1e-9 and 8×12.
+  - About 12 SURFACE-LARGE, including:
+    - Paper 57 "the rate bound is a DLMF spheroidal identity";
+    - Paper 60 "moves only through screening";
+    - the field guide filing W1e as a correlation wall, with Paper 57 l.78 and l.240;
+    - synthesis "given a group-theoretic mechanism";
+    - matrix rows 630 and 733 and the test docstrings.
+  - The PM's own fix-introduced error from v6.26.1: "Papers 19 and 20 localize W1e". The localization is Paper 20's (l.1156); it was fixed in Paper 32, the claims register, the synthesis and Paper 58's own l.156.
+- **Return to L1**, verified OWNER-LARGE per round: **1, 1, 1, 0, 0**.
+  - Round 1: the title. "Angular Sparsity Is an Atomic-Sector Property" is too broad, because the axial m-rule is an angular rule and survives cross-center.
+    - Retitled "$l$-Selection Sparsity Is an Atomic-Sector Property: The Abelian Residue of Multi-Center Bonding". This is a headline decision under the standing rule.
+    - The 6 bibitems (C11), INDEX, the claims register, the matrix and the synthesis were updated with it, and the done-file scope was re-frozen.
+  - Round 2: l.226 attributed the whole 13.8× to two-center products, but the genuine count includes about 390 (AA|BB) quartets with none. Fixed together with the Peng sentence and the PM's own "l-rule sparsity penalty" rename.
+  - Round 3: the inflation limit was stated as derived, where the builder count is a per-parity fit on n_max = 2–28. Now "[COUNTED] extrapolating that fit".
+  - The diff checks caught 3 of the PM's own fix wordings: "cross-block quartets", an unscoped "saturates", and the stale "many-electron front" pointers.
+  - C16 caught the old title in a test docstring the PM's corpus scan had not covered.
+- **UNBACKED dispositions:**
+  - l.248 "matched minimal basis": DELETE.
+  - Pred. angular "and no more": TIER.
+  - "This is bond-order collapse": deleted earlier in the run.
+- **L2**, two guards, each fire-tested and guard-reviewed SOUND:
+  - `test_paper58_inflation_limit.py::test_inflation_at_nmax_10_is_the_printed_value` (R(10) = 15.663);
+  - `test_paper58_nah_ladder.py::test_paper58_nah_fci_well_minimum_reproduces` (FCI R_eq 3.5946, +0.78%, D_e 1.1752).
+- **L3:** docstring check OK. The only new citation is the internal Paper 20 (C11).
+- **PI items** (in `docs/qa/paper_58.debt.md`):
+  - Paper 19's dated W1e "deep correlation" subsections (out of target);
+  - the Hellmann–Feynman proof that would raise the DLMF rate bound from verified-numerically to proved.
+- Coverage 0/15. Next: the second L5. Under the loop rules an OWNER-LARGE there is an off-ramp.
+
 ## [v6.26.1] - 2026-11-29
 
 /qa paper_58 loop run 4: **L1 CLEAN** (rounds 3, 0, 0), L3 clean; L4 checkpoint before L5. No fix-introduced OWNER-LARGE.

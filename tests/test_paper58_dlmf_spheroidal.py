@@ -10,7 +10,8 @@ term by term:
 
 Claims backed here:
   1. DLMF 30.3.3  lambda^m_n(0) = n(n+1)        ->  A(c^2=0) = -n(n+1).
-  2. DLMF 30.3.4  -1 < dlambda/dgamma^2 < 0     ->  0 < dA/d(c^2) < 1.
+  2. DLMF 30.3.4  -1 < dlambda/dgamma^2 < 0     ->  0 < dA/d(c^2) < 1, checked
+     numerically on the oblate branch gamma^2 = -c^2 (8 modes x 12 c^2).
   3. Independent route: A = -obl_cv(m, n, c) (scipy), asserted by the
      molecular_sturmian docstring but previously untested.
 
@@ -48,8 +49,8 @@ def test_united_atom_limit_is_legendre(m: int, n_sph: int) -> None:
 def test_dlmf_rate_bound_on_separation_constant(m: int, n_sph: int) -> None:
     """DLMF 30.3.4 via the dictionary: 0 < dA/d(c^2) < 1, strictly.
 
-    This is the rate of l-decompactification. It may not stall (slope > 0)
-    and may not outrun c^2 (slope < 1).
+    On this grid the rate of l-decompactification stays strictly between
+    0 and 1 (checked here, not proved on the oblate branch).
     """
     h = 1e-4
     slopes = []

@@ -11,7 +11,8 @@ What this settles / does not settle:
               are exactly those the real-Cartesian symmetry rules permit
               (2,976 = 29.8%; the paper's complex-m count is 29.4%), so the
               permitted entries are generically nonzero there; and that the
-              surviving symmetry is axial and ONLY axial.
+              tensor is invariant under rotation about the internuclear axis
+              and not once the nuclei leave it.
   DOES NOT -- decide exact zeros.  Gaussian-fitted floats, so zeros here are
               threshold decisions.  Exact decidability still needs the Neumann
               build; the g row stays COUNTED rather than becoming MEASURED.

@@ -13277,7 +13277,67 @@ REGISTRY = [
                    # (Thm 1 gives the Z grading only; no derivation or test of a factor).
                    r"|hardest\s+documented\s+(binding\s+)?failure"
                    r"|grading,\s+worth\s+a\s+multiplicative"
-                   r"|two\s+qubits,\s+not\s+a\s+multiplicative\s+factor",
+                   r"|two\s+qubits,\s+not\s+a\s+multiplicative\s+factor"
+                   # L5 claim-search DELTA (run 4): "the sparsity that survives molecularization ... are the same
+                   # axial U(1)" and "is what survives at two centres" (owner l.905: the wider reading is false;
+                   # same-centre Gaunt survives); "axial, and only axial" (C_inf_v's sigma_v also survives).
+                   r"|sparsity\s+that\s+survives\s+molecularization\s+and"
+                   r"|is\s+what\s+survives\s+at\s+two\s+cent"
+                   r"|axial,?\s+and\s+only\s+axial"
+                   # L5 DELTA owner read + family searches (run 4).  Owner: "the sparsity was never a discovered
+                   # property" (the m-rule sparsity is molecular); "extends to many electrons" (two electrons tested,
+                   # N > 2 untested); DLMF numbers quoting the exploratory driver (test: 8 modes, n <= 3, 1e-9;
+                   # 8 x 12 grid); "rises monotonically" (the slope falls); "the coupling is real-analytic" (DLMF
+                   # makes A analytic); O(Q^3.17) (owner Paper 14: a small-basis fit, not an asymptote).
+                   # Surfaces: the rate bound as a DLMF identity / "cannot stall" / both ends "special-function
+                   # identities"; "moves only through screening"; W1e as a correlation wall / "cannot be closed by
+                   # any framework-internal modification"; "given a group-theoretic mechanism"; the localization
+                   # credited to Paper 19 (it is Paper 20's).
+                   r"|The\s+sparsity\s+was\s+never\s+a\s+discovered"
+                   r"|front\s+extends\s+to\s+many\s+electrons"
+                   r"|twelve\s+decimal\s+places\s+for\s+every"
+                   r"|nine\s+modes\s+at\s+forty"
+                   r"|rises\s+monotonically\s+from\s+\$-1\.69"
+                   r"|coupling\s+is\s+real-analytic\s+throughout"
+                   r"|10\^\{-13\}\$\s+level\s+across\s+the\s+grid"
+                   r"|O\(Q\^\{3\.17\}\)"
+                   r"|is\s+a\s+DLMF\s+spheroidal\s+identity"
+                   r"|via\s+DLMF\s+spheroidal,\s+SYMBOLIC"
+                   r"|(may\s+not|cannot)\s+stall"
+                   r"|pinned\s+to\s+special-function\s+identities"
+                   r"|moves\s+only\s+through\s+screening"
+                   r"|under\s+many-body\s+physics\s+ONLY\s+via"
+                   r"|chemistry\s+correlation\s+wall\s+\(W1e\)"
+                   r"|inner-region\s+correlation\s+wall"
+                   r"|cannot\s+be\s+closed\s+by\s+any\s+framework-internal"
+                   r"|given\s+a\s+group-theoretic\s+mechanism"
+                   r"|appearing\s+only\s+in\s+the\s+chemistry\s+sub-domain\s+as\s+W1e"
+                   r"|Papers~?\s?19\s+and~?\s?20\s+locali[sz]e"
+                   r"|\(Papers~?\s?19\s+and~?\s?20;\\\s+corroborated"
+                   r"|\(Papers\s+19/20;\s+Paper\s+58\s+corroborates"
+                   # return-to-L1 round 1 (run 4): the title "Angular Sparsity Is an Atomic-Sector Property" (the
+                   # axial m-rule, an angular rule, survives cross-center; the body: the l-rule sparsity is
+                   # atomic-sector), with its restatements.
+                   r"|Angular\s+Sparsity\s+Is\s+an\s+Atomic-Sector"
+                   r"|so\s+the\s+angular\s+sparsity\s+is\s+an"
+                   r"|why\s+the\s+sparsity\s+is\s+atomic-sector"
+                   # return-to-L1 round 2 (run 4): the whole 13.8x attributed to two-center products (the genuine
+                   # count includes ~390 (AA|BB) cross-block quartets with no two-center product), with the PM's own
+                   # "l-rule sparsity penalty" rename; "matched minimal basis" across different radial families;
+                   # Pred. angular "and no more" (no argument for the exclusivity).
+                   r"|survives---and\s+the\s+permitted\s+density\s+inflates"
+                   r"|\$l\$-rule\s+sparsity\s+penalty"
+                   r"|matched\s+minimal\s+basis\s+and\s+matched\s+correlation"
+                   r"|spatial\s+grading\s+and\s+no\s+more"
+                   r"|cross-block\s+quartets\s+included"
+                   # return-to-L1 round 3 (run 4): the inflation limit stated as derived ("Hence ... converges";
+                   # "is a period-2 ... quasi-polynomial"; "is bounded, and the three counts close"; matrix "(closed
+                   # form)") when the builder count is a per-parity fit on n_max = 2..28 with held-out points.
+                   r"|Hence\s+the\s+inflation\s+\$R"
+                   r"|is\s+\\emph\{bounded\},\s+and\s+the\s+three\s+counts"
+                   r"|is\s+a\s+period-\$2\$\s+degree-\$11\$\s+quasi-polynomial"
+                   r"|15\.69\s+\(closed\s+form\)"
+                   r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -13289,6 +13349,7 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/claims_register.md",
             "docs/atlas.md",
+            "docs/forced_free_seam.md",
             "tests/test_paper58_*.py",
         ],
         "cited_by": {},

@@ -321,6 +321,10 @@ def selftest() -> int:
                                            "Hamiltonian's 1-norm on the same orbitals (one geometry, the record's cost model)"),
         "p62-hring-contrast": ("so the matched-accuracy margin is a property of these two molecules, not of exponential functions",
                                "so the cc-pV matched-accuracy margin is a property of these two molecules, not of exponential functions"),
+        "p58-abelian-residue": ("the abelian residue: abelian selection rules are additive charge conservation and stay forced",
+                                "the abelian residue: only the axial m-rule is forced cross-center"),
+        "p58-nah-corroboration": ("NaH binds once the integrals are genuine; this localizes W1e",
+                                  "NaH binds in a seven-orbital basis; this corroborates, on this system, the localization"),
     }
     missing = set(R.CLAIMS) - set(probes) - {"pi-source-case-exhaustion"} | (set(probes) - set(R.CLAIMS))
     if missing - {"pi-source-case-exhaustion"}:
