@@ -6,10 +6,12 @@ export const meta = {
     { title: 'Read', detail: 'three fresh Opus claims-reviewers, one lens each, whole paper' },
     { title: 'Locate', detail: 'one batched Sonnet lookup per lens: confirm quotes, attach paragraph and cited backing (no judgment)', model: 'sonnet' },
     { title: 'Diffcheck', detail: 'fresh Sonnet claims-reviewer on the fix diff only', model: 'sonnet' },
+    { title: 'Consequence', detail: 'fresh Opus claims-reviewer: whole paper + synthesis, traces each edit to the sentences it affects', model: 'opus' },
   ],
 }
 
-// args: { mode, paper, criteria, inventory?, edited_loci?: [str], queued?: [str], diff?: path, round?: n }
+// args: { mode, paper, criteria, inventory?, edited_loci?: [str], queued?: [str], diff?: path, round?: n,
+//         synthesis?: path, consequence?: false (diffcheck mode: skip the whole-paper consequence reader) }
 const A = args || {}
 if (!A.paper) throw new Error('args.paper is required')
 
@@ -122,8 +124,45 @@ if ((A.mode || 'round') === 'round') {
   return { mode: 'round', round: A.round || null, findings: merged, unlocated: dropped.map(d => ({ lens: d.lens, line: d.line, severity: d.severity, quote: d.quote, note: d.loc.note })) }
 }
 
+const CONSEQ = {
+  type: 'object',
+  properties: {
+    edits: { type: 'array', items: { type: 'object', properties: {
+      edit: { type: 'string', description: 'hunk header plus a short quote' },
+      change: { type: 'string', enum: ['NARROWS', 'DELETES', 'RETITLES', 'STRENGTHENS', 'REWORDS', 'ADDS'] },
+      old_form: { type: 'string', description: 'the claim as it stood before the edit, in one sentence' },
+      search_terms: { type: 'array', items: { type: 'string' } },
+      loci_checked: { type: 'integer' },
+    }, required: ['edit', 'change', 'old_form', 'search_terms', 'loci_checked'] } },
+    findings: { type: 'array', items: { type: 'object', properties: {
+      edit: { type: 'string' },
+      file: { type: 'string', enum: ['paper', 'synthesis'] },
+      line: { type: 'integer' },
+      quote: { type: 'string' },
+      kind: { type: 'string', enum: ['USES-OLD-FORM', 'CONTRADICTS-EDIT', 'DEPENDS-ON-DELETED', 'EDIT-VS-BODY', 'EDIT-UNBACKED'] },
+      why: { type: 'string' },
+    }, required: ['edit', 'file', 'line', 'quote', 'kind', 'why'] } },
+  },
+  required: ['edits', 'findings'],
+}
+
+// Whole-paper consequence reader: calibrated 2026-11-28 (debug/qa/diffcheck_calibration_2026_11_28/README.md).
+// Held-out run-2 rounds: 4 of 6 reader-target pairs caught. Ungraded on purpose; the PM grades.
+const conseqPrompt = () =>
+  `You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\n` +
+  `Files:\n- Edits (unified diff): ${A.diff}\n- Paper after the edits: ${A.paper} (read the whole of it in parts)\n` +
+  (A.synthesis ? `- Its synthesis: ${A.synthesis} (read every passage about this paper; search its key terms)\n` : '') +
+  `\nStep 1, per edit. Classify it (NARROWS / DELETES / RETITLES / STRENGTHENS / REWORDS / ADDS) and write down the OLD FORM: the claim as it stood before the edit. Pick search terms for that claim: its key nouns, the label it carries (theorem, observation, item number, \\ref label), and any number in it.\n` +
+  `Step 2, per edit. Grep the paper${A.synthesis ? ' and the synthesis' : ''} for those terms and read every hit with its paragraph. The places that matter most are summary surfaces (abstract, introduction, theorem and section titles, captions, section leads, Scope, conclusion) and every sentence that argues FROM the claim: a "so", "therefore", "this is why", a prediction, or a corollary. For each hit decide:\n` +
+  `  - USES-OLD-FORM: it still states or relies on the old, stronger or broader form after a NARROWS, DELETES or RETITLES.\n  - CONTRADICTS-EDIT: it now says the opposite of the edited text.\n  - DEPENDS-ON-DELETED: its argument needs a sentence the edit removed.\n` +
+  `Step 3, per edit. Read the edit's own new wording against the paper's body. Report EDIT-VS-BODY when the new text (a title especially) says more or less than the body or theorem it summarizes. Report EDIT-UNBACKED when it states a number, rule or attribution the paper does not contain.\n` +
+  `Report every candidate. Do not grade severity; the PM grades. Leave out problems that have nothing to do with these edits. Give line numbers and exact quotes, and record loci_checked per edit.`
+
 if (A.mode === 'diffcheck') {
   if (!A.diff) throw new Error('args.diff (path to a unified diff of the round fixes) is required')
+  // A.consequence === false skips the whole-paper reader (use it for the capped re-checks of diff-check fixes).
+  const conseq = A.consequence === false ? Promise.resolve(null) : agent(conseqPrompt(),
+    { label: `consequence:opus${A.tag ? ':' + A.tag : ''}`, phase: 'Consequence', agentType: 'claims-reviewer', schema: CONSEQ, model: 'opus' })
   const r = await agent(
     `You check a round of fixes, not the paper. The unified diff is at ${A.diff}; the paper after the fixes is ${A.paper}.\n` +
     'For EVERY added or changed sentence in the diff: state in plain words what it now claims, open the backing it rests on (in the paper or the repo) and give a verdict: MATCHES; OVERSTATES (quantifier, scope or tier beyond the backing); UNDERSTATES (below what the body proves); UNBACKED; CONTRADICTS (another sentence or table of the paper). ' +
@@ -133,8 +172,10 @@ if (A.mode === 'diffcheck') {
     { label: `diffcheck:${A.model || 'sonnet'}${A.tag ? ':' + A.tag : ''}`, phase: 'Diffcheck', agentType: 'claims-reviewer', schema: DIFFCHECK, model: A.model || 'sonnet' },
   )
   const rows = (r && r.rows) || []
-  log(`diffcheck: ${rows.length} rows, ${rows.filter(x => x.verdict !== 'MATCHES').length} not MATCHES`)
-  return { mode: 'diffcheck', rows }
+  const c = await conseq
+  const consequences = (c && c.findings) || []
+  log(`diffcheck: ${rows.length} rows, ${rows.filter(x => x.verdict !== 'MATCHES').length} not MATCHES; consequence reader: ${A.consequence === false ? 'skipped' : consequences.length + ' candidates (ungraded)'}`)
+  return { mode: 'diffcheck', rows, consequences, edits: (c && c.edits) || [] }
 }
 
 throw new Error(`unknown mode ${A.mode}`)

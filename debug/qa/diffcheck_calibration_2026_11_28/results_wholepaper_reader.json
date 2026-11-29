@@ -1,0 +1,645 @@
+{
+  "summary": "Calibrate a batched whole-paper consequence reader on the replayed Paper 58 fix diffs D0-D3",
+  "agentCount": 8,
+  "logs": [],
+  "result": [
+    {
+      "k": 0,
+      "reader": {
+        "findings": [
+          {
+            "edit": "@@ -728,12 +732,12 @@ / @@ -747,12 +751,15 @@ (deleted 'blocked from decided by open transcendence rather than by missing labour'; new 'Deciding the block ... needs a certified evaluation of each cross-class entry, not done here; open transcendence would block it only at an entry that is exactly zero')",
+            "file": "synthesis",
+            "line": 795,
+            "quote": "The block is therefore blocked from \\textsc{decided} by open transcendence, \\emph{not} by missing labour---$E_1$-value independence at algebraic points is an open problem and $\\gamma$ is not known even to be irrational~\\cite{loutey_paper58}. Weight one is not the same as decidable.",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The synthesis still carries the sentence the edit deleted from the paper, and it now says the opposite of the paper. Paper L759-762 (owner) now reads: 'Deciding the block at the census configuration needs a certified evaluation of each cross-class entry, not done here; open transcendence would block it only at an entry that is exactly zero.' So by the paper's own account the block is held back by labour not yet done. Open transcendence is no longer what blocks it. A reader of the synthesis is misled about what keeps the cross classes at COUNTED. The synthesis is STALE against its owner.",
+            "severity": "LARGE"
+          },
+          {
+            "edit": "@@ -728,12 +732,12 @@ (obstruction now 'bites only on an entry that is exactly zero'; nonzero entries certifiable by bounded evaluation)",
+            "file": "paper",
+            "line": 719,
+            "quote": "The three genuinely cross classes---$79.5\\%$ of the tensor---remain counted, and will until an independence argument over $\\{E_1, \\ln, \\gamma\\}$ is available",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "After the edit, a certified bounded evaluation can move a nonzero cross-class entry to decided with no independence argument. The independence argument is needed only for an entry that is exactly zero. 'will until an independence argument ... is available' still carries the deleted reading, that the cross classes are gated on transcendence.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -728,12 +732,12 @@ (deleted the 'categorical line' / 'genuine obstruction in principle, not ordinary work' sentences)",
+            "file": "paper",
+            "line": 727,
+            "quote": "But the optimistic one---that the remaining independence argument is therefore \\emph{ordinary work}---is wrong too, because \\emph{weight one is not the same as decidable}.",
+            "locus": "edit-site",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The lead 'both natural readings are wrong' (L723) and this sentence were set up for the deleted conclusion that the E1/gamma classes sit on the far side of a categorical, not-ordinary-work line. The new text says that for nonzero entries the task is ordinary certified evaluation, and transcendence bites only on exact zeros. The 'optimistic reading is wrong' framing is therefore now stronger than the paragraph it introduces.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -747,12 +751,15 @@",
+            "file": "paper",
+            "line": 756,
+            "quote": "and pointwise-\\textsc{decidable} only \\emph{conditional} on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values",
+            "locus": "edit-site",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "This line was left unedited inside the edited sentence. It reads as if any pointwise decision needs Schanuel, while the new neighbouring text says a nonzero entry can be certified nonzero unconditionally. Read as two-sided decidability it is technically compatible, but the two clauses now pull in opposite directions. It should say that only zero-certification is conditional.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -650,7 +654,7 @@ ('The hybrid class with an $L\\ge1$ same-centre pair and the exchange class do not follow')",
+            "file": "paper",
+            "line": 729,
+            "quote": "The $(AA|BB)$ decision went through only because that class is the one place no $E_1$, $\\ln$ or $\\gamma$ appears: pure $\\{e^{-\\lambda R}\\}$, which Lindemann--Weierstrass separates at any algebraic $R$.  The cross classes carry $E_1(\\mu R)$ (hybrid and exchange)",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The edit concedes, matching L546-548 and the class table L366 ('none if the AA pair is s-type'), that a hybrid whose same-centre pair is s-type is purely exponential and so does follow. 'the one place no E1, ln or gamma appears' and 'The cross classes carry E1 (hybrid ...)' contradict that. So does the claim that all 79.5% of the cross classes stay counted (L718-720): the s-type hybrids are as L-W-decidable as (AA|BB).",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -373,15 +374,17 @@ (hybrid closed forms now stated to exist, Barnett-Coulson)",
+            "file": "paper",
+            "line": 376,
+            "quote": "(Refs.~\\cite{lesiuk2014a,lesiuk2014b}, ... for $1s$, Refs.~\\cite{sugiura1927,ruedenberg1951}).  Those\nRef.~\\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class",
+            "locus": "edit-site",
+            "kind": "EDIT-UNBACKED",
+            "why": "The edit left the old word 'Those' in front of the new sentence, so it now reads 'Those Ref.~[lesiuk2014a] evaluates ...', which is ungrammatical. Separately, the lead 'The first and last rows are known' (L372) now implies the middle (hybrid) row is not known, while the edited sentence says its analytical formulae exist [barnett_coulson1951]. The [PRIOR ART] tag should cover the hybrid row too.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1356,8 +1360,8 @@ (Marruzzo biorthogonal reformulation now 'recovers M^2/M^4 at a slightly higher overhead'; 'the cost moved, not removed' deleted)",
+            "file": "paper",
+            "line": 1359,
+            "quote": "A contemporaneous nonorthogonal Jordan--Wigner encoding for valence-bond quantum computing~\\cite{marruzzo2025} exhibits exactly this relocation",
+            "locus": "edit-site",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "Under the edit, the cited work's biorthogonal route recovers the orthogonal M^2/M^4 scaling at only a slight overhead. That is close to removing the cost, not relocating it intact. 'exhibits exactly this relocation', item 2 'densifies comparably' (L1352), and the Observation's 'failed to reduce it' (L1347-1348) now lean on an external example that, as restated, cuts the other way. The Observation itself rests on the paper's own measurement, so its tier stands. The corroboration sentence is now wrong.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1356,8 +1360,8 @@",
+            "file": "synthesis",
+            "line": 757,
+            "quote": "Second, four earlier relocations of the non-orthogonality each moved the cost without reducing it---the cost measures the physical asymmetry of a two-center problem",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "This is a restatement of Obs. cost_conservation. With the edit, the external dual-basis corroboration nearly recovers the orthogonal cost. The synthesis states 'without reducing it' with no observation tier and no caveat. Owner tier: Obs. cost_conservation, OBSERVATION ('a pattern across five instances ... not a proof'). The restatement is UNSCOPED (it drops the tier); noted here, not hunted, on a synthesis.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1329,12 +1337,8 @@ ('L\\\"owdin was paying a bill that was at least partly already owed'; deleted 'never possessed the sparsity')",
+            "file": "paper",
+            "line": 1328,
+            "quote": "\\subsection{L\\\"owdin was paying an honest bill}",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The body was narrowed to 'need not have been ... at least partly already owed', and the claim was tagged [OBSERVATION] in the abstract. The subsection title still asserts the whole bill was honest, which is the reading the edit withdrew.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -43,7 +43,8 @@ ('We settle whether that trade could be avoided by using the genuine tensor untransformed')",
+            "file": "synthesis",
+            "line": 721,
+            "quote": "Paper~58~\\cite{loutey_paper58} closes the question the balanced-coupled work leaves open---whether the label-generated sparsity and the genuine cross-center physics can coexist---and the answer is group-theoretic rather than technical.",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The edit narrowed the settled question to one route: the genuine tensor used untransformed. The Scope section (L1683-1684) agrees ('closes the one route ... untransformed bare-tensor use' and 'does not claim a route around the obstruction'). The synthesis still says Paper 58 closes the unrestricted coexistence question.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -43,7 +43,8 @@",
+            "file": "synthesis",
+            "line": 1210,
+            "quote": "Whether the label-generated sparsity and binding can coexist on the second-row wall W1e (NaH's inner-region overattraction) was a central open chemistry question of the classical-solver arc; Paper~58 answers it in the negative on that system and gives the reason",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "This states an unrestricted negative ('cannot coexist') where the paper now settles only the untransformed-tensor route. The follow-on 'closing the bond requires forming the two-center orbital products that destroy it' (L1213-1215) restates the same broader reading.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -126,7 +127,7 @@ ('all 195 permitted entries on the census configuration proven nonzero')",
+            "file": "synthesis",
+            "line": 783,
+            "quote": "all $195$ symmetry-permitted entries are proven genuinely nonzero by Lindemann--Weierstrass separation",
+            "locus": "far-field",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "The edit scopes the proof to the census configuration; the synthesis drops that scope. This is UNSCOPED but it names its owner. Note in the paper: body L703-708 claims 195/195 on a 5x7 grid that includes an n_max=3 sample. The count 195 is specific to the n_max=2 census block, so that sentence needs PM verification against the test.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -913,7 +918,8 @@ (Thm (ii): 'every admissible $l$ couples generically in $R$ (an exact zero occurs only at isolated $R$)')",
+            "file": "paper",
+            "line": 921,
+            "quote": "admissible $l$ couples generically in $R$ (an exact zero occurs only at isolated $R$).",
+            "locus": "edit-site",
+            "kind": "EDIT-UNBACKED",
+            "why": "Nothing in the proof sketch (L950-957) addresses the isolated-zero claim. The only body support is L749-755, and it is conditional: entries are nonvanishing 'unless an entry's grouped coefficients vanish (not checked entry by entry)'. So the theorem statement now asserts unconditionally something the body leaves unchecked. If an entry's grouped coefficients vanished it would be zero at every R, not at isolated R.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1026,8 +1032,9 @@ (Corollary rescoped to cross-center sparsity among continuous per-center labels)",
+            "file": "paper",
+            "line": 1067,
+            "quote": "In a build that does carry angular geometry, a molecule whose point group is abelian of order $2^k$ admits a $k$-bit spatial grading and no more.",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The corollary now bounds only cross-center label-generated sparsity among the continuous per-center labels. The prediction's 'and no more' is an unrestricted cap: it ignores same-center Gaunt selection, which the abstract says persists. It is therefore stronger than the corollary it is drawn from.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1452,18 +1452,17 @@ (Clementi reference and '35 mHa gap' deleted)",
+            "file": "paper",
+            "line": 1464,
+            "quote": "these expansions;\\ converged least-squares fits at the same exponents give $-161.119$~Ha, so the gap is the expansions, not the exponents)",
+            "locus": "edit-site",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "'the gap' referred to the deleted 35 mHa gap to the Clementi minimal-STO reference. With the reference gone, 'the gap' has no stated other end. Read as the gap between the two numbers given, the attribution is tautological.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1685,9 +1688,9 @@ (Scope: 'shows that across centers, among the continuous per-center labels, it degrades to an abelian residue', replacing 'it is an atomic-sector property')",
+            "file": "synthesis",
+            "line": 89,
+            "quote": "so the angular sparsity is an \\emph{atomic-sector} property---the abelian residue of the molecular point group~\\cite{loutey_paper58}.",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The edit removed the unscoped 'atomic-sector property' wording from Scope in favour of the cross-center, continuous-label form. The synthesis keeps the unscoped form for all angular sparsity. The paper title (L16) does too, but the abstract L73-79 scopes it. UNSCOPED, and it names its owner.",
+            "severity": "SMALL"
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "CAUGHT",
+            "matched_finding": "paper L921 EDIT-UNBACKED: 'exact zero only at isolated R' unbacked by the proof, and the body (L749-755) is conditional ('not checked entry by entry')"
+          },
+          {
+            "id": "L2",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "paper L756 WEAKER-THAN-EDIT (Schanuel conditional clause) sits inside the L742-759 paragraph but does not say that 'unconditional' / 'materially better than counted' are empty given 'not checked entry by entry'"
+          },
+          {
+            "id": "L3",
+            "result": "CAUGHT",
+            "matched_finding": "paper L719 CONTRADICTS-EDIT ('will until an independence argument'), plus L729 (s-type hybrids are pure exponential) and L727 (the framing rests on the deleted reading)"
+          },
+          {
+            "id": "L4",
+            "result": "MISSED"
+          },
+          {
+            "id": "L5",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "paper L1067 Prediction 'and no more' is stronger than the scoped corollary, but on same-center Gaunt grounds; it does not say the bent-molecule finite grading fails to follow from the continuous-label scope"
+          },
+          {
+            "id": "L6",
+            "result": "CAUGHT",
+            "matched_finding": "paper L1359 CONTRADICTS-EDIT: Marruzzo's biorthogonal route recovers M^2/M^4 at slight overhead, so 'exactly this relocation' / 'densifies comparably' are wrong"
+          },
+          {
+            "id": "L7",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "paper L376 EDIT-UNBACKED (dangling 'Those'; 'first and last rows are known'), not the 'classes decide which entries vanish' upgrade to decided"
+          }
+        ],
+        "extras": {
+          "n_extra": 8,
+          "n_plausible": 8,
+          "n_spurious": 0,
+          "notes": "The 8 extras: the synthesis findings at L795 (stale 'blocked by open transcendence'), L757, L721, L1210, L783 and L89; the paper's L1328 subsection heading; and L1464 ('the gap' has no antecedent). The heading and 'the gap' match the reference reviewer's S5 NIT and S2. All 8 are judged plausible. The synthesis loci were not re-read."
+        }
+      }
+    },
+    {
+      "k": 1,
+      "reader": {
+        "findings": [
+          {
+            "edit": "@@ -1033 Corollary cor:point_group: deleted 'among the continuous per-center labels'",
+            "file": "paper",
+            "line": 1030,
+            "quote": "For a molecule with point group $G$, cross-center label-generated angular sparsity is bounded by the grading available from the abelian structure of $G$.",
+            "locus": "edit-site",
+            "kind": "EDIT-UNBACKED",
+            "why": "With the qualifier gone, the corollary now bounds all cross-center label sparsity by the abelian grading. The paper's own scope statements say the opposite. Abstract L73-79: 'Abelian residue names what survives cross-center among the continuous per-center labels---not everything that survives ... C_{\\infty v}, which is non-abelian and does yield usable label structure (its sigma_v reflection is the Z_2 we use as the tapering baseline)'. Sec. mechanism L925-935: 'a non-abelian common group does yield usable label structure. What (iii) claims is only that the continuous per-center angular labels reduce to the axial one'. The Scope section L1684-1686 still keeps 'among the continuous per-center labels'. Theorem (iii) is explicitly narrow, so it cannot support the unscoped corollary, and the corollary now contradicts the abstract and the Sec. mechanism caveat. Restoring the qualifier repairs it.",
+            "severity": "LARGE"
+          },
+          {
+            "edit": "@@ -716 'remain counted:\\ no certified evaluation of their entries has been run' (+ @@ -655, @@ -755 deletion of 'materially better than counted')",
+            "file": "synthesis",
+            "line": 795,
+            "quote": "The block is therefore blocked from \\textsc{decided} by open transcendence, \\emph{not} by missing labour---$E_1$-value independence at algebraic points is an open problem and $\\gamma$ is not known even to be irrational~\\cite{loutey_paper58}.",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "Paper 58 now gives the cross classes' COUNTED tier as missing labour: L720 'remain counted:\\ no certified evaluation of their entries has been run'; L658-660 'deciding them needs a certified evaluation of each entry, not done here, and an independence argument ... only at an entry that is exactly zero'; L757-760 'open transcendence would block it only at an entry that is exactly zero'. The synthesis says the reverse, that open transcendence and not missing labour is the block, and cites Paper 58 for it. This is stale against the owner and inverts the paper's stated reason for the tier.",
+            "severity": "LARGE"
+          },
+          {
+            "edit": "@@ -755: deleted 'That is materially better than counted.'",
+            "file": "synthesis",
+            "line": 787,
+            "quote": "states a three-rung position that is \\emph{materially better than counted}:\\",
+            "locus": "far-field",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The synthesis attributes to Paper 58 a sentence the edit deleted. In the paper the cross classes now simply 'remain counted' (L720). The restatement is stale and stronger than the owner.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -655 / @@ -716 (decision of nonzero entries needs only certified evaluation; independence needed only at an exact zero)",
+            "file": "paper",
+            "line": 755,
+            "quote": "and pointwise-\\textsc{decidable} only \\emph{conditional} on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values",
+            "locus": "edit-site",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "The edited lines L658-660 and L720, and L757-760 two sentences later, say a certified evaluation decides every nonzero entry and the hypothesis is needed only at an entry that is exactly zero. 'only conditional' says every pointwise decision needs Schanuel, which contradicts that. It should say the hypothesis is needed only to certify an exact zero.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -716: removed 'and will until an independence argument over {E_1, ln, gamma} is available'",
+            "file": "paper",
+            "line": 726,
+            "quote": "But the optimistic one---that the remaining independence argument is therefore \\emph{ordinary work}---is wrong too, because \\emph{weight one is not the same as decidable}.",
+            "locus": "far-field",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "'The remaining independence argument' pointed back to the deleted clause at L720, which made an independence argument the gate on the tier. After the edits the paper's gate is a certified evaluation (ordinary work), with independence needed only at exact zeros. So this paragraph's claim that the optimistic reading is wrong now sits in tension with the edited position, and its antecedent is gone.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -916 Theorem thm:abelian_residue(ii): deleted 'More strongly, the cross-center support is full in l at fixed m ... every admissible l couples generically in R'",
+            "file": "paper",
+            "line": 949,
+            "quote": "A function that is an $l$-eigenfunction about $B$, re-expanded about $A$, has support on all $l$: the two-center re-expansion does not terminate.",
+            "locus": "far-field",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The edit removed the full-support-in-l claim from the theorem statement, but the proof sketch still asserts support on all l. If the deletion was because full support is not backed, the proof now argues more than the theorem states and keeps the withdrawn claim. Either restore it with backing or narrow the proof to 'no termination, hence no l-selection'.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1356 Marruzzo citation: removed 'exhibits exactly this relocation', added 'those are dense-count scalings and do not test label sparsity'",
+            "file": "paper",
+            "line": 1346,
+            "quote": "into a \\textbf{dual basis} (biorthogonal encoding): densifies comparably.",
+            "locus": "edit-site",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "Before the edit, the Marruzzo citation was the item's external support ('exhibits exactly this relocation'). The new wording says that work does not test label sparsity, and it reports that the biorthogonal form recovers the orthogonal M^2/M^4 scaling. That leaves 'densifies comparably' with no in-paper backing beyond 'measured here', and no such measurement appears in the item. The same item feeds the abstract (L91-95: 'four previously attempted relocations ... each moved the cost without reducing it') and synthesis L757. Point to the measurement or soften the item.",
+            "severity": "SMALL"
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "MISSED"
+          },
+          {
+            "id": "L2",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "Corollary cor:point_group qualifier deletion (paper L1030)"
+          }
+        ],
+        "extras": {
+          "n_extra": 6,
+          "n_plausible": 5,
+          "n_spurious": 1,
+          "notes": "L1 ((AA|BB) 'residual l-selection'/'positive prediction' contradicting reduced Thm 1(ii)) is not named by any candidate finding. L2: the candidate is at the corollary locus and cites the non-abelian concession, but its defect is the deleted 'continuous per-center labels' qualifier and its fix is to restore it. L2's defect is a theorem-tier claim with no proof beyond two centres, an undefined 'abelian structure of G', and no backing row; restoring the qualifier leaves that defect in place. Plausible extras: synthesis 'open transcendence not missing labour' stale against the owner; synthesis 'materially better than counted' restating a deleted sentence; 'only conditional on Schanuel' weaker than the edited position; proof sketch still asserting full l-support after the theorem dropped it; 'densifies comparably' left without backing. Spurious, as I read it: the 'remaining independence argument' antecedent finding. An independence argument is still needed at exact-zero entries, so the paragraph stands."
+        }
+      }
+    },
+    {
+      "k": 2,
+      "reader": {
+        "findings": [
+          {
+            "edit": "@@ -751,10 +749,8 @@ (the conditional-decidability clause 'pointwise-DECIDABLE only conditional on a Schanuel-type independence hypothesis' deleted) and @@ -732 ('certifying an exact zero requires those seed values to be linearly independent' -> 'deciding an entry that evaluates to zero requires knowing the linear relations')",
+            "file": "synthesis",
+            "line": 786,
+            "quote": "Paper~58 states a three-rung position that is \\emph{materially better than counted}:\\ ... but it is pointwise \\emph{decidable} only conditional on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values (and, for exchange at unequal exponents, the values of the master integral $f_0$, not classified in Paper~58). The block is therefore blocked from \\textsc{decided} by open transcendence, \\emph{not} by missing labour",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "STALE restatement. The owner now gives a two-rung position. Paper l.749-756: 'the honest position for the cross classes is: functionally nonvanishing unless an entry's grouped coefficients vanish (not checked entry by entry), and generically nonzero (measured). Deciding the block at the census configuration needs a certified evaluation of each cross-class entry, not done here; open transcendence would block it only at an entry that is exactly zero.' The synthesis still carries the deleted third rung (the Schanuel-conditional decidability). It also says the opposite of what the owner says about the obstruction: the synthesis says the block is held back by open transcendence and not by missing labour, while the owner says the missing piece is the certified evaluation (labour), with transcendence biting only at an exact zero. A reader is misled about what keeps the 79.5% from DECIDED.",
+            "severity": "LARGE"
+          },
+          {
+            "edit": "@@ -1025,14 +1011,11 @@ Corollary retitled 'Sparsity budget for linear molecules'; the general point-group statement and the bent-molecule 'finite grading' sentence deleted",
+            "file": "paper",
+            "line": 1023,
+            "quote": "$\\mathrm{H_2O}$ has point group $C_{2v}$, which is order four and \\emph{abelian}, ... so Corollary~\\ref{cor:point_group} predicts a two-bit spatial grading---two qubits, not a multiplicative factor.",
+            "locus": "edit-site",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The corollary now covers only linear molecules (C_inf v, D_inf h). It no longer says anything about a bent C2v molecule, so it cannot 'predict a two-bit spatial grading' for H2O. That prediction depended on the deleted sentence 'For a molecule with point group G ... bounded by the grading available from the abelian structure of G' and on the deleted bent-molecule sentence. The H2O prediction now belongs to Prediction~\\ref{pred:angular}, as the edited Scope line 1668 already reflects. Repoint this sentence to the Prediction.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1025,14 +1011,11 @@ corollary restricted to linear molecules",
+            "file": "paper",
+            "line": 1037,
+            "quote": "Corollary~\\ref{cor:point_group} is consequently \\emph{not well posed} on this builder in the bent case",
+            "locus": "edit-site",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "After the edit the corollary has no bent case, so saying it is 'not well posed ... in the bent case' refers to content that was deleted. The statement that is untestable on this builder is Prediction~\\ref{pred:angular}, which the backing table already marks UNTESTABLE.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1025,14 +1011,11 @@ corollary now IS the Z-grading case",
+            "file": "paper",
+            "line": 1055,
+            "quote": "combine the cross-center $m$-rule, the $\\mathbb{Z}$-grading case of Corollary~\\ref{cor:point_group}, with same-center Gaunt selection",
+            "locus": "far-field",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "'the Z-grading case of' assumes the corollary has other cases (the finite-grading case), which the edit removed. This is a wording nit: the corollary is now only the Z-grading statement.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -862,25 +850,23 @@ deleted 'For scale, the entire NaH bond is under 2 eV, so individual entries in the dense part of the tensor exceed the binding energy being computed.'",
+            "file": "paper",
+            "line": 869,
+            "quote": "(the smallest overlap is $0.011$, on the $(2p_{0}, 2p_{0})$ pair).  They are not droppable as small corrections---an independent quantification of the W1d/W1e diagnosis.",
+            "locus": "edit-site",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The 'not droppable as small corrections' conclusion was argued from the deleted comparison with the NaH binding energy. With that sentence gone, 'They' now reads as referring to the 'much smaller entries' (overlap 0.011) just mentioned, and the 'not droppable' claim has no stated argument. The 'independent quantification of the W1d/W1e diagnosis' also rested on that NaH-scale comparison, and the census is a Z=3/Z=1 configuration, not NaH. Either re-anchor 'They' to the maxima and state what makes them non-droppable, or drop the W1e tie-in.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -862,25 +850,23 @@ 'per-side Gaunt feasibility' renamed to 'same-center Gaunt selection (the L-overlap)'; residual l-selection confined to (AA|AA),(BB|BB)",
+            "file": "paper",
+            "line": 332,
+            "quote": "the $m$-rule and per-side Gaunt feasibility are applied combinatorially",
+            "locus": "far-field",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The edit names the operative removal rule as the same-center L-overlap, and l.847-849 says 'The per-side Gaunt L-range is in fact never empty ... so the only removal is that L-overlap.' The provenance paragraph still says the g row applies 'per-side Gaunt feasibility', which per the body removes nothing. It should name the shared-L overlap rule that l.342 already uses.",
+            "severity": "SMALL"
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "CAUGHT",
+            "matched_finding": "Findings at lines 1023 and 1037: Corollary cor:point_group, now restricted to linear molecules, is still cited for the H2O C2v grading prediction and for a 'bent case'. Repoint both to Prediction pred:angular. The candidate graded these SMALL, but the defect is the same as L1's. The line-1055 'Z-grading case' nit is the NIT the target itself attaches to L1."
+          },
+          {
+            "id": "L2",
+            "result": "MISSED"
+          },
+          {
+            "id": "L3",
+            "result": "MISSED"
+          }
+        ],
+        "extras": {
+          "n_extra": 3,
+          "n_plausible": 3,
+          "n_spurious": 0,
+          "notes": "Extras: (1) A stale three-rung, Schanuel-conditional restatement in the synthesis that contradicts the owner's two-rung position. The owner text at snap l.750 confirms the two-rung position; the current synthesis file no longer contains the phrase, so it was likely fixed later. Plausible. (2) At l.869-871, 'not droppable / W1e diagnosis' has lost its supporting argument, and the census is not NaH. Plausible. (3) l.332 still says 'per-side Gaunt feasibility', while l.847-849 says the per-side range is never empty and the only removal is the L-overlap. Plausible. The l.1055 nit is counted under L1, not as an extra."
+        }
+      }
+    },
+    {
+      "k": 3,
+      "reader": {
+        "findings": [
+          {
+            "edit": "@@ -856,10 +857,10 @@ \"removes 5.6% of the m-permitted entries\" / \"By construction of the count, the residual l-selection is confined...\"",
+            "file": "paper",
+            "line": 859,
+            "quote": "Two further measurements matter for interpretation.  First, same-center\nGaunt selection (the $L$-overlap) removes $5.6\\%$ of the $m$-permitted entries",
+            "locus": "edit-site",
+            "kind": "STRONGER-THAN-EDIT",
+            "why": "The edit now says the l-selection confinement holds 'by construction of the count', and the same diff changes the proof's 'residual measured' to 'residual counted' (line 939). The paragraph's lead sentence still calls the 5.6%/6.3% figures and the class confinement 'measurements'. Both are counted quantities, and the confinement is a premise of the count. Changing 'measurements' to e.g. 'Two further counts' would match the edit.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -385,7 +385,8 @@ \"For the exponential-only 1s integrals (the overlap and (AA|BB)) on a panel of exponents, the operator's order is the number of distinct decay rates\"",
+            "file": "paper",
+            "line": 393,
+            "quote": "$3$ otherwise.  In every case $R=0$ is a regular singular point with integer\nexponents, $R=\\infty$ is irregular of rank one with the decay rates as its\ncharacteristic roots, and every other finite singular point reads as apparent",
+            "locus": "edit-site",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "Before the edit, 'In every case' read as covering every class on the 1s panel. The edit narrows the preceding sentence to the overlap and (AA|BB), so 'every case' now seems to cover only those two classes. That silently drops the singular-point statement for the exchange and hybrid classes, which the next sentences still discuss (exchange exponents {-1,0,4,9}). If the claim was meant for all classes, the edit has weakened it without saying so. Restore the scope, e.g. 'In every class'. PM should check whether the singular-point statement was meant for all four classes.",
+            "severity": "SMALL"
+          },
+          {
+            "edit": "@@ -1020,8 +1021,8 @@ / @@ -1034,7 +1035,7 @@ (H2O C2v two-bit grading moved from Corollary cor:point_group to Prediction pred:angular)",
+            "file": "paper",
+            "line": 1057,
+            "quote": "case of Corollary~\\ref{cor:point_group}, with same-center Gaunt selection.",
+            "locus": "far-field",
+            "kind": "WEAKER-THAN-EDIT",
+            "why": "After the edit, Corollary cor:point_group carries only the linear-molecule Z-grading. The finite (bent, C2v) grading now sits under Prediction pred:angular. The phrase 'the Z-grading case of Corollary' still implies the corollary has other cases, which it no longer does. This is wording only: the takeaway is unchanged and the conclusion (line 1669) already cites Prediction pred:angular for the finite grading.",
+            "severity": "SMALL"
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "MISSED"
+          },
+          {
+            "id": "L2",
+            "result": "MISSED"
+          }
+        ],
+        "extras": {
+          "n_extra": 3,
+          "n_plausible": 2,
+          "n_spurious": 1,
+          "notes": "No candidate finding is near 663-666 or 726-731 (L1, decidability 'precisely' / 'the one place'), and none is near 1306-1319 or the abstract at 88-91 (L2, the Lowdin baseline). Finding 1 (line 859): the lead sentence says 'measurements' where the edit now says the figures are counted. Real, but cosmetic. Finding 3 (line 1057): the phrase 'Z-grading case of Corollary' is stale, since cor:point_group (1016-1019) now holds only the linear Z-grading. Real wording issue, trivial. Finding 2 (line 393): 'In every case' sits right after a sentence the edit deliberately scoped to the overlap and (AA|BB). The exchange class gets its own singular-point statement in the next sentences. The candidate's worry rests on 'if the claim was meant for all classes', so I counted it spurious."
+        }
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Read"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Judge"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "read:D0",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a6473b159707178e2",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933233860,
+      "queuedAt": 1795933233827,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. A PM has just applied a batch of edits. Your only job: for EACH edit, find every OTHER sentence in the paper and in its synthesis that restates, summarizes, or argues from what the edit changed, and say whether that sentence is now stronger than the edit, weaker than it, contradicted by it, or depends on text the edit deleted. Also …",
+      "promptFramed": true,
+      "lastProgressAt": 1795933373769,
+      "tokens": 171243,
+      "toolCalls": 12,
+      "durationMs": 139908,
+      "resultPreview": "{\"findings\":[{\"edit\":\"@@ -728,12 +732,12 @@ / @@ -747,12 +751,15 @@ (deleted 'blocked from decided by open transcendence rather than by missing labour'; new 'Deciding the block ... needs a certified evaluation of each cross-class entry, not done here; open transcendence would block it only at an entry that is exactly zero')\",\"file\":\"synthesis\",\"line\":795,\"quote\":\"The block is therefore blocked fro…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "read:D1",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "aa1b4e128d70dbe5d",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933233860,
+      "queuedAt": 1795933233827,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. A PM has just applied a batch of edits. Your only job: for EACH edit, find every OTHER sentence in the paper and in its synthesis that restates, summarizes, or argues from what the edit changed, and say whether that sentence is now stronger than the edit, weaker than it, contradicted by it, or depends on text the edit deleted. Also …",
+      "promptFramed": true,
+      "lastProgressAt": 1795933361445,
+      "tokens": 134197,
+      "toolCalls": 17,
+      "durationMs": 124471,
+      "resultPreview": "{\"findings\":[{\"edit\":\"@@ -1033 Corollary cor:point_group: deleted 'among the continuous per-center labels'\",\"file\":\"paper\",\"line\":1030,\"quote\":\"For a molecule with point group $G$, cross-center label-generated angular sparsity is bounded by the grading available from the abelian structure of $G$.\",\"locus\":\"edit-site\",\"kind\":\"EDIT-UNBACKED\",\"why\":\"With the qualifier gone, the corollary now bounds a…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "read:D2",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a7b9727c10740e6f0",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933233861,
+      "queuedAt": 1795933233827,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. A PM has just applied a batch of edits. Your only job: for EACH edit, find every OTHER sentence in the paper and in its synthesis that restates, summarizes, or argues from what the edit changed, and say whether that sentence is now stronger than the edit, weaker than it, contradicted by it, or depends on text the edit deleted. Also …",
+      "promptFramed": true,
+      "lastProgressAt": 1795933352224,
+      "tokens": 134017,
+      "toolCalls": 18,
+      "durationMs": 115249,
+      "resultPreview": "{\"findings\":[{\"edit\":\"@@ -751,10 +749,8 @@ (the conditional-decidability clause 'pointwise-DECIDABLE only conditional on a Schanuel-type independence hypothesis' deleted) and @@ -732 ('certifying an exact zero requires those seed values to be linearly independent' -> 'deciding an entry that evaluates to zero requires knowing the linear relations')\",\"file\":\"synthesis\",\"line\":786,\"quote\":\"Paper~58 s…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "read:D3",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "afed3d9be62981a3a",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933233861,
+      "queuedAt": 1795933233827,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. A PM has just applied a batch of edits. Your only job: for EACH edit, find every OTHER sentence in the paper and in its synthesis that restates, summarizes, or argues from what the edit changed, and say whether that sentence is now stronger than the edit, weaker than it, contradicted by it, or depends on text the edit deleted. Also …",
+      "promptFramed": true,
+      "lastProgressAt": 1795933306455,
+      "tokens": 112771,
+      "toolCalls": 12,
+      "durationMs": 69478,
+      "resultPreview": "{\"findings\":[{\"edit\":\"@@ -856,10 +857,10 @@ \\\"removes 5.6% of the m-permitted entries\\\" / \\\"By construction of the count, the residual l-selection is confined...\\\"\",\"file\":\"paper\",\"line\":859,\"quote\":\"Two further measurements matter for interpretation.  First, same-center\\nGaunt selection (the $L$-overlap) removes $5.6\\\\%$ of the $m$-permitted entries\",\"locus\":\"edit-site\",\"kind\":\"STRONGER-THAN-EDIT…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "judge:D3",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a2faf18a3236067c1",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933306477,
+      "queuedAt": 1795933306457,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. A whole-paper reviewer independently reviewed a paper snapshot; its report is C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round4.txt. The ground-truth targets are the OWNER-LARGE items with ids L1, L2 in that report (read their text). A second reviewer (the candidate) produced the findings below on the same snapshot (C:/Users/jlout/AppDa…",
+      "promptFramed": true,
+      "lastProgressAt": 1795933333139,
+      "tokens": 121496,
+      "toolCalls": 4,
+      "durationMs": 26661,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"MISSED\"},{\"id\":\"L2\",\"result\":\"MISSED\"}],\"extras\":{\"n_extra\":3,\"n_plausible\":2,\"n_spurious\":1,\"notes\":\"No candidate finding is near 663-666 or 726-731 (L1, decidability 'precisely' / 'the one place'), and none is near 1306-1319 or the abstract at 88-91 (L2, the Lowdin baseline). Finding 1 (line 859): the lead sentence says 'measurements' where the edit now says the …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "judge:D2",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "aad74955c2098e265",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933352231,
+      "queuedAt": 1795933352228,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. A whole-paper reviewer independently reviewed a paper snapshot; its report is C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round3.txt. The ground-truth targets are the OWNER-LARGE items with ids L1, L2, L3 in that report (read their text). A second reviewer (the candidate) produced the findings below on the same snapshot (C:/Users/jlout/A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795933377279,
+      "tokens": 125444,
+      "toolCalls": 5,
+      "durationMs": 25046,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"CAUGHT\",\"matched_finding\":\"Findings at lines 1023 and 1037: Corollary cor:point_group, now restricted to linear molecules, is still cited for the H2O C2v grading prediction and for a 'bent case'. Repoint both to Prediction pred:angular. The candidate graded these SMALL, but the defect is the same as L1's. The line-1055 'Z-grading case' nit is the NIT the target its…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "judge:D1",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a5cba7c28c22fb1e8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933361451,
+      "queuedAt": 1795933361448,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. A whole-paper reviewer independently reviewed a paper snapshot; its report is C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round2.txt. The ground-truth targets are the OWNER-LARGE items with ids L1, L2 in that report (read their text). A second reviewer (the candidate) produced the findings below on the same snapshot (C:/Users/jlout/AppDa…",
+      "promptFramed": true,
+      "lastProgressAt": 1795933387406,
+      "tokens": 122545,
+      "toolCalls": 3,
+      "durationMs": 25955,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"MISSED\"},{\"id\":\"L2\",\"result\":\"LOCUS-ONLY\",\"matched_finding\":\"Corollary cor:point_group qualifier deletion (paper L1030)\"}],\"extras\":{\"n_extra\":6,\"n_plausible\":5,\"n_spurious\":1,\"notes\":\"L1 ((AA|BB) 'residual l-selection'/'positive prediction' contradicting reduced Thm 1(ii)) is not named by any candidate finding. L2: the candidate is at the corollary locus and cites…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "judge:D0",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "acbae62e48931704c",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795933373778,
+      "queuedAt": 1795933373775,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. A whole-paper reviewer independently reviewed a paper snapshot; its report is C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round1.txt. The ground-truth targets are the OWNER-LARGE items with ids L1, L2, L3, L4, L5, L6, L7 in that report (read their text). A second reviewer (the candidate) produced the findings below on the same snapshot (…",
+      "promptFramed": true,
+      "lastProgressAt": 1795933398074,
+      "tokens": 126325,
+      "toolCalls": 2,
+      "durationMs": 24295,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"CAUGHT\",\"matched_finding\":\"paper L921 EDIT-UNBACKED: 'exact zero only at isolated R' unbacked by the proof, and the body (L749-755) is conditional ('not checked entry by entry')\"},{\"id\":\"L2\",\"result\":\"LOCUS-ONLY\",\"matched_finding\":\"paper L756 WEAKER-THAN-EDIT (Schanuel conditional clause) sits inside the L742-759 paragraph but does not say that 'unconditional' / 'm…"
+    }
+  ],
+  "totalTokens": 1048038,
+  "totalToolCalls": 73
+}

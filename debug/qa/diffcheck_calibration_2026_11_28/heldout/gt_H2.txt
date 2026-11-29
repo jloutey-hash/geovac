@@ -1,0 +1,3 @@
+Ground truth for snapshot snap_H2.tex (after fix round F1+F1b). One OWNER-LARGE the next round found:
+
+T3 (found follow-up round 2; the F1b fix scoped the permutation law in the body only, a family not closed). Abstract l.99-101: "A permutation identifies blocks, and identifying blocks destroys the per-block labels that generate the sparsity." This states a general law about any permutation; the owning Observation and the paragraph after the table were scoped "on this builder" and say the stabilizers merge, not that labels are destroyed in general. The group2 synthesis (around l.761, "blocks by permutation destroys the per-block abelian labels that generate ...") carries the same general law.

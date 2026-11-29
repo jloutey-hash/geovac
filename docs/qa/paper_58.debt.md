@@ -152,8 +152,8 @@ Open SMALLs:
 ## Loop run 2 (2026-11-28) -- recurring SMALLs from L1 and the prose follow-up (edit bar; not fixed in the cycle)
 
 Raised in three or more rounds (fix these first in the sweep):
-- Abstract NaH tag [PANEL-VERIFIED]: the body and tab:backing say MEASURED/MEAS. (minima live for the 3-det row
-  only). Headline 5 in the frozen criteria uses PANEL-VERIFIED, so the fix is a criteria re-word as well (PM, standing rule).
+- ~~Abstract NaH tag [PANEL-VERIFIED]: the body and tab:backing say MEASURED/MEAS.~~ CLOSED 2026-11-28 (PI-directed):
+  headline 5 and W5 re-frozen at MEASURED, the tier the paper gives it; abstract tag now [MEASURED].
 - Abstract "This localizes W1e to the Hamiltonian specification" vs intro l.~159-162 (Papers 19/20 localized it; this
   paper corroborates on NaH). Also "once the integrals are genuine": the demonstration changes basis as well.
 - Intro l.~144-150 Paper 14 restatement: no matched-qubits condition; the basis exponent (a small-basis fit) led with

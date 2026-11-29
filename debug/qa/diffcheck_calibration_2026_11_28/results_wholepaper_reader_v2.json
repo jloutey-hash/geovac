@@ -1,0 +1,2587 @@
+{
+  "summary": "Tuned whole-paper consequence reader: held-out run-2 rounds (scored) plus the run-1 tuning set (diagnostic)",
+  "agentCount": 16,
+  "logs": [],
+  "result": [
+    {
+      "id": "H1a",
+      "set": "held",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -66,7 +66,7 @@ abstract: \"does not survive across centers\"",
+            "change": "NARROWS",
+            "old_form": "Non-abelian Clebsch-Gordan selection requires the full sphere and does not survive (unqualified).",
+            "search_terms": [
+              "Clebsch--Gordan",
+              "full sphere",
+              "does not",
+              "survive"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -700,16 +700,10 @@ deletes the 5x7 grid / 195/195 robustness sentence; \"That check found\" -> \"below could only suggest. That check finds\"",
+            "change": "DELETES",
+            "old_form": "The (AA|BB) nonzero decision was run over a 5x7 grid of charge pairs and distances, including degenerate-rate and n_max=3 samples, returning 195/195 nonzero everywhere, so the verdict is not an artifact of the census configuration.",
+            "search_terms": [
+              "195",
+              "5\\times 7",
+              "grid",
+              "configuration",
+              "not an artifact",
+              "Gaussian corroboration",
+              "29.8"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -881,10 +875,11 @@ mechanism lead + theorem retitle \"Across centers, angular selection survives only in the abelian sector\"",
+            "change": "RETITLES",
+            "old_form": "The census result is not an accident of the chosen configuration but is forced; theorem title: angular selection survives molecularization only in the abelian sector.",
+            "search_terms": [
+              "molecularization",
+              "abelian_residue",
+              "not an accident",
+              "forced",
+              "abelian residue",
+              "atomic-sector"
+            ],
+            "loci_checked": 12
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ cost-conservation item 2: deletes \"densifies comparably\"",
+            "change": "DELETES",
+            "old_form": "Relocating the metric into a dual basis (biorthogonal encoding) densifies comparably to Lowdin.",
+            "search_terms": [
+              "dual basis",
+              "biorthogonal",
+              "densif",
+              "comparabl",
+              "moved the cost without reducing",
+              "conservation law",
+              "cost_conservation"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -1336,7 +1331,7 @@ adds Paper 17 citation to the Level 4N 63.5% LiH item",
+            "change": "ADDS",
+            "old_form": "LiH Level 4N 63.5% R_eq error with l_max=2 stated without a source.",
+            "search_terms": [
+              "63.5",
+              "Level~4N",
+              "loutey_paper17"
+            ],
+            "loci_checked": 2
+          },
+          {
+            "edit": "@@ -1661,10 +1656,10 @@ and second hunk @@ -1656,10 +1656,7 @@ (net): deletes \"structurally, a small-system framework, and both of its advantages contract as atom count grows\"",
+            "change": "DELETES",
+            "old_form": "The framework is structurally a small-system framework; both its advantages contract as atom count grows (abelian grading shrinks with symmetry, dense cross-center classes grow with center pairs).",
+            "search_terms": [
+              "small-system",
+              "small systems",
+              "contract",
+              "atom count",
+              "system size",
+              "scaling ambition",
+              "first and none of the second"
+            ],
+            "loci_checked": 6
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "paper",
+            "line": 1316,
+            "quote": "Four independent attempts to move the non-orthogonality out of the way each succeeded in moving it and failed to reduce it:",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "With 'densifies comparably' deleted, item 2 (dual basis) no longer states that the cost failed to fall; it now says only that the metric reappears as S^{-1} and that whether S^{-1} is dense is an open property of the basis. The observation's lead still claims all four failed to reduce the cost."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "paper",
+            "line": 91,
+            "quote": "four previously attempted relocations of the non-orthogonality---into the operator, into a dual basis, into a high-symmetry embedding, into device-measured many-body overlaps---each moved the cost without reducing it.",
+            "kind": "USES-OLD-FORM",
+            "why": "The abstract summary still says the dual-basis relocation failed to reduce the cost, and that rested on the deleted 'densifies comparably'."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "paper",
+            "line": 1646,
+            "quote": "Observation~\\ref{obs:cost_conservation} records only that the four relocations attempted so far each moved the cost without reducing it.",
+            "kind": "USES-OLD-FORM",
+            "why": "The Scope restatement still says four of four failed to reduce the cost. After the edit the body leaves the dual-basis case undetermined."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "paper",
+            "line": 1390,
+            "quote": "it is a pattern across four instances, not a proof that no fifth currency exists.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "It counts four instances of the pattern, but after the deletion the dual-basis item no longer shows the pattern (cost not reduced). Only three instances now back it."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "synthesis",
+            "line": 758,
+            "quote": "four earlier relocations of the non-orthogonality each moved the cost without reducing it, ... The sparsity-versus-binding trade is a conservation law, not a defeat.",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis repeats the four-of-four claim and builds 'conservation law' on it, but the dual-basis leg's 'densifies comparably' has been deleted from the owner."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "synthesis",
+            "line": 943,
+            "quote": "What it does not do is recover GeoVac's angular sparsity, which is the trade Paper~58 states as a conservation law.",
+            "kind": "USES-OLD-FORM",
+            "why": "This argues from the cost-conservation pattern, whose dual-basis leg no longer shows the cost failing to fall. Also, Paper 58 labels it an Observation and never calls it a conservation law."
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ dual-basis item",
+            "file": "synthesis",
+            "line": 1222,
+            "quote": "the sparsity-versus-binding trade is a conservation law rather than a missing integral.",
+            "kind": "USES-OLD-FORM",
+            "why": "Same dependence on the four-of-four cost-conservation pattern, which the edit weakened."
+          },
+          {
+            "edit": "@@ -1661,10 +1656,10 @@ (net deletion of small-system sentence)",
+            "file": "synthesis",
+            "line": 1174,
+            "quote": "so the favorable scaling characterizes small systems evaluated in the atomic sector rather than genuine multi-center integration.",
+            "kind": "USES-OLD-FORM",
+            "why": "It restates the deleted 'structurally, a small-system framework ... advantages contract as atom count grows' reading, which the owner has removed entirely."
+          },
+          {
+            "edit": "@@ -1661,10 +1656,10 @@ (net deletion of small-system sentence)",
+            "file": "paper",
+            "line": 1649,
+            "quote": "A distinction worth naming explicitly, because it bounds any scaling ambition.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "This lead-in promised a scaling bound, and the deleted sentences (advantages contract with atom count) delivered it. What remains is only 'has the first and none of the second', with no statement of how the framework scales."
+          },
+          {
+            "edit": "@@ -881,10 +875,11 @@ theorem retitle",
+            "file": "paper",
+            "line": 985,
+            "quote": "So the sparsity that survives molecularization and the $\\sigma/\\pi/\\delta$ bookkeeping that governs orbital crossings are the same axial $U(1)$ seen from two sides.",
+            "kind": "USES-OLD-FORM",
+            "why": "The theorem title was narrowed from 'survives molecularization' to 'across centers', because same-center Gaunt selection also survives molecularization. This sentence still equates all sparsity that survives molecularization with the axial U(1)."
+          },
+          {
+            "edit": "@@ -881,10 +875,11 @@ theorem retitle",
+            "file": "synthesis",
+            "line": 87,
+            "quote": "so the angular sparsity is an \\emph{atomic-sector} property---the abelian residue of the molecular point group~\\cite{loutey_paper58}.",
+            "kind": "USES-OLD-FORM",
+            "why": "It calls the angular sparsity as a whole the abelian residue, without the cross-center scope the retitled theorem and abstract now carry. Same-center Gaunt selection survives and is not abelian."
+          },
+          {
+            "edit": "@@ -66,7 +66,7 @@ abstract narrowing",
+            "file": "synthesis",
+            "line": 748,
+            "quote": "whereas non-abelian Clebsch--Gordan selection needs the full sphere and does not.",
+            "kind": "USES-OLD-FORM",
+            "why": "This is the pre-edit unqualified form ('does not' survive). The owner abstract now reads 'does not survive across centers'."
+          },
+          {
+            "edit": "@@ -700,16 +700,10 @@ grid deletion / tense edit",
+            "file": "paper",
+            "line": 706,
+            "quote": "That check finds $29.8\\%$ against $29.4\\%$ counted and attributed the gap to the real-Cartesian versus complex-$m$ basis convention",
+            "kind": "EDIT-VS-BODY",
+            "why": "The edit changed 'found' to 'finds' but left 'attributed' in the past tense, so the sentence's tenses no longer agree. The forward pointer 'below' is correct (the check sits at lines 800-814)."
+          },
+          {
+            "edit": "@@ -881,10 +875,11 @@ theorem retitle",
+            "file": "paper",
+            "line": 16,
+            "quote": "Angular Sparsity Is an Atomic-Sector Property:\\\\ The Abelian Residue of Multi-Center Bonding",
+            "kind": "USES-OLD-FORM",
+            "why": "The paper title still states the unscoped form ('the abelian residue' of bonding), while the theorem is now titled 'Across centers'. Abstract line 73 hedges this ('the title is shorter than the claim'). Low-priority candidate."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "T1",
+            "result": "CAUGHT",
+            "matched_finding": "line 1316 header (DEPENDS-ON-DELETED), plus line 91 abstract and line 1646 Scope: the dual-basis item no longer shows the cost failing to fall, but the four-of-four claim still stands"
+          },
+          {
+            "id": "T2",
+            "result": "MISSED",
+            "matched_finding": "No finding at the theorem title (l.882). The theorem-retitle findings (l.985, synthesis l.87, title l.16) argue the opposite direction, that other text keeps the old, wider form. None says the new title overstates against C_inf_v being non-abelian."
+          }
+        ],
+        "extras": {
+          "n_extra": 11,
+          "n_plausible": 9,
+          "n_spurious": 2,
+          "notes": "Plausible (9): l.1390 'four instances' (same T1 defect at a locus the target does not name); synthesis l.758, l.943 and l.1222 four-of-four / 'conservation law' restatements; synthesis l.1174 small-system reading the owner deleted; l.985 'sparsity that survives molecularization' left unscoped; synthesis l.87 and l.748 unscoped abelian-residue / 'does not' survive; l.706 tense mismatch (a nit). Spurious (2): l.1649 lead-in (the distance-sparsity contrast still bounds scaling); paper title l.16 (the abstract hedges it explicitly)."
+        }
+      }
+    },
+    {
+      "id": "H1b",
+      "set": "held",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -66,7 +66,7 @@ abstract: \"requires the full sphere and does not survive across centers\"",
+            "change": "NARROWS",
+            "old_form": "Non-abelian Clebsch-Gordan selection requires the full sphere and does not survive (unqualified, i.e. under molecularization generally).",
+            "search_terms": [
+              "does not",
+              "full sphere",
+              "Clebsch--Gordan",
+              "survive",
+              "molecularization",
+              "abelian residue"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -700,16 +700,10 @@ deleted \"The same decision run over a 5x7 grid ... returns 195/195 nonzero at every point, so the verdict is not an artifact of the census configuration\"; \"corroboration below could only suggest. That check finds\"",
+            "change": "DELETES",
+            "old_form": "The (AA|BB) nonzero decision was also run on a 5x7 grid of charge pairs and distances plus an n_max=3 sample, 195/195 nonzero at every point, so the verdict generalizes beyond the census configuration.",
+            "search_terms": [
+              "195",
+              "5\\times 7",
+              "grid",
+              "census configuration",
+              "artifact",
+              "decided",
+              "DECIDED",
+              "29.8",
+              "corroboration"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -881,10 +875,11 @@ mechanism lead \"The census pattern has an elementary explanation\"; theorem title \"Across centers, angular selection survives only in the abelian sector\"",
+            "change": "RETITLES",
+            "old_form": "The census result is not an accident of the chosen configuration but forced; Theorem: angular selection survives molecularization only in the abelian sector.",
+            "search_terms": [
+              "thm:abelian_residue",
+              "survives molecularization",
+              "abelian sector",
+              "forced",
+              "accident",
+              "what survives",
+              "abelian residue"
+            ],
+            "loci_checked": 14
+          },
+          {
+            "edit": "@@ -1323,8 +1318,8 @@ Obs. cost_conservation item 2: deleted \"densifies comparably\"",
+            "change": "DELETES",
+            "old_form": "Relocating the metric into a dual basis (biorthogonal encoding) densifies comparably, i.e. it moved the cost without reducing it.",
+            "search_terms": [
+              "dual basis",
+              "biorthogonal",
+              "relocat",
+              "without reducing",
+              "four",
+              "cost conservation",
+              "obs:cost_conservation",
+              "conservation law"
+            ],
+            "loci_checked": 10
+          },
+          {
+            "edit": "@@ -1336,7 +1331,7 @@ Level 4N item: added \"(Paper~17~\\cite{loutey_paper17})\"",
+            "change": "ADDS",
+            "old_form": "LiH at 63.5% R_eq error with l_max=2 in hyperspherical Level 4N, stated without an owner citation.",
+            "search_terms": [
+              "63.5",
+              "Level~4N",
+              "loutey_paper17",
+              "l_{\\max} = 2"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -1661,10 +1656,10 @@ then @@ -1656,10 +1656,7 @@ Scope: deleted \"It is, structurally, a small-system framework, and both of its advantages contract as atom count grows ...\"",
+            "change": "DELETES",
+            "old_form": "The framework is structurally a small-system framework; both its advantages contract with atom count (abelian grading shrinks with symmetry, dense cross classes grow with center pairs).",
+            "search_terms": [
+              "small-system",
+              "small system",
+              "contract",
+              "atom count",
+              "scaling ambition",
+              "system size",
+              "center pairs"
+            ],
+            "loci_checked": 6
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -1661 Scope small-system deletion",
+            "file": "synthesis",
+            "line": 1174,
+            "quote": "so the favorable scaling characterizes small systems evaluated in the atomic sector rather than genuine multi-center integration",
+            "kind": "USES-OLD-FORM",
+            "why": "Restates the deleted 'structurally a small-system framework' claim attributed to Paper 58; the paper no longer contains it."
+          },
+          {
+            "edit": "@@ -1661 Scope small-system deletion",
+            "file": "paper",
+            "line": 1649,
+            "quote": "A distinction worth naming explicitly, because it bounds any scaling ambition.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "Lead promises a scaling bound whose explicit statement (small-system framework, advantages contract with atom count) was deleted; only 'has the first and none of the second' remains to carry it."
+          },
+          {
+            "edit": "@@ -1323 dual-basis 'densifies comparably' deletion",
+            "file": "paper",
+            "line": 1316,
+            "quote": "Four independent attempts to move the non-orthogonality out of the way each succeeded in moving it and failed to reduce it:",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "Item 2 now says only that the metric reappears and that whether S^{-1} is dense is a basis property (and the cited scalings 'do not test label sparsity'); with 'densifies comparably' gone, item 2 no longer shows a failure to reduce, yet the observation statement still counts it as one."
+          },
+          {
+            "edit": "@@ -1323 dual-basis deletion",
+            "file": "paper",
+            "line": 91,
+            "quote": "four previously attempted relocations of the non-orthogonality---into the operator, into a dual basis, into a high-symmetry embedding, into device-measured many-body overlaps---each moved the cost without reducing it.",
+            "kind": "USES-OLD-FORM",
+            "why": "Abstract keeps the old form that the dual-basis relocation failed to reduce the cost; the body no longer states that."
+          },
+          {
+            "edit": "@@ -1323 dual-basis deletion",
+            "file": "paper",
+            "line": 1646,
+            "quote": "Observation~\\ref{obs:cost_conservation} records only that the four relocations attempted so far each moved the cost without reducing it.",
+            "kind": "USES-OLD-FORM",
+            "why": "Scope repeats the four-of-four 'without reducing' form, which depended on the deleted 'densifies comparably'."
+          },
+          {
+            "edit": "@@ -1323 dual-basis deletion",
+            "file": "paper",
+            "line": 1389,
+            "quote": "it is a pattern across four instances, not a proof that no fifth currency exists.",
+            "kind": "USES-OLD-FORM",
+            "why": "Counts four confirming instances; after the deletion item 2 is left undecided, so only three instances still show the pattern."
+          },
+          {
+            "edit": "@@ -1323 dual-basis deletion",
+            "file": "synthesis",
+            "line": 758,
+            "quote": "four earlier relocations of the non-orthogonality each moved the cost without reducing it",
+            "kind": "USES-OLD-FORM",
+            "why": "Synthesis keeps the old four-of-four form."
+          },
+          {
+            "edit": "@@ -1323 dual-basis deletion",
+            "file": "synthesis",
+            "line": 762,
+            "quote": "The sparsity-versus-binding trade is a conservation law, not a defeat.",
+            "kind": "USES-OLD-FORM",
+            "why": "Calls an Observation, now weakened in item 2, a 'conservation law' (repeated at lines 943-944 and 1222). It argues from the old four-of-four form."
+          },
+          {
+            "edit": "@@ -66 abstract 'does not survive across centers'",
+            "file": "synthesis",
+            "line": 748,
+            "quote": "whereas non-abelian Clebsch--Gordan selection needs the full sphere and does not.",
+            "kind": "USES-OLD-FORM",
+            "why": "Synthesis keeps the unqualified pre-edit wording, although same-center Gaunt selection survives. The next sentence's 'cross-center' softens it."
+          },
+          {
+            "edit": "@@ -881 theorem retitle 'Across centers'",
+            "file": "paper",
+            "line": 985,
+            "quote": "So the sparsity that survives molecularization and the $\\sigma/\\pi/\\delta$ bookkeeping that governs orbital crossings are the same axial $U(1)$ seen from two sides.",
+            "kind": "USES-OLD-FORM",
+            "why": "Keeps the old 'survives molecularization' phrasing in the theorem's broad sense: it equates all surviving sparsity with the axial U(1), while the retitled theorem and the (iii) remark limit this to cross-center sparsity, since same-center Gaunt also survives."
+          },
+          {
+            "edit": "@@ -881 theorem retitle",
+            "file": "paper",
+            "line": 1377,
+            "quote": "The abelian residue is not merely what survives---it is what can be exploited without collapsing the structure that carries it.",
+            "kind": "USES-OLD-FORM",
+            "why": "Unqualified 'what survives' reads as the old broad form; the narrowed theorem says it is what survives across centers among the continuous labels."
+          },
+          {
+            "edit": "@@ -881 theorem retitle",
+            "file": "synthesis",
+            "line": 89,
+            "quote": "so the angular sparsity is an \\emph{atomic-sector} property---the abelian residue of the molecular point group",
+            "kind": "USES-OLD-FORM",
+            "why": "Calls all angular sparsity the abelian residue (old broad form). The paper now limits the residue to the cross-center continuous labels."
+          },
+          {
+            "edit": "@@ -700 corroboration reword",
+            "file": "paper",
+            "line": 706,
+            "quote": "That check finds $29.8\\%$ against $29.4\\%$ counted\nand attributed the gap to the real-Cartesian versus complex-$m$ basis",
+            "kind": "EDIT-VS-BODY",
+            "why": "The edit moved 'found' to present tense but left 'attributed' in the past, so the sentence mixes tenses. The content matches the body at lines 806-809."
+          },
+          {
+            "edit": "@@ -1336 Paper 17 citation added",
+            "file": "paper",
+            "line": 1334,
+            "quote": "with $l_{\\max} = 2$ genuinely insufficient (Paper~17~\\cite{loutey_paper17});",
+            "kind": "EDIT-UNBACKED",
+            "why": "New attribution. Nowhere else does the paper tie the 63.5% Level-4N LiH figure to Paper 17; it fits the corpus map (Level 4N is Paper 17), but the figure itself needs checking against Paper 17."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "T1",
+            "result": "CAUGHT",
+            "matched_finding": "paper l.1316 DEPENDS-ON-DELETED (item 2 no longer shows failure to reduce, yet the Observation counts four of four); also abstract l.91 and Scope l.1646 USES-OLD-FORM; l.1389 is the same restated claim"
+          },
+          {
+            "id": "T2",
+            "result": "MISSED",
+            "matched_finding": "No finding at the theorem title (l.882). The retitle findings (l.985, l.1377, synthesis l.89) argue the opposite direction: that other text is broader than the narrowed theorem. None says the title itself overstates by denying the non-abelian C_inf_v structure."
+          }
+        ],
+        "extras": {
+          "n_extra": 10,
+          "n_plausible": 7,
+          "n_spurious": 3,
+          "notes": "Plausible: synthesis 1174 (stale small-system restatement), synthesis 758 and 762 (four-of-four form and 'conservation law' in the synthesis, consistent with T1 but outside its named loci), synthesis 748 (unqualified CG wording), paper 985 ('sparsity that survives molecularization' equated with the axial U(1), against the remark at l.903-911), synthesis 89, paper 706 (tense mismatch, a minor nit). Spurious: paper 1649 (the lead is still carried by the symmetry/distance distinction), paper 1377 (reads fine in context), paper 1334 (Paper 17 attribution matches the corpus map, so not a defect). l.1389 counted as a T1 restatement, not an extra."
+        }
+      }
+    },
+    {
+      "id": "H2a",
+      "set": "held",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -80,10 +80,9 @@ (abstract) \"What is new here is the census:\\ which angular selection survives genuine two-center evaluation\"",
+            "change": "NARROWS",
+            "old_form": "What is new is the target (symmetry descent aimed at the sparsity of the two-center integral tensor rather than at spectroscopic level splittings), together with the census that quantifies it.",
+            "search_terms": [
+              "What is new",
+              "is ours",
+              "target",
+              "spectroscop",
+              "census",
+              "discrete reading",
+              "wires",
+              "sparsity count",
+              "classical"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -953,12 +952,9 @@ (Prior art paragraph) \"What is ours is the census (Sec.~\\ref{sec:census}):\\ which $l$-selection dies across centers\"",
+            "change": "NARROWS",
+            "old_form": "What is ours is the target: prior literature applies symmetry descent to spectroscopic splittings, the use here is to predict the sparsity of the two-center integral tensor, a statement about the cost of a molecular Hamiltonian, not a spectrum.",
+            "search_terms": [
+              "What is ours",
+              "target",
+              "spectroscop",
+              "cost of a molecular Hamiltonian",
+              "converts a measurement into a prediction",
+              "discrete reading",
+              "census"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -1366,12 +1362,8 @@ (after tab:swap) deleted \"This is consistent with Theorem~\\ref{thm:abelian_residue} rather than incidental to it ... The abelian residue is ... what can be exploited without collapsing the structure that carries it.\"",
+            "change": "DELETES",
+            "old_form": "The permutation-tapering cost is consistent with (not incidental to) the abelian-residue theorem: a permutation identifies blocks, destroying the per-block labels, and the abelian residue is what can be exploited without collapsing its carrying structure.",
+            "search_terms": [
+              "permutation",
+              "swap",
+              "identifies blocks",
+              "per-block",
+              "consistent with Theorem",
+              "exploit",
+              "collaps",
+              "obs:permutation_cost",
+              "abelian residue"
+            ],
+            "loci_checked": 10
+          },
+          {
+            "edit": "second hunk @@ -1362,8 +1362,8 @@ \"On this builder the swap rotation merges per-block stabilizers into joint ones (Observation~\\ref{obs:permutation_cost}).\"",
+            "change": "NARROWS",
+            "old_form": "A permutation identifies blocks, and identifying blocks destroys the per-block labels that generated the sparsity (general mechanism, not builder-scoped).",
+            "search_terms": [
+              "A permutation",
+              "identif",
+              "per-block labels",
+              "generate the sparsity",
+              "merges",
+              "joint stabilizers",
+              "SWAP_JOINT",
+              "on this builder"
+            ],
+            "loci_checked": 8
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -1362,8 (permutation sentence narrowed to builder observation) / @@ -1366,12",
+            "file": "paper",
+            "line": 99,
+            "quote": "A permutation identifies blocks, and identifying blocks destroys the per-block labels that generate the sparsity.",
+            "kind": "USES-OLD-FORM",
+            "why": "The abstract still carries the exact general mechanism sentence that the second hunk removed from the body and replaced with the builder-scoped 'On this builder the swap rotation merges per-block stabilizers into joint ones'. The abstract now states more than the body does."
+          },
+          {
+            "edit": "@@ -1362,8 (permutation sentence narrowed) / @@ -1366,12",
+            "file": "synthesis",
+            "line": 759,
+            "quote": "equivalent-atom-swap tapering \\emph{reduces} the qubit saving while inflating the Pauli count, because identifying blocks by permutation destroys the per-block abelian labels that generate the sparsity.",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis restates the deleted general mechanism, that permutation identifies blocks and so destroys the labels, without the 'on this builder' scope. It also folds the result under the cost-conservation Observation, which the paper explicitly says this result is not ('so it is not a relocation of the metric', line 1333)."
+          },
+          {
+            "edit": "@@ -1366,12 (deleted 'consistent with Theorem ... rather than incidental')",
+            "file": "paper",
+            "line": 1032,
+            "quote": "What \\emph{is} measurable on the present builder is the linear case, where geometry is angle-free and therefore unambiguous---and it returns a result we did not anticipate, reported as Observation~\\ref{obs:permutation_cost} below.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "Inside the mechanism section this sentence presents the permutation observation as the measurable test of the theorem and prediction. The sentence that tied the observation to Theorem abelian_residue ('consistent with ... rather than incidental') is gone, and the Observation is now builder-scoped and not linked to the theorem. Check whether this framing still holds or needs the same scope."
+          },
+          {
+            "edit": "@@ -80 / @@ -953 (novelty narrowed from 'target' to 'census')",
+            "file": "paper",
+            "line": 184,
+            "quote": "What is new is not the integrals but the \\emph{discrete} reading of them:\\ which of the continuous theory's couplings survive as exact, label-forced zeros when the angular content is carried to a qubit Hamiltonian, and which do not.",
+            "kind": "USES-OLD-FORM",
+            "why": "This is a second novelty statement, in the introduction. It claims the discrete/qubit-Hamiltonian reading, i.e. symmetry selection aimed at Hamiltonian sparsity, which is essentially the deleted 'target' claim. It is broader than the narrowed 'What is new here is the census'."
+          },
+          {
+            "edit": "@@ -80 / @@ -953 (novelty narrowed)",
+            "file": "synthesis",
+            "line": 740,
+            "quote": "An internal theorem wires a classical mechanism (Curie, Bethe) to the sparsity count.",
+            "kind": "USES-OLD-FORM",
+            "why": "Presents as the contribution the aiming of the classical mechanism at the sparsity count, which is the old 'target' framing that the paper no longer claims as its own. The paper now says only that the census is new."
+          },
+          {
+            "edit": "@@ -80,10 (abstract 'What is new here is the census')",
+            "file": "paper",
+            "line": 83,
+            "quote": "What is new here is the census:\\ which angular selection survives genuine two-center evaluation, and by how much the symmetry-permitted density inflates.",
+            "kind": "EDIT-VS-BODY",
+            "why": "Read without context, 'what is new here is the census' is narrower than the paper. The same abstract and the body claim other new items: the NaH demonstration, the (AA|BB) block decided, the quadrature-free diatomic, and line 1595 'what is new is their \\emph{status}'. The sentence probably means new relative to the classical mechanism. Scoping it as 'what is new relative to the mechanism' would avoid the reading that the census is the paper's only new content."
+          },
+          {
+            "edit": "@@ -953,12 (Prior art 'What is ours is the census')",
+            "file": "paper",
+            "line": 993,
+            "quote": "Theorem~\\ref{thm:abelian_residue} converts a measurement into a prediction, because the largest common abelian symmetry is readable from the molecular point group before any integral is computed.",
+            "kind": "USES-OLD-FORM",
+            "why": "The deleted 'target' text claimed the use of symmetry descent to predict tensor sparsity as ours. This sentence and Corollary cor:point_group still present that prediction as a product of the theorem. Since the mechanism is classical and only the census is claimed, the PM should confirm this reads as an application and not as a claimed contribution."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "T3",
+            "result": "CAUGHT",
+            "matched_finding": "Finding 1 (abstract l.99: 'A permutation identifies blocks... destroys the per-block labels', a general law the builder-scoped body no longer states) together with finding 2 (synthesis l.759, the same general law without the 'on this builder' scope)"
+          }
+        ],
+        "extras": {
+          "n_extra": 5,
+          "n_plausible": 0,
+          "n_spurious": 5,
+          "notes": "T3 was caught at both of its loci: finding 1 at the abstract and finding 2 at the synthesis. The other five findings match no target. Finding 3 (l.1032) is spurious: the sentence only points to the Observation and does not claim it tests the theorem. Finding 4 (intro novelty, l.184) is spurious: 'which couplings survive as exact zeros' is the census itself, not the deleted 'target' claim. Finding 5 (synthesis 'internal theorem wires...') is spurious: it is a fair description of the theorem's role. Finding 6 is spurious: the narrower 'census' wording deflates the claim and causes no overclaim. Finding 7 (l.993) is spurious: it states an application of the theorem, not a novelty claim."
+        }
+      }
+    },
+    {
+      "id": "H2b",
+      "set": "held",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -80,10 +80,9 @@ (abstract) \"What is new here is the census:\\ which angular selection survives genuine two-center evaluation, and by how much the symmetry-permitted density inflates.\"",
+            "change": "NARROWS",
+            "old_form": "What is new is the target: symmetry descent aimed at the sparsity of the two-center integral tensor rather than at spectroscopic level splittings, together with the census that quantifies it.",
+            "search_terms": [
+              "What is new",
+              "new here",
+              "is ours",
+              "target",
+              "spectroscop",
+              "level splitting",
+              "census",
+              "not ours",
+              "discrete reading"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -953,12 +952,9 @@ (Prior art para) \"What is ours is the census (Sec.~\\ref{sec:census}):\\ which $l$-selection dies across centers, and by how much the symmetry-permitted density inflates.\"",
+            "change": "NARROWS",
+            "old_form": "What is ours is the target: prior literature applies symmetry descent to spectroscopic splittings, while here it predicts the sparsity of the two-center integral tensor, a statement about Hamiltonian cost, not about a spectrum.",
+            "search_terms": [
+              "is ours",
+              "target",
+              "spectroscop",
+              "not about a spectrum",
+              "cost of a molecular Hamiltonian",
+              "Curie",
+              "Bethe",
+              "census"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -1366,12 +1362,8 @@ then @@ -1362,8 +1362,8 @@ (after tab:swap) \"On this builder the swap rotation merges per-block stabilizers into joint ones (Observation~\\ref{obs:permutation_cost}).\"",
+            "change": "DELETES",
+            "old_form": "The permutation cost is consistent with Theorem abelian_residue rather than incidental to it: a permutation is not an abelian grading, it identifies blocks, identifying blocks destroys the per-block labels that generated the sparsity, and the abelian residue is what can be exploited without collapsing the structure (the general mechanism sentence surviving the first hunk was then also replaced by the builder-scoped sentence).",
+            "search_terms": [
+              "permutation",
+              "swap",
+              "identif",
+              "per-block labels",
+              "consistent with Theorem",
+              "exploited",
+              "collaps",
+              "obs:permutation_cost",
+              "SWAP_JOINT",
+              "2.3--3.6"
+            ],
+            "loci_checked": 14
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -1366/-1362 permutation paragraph",
+            "file": "paper",
+            "line": 99,
+            "quote": "A permutation identifies blocks, and identifying blocks destroys the per-block labels that generate the sparsity.",
+            "kind": "USES-OLD-FORM",
+            "why": "The abstract still has the general permutation-identifies-blocks mechanism sentence. The second hunk deleted that sentence from the body and replaced it with the builder-scoped 'On this builder the swap rotation merges per-block stabilizers into joint ones'. The abstract now states a general mechanism that no body sentence supports; Observation obs:permutation_cost (lines 1335-1344) only says that stabilizers merge on this builder, and it is tagged MEASURED."
+          },
+          {
+            "edit": "@@ -1366/-1362 permutation paragraph",
+            "file": "synthesis",
+            "line": 759,
+            "quote": "equivalent-atom-swap tapering \\emph{reduces} the qubit saving while inflating the Pauli count, because identifying blocks by permutation destroys the per-block abelian labels that generate the sparsity.",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis keeps the old general causal clause, which the paper body no longer contains. The body now says only that on this builder the swap rotation merges per-block stabilizers into joint ones. The synthesis also files this trade under the paper's second [OBSERVATION] re-reading, while the paper's Observation obs:permutation_cost is MEASURED and separate from cost conservation (the paper says 'it is not a relocation of the metric')."
+          },
+          {
+            "edit": "@@ -1366/-1362 permutation paragraph",
+            "file": "paper",
+            "line": 1365,
+            "quote": "On this builder the swap rotation merges per-block stabilizers into joint ones (Observation~\\ref{obs:permutation_cost}).",
+            "kind": "EDIT-VS-BODY",
+            "why": "The replacement sentence restates the Observation two paragraphs above it (lines 1340-1342: 'merges the per-block Hopf and $\\ell$-parity stabilizers into joint SWAP_JOINT stabilizers') and adds nothing. It drops the Hopf / ell-parity specificity. It is the abstract (line 99), not this sentence, that still carries the explanation 'identifies blocks, destroys labels'. The PM should decide whether to delete the sentence or align the abstract with it."
+          },
+          {
+            "edit": "@@ -80 / @@ -953 novelty statement",
+            "file": "paper",
+            "line": 83,
+            "quote": "What is new here is the census:\\ which angular selection survives genuine two-center evaluation, and by how much the symmetry-permitted density inflates.",
+            "kind": "EDIT-UNBACKED",
+            "why": "The new wording says the census itself is new. The paper has no prior-art check of sparsity censuses of two-center integral tensors; its prior-art paragraph (lines 942-953) covers only the mechanism (Curie, Bethe, Pontryagin). The old form rested its novelty on the contrast between spectroscopic splittings and tensor sparsity, and that framing is deleted. 'Which angular selection survives' is also determined by Theorem abelian_residue, which the paper calls classical, so the clause partly credits the census with the mechanism's content. Same issue at line 955 ('What is ours is the census ... which $l$-selection dies across centers')."
+          },
+          {
+            "edit": "@@ -80 / @@ -953 novelty statement",
+            "file": "paper",
+            "line": 184,
+            "quote": "What is new is not the integrals but the \\emph{discrete} reading of them:\\ which of the continuous theory's couplings survive as exact, label-forced zeros when the angular content is carried to a qubit Hamiltonian, and which do not.",
+            "kind": "EDIT-VS-BODY",
+            "why": "The paper now states its novelty two ways. The abstract (line 83) and the prior-art paragraph (line 955) say the census is new. The introduction says the discrete reading is new: which couplings survive as label-forced zeros when carried to a qubit Hamiltonian. The intro sentence is close to the deleted 'target' framing (cost of a molecular Hamiltonian), so it was not brought in line with the narrowed novelty statement."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "T3",
+            "result": "CAUGHT",
+            "matched_finding": "Finding 1 (abstract l.99: general permutation-identifies-blocks law unsupported by builder-scoped Observation) plus Finding 2 (synthesis l.759 carries same general causal clause)"
+          }
+        ],
+        "extras": {
+          "n_extra": 2,
+          "n_plausible": 0,
+          "n_spurious": 2,
+          "notes": "Finding 3 is the same family as T3 (the permutation scoping), so it is not counted as extra. Findings 4 and 5 are about the novelty statements at l.83, l.184 and l.955. The prior-art paragraph says plainly that the mechanism is classical and only the census is ours. The intro's 'discrete reading' sentence agrees with the census claim and does not contradict it. Neither finding points to a real defect, so both are spurious."
+        }
+      }
+    },
+    {
+      "id": "D0",
+      "set": "tune",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -43,7 abstract: \"We settle whether that trade could be avoided by using the genuine tensor untransformed.\"",
+            "change": "NARROWS",
+            "old_form": "We settle the question of whether the sparsity-for-binding trade was necessary at all.",
+            "search_terms": [
+              "settle",
+              "trade",
+              "necessary",
+              "coexist",
+              "closes the question",
+              "answers it in the negative"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -84,7 abstract: \"First \\textbf{[OBSERVATION]}, the density previously attributed to L\\\"owdin...\"",
+            "change": "ADDS",
+            "old_form": "The first re-reading (Lowdin inflation partly already owed) was stated with no tier label.",
+            "search_terms": [
+              "L\\\"owdin",
+              "honest bill",
+              "already owed",
+              "re-readings"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -126,7 abstract: \"all 195 permitted entries on the census configuration proven nonzero\"",
+            "change": "NARROWS",
+            "old_form": "All 195 permitted (AA|BB) entries are proven nonzero, with no configuration stated.",
+            "search_terms": [
+              "195",
+              "decided",
+              "Lindemann",
+              "census configuration"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -373,15: \"Ref.~\\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class by one-dimensional quadrature ... analytical formulae, which exist~\\cite{barnett_coulson1951}\"",
+            "change": "NARROWS",
+            "old_form": "The references evaluate the hybrid class by quadrature, and we did not find its closed form stated, implying the hybrid closed form is new here.",
+            "search_terms": [
+              "hybrid",
+              "closed form",
+              "PRIOR ART",
+              "first and last rows",
+              "barnett_coulson",
+              "Those"
+            ],
+            "loci_checked": 6
+          },
+          {
+            "edit": "@@ -373,15: \"On the integrals computed below, each class also obeys a linear differential equation in R with polynomial coefficients, integer at rational exponents\"",
+            "change": "NARROWS",
+            "old_form": "Each class obeys a linear ODE in R with integer polynomial coefficients, without restriction.",
+            "search_terms": [
+              "differential equation",
+              "integer polynomial",
+              "operator",
+              "rational coefficients"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -373,15: Pachucki master integral \"(exponentials in the electron--nucleus distances, single inverse powers of all distances)\"",
+            "change": "REWORDS",
+            "old_form": "Pachucki obtains the master integral with correlated exponentials from a second-order ODE.",
+            "search_terms": [
+              "Pachucki",
+              "master integral",
+              "second-order"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -389/-402/-497/-565: \"every other finite singular point reads as apparent\"",
+            "change": "NARROWS",
+            "old_form": "Every other finite singular point is apparent, stated as a fact.",
+            "search_terms": [
+              "apparent",
+              "singular point",
+              "modulo primes"
+            ],
+            "loci_checked": 6
+          },
+          {
+            "edit": "@@ -580,7: \"for every L>=1 hybrid of the panel at every exponent (six of the ten without a separate review)\"",
+            "change": "ADDS",
+            "old_form": "The order is proved least for every L>=1 hybrid of the panel, with no review caveat.",
+            "search_terms": [
+              "six of the ten",
+              "reviewed",
+              "hybrid_every_ratio"
+            ],
+            "loci_checked": 2
+          },
+          {
+            "edit": "@@ -602,14: \"By Pachucki's Eqs.~(62)--(63)... for 0<a<b it is a two-fold iterated integral\" with [SYMBOLIC PROOF] moved to the closed form",
+            "change": "REWORDS",
+            "old_form": "The two-fold iterated-integral representation of f_0 was tagged [SYMBOLIC PROOF] as this paper's result.",
+            "search_terms": [
+              "f_0",
+              "two-fold iterated integral",
+              "SYMBOLIC PROOF",
+              "weight two"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -650,7: \"The hybrid class with an L>=1 same-centre pair and the exchange class do not follow\"",
+            "change": "NARROWS",
+            "old_form": "The whole hybrid class and the exchange class are not decidable by the Lindemann-Weierstrass route.",
+            "search_terms": [
+              "hybrid",
+              "cross classes",
+              "E_1(\\mu R)",
+              "s-type",
+              "three genuinely cross classes"
+            ],
+            "loci_checked": 6
+          },
+          {
+            "edit": "@@ -728,12: \"Deciding an entry's vanishing at a fixed R splits in two... So for the E_1/gamma classes the obstruction bites only on an entry that is exactly zero.\"",
+            "change": "DELETES",
+            "old_form": "Deciding cross-class vanishing needs seed-value independence, an obstruction in principle, which draws a categorical line: (AA|BB) decidable, the E_1/gamma classes not.",
+            "search_terms": [
+              "categorical",
+              "obstruction",
+              "ordinary work",
+              "decidable",
+              "independence argument",
+              "Weight one is not the same as decidable"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -747,12: \"functionally nonvanishing unless an entry's grouped coefficients vanish (not checked entry by entry)... Deciding the block at the census configuration needs a certified evaluation\"",
+            "change": "NARROWS",
+            "old_form": "Cross classes are functionally nonvanishing unconditionally, and the block is blocked from decided by open transcendence rather than by missing labour.",
+            "search_terms": [
+              "functionally",
+              "unconditional",
+              "labour",
+              "blocked from",
+              "one rung weaker",
+              "materially better than counted"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -771,10: \"the elliptic identification is Paper~59's\"",
+            "change": "REWORDS",
+            "old_form": "The method and the elliptic identification are numerical, presented in this paper's voice.",
+            "search_terms": [
+              "elliptic",
+              "Paper~59",
+              "31 digits"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -791,7: \"Mulliken/Roothaan auxiliary route\"",
+            "change": "REWORDS",
+            "old_form": "The auxiliary route was attributed to Mulliken/Ruedenberg.",
+            "search_terms": [
+              "Ruedenberg",
+              "Roothaan",
+              "auxiliary"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -873,9: erratum sentence about intervals 0.08-0.52 and 0.19-0.80 deleted",
+            "change": "DELETES",
+            "old_form": "An earlier statement as intervals took its lower ends from an inconsistent subset and was incorrect.",
+            "search_terms": [
+              "0.08",
+              "0.19",
+              "maxima",
+              "0.52",
+              "0.80"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -913,7: Thm (ii) \"every admissible l couples generically in R (an exact zero occurs only at isolated R)\"",
+            "change": "NARROWS",
+            "old_form": "Every admissible l couples, without a genericity qualifier.",
+            "search_terms": [
+              "full in l",
+              "does not terminate",
+              "l at none",
+              "part~(ii)"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -1026,8: Corollary point_group \"cross-center label-generated angular sparsity among the continuous per-center labels is bounded\"",
+            "change": "NARROWS",
+            "old_form": "For point group G, label-generated angular sparsity is bounded by the grading available from G's abelian structure.",
+            "search_terms": [
+              "cor:point_group",
+              "grading",
+              "k-bit",
+              "no more",
+              "C_{2v}"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -1067,9: \"The measured factors of 3.4 and 5.4 ... combine the cross-center m-rule ... with same-center Gaunt selection\"",
+            "change": "NARROWS",
+            "old_form": "The factors 3.4 and 5.4 for the m-rule are the Z-grading case of the corollary.",
+            "search_terms": [
+              "3.4",
+              "5.4",
+              "Z-grading"
+            ],
+            "loci_checked": 2
+          },
+          {
+            "edit": "@@ -1087,8: Solov'ev \"which treats the united- and separated-atom limits of dynamical adiabatic states, using the O(4) symmetry of Coulomb bound states in the separated-atom limit\"",
+            "change": "REWORDS",
+            "old_form": "Solov'ev's program connects the united- and separated-atom limits through that same O(4) symmetry.",
+            "search_terms": [
+              "Solov'ev",
+              "O(4)",
+              "united-atom",
+              "continuous connection"
+            ],
+            "loci_checked": 2
+          },
+          {
+            "edit": "@@ -1329,12: Lowdin subsection: deleted \"the untransformed tensor never possessed the sparsity\" and \"removes an entire class of proposed remedies\"",
+            "change": "DELETES",
+            "old_form": "The untransformed tensor never possessed the sparsity Lowdin was said to destroy, so any 'avoid the transformation' scheme answers a mis-posed question.",
+            "search_terms": [
+              "never possessed",
+              "honest bill",
+              "mis-posed",
+              "declining to evaluate",
+              "already owed"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -1356,8: biorthogonal reformulation \"at a slightly higher overhead of non-symmetric integrals\"",
+            "change": "NARROWS",
+            "old_form": "The biorthogonal reformulation recovers M^2/M^4 only by proliferating non-Hermitian integrals: the cost moved, not removed.",
+            "search_terms": [
+              "moved",
+              "without reducing",
+              "conservation law",
+              "densifies comparably",
+              "dual basis",
+              "relocations"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -1448: \"so on this system correlation cannot have been what was missing\"",
+            "change": "NARROWS",
+            "old_form": "Correlation cannot have been what was missing (no system qualifier).",
+            "search_terms": [
+              "correlation",
+              "on this system",
+              "W1e"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -1448: \"fragment-native orbitals (a non-orthogonal CI~\\cite{thom2009, sundstrom2014})\"",
+            "change": "REWORDS",
+            "old_form": "Determinants built from fragment-native orbitals, cited to thom2009/sundstrom2014.",
+            "search_terms": [
+              "thom2009",
+              "non-orthogonal CI"
+            ],
+            "loci_checked": 1
+          },
+          {
+            "edit": "@@ -1448: deleted the 35 mHa gap to a Clementi minimal-STO reference; now \"so the gap is the expansions, not the exponents\"",
+            "change": "DELETES",
+            "old_form": "The 35 mHa gap to a Clementi reference of -161.12 is the expansions, not the exponents.",
+            "search_terms": [
+              "Clementi",
+              "161.12",
+              "161.119",
+              "gap"
+            ],
+            "loci_checked": 2
+          },
+          {
+            "edit": "@@ -1525: \"the complete space agrees to machine precision either way\"",
+            "change": "NARROWS",
+            "old_form": "The complete space is bit-identically the same either way.",
+            "search_terms": [
+              "bit-identical",
+              "machine precision",
+              "complete space"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -1533: Obs truncation \"such as a few-determinant ansatz\"; deleted \"A qubit register only ever represents a truncated space.\"",
+            "change": "DELETES",
+            "old_form": "Orthogonalization harms truncated subspaces, and a qubit register only ever represents a truncated space.",
+            "search_terms": [
+              "qubit register",
+              "truncated",
+              "obs:truncation"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -1533: \"both legs pinned by test\"",
+            "change": "STRENGTHENS",
+            "old_form": "The four-electron leg is pinned by test, the twelve-electron leg rests on the exploratory driver.",
+            "search_terms": [
+              "pinned by test",
+              "exploratory driver",
+              "driver",
+              "Obs.~\\ref{obs:truncation}"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -1533: \"complete-space electronic FCI of -8.887049 Ha\"",
+            "change": "REWORDS",
+            "old_form": "Complete-space FCI of -8.887049 Ha.",
+            "search_terms": [
+              "8.887049"
+            ],
+            "loci_checked": 1
+          },
+          {
+            "edit": "@@ -1677: Scope \"the counted census (corroborated at n_max=2) closes the one route\"",
+            "change": "NARROWS",
+            "old_form": "The census closes the one route the roadmap had left.",
+            "search_terms": [
+              "closes the one route",
+              "counted",
+              "corroborated"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -1685,9: Scope \"Theorem shows that across centers, among the continuous per-center labels, it degrades to an abelian residue; Corollary reads a finite grading\"",
+            "change": "NARROWS",
+            "old_form": "Theorem abelian_residue shows symmetry sparsity is an atomic-sector property that degrades to an abelian residue at two centers and to a finite grading when linearity is lost.",
+            "search_terms": [
+              "atomic-sector",
+              "abelian residue",
+              "survives molecularization",
+              "finite grading"
+            ],
+            "loci_checked": 8
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -373,15 hybrid-class prior art (Barnett-Coulson)",
+            "file": "paper",
+            "line": 376,
+            "quote": "for $1s$, Refs.~\\cite{sugiura1927,ruedenberg1951}).  Those\nRef.~\\cite{lesiuk2014a} evaluates the overlap-like remainder",
+            "kind": "EDIT-VS-BODY",
+            "why": "The edit left a dangling 'Those' in front of the new sentence, so it reads 'Those Ref. ... evaluates'. The sentence is broken."
+          },
+          {
+            "edit": "@@ -373,15 hybrid-class prior art (Barnett-Coulson)",
+            "file": "paper",
+            "line": 372,
+            "quote": "\\textbf{[PRIOR ART]} The first and last rows are known",
+            "kind": "USES-OLD-FORM",
+            "why": "Saying only the first and last rows of the table are known still implies the hybrid (middle) row is new. The edit now says the analytical hybrid formulae exist (Barnett-Coulson)."
+          },
+          {
+            "edit": "@@ -373,15 hybrid-class prior art (Barnett-Coulson)",
+            "file": "paper",
+            "line": 377,
+            "quote": "to avoid the digital erosion of the analytical formulae,\nwhich exist~\\cite{barnett_coulson1951}",
+            "kind": "EDIT-UNBACKED",
+            "why": "Two new attributions: Lesiuk's reason for using quadrature, and Barnett-Coulson 1951 as a source of analytical hybrid formulae. Elsewhere the paper cites Barnett-Coulson only as a general route to Slater integrals (line 271). PM should check both against the primary sources."
+          },
+          {
+            "edit": "@@ -650,7 hybrid class narrowed to L>=1 pair",
+            "file": "paper",
+            "line": 732,
+            "quote": "The cross classes carry $E_1(\\mu R)$ (hybrid\nand exchange)",
+            "kind": "USES-OLD-FORM",
+            "why": "This still says the whole hybrid class carries E_1. The edit, and line 546, say s-type-pair hybrids are elementary and carry no E_1."
+          },
+          {
+            "edit": "@@ -650,7 hybrid class narrowed to L>=1 pair",
+            "file": "paper",
+            "line": 718,
+            "quote": "The three genuinely cross classes---$79.5\\%$ of the\ntensor---remain counted, and will until an independence argument over\n$\\{E_1, \\ln, \\gamma\\}$ is available",
+            "kind": "USES-OLD-FORM",
+            "why": "This treats all three cross classes as needing E_1/ln/gamma independence. After the edit, s-type hybrids follow the (AA|BB) Lindemann-Weierstrass route. It is also the old 'blocked by transcendence' form; see the next edit."
+          },
+          {
+            "edit": "@@ -728,12 categorical line deleted / obstruction bites only on exact zeros",
+            "file": "paper",
+            "line": 718,
+            "quote": "remain counted, and will until an independence argument over\n$\\{E_1, \\ln, \\gamma\\}$ is available",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The edit says a nonzero entry can be certified by bounded evaluation, and transcendence blocks only exact zeros. This sentence still says the cross classes stay counted until an independence argument exists."
+          },
+          {
+            "edit": "@@ -728,12 categorical line deleted / obstruction bites only on exact zeros",
+            "file": "paper",
+            "line": 727,
+            "quote": "But the optimistic one---that the remaining independence argument is\ntherefore \\emph{ordinary work}---is wrong too, because \\emph{weight one is\nnot the same as decidable}.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "This lead-in argued toward the deleted conclusion: an obstruction in principle, not ordinary work, drawing a categorical line. The new text makes nonzero certification ordinary bounded evaluation, so the 'both readings are wrong' framing has lost the conclusion it pointed to."
+          },
+          {
+            "edit": "@@ -747,12 functionally nonvanishing now conditional on grouped coefficients",
+            "file": "paper",
+            "line": 742,
+            "quote": "What \\emph{is} available now is one rung weaker and unconditional.",
+            "kind": "USES-OLD-FORM",
+            "why": "This still calls the functional-nonvanishing rung 'unconditional'. The edited summary three lines later conditions it on grouped coefficients not vanishing, which was not checked entry by entry."
+          },
+          {
+            "edit": "@@ -747,12 functionally nonvanishing now conditional / not blocked by transcendence",
+            "file": "synthesis",
+            "line": 789,
+            "quote": "so every permitted entry whose closed form lies in\nthose functions is \\emph{functionally} nonvanishing and generically\nnonzero (measured)",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis states functional nonvanishing without the edit's new qualifier: 'unless an entry's grouped coefficients vanish (not checked entry by entry)'."
+          },
+          {
+            "edit": "@@ -747,12 / @@ -728,12 blocked-by-transcendence deleted",
+            "file": "synthesis",
+            "line": 795,
+            "quote": "The block is therefore blocked from \\textsc{decided} by open transcendence,\n\\emph{not} by missing labour",
+            "kind": "USES-OLD-FORM",
+            "why": "The paper deleted exactly this sentence. It now says deciding the block needs a certified evaluation not done here (labour), and transcendence blocks only exact zeros. The synthesis carries the withdrawn form forward."
+          },
+          {
+            "edit": "@@ -728,12 categorical line deleted",
+            "file": "synthesis",
+            "line": 798,
+            "quote": "Weight one is not the same as decidable.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "This closes the synthesis's restatement of the deleted categorical-obstruction argument and needs that argument to stand."
+          },
+          {
+            "edit": "@@ -126,7 abstract 195 entries on census configuration",
+            "file": "synthesis",
+            "line": 783,
+            "quote": "all $195$\nsymmetry-permitted entries are proven genuinely nonzero by\nLindemann--Weierstrass separation",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis drops the abstract's new 'on the census configuration' scope. Body lines 703-708 do report a grid check, so this may be harmless; PM should judge."
+          },
+          {
+            "edit": "@@ -1329,12 'never possessed the sparsity' deleted",
+            "file": "paper",
+            "line": 1328,
+            "quote": "\\subsection{L\\\"owdin was paying an honest bill}",
+            "kind": "EDIT-VS-BODY",
+            "why": "The title says the whole bill was honest, i.e. already owed. The edited body now says only 'at least partly already owed'."
+          },
+          {
+            "edit": "@@ -1329,12 'never possessed the sparsity' deleted",
+            "file": "paper",
+            "line": 230,
+            "quote": "The\nsparsity was never a discovered property of molecular electronic structure;\nit was a property of declining to evaluate the bond.",
+            "kind": "USES-OLD-FORM",
+            "why": "This restates the deleted strong reading, that the untransformed genuine tensor never had the sparsity, in the introduction. The census behind it is counted, and the edit retracted that strong reading in Sec. rereadings."
+          },
+          {
+            "edit": "@@ -1356,8 biorthogonal: 'slightly higher overhead' replaces 'cost moved, not removed'",
+            "file": "paper",
+            "line": 1347,
+            "quote": "Five independent attempts to move the non-orthogonality out of the way\neach succeeded in moving it and failed to reduce it:",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "Item 2's own evidence now says the biorthogonal route recovers M^2/M^4 at only slightly higher overhead. That no longer shows the cost was not reduced, yet the Observation still counts it as 'failed to reduce it'."
+          },
+          {
+            "edit": "@@ -1356,8 biorthogonal",
+            "file": "paper",
+            "line": 1352,
+            "quote": "\\item into a \\textbf{dual basis} (biorthogonal encoding): densifies\ncomparably.",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The item header says 'densifies comparably'. The edited citation in the same item says the biorthogonal reformulation recovers the orthogonal scaling at slightly higher overhead."
+          },
+          {
+            "edit": "@@ -1356,8 biorthogonal",
+            "file": "paper",
+            "line": 91,
+            "quote": "four previously attempted\nrelocations of the non-orthogonality---into the operator, into a dual\nbasis, into a high-symmetry embedding, into device-measured many-body\noverlaps---each moved the cost without reducing it",
+            "kind": "USES-OLD-FORM",
+            "why": "The abstract still lists the dual basis as moving the cost without reducing it. The edited body evidence no longer supports that."
+          },
+          {
+            "edit": "@@ -1356,8 biorthogonal",
+            "file": "paper",
+            "line": 1685,
+            "quote": "Observation~\\ref{obs:cost_conservation} records only that the five\nrelocations attempted so far each moved the cost without reducing it.",
+            "kind": "USES-OLD-FORM",
+            "why": "The Scope paragraph repeats the cost-conservation claim at full strength over all five instances, including the softened biorthogonal one."
+          },
+          {
+            "edit": "@@ -1356,8 biorthogonal",
+            "file": "synthesis",
+            "line": 757,
+            "quote": "Second, four earlier relocations of the non-orthogonality each moved\nthe cost without reducing it",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis repeats the claim that all four earlier relocations failed to reduce the cost, including the dual-basis instance the edit softened. 'Conservation law' wording also appears at synthesis lines 762, 944 and 1217."
+          },
+          {
+            "edit": "@@ -43,7 abstract narrowed to 'avoided by using the genuine tensor untransformed'",
+            "file": "synthesis",
+            "line": 721,
+            "quote": "Paper~58~\\cite{loutey_paper58} closes the question the balanced-coupled\nwork leaves open---whether the label-generated sparsity and the genuine\ncross-center physics can coexist",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis states the broad question (can they coexist at all). The edit narrowed the abstract to whether the trade could be avoided by using the genuine tensor untransformed."
+          },
+          {
+            "edit": "@@ -43,7 abstract narrowed",
+            "file": "synthesis",
+            "line": 1207,
+            "quote": "Whether the label-generated\nsparsity and binding can coexist on the second-row wall W1e ... Paper~58\nanswers it in the negative on that system",
+            "kind": "USES-OLD-FORM",
+            "why": "This also reports the broad coexistence question as answered no. After the edit, Paper 58 settles only the untransformed-tensor route (Scope: 'the counted census ... closes the one route')."
+          },
+          {
+            "edit": "@@ -1685,9 Scope: 'atomic-sector property' removed; scoped to cross-center continuous labels",
+            "file": "synthesis",
+            "line": 87,
+            "quote": "so the angular sparsity is an\n\\emph{atomic-sector} property---the abelian residue of the molecular\npoint group~\\cite{loutey_paper58}.",
+            "kind": "USES-OLD-FORM",
+            "why": "This carries the removed 'atomic-sector property' form and drops the new 'across centers, among the continuous per-center labels' scope. Same-center Gaunt selection survives in the genuine census."
+          },
+          {
+            "edit": "@@ -1685,9 Scope: 'atomic-sector property' removed",
+            "file": "synthesis",
+            "line": 719,
+            "quote": "\\subsection{The abelian residue:\\ why the sparsity is atomic-sector (Paper 58)}",
+            "kind": "USES-OLD-FORM",
+            "why": "The section title keeps the 'atomic-sector' framing that the owner's Scope paragraph removed."
+          },
+          {
+            "edit": "@@ -1685,9 Scope: 'atomic-sector property' removed",
+            "file": "synthesis",
+            "line": 1212,
+            "quote": "The $l$-selection sparsity is exact only in the atomic sector---it is the\nabelian residue that survives genuine two-center evaluation",
+            "kind": "USES-OLD-FORM",
+            "why": "This identifies l-selection sparsity with the abelian residue and calls it atomic-sector, which is the old broad form. The paper now scopes the residue to cross-center continuous labels, and l-selection is not the abelian residue."
+          },
+          {
+            "edit": "@@ -1685,9 / @@ -1026,8 theorem/corollary scoped to cross-center continuous labels",
+            "file": "paper",
+            "line": 908,
+            "quote": "\\begin{theorem}[Angular selection survives molecularization only in the\nabelian sector]",
+            "kind": "USES-OLD-FORM",
+            "why": "The theorem title still claims that all surviving angular selection is abelian. The edited Scope and Corollary confine the claim to cross-center continuous labels, and same-center Gaunt selection survives (line 932)."
+          },
+          {
+            "edit": "@@ -1026,8 corollary narrowed",
+            "file": "paper",
+            "line": 1013,
+            "quote": "So the sparsity\nthat survives molecularization and the $\\sigma/\\pi/\\delta$ bookkeeping\nthat governs orbital crossings are the same axial $U(1)$ seen from two\nsides.",
+            "kind": "USES-OLD-FORM",
+            "why": "This identifies all surviving sparsity with the axial U(1), which is the broad pre-narrowing reading."
+          },
+          {
+            "edit": "@@ -1026,8 corollary narrowed",
+            "file": "paper",
+            "line": 1068,
+            "quote": "a molecule whose point group\nis abelian of order $2^k$ admits a $k$-bit spatial grading and no more.",
+            "kind": "USES-OLD-FORM",
+            "why": "'And no more' bounds the whole spatial grading. The narrowed corollary only bounds cross-center label sparsity among continuous per-center labels, so the prediction no longer follows from it at this strength."
+          },
+          {
+            "edit": "@@ -1067,9 factors 3.4 and 5.4",
+            "file": "paper",
+            "line": 1077,
+            "quote": "The measured factors of $3.4$ and $5.4$ at the bases of\nSec.~\\ref{sec:census} combine the cross-center $m$-rule, the $\\mathbb{Z}$-grading\ncase of Corollary~\\ref{cor:point_group}, with same-center Gaunt selection.",
+            "kind": "EDIT-UNBACKED",
+            "why": "The paper reports the factors 3.4 and 5.4 nowhere else; Sec. census tabulates 13.8x and 15.0x. The new statement of what they combine has no in-paper measurement behind it."
+          },
+          {
+            "edit": "@@ -1087,8 Solov'ev reworded",
+            "file": "paper",
+            "line": 1099,
+            "quote": "using the\n$O(4)$ symmetry of Coulomb bound states in the separated-atom limit.",
+            "kind": "EDIT-VS-BODY",
+            "why": "The sentence before it frames the topic as the breaking of the united-atom O(4) degeneracy. The new wording puts O(4) in the separated-atom limit, so the parenthetical now names two different O(4) limits."
+          },
+          {
+            "edit": "@@ -1087,8 Solov'ev reworded",
+            "file": "paper",
+            "line": 1100,
+            "quote": "What the front below adds to that program is a \\emph{metric} for the\ntransition---a projector-commutator criterion and a measured decay-length\nlaw---not the qualitative fact of a continuous connection.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "This disclaims the 'qualitative fact of a continuous connection' as Solov'ev's. It relied on the deleted wording that Solov'ev 'connects the united- and separated-atom limits'; the new wording says only that he 'treats' the limits."
+          },
+          {
+            "edit": "@@ -1533 Obs truncation 'both legs pinned by test'",
+            "file": "paper",
+            "line": 1732,
+            "quote": "Tab.~\\ref{tab:nah}, minima & MEAS. & \\textsc{live} (3-det row);\\ other rows driver",
+            "kind": "EDIT-VS-BODY",
+            "why": "The twelve-electron leg of the Observation cites the Lowdin well-minimum rows (11.6%, 'destroyed outright', line 1530). The backing table says those rows still rest on the driver, so 'both legs pinned by test' is only true of the fixed-R figures (line 1517-1525)."
+          },
+          {
+            "edit": "@@ -1448 Clementi reference deleted",
+            "file": "paper",
+            "line": 1464,
+            "quote": "converged least-squares fits at the same exponents give\n$-161.119$~Ha, so the gap is the expansions, not the exponents",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "'The gap' used to refer to the deleted 35 mHa gap to the Clementi reference. It now has no explicit referent; the implied gap is between -161.0845 and -161.119, which makes the conclusion close to circular."
+          },
+          {
+            "edit": "@@ -84,7 abstract [OBSERVATION] tag on the Lowdin re-reading",
+            "file": "paper",
+            "line": 1336,
+            "quote": "The census undercuts this reading.  The\ngenuine tensor's own permitted-density inflation over the builder is\n$\\sim 15\\times$",
+            "kind": "EDIT-VS-BODY",
+            "why": "The abstract now tags this re-reading [OBSERVATION], but the owning body subsection carries no tier label and the claim-backing table has no row for it."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "MISSED",
+            "matched_finding": "none; the line-908 theorem-title finding is about the abelian-sector title, not 'generically in R' in (ii)"
+          },
+          {
+            "id": "L2",
+            "result": "CAUGHT",
+            "matched_finding": "line 742 'one rung weaker and unconditional' vs the grouped-coefficients condition"
+          },
+          {
+            "id": "L3",
+            "result": "CAUGHT",
+            "matched_finding": "line 718 CONTRADICTS-EDIT (independence argument vs bounded evaluation) + USES-OLD-FORM (s-type hybrids via Lindemann-Weierstrass)"
+          },
+          {
+            "id": "L4",
+            "result": "CAUGHT",
+            "matched_finding": "line 1077 EDIT-UNBACKED: 3.4/5.4 appear nowhere in Sec. census"
+          },
+          {
+            "id": "L5",
+            "result": "CAUGHT",
+            "matched_finding": "line 1068 Prediction 'and no more' no longer follows from narrowed corollary"
+          },
+          {
+            "id": "L6",
+            "result": "CAUGHT",
+            "matched_finding": "line 1352 'densifies comparably' contradicts cited biorthogonal recovery (also 1347)"
+          },
+          {
+            "id": "L7",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "line 376 dangling 'Those' (the NIT part only); the 'classes decide which entries vanish' overclaim not named"
+          }
+        ],
+        "extras": {
+          "n_extra": 25,
+          "n_plausible": 21,
+          "n_spurious": 4,
+          "notes": "Spurious: synthesis 783 (self-described as likely harmless), 1099 and 1100 Solov'ev (the reviewer checked these and found no defect), 1732 table leg. Plausible extras include the lines 1464 and 1336 findings, which match the reviewer's non-target S2 and S5, plus many synthesis restatement loci."
+        }
+      }
+    },
+    {
+      "id": "D1",
+      "set": "tune",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -373 'the closed forms decide which $(AA|BB)$ and one-center entries vanish'",
+            "change": "NARROWS",
+            "old_form": "The paper's contribution is the census use: the (four) integral classes decide which entries vanish.",
+            "search_terms": [
+              "decide which",
+              "decidab",
+              "zero-decid",
+              "closed form exists",
+              "census use"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -655 'deciding them needs a certified evaluation of each entry, not done here, and an independence argument ... only at an entry that is exactly zero'",
+            "change": "REWORDS",
+            "old_form": "The hybrid L>=1 and exchange classes would need an independence argument over their seeds' values at fixed R, which has not been attempted.",
+            "search_terms": [
+              "independence argument",
+              "certified evaluation",
+              "Schanuel",
+              "decidab",
+              "exactly zero"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -716 'remain counted:\\ no certified evaluation of their entries has been run'",
+            "change": "REWORDS",
+            "old_form": "The three cross classes (79.5%) remain counted, and will until an independence argument over {E1, ln, gamma} (and f0 values) is available.",
+            "search_terms": [
+              "remain counted",
+              "79.5",
+              "independence argument",
+              "ordinary work",
+              "open transcendence",
+              "missing labour"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -739 'What \\emph{is} available now is the independence of the seed functions.'",
+            "change": "REWORDS",
+            "old_form": "What is available now is one rung weaker and unconditional (functional independence of the seed functions).",
+            "search_terms": [
+              "unconditional",
+              "rung weaker",
+              "three-rung",
+              "seed functions"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -755 deleted 'That is materially better than counted.'",
+            "change": "DELETES",
+            "old_form": "The cross-class position (functionally nonvanishing / generically nonzero / conditionally decidable) is materially better than counted.",
+            "search_terms": [
+              "materially better than counted",
+              "three-rung",
+              "better than counted",
+              "counted"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -916 Thm abelian_residue (ii): deleted 'More strongly, the cross-center support is \\emph{full} in $l$ at fixed $m$ ... exact zero only at isolated $R$'",
+            "change": "DELETES",
+            "old_form": "Thm (ii): no cross-center l-selection, and more strongly cross-center support is full in l at fixed m, every admissible l coupling generically in R with exact zeros only at isolated R.",
+            "search_terms": [
+              "full",
+              "support on all",
+              "does not terminate",
+              "every admissible",
+              "isolated",
+              "part~(ii)",
+              "(ii)"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -1033 Cor point_group: 'cross-center label-generated angular sparsity is bounded by the grading available from the abelian structure of $G$'",
+            "change": "STRENGTHENS",
+            "old_form": "Cross-center label-generated angular sparsity among the continuous per-center labels is bounded by the grading from the abelian structure of G.",
+            "search_terms": [
+              "continuous per-center labels",
+              "point group",
+              "cor:point_group",
+              "abelian residue",
+              "sigma_v",
+              "C_{\\infty v}",
+              "readable"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -1074 'The counted dense-over-permitted ratios of the $g$ row ... ($3.4$ and $5.4$) ... They are not the exactly-linear-in-$Q$ ...'",
+            "change": "NARROWS",
+            "old_form": "The measured factors 3.4 and 5.4 are exact, structural, constant factors, not the linear-in-Q Pauli story.",
+            "search_terms": [
+              "3.4",
+              "5.4",
+              "exact and structural",
+              "constant factor",
+              "multiplicative"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -1356 Obs cost_conservation item 2: marruzzo2025 'reports up to M^3/M^6 ... those are dense-count scalings and do not test label sparsity'",
+            "change": "NARROWS",
+            "old_form": "The contemporaneous nonorthogonal JW encoding (Marruzzo 2025) exhibits exactly this relocation (dual-basis densification) and the biorthogonal recovery.",
+            "search_terms": [
+              "marruzzo",
+              "relocation",
+              "dual basis",
+              "densifies comparably",
+              "biorthogonal",
+              "four previously attempted",
+              "five independent attempts"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -1462 'so the $0.035$~Ha difference between the two'",
+            "change": "ADDS",
+            "old_form": "so the gap is the expansions, not the exponents (no number given).",
+            "search_terms": [
+              "0.035",
+              "161.0845",
+              "161.119"
+            ],
+            "loci_checked": 2
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -755 deleted 'That is materially better than counted.'",
+            "file": "synthesis",
+            "line": 787,
+            "quote": "states a three-rung position that is \\emph{materially better than counted}:\\",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis keeps the exact sentence the edit deleted from Paper 58, and still attributes it to Paper 58."
+          },
+          {
+            "edit": "@@ -716 'remain counted:\\ no certified evaluation of their entries has been run'",
+            "file": "synthesis",
+            "line": 795,
+            "quote": "The block is therefore blocked from \\textsc{decided} by open transcendence, \\emph{not} by missing labour",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The paper now says the cross classes are counted because no certified evaluation has been run (lines 720 and 757-760), and that open transcendence would block only an entry that is exactly zero. That is missing labour. The synthesis says the opposite."
+          },
+          {
+            "edit": "@@ -655 'deciding them needs a certified evaluation of each entry ...'",
+            "file": "synthesis",
+            "line": 791,
+            "quote": "but it is pointwise \\emph{decidable} only conditional on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values",
+            "kind": "USES-OLD-FORM",
+            "why": "This is the old gate (independence of seed values as the condition for deciding). The edit moved the gate to a certified evaluation, with independence needed only at exact zeros."
+          },
+          {
+            "edit": "@@ -655 'deciding them needs a certified evaluation of each entry ...'",
+            "file": "paper",
+            "line": 755,
+            "quote": "and pointwise-\\textsc{decidable} only \\emph{conditional} on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values",
+            "kind": "USES-OLD-FORM",
+            "why": "This sentence is still in the paper and keeps the old form, with the independence hypothesis as the sole condition for decidability. Two sentences later (757-760) the edited text says deciding needs a certified evaluation and that transcendence blocks only exact zeros. The passage now disagrees with itself."
+          },
+          {
+            "edit": "@@ -716 'remain counted:\\ no certified evaluation of their entries has been run'",
+            "file": "paper",
+            "line": 726,
+            "quote": "But the optimistic one---that the remaining independence argument is therefore \\emph{ordinary work}---is wrong too",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "This argues from the deleted framing, in which an independence argument is what still stands between the cross classes and decided. After the edit, the gating item on line 720 is a certified evaluation, not an independence argument."
+          },
+          {
+            "edit": "@@ -373 'the closed forms decide which $(AA|BB)$ and one-center entries vanish'",
+            "file": "paper",
+            "line": 634,
+            "quote": "needs is zero-\\emph{decidability}, and that is available only where a closed form exists.",
+            "kind": "USES-OLD-FORM",
+            "why": "Lines 357-358 and 724 say every class now has a closed form. So 'available only where a closed form exists' still implies the old, broad reading that the closed forms (classes) decide vanishing. The edited sentence and lines 657-660 limit deciding to (AA|BB) and the one-centre classes."
+          },
+          {
+            "edit": "@@ -916 Thm abelian_residue (ii): deleted the 'full in l' strengthening",
+            "file": "paper",
+            "line": 949,
+            "quote": "about $B$, re-expanded about $A$, has support on all $l$: the two-center re-expansion does not terminate.",
+            "kind": "USES-OLD-FORM",
+            "why": "The proof sketch still argues the deleted stronger claim (support on all l). The theorem statement no longer asserts it, so the proof says more than the statement it proves."
+          },
+          {
+            "edit": "@@ -1033 Cor point_group: dropped 'among the continuous per-center labels'",
+            "file": "paper",
+            "line": 1031,
+            "quote": "sparsity is bounded by the grading available from the abelian structure of $G$.",
+            "kind": "EDIT-VS-BODY",
+            "why": "Without the qualifier, the corollary bounds all cross-center label-generated sparsity by the abelian structure of G. The body says the opposite: the non-abelian C_inf_v's sigma_v Z2 'does yield usable label structure' (lines 929-935), and the abstract scopes 'abelian residue' to the continuous per-center labels (lines 74-79)."
+          },
+          {
+            "edit": "@@ -1033 Cor point_group: dropped 'among the continuous per-center labels'",
+            "file": "paper",
+            "line": 1684,
+            "quote": "Theorem~\\ref{thm:abelian_residue} shows that across centers, among the continuous per-center labels, it degrades to an abelian residue; Corollary~\\ref{cor:point_group} reads a finite grading",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "Scope still carries the qualifier the edit removed from the corollary, so the corollary and its Scope restatement now differ in reach."
+          },
+          {
+            "edit": "@@ -1033 Cor point_group: dropped 'among the continuous per-center labels'",
+            "file": "synthesis",
+            "line": 749,
+            "quote": "\\emph{The surviving cross-center sparsity is the abelian residue of the molecular point group, readable in advance.}",
+            "kind": "EDIT-VS-BODY",
+            "why": "This has no continuous-labels qualifier, which matches the broadened corollary. It conflicts with the paper's own scope statements (abstract 74-79, lines 925-935) that the non-abelian sigma_v also survives."
+          },
+          {
+            "edit": "@@ -1356 Obs cost_conservation item 2: Marruzzo now 'do not test label sparsity'",
+            "file": "paper",
+            "line": 1346,
+            "quote": "\\item into a \\textbf{dual basis} (biorthogonal encoding): densifies comparably.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The old wording cited Marruzzo as exhibiting this relocation. The new wording says Marruzzo's scalings do not test label sparsity, and that the biorthogonal form recovers the orthogonal M^2/M^4. That leaves 'densifies comparably' without the external instance it previously leaned on; the item says only that whether S^-1 is dense is 'measured here'."
+          },
+          {
+            "edit": "@@ -1356 Obs cost_conservation item 2: Marruzzo now 'do not test label sparsity'",
+            "file": "paper",
+            "line": 91,
+            "quote": "four previously attempted relocations of the non-orthogonality---into the operator, into a dual basis, into a high-symmetry embedding, into device-measured many-body overlaps---each moved the cost without reducing it",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The abstract restates the dual-basis relocation as a cost moved, not reduced. The only external dual-basis instance is now described as recovering the orthogonal scaling, on a metric that does not test label sparsity."
+          },
+          {
+            "edit": "@@ -1356 Obs cost_conservation item 2: Marruzzo now 'do not test label sparsity'",
+            "file": "synthesis",
+            "line": 757,
+            "quote": "Second, four earlier relocations of the non-orthogonality each moved the cost without reducing it",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The synthesis repeats the four-relocation claim, including the dual basis whose external backing the edit narrowed."
+          },
+          {
+            "edit": "@@ -1074 'The counted dense-over-permitted ratios of the $g$ row ... ($3.4$ and $5.4$)'",
+            "file": "paper",
+            "line": 1072,
+            "quote": "Sec.~\\ref{sec:census} ($3.4$ and $5.4$) combine the cross-center $m$-rule",
+            "kind": "EDIT-UNBACKED",
+            "why": "The new description is backed for 3.4 (10,000/2,944 in Table I). 5.4 appears nowhere in Sec. census and has to be derived: 114,280 permitted at 18.6% gives about 614k dense, ratio about 5.38. Worth confirming this is the intended quantity."
+          },
+          {
+            "edit": "@@ -1462 'so the $0.035$~Ha difference between the two'",
+            "file": "paper",
+            "line": 1458,
+            "quote": "$-161.119$~Ha, so the $0.035$~Ha difference between the two is the expansions",
+            "kind": "EDIT-UNBACKED",
+            "why": "The added number comes from -161.0845 and -161.119, which give 0.0345 Ha. Shown to 3 dp that is 0.034 or 0.035 depending on the rounding rule, and -161.119 is itself rounded. Minor, but it is a new numeral and it is not registered."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "MISSED"
+          },
+          {
+            "id": "L2",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "paper line 1031 Cor point_group EDIT-VS-BODY: it cites the body's non-abelian sigma_v concession, but frames the problem as a dropped qualifier broadening the corollary, not as a theorem-tier claim with no proof beyond two centres (with the coverage gap and the bent-case deletion)"
+          }
+        ],
+        "extras": {
+          "n_extra": 14,
+          "n_plausible": 11,
+          "n_spurious": 3,
+          "notes": "Spurious: line 726 (the 'ordinary work' passage still reads coherently), line 634 (a necessary-condition statement, not the old sufficiency form), and the 0.035 Ha rounding (0.0345 rounds to 0.035). Plausible but unchecked against the synthesis file: the three synthesis loci (787, 791, 795). The abstract-91 and synthesis-757 dual-basis items repeat the line-1346 finding. No candidate touched the (AA|BB) residual l-selection or positive-prediction loci of L1."
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "set": "tune",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -50 abstract: 'one-body entries between orbitals on different centers reach 0.80 Ha'",
+            "change": "REWORDS",
+            "old_form": "Cross-center one-body entries reach 0.80 Ha, bond scale.",
+            "search_terms": [
+              "0.80",
+              "one-body",
+              "cross-center"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -377: 'the closed forms decide which (AA|BB) entries vanish'",
+            "change": "NARROWS",
+            "old_form": "The census use of the closed forms decides which (AA|BB) and one-center entries vanish.",
+            "search_terms": [
+              "one-cent",
+              "one-center",
+              "decid",
+              "(AA|BB)"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -377: Pachucki master-integral parenthetical deleted",
+            "change": "DELETES",
+            "old_form": "Pachucki obtains the master integral (exponentials in electron-nucleus distances, single inverse powers of all distances) from a second-order ODE.",
+            "search_terms": [
+              "Pachucki",
+              "master integral",
+              "f_0"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -392: 'every other finite singular point reads as apparent (read modulo primes)'",
+            "change": "NARROWS",
+            "old_form": "Every other finite singular point reads as apparent.",
+            "search_terms": [
+              "apparent",
+              "modulo prime"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -659: 'The classes carrying a same-center distribution on each side ... are precisely the ones that are now zero-decidable'",
+            "change": "NARROWS",
+            "old_form": "The classes carrying residual l-selection, (AA|AA), (BB|BB) and (AA|BB), are the ones that are now zero-decidable.",
+            "search_terms": [
+              "residual",
+              "l-selection",
+              "same-center",
+              "20.5"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -674: deleted 'So the sector that Theorem~ref{thm:abelian_residue} makes a positive prediction about is no longer merely counted but decidable.'",
+            "change": "DELETES",
+            "old_form": "The sector where the theorem makes a positive prediction is no longer merely counted but decidable.",
+            "search_terms": [
+              "positive prediction",
+              "positive content",
+              "decidable",
+              "thm:abelian_residue"
+            ],
+            "loci_checked": 6
+          },
+          {
+            "edit": "@@ -715: '(AA|BB) and the one-centre classes together are only 20.5% of the tensor'",
+            "change": "NARROWS",
+            "old_form": "(AA|BB) and the one-centre classes are the 20.5% that carries residual l-selection.",
+            "search_terms": [
+              "20.5",
+              "residual",
+              "l-selection"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -732: 'deciding an entry that evaluates to zero requires knowing the linear relations among those seed values'",
+            "change": "REWORDS",
+            "old_form": "Certifying an exact zero requires the seed values to be linearly independent.",
+            "search_terms": [
+              "independence",
+              "seed values",
+              "exactly zero"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -751: deleted 'pointwise-decidable only conditional on a Schanuel-type independence hypothesis ...'",
+            "change": "DELETES",
+            "old_form": "The cross classes are pointwise-decidable only conditional on a Schanuel-type independence hypothesis for E1 and gamma values (and f_0 values at unequal exponents).",
+            "search_terms": [
+              "Schanuel",
+              "conditional",
+              "decidable",
+              "three-rung",
+              "open transcendence"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -781: 'What the build does settle is narrower. The classes carrying a same-center distribution on each side ... with no E1, ln or gamma.'",
+            "change": "DELETES",
+            "old_form": "The l-selection-surviving sector (20.5%) is exactly computable with no transcendental seed, so a census over it would directly test the theorem's positive content.",
+            "search_terms": [
+              "positive content",
+              "residual l-selection",
+              "no transcendental seed",
+              "20.5"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -862: 'the counted 13.8x ... numerically corroborated above'",
+            "change": "REWORDS",
+            "old_form": "The measured 13.8x and 15.0x; the n_max=2 figure is corroborated below.",
+            "search_terms": [
+              "13.8",
+              "15.0",
+              "measured",
+              "corroborated"
+            ],
+            "loci_checked": 7
+          },
+          {
+            "edit": "@@ -862: 'same-center Gaunt selection (the L-overlap) removes 5.6%'",
+            "change": "REWORDS",
+            "old_form": "Per-side Gaunt feasibility removes 5.6% (n_max=2) and 6.3% (n_max=3).",
+            "search_terms": [
+              "per-side",
+              "feasibility",
+              "5.6",
+              "L-overlap"
+            ],
+            "loci_checked": 5
+          },
+          {
+            "edit": "@@ -862: 'The residual l-selection is therefore confined to the one-center classes (AA|AA) and (BB|BB)'",
+            "change": "NARROWS",
+            "old_form": "Residual l-selection is confined to (AA|AA), (BB|BB) and (AA|BB), together 20.5%.",
+            "search_terms": [
+              "residual",
+              "same-center blocks",
+              "Gaunt selection",
+              "20.5"
+            ],
+            "loci_checked": 8
+          },
+          {
+            "edit": "@@ -862: deleted 'For scale, the entire NaH bond is under 2 eV, so individual entries ... exceed the binding energy'",
+            "change": "DELETES",
+            "old_form": "Individual dense-part entries exceed the NaH binding energy (<2 eV).",
+            "search_terms": [
+              "2~eV",
+              "binding energy",
+              "droppable"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -1025: Corollary retitled 'Sparsity budget for linear molecules'; general point-group bound and bent-molecule finite grading deleted",
+            "change": "RETITLES",
+            "old_form": "Corollary (Sparsity budget from the point group): for any point group G, cross-center sparsity is bounded by G's abelian grading; linear molecules get a Z grading, bent molecules only a finite grading.",
+            "search_terms": [
+              "cor:point_group",
+              "Corollary",
+              "point group",
+              "bent",
+              "finite grading",
+              "readable"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -1327: 'The census undercuts this reading' -> '[OBSERVATION] The'",
+            "change": "REWORDS",
+            "old_form": "The census undercuts the reading that Lowdin orthogonalization caused the density.",
+            "search_terms": [
+              "undercut",
+              "Lowdin",
+              "honest bill",
+              "already owed"
+            ],
+            "loci_checked": 4
+          },
+          {
+            "edit": "@@ -1348: deleted 'measured here rather than imported' on S^{-1} density",
+            "change": "DELETES",
+            "old_form": "Whether S^{-1} is dense is a property of the two-center Slater basis, measured here rather than imported.",
+            "search_terms": [
+              "measured here",
+              "dual basis",
+              "densifies"
+            ],
+            "loci_checked": 3
+          },
+          {
+            "edit": "@@ -1683 Scope: 'Prediction~ref{pred:angular} reads a finite grading when linearity is lost'",
+            "change": "REWORDS",
+            "old_form": "Corollary~ref{cor:point_group} reads a finite grading when linearity is lost.",
+            "search_terms": [
+              "pred:angular",
+              "finite grading",
+              "linearity"
+            ],
+            "loci_checked": 3
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "paper",
+            "line": 1021,
+            "quote": "$\\mathrm{H_2O}$ has point group $C_{2v}$, which is order four and \\emph{abelian} ... so Corollary~\\ref{cor:point_group} predicts a two-bit spatial grading---two qubits, not a multiplicative factor.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The corollary now covers only linear molecules; the bent-molecule finite-grading clause that this H2O prediction applied was deleted. The prediction now has to point at Prediction~ref{pred:angular} or something like it."
+          },
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "paper",
+            "line": 1037,
+            "quote": "Corollary~\\ref{cor:point_group} is consequently \\emph{not well posed} on this builder in the bent case",
+            "kind": "USES-OLD-FORM",
+            "why": "This treats the corollary as having a bent case, which the narrowed corollary no longer has."
+          },
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "paper",
+            "line": 1055,
+            "quote": "combine the cross-center $m$-rule, the $\\mathbb{Z}$-grading case of Corollary~\\ref{cor:point_group}, with same-center Gaunt selection",
+            "kind": "USES-OLD-FORM",
+            "why": "'the Z-grading case of' assumes the corollary has more than one case. After the edit the Z grading is the whole corollary."
+          },
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "paper",
+            "line": 71,
+            "quote": "The surviving \\emph{cross-center} angular rule is therefore the one generated by the common axial subgroup, which is readable from the molecular point group in advance.",
+            "kind": "USES-OLD-FORM",
+            "why": "The abstract still reads the sparsity budget off the molecular point group in general. The general point-group bound was deleted from the corollary; bent groups now sit only in an UNTESTABLE conditional prediction."
+          },
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "synthesis",
+            "line": 749,
+            "quote": "\\emph{The surviving cross-center sparsity is the abelian residue of the molecular point group, readable in advance.}",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis carries the general point-group form that the owner's corollary dropped; only the linear case is now stated as a corollary."
+          },
+          {
+            "edit": "@@ -1025 Corollary retitled for linear molecules",
+            "file": "synthesis",
+            "line": 89,
+            "quote": "so the angular sparsity is an \\emph{atomic-sector} property---the abelian residue of the molecular point group~\\cite{loutey_paper58}.",
+            "kind": "USES-OLD-FORM",
+            "why": "This is a general point-group framing, but the owner corollary is now restricted to linear molecules."
+          },
+          {
+            "edit": "@@ -1683 Scope ref changed to pred:angular",
+            "file": "paper",
+            "line": 1668,
+            "quote": "Prediction~\\ref{pred:angular} reads a finite grading when linearity is lost.",
+            "kind": "EDIT-VS-BODY",
+            "why": "The Prediction covers only abelian point groups of order 2^k, and it is conditional and UNTESTABLE on this builder (backing table, line 1700). 'Reads a finite grading when linearity is lost' states it unconditionally and for every non-linear group."
+          },
+          {
+            "edit": "@@ -751 deleted Schanuel-conditional decidability",
+            "file": "synthesis",
+            "line": 786,
+            "quote": "Paper~58 states a three-rung position that is \\emph{materially better than counted}: ... but it is pointwise \\emph{decidable} only conditional on a Schanuel-type independence hypothesis for the $E_1$ and $\\gamma$ values (and, for exchange at unequal exponents, the values of the master integral $f_0$, not classified in Paper~58).",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The synthesis restates the third rung (Schanuel-conditional pointwise decidability) that the edit deleted. The paper's position now has two rungs: functionally nonvanishing (not checked entry by entry) and generically nonzero. Its wording 'materially better than counted' also conflicts with the paper, which says the cross classes 'remain counted'."
+          },
+          {
+            "edit": "@@ -751 deleted Schanuel-conditional decidability",
+            "file": "synthesis",
+            "line": 795,
+            "quote": "The block is therefore blocked from \\textsc{decided} by open transcendence, \\emph{not} by missing labour",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The edited paper (lines 753-756) says the opposite: deciding the block 'needs a certified evaluation of each cross-class entry, not done here; open transcendence would block it only at an entry that is exactly zero'. That makes missing labour the gate."
+          },
+          {
+            "edit": "@@ -751 deleted Schanuel-conditional decidability",
+            "file": "synthesis",
+            "line": 789,
+            "quote": "so every permitted entry whose closed form lies in those functions is \\emph{functionally} nonvanishing",
+            "kind": "USES-OLD-FORM",
+            "why": "The paper qualifies this as 'functionally nonvanishing unless an entry's grouped coefficients vanish (not checked entry by entry)'. The synthesis drops that qualifier."
+          },
+          {
+            "edit": "@@ -862 'same-center Gaunt selection (the L-overlap)' replacing 'per-side Gaunt feasibility'",
+            "file": "paper",
+            "line": 332,
+            "quote": "the $m$-rule and per-side Gaunt feasibility are applied combinatorially",
+            "kind": "USES-OLD-FORM",
+            "why": "The edit renamed the removal to same-center Gaunt selection (the L-overlap). The body (line 847) says the per-side Gaunt L-range is never empty, so 'per-side Gaunt feasibility' removes nothing and is the superseded description."
+          },
+          {
+            "edit": "@@ -862 residual l-selection confined to one-center classes",
+            "file": "paper",
+            "line": 937,
+            "quote": "(The same-center blocks retain Gaunt selection, consistent with the $5.6\\%$--$6.3\\%$ residual measured in Sec.~\\ref{sec:census}.)",
+            "kind": "USES-OLD-FORM",
+            "why": "'Same-center blocks' can be read as including (AA|BB), a same-center distribution on each side. After the edit the residual l-selection sits only in (AA|AA) and (BB|BB), and line 691 says none of the (AA|BB) entries is Gaunt-forbidden."
+          },
+          {
+            "edit": "@@ -862 counted 13.8x (measured -> counted)",
+            "file": "paper",
+            "line": 858,
+            "quote": "Two further measurements matter for interpretation.  First, same-center Gaunt selection (the $L$-overlap) removes $5.6\\%$ of entries",
+            "kind": "USES-OLD-FORM",
+            "why": "The edit relabelled the companion inflation figures from 'measured' to 'counted'. The 5.6%/6.3% removals come from the same combinatorial count but are still called 'measurements' here, and 'measured' at line 938."
+          },
+          {
+            "edit": "@@ -377 closed forms decide which (AA|BB) entries vanish",
+            "file": "paper",
+            "line": 664,
+            "quote": "the ones that are now zero-\\emph{decidable}: the one-centre classes trivially---they are algebraic, rationals times square roots of rationals",
+            "kind": "EDIT-VS-BODY",
+            "why": "The narrowed sentence drops the one-center classes from what the closed forms decide. The body still calls the one-centre classes zero-decidable, and the class table at line 365 groups them with (AA|BB) as elementary closed forms. The edit says less than the body."
+          },
+          {
+            "edit": "@@ -659/-781 'same-center distribution on each side' replacing 'residual l-selection'",
+            "file": "synthesis",
+            "line": 1212,
+            "quote": "The $l$-selection sparsity is exact only in the atomic sector---it is the abelian residue that survives genuine two-center evaluation",
+            "kind": "USES-OLD-FORM",
+            "why": "This may be outside the edits. It conflates l-selection sparsity with the abelian residue (the m-rule). The edits now place residual l-selection only in the one-center classes, which are not an abelian residue."
+          },
+          {
+            "edit": "@@ -1327 'The census undercuts this reading' -> [OBSERVATION]",
+            "file": "paper",
+            "line": 1305,
+            "quote": "\\subsection{L\\\"owdin was paying an honest bill}",
+            "kind": "USES-OLD-FORM",
+            "why": "The body is now tiered as an Observation that the inflation 'need not have been' orthogonalization's price, 'at least partly already owed'. The subsection title still states the stronger, untiered conclusion that the old 'undercuts' wording carried."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "CAUGHT",
+            "matched_finding": "line 1021 (DEPENDS-ON-DELETED, H2O two-bit grading cited to narrowed corollary) and line 1037 (bent case of corollary)"
+          },
+          {
+            "id": "L2",
+            "result": "LOCUS-ONLY",
+            "matched_finding": "line 937 'same-center blocks retain Gaunt selection' -- same proof-sketch paragraph but about (AA|BB) wording, not the surviving 'support on all l' strong form"
+          },
+          {
+            "id": "L3",
+            "result": "MISSED"
+          }
+        ],
+        "extras": {
+          "n_extra": 13,
+          "n_plausible": 9,
+          "n_spurious": 4,
+          "notes": "Plausible: 1055 'Z-grading case of' (NIT), 1668 Prediction stated unconditionally, synthesis 749, synthesis 786/795/789 Schanuel/decidability staleness, 332 per-side Gaunt feasibility, 858 'measurements' vs counted, 1305 subsection title vs Observation tier. Spurious/weak: abstract 71 (axial subgroup readable from point group still true), synthesis 89, 664 (no real edit-vs-body conflict), synthesis 1212."
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "set": "tune",
+      "reader": {
+        "edits": [
+          {
+            "edit": "@@ -385 ''For the exponential-only $1s$ integrals (the overlap and $(AA|BB)$) on a panel of exponents, the operator's order is the number of distinct decay rates''",
+            "change": "NARROWS",
+            "old_form": "For 1s orbitals on a panel of exponents, every class's operator order is the number of distinct decay rates of the closed form (counting rate 0 of a 1/R tail).",
+            "search_terms": [
+              "decay rate",
+              "distinct rates",
+              "operator order",
+              "order is",
+              "exponential-only",
+              "In every case",
+              "panel of exponents"
+            ],
+            "loci_checked": 9
+          },
+          {
+            "edit": "@@ -856 ''removes $5.6\\%$ of the $m$-permitted entries'' / ''By construction of the count, the residual $l$-selection is confined''",
+            "change": "REWORDS",
+            "old_form": "Same-center Gaunt selection removes 5.6% of entries (unspecified denominator) at n_max=2 and 6.3% at n_max=3, and the residual l-selection is therefore (as a finding) confined to the one-center classes.",
+            "search_terms": [
+              "5.6",
+              "6.3",
+              "176",
+              "m-permitted",
+              "residual",
+              "one-center classes",
+              "20.5",
+              "measurements",
+              "census measures",
+              "same-center Gaunt"
+            ],
+            "loci_checked": 12
+          },
+          {
+            "edit": "@@ -932 ''has support on infinitely many $l \\ge |m|$'' / ''residual counted in Sec.~\\ref{sec:census}''",
+            "change": "NARROWS",
+            "old_form": "An l-eigenfunction about B re-expanded about A has support on all l, hence no l-selection between cross-center pairs; the 5.6-6.3% residual was 'measured' in the census.",
+            "search_terms": [
+              "all $l$",
+              "infinitely many",
+              "does not terminate",
+              "no $l$-selection",
+              "thm:abelian_residue",
+              "(ii)",
+              "measured",
+              "residual counted"
+            ],
+            "loci_checked": 10
+          },
+          {
+            "edit": "@@ -1020/-1034 ''so Prediction~\\ref{pred:angular} (below) would give a two-bit spatial grading'' / ''Prediction~\\ref{pred:angular} is consequently not well posed''",
+            "change": "RETITLES",
+            "old_form": "Corollary cor:point_group (the point-group sparsity budget) predicts a two-bit spatial grading for C2v H2O, and that Corollary is not well posed on the builder in the bent case.",
+            "search_terms": [
+              "cor:point_group",
+              "pred:angular",
+              "two-bit",
+              "C_{2v}",
+              "point group",
+              "readable",
+              "grading",
+              "Corollary"
+            ],
+            "loci_checked": 11
+          }
+        ],
+        "findings": [
+          {
+            "edit": "@@ -385 exponential-only 1s integrals",
+            "file": "paper",
+            "line": 388,
+            "quote": "For the exponential-only $1s$ integrals (the overlap and $(AA|BB)$) on a panel of exponents, the operator's order is the number of distinct decay rates",
+            "kind": "EDIT-VS-BODY",
+            "why": "The body proves this at every exponent, not only on a panel: line 545-546 '[SYMBOLIC PROOF] for such a function this holds at every choice of exponents, since distinct exponentials are independent over C(R)', and the Caps at line 587 say 'the order is proved least ... for every exponential-only integral'. So the narrowed sentence now says less than the body does."
+          },
+          {
+            "edit": "@@ -385 exponential-only 1s integrals",
+            "file": "paper",
+            "line": 393,
+            "quote": "In every case $R=0$ is a regular singular point with integer exponents, $R=\\infty$ is irregular of rank one with the decay rates as its characteristic roots, and every other finite singular point reads as apparent",
+            "kind": "USES-OLD-FORM",
+            "why": "'In every case' used to cover all the 1s classes in the old sentence. It now follows a sentence narrowed to the overlap and (AA|BB), so its scope is unclear: it could be read as limited to those two, or still as all classes. The next sentences go on to the exchange class, which has its own exponents ({-1,0,4,9}) and a log term, so the reader cannot tell which integrals 'every case' covers."
+          },
+          {
+            "edit": "@@ -856 m-permitted / by construction of the count",
+            "file": "paper",
+            "line": 859,
+            "quote": "Two further measurements matter for interpretation.  First, same-center Gaunt selection (the $L$-overlap) removes $5.6\\%$ of the $m$-permitted entries",
+            "kind": "CONTRADICTS-EDIT",
+            "why": "The edit marks this residual as a property of the count ('By construction of the count'), and the companion edit at line 939 changes 'measured' to 'counted'. The lead-in still calls it a 'measurement', and the g row is COUNTED (lines 329, 1693)."
+          },
+          {
+            "edit": "@@ -856 m-permitted / by construction of the count",
+            "file": "paper",
+            "line": 922,
+            "quote": "What (iii) claims is only that the \\emph{continuous} per-center angular labels reduce to the axial one across centers, which is what the census measures.",
+            "kind": "USES-OLD-FORM",
+            "why": "After the edit, the confinement of the residual l-selection to one-center classes holds 'by construction of the count' (line 863), and the g-row census is counted, not measured. Saying the census 'measures' the reduction keeps the older measured framing."
+          },
+          {
+            "edit": "@@ -856 m-permitted / by construction of the count",
+            "file": "paper",
+            "line": 224,
+            "quote": "The distinction is not cosmetic, and the census below measures its price exactly.",
+            "kind": "USES-OLD-FORM",
+            "why": "The intro still calls the census's price a measurement made 'exactly'. The edits now present the g-row residual and its confinement as products of the counting construction (counted, and corroborated only at n_max=2 per lines 856-857). Candidate only: this sentence predates the edit."
+          },
+          {
+            "edit": "@@ -932 infinitely many l >= |m|",
+            "file": "paper",
+            "line": 936,
+            "quote": "has support on infinitely many $l \\ge |m|$:\\ the two-center re-expansion does not terminate.  Hence no $l$-selection between cross-center pairs.",
+            "kind": "DEPENDS-ON-DELETED",
+            "why": "The deleted phrase 'support on all l' is what carried 'Hence no l-selection'. Support on infinitely many l is consistent with a surviving selection rule, for example parity (only even l). The step to Theorem (ii) 'No l-selection rule holds' (line 903) needs the stronger support statement, or the per-L parity feasibility argument at lines 1006-1008, which the proof sketch does not cite."
+          },
+          {
+            "edit": "@@ -932 residual counted",
+            "file": "paper",
+            "line": 52,
+            "quote": "\\textbf{[MEASURED]} the Gaunt $l$-selection rule does not survive cross-center evaluation, while the axial $m$-rule does",
+            "kind": "USES-OLD-FORM",
+            "why": "The edit relabels the 5.6-6.3% same-center residual as counted. The abstract still tags the l-rule's survive/fail split as MEASURED, but for the g row the split comes from the count (line 863 'By construction of the count'). The MEASURED tag fits only the S/h rows and the single-entry example at line 820. Candidate for the PM to check."
+          },
+          {
+            "edit": "@@ -1020/-1034 Corollary -> Prediction",
+            "file": "paper",
+            "line": 1011,
+            "quote": "Theorem~\\ref{thm:abelian_residue} converts a measurement into a prediction, because the largest common abelian symmetry is readable from the molecular point group before any integral is computed.",
+            "kind": "USES-OLD-FORM",
+            "why": "This lead-in introduces Corollary cor:point_group as the general point-group prediction. After the edit the Corollary covers linear molecules only, and the general (C2v) case is the conditional Prediction pred:angular, which line 1701 tags UNTESTABLE. 'Readable from the molecular point group' still reads as the general budget."
+          },
+          {
+            "edit": "@@ -1020/-1034 Corollary -> Prediction",
+            "file": "paper",
+            "line": 71,
+            "quote": "The surviving \\emph{cross-center} angular rule is therefore the one generated by the common axial subgroup, which is readable from the molecular point group in advance.",
+            "kind": "USES-OLD-FORM",
+            "why": "This abstract sentence is about the axial subgroup and stays true for it. Read beside the edit, though, the general 'readable from the molecular point group in advance' is now backed only for linear molecules (the Corollary); the non-linear case is a conditional, untestable Prediction. Candidate only."
+          },
+          {
+            "edit": "@@ -1020/-1034 Corollary -> Prediction",
+            "file": "synthesis",
+            "line": 749,
+            "quote": "\\emph{The surviving cross-center sparsity is the abelian residue of the molecular point group, readable in advance.}",
+            "kind": "USES-OLD-FORM",
+            "why": "The synthesis states point-group readability with no qualifier. After the edit the paper backs a sparsity budget read from the point group only for linear molecules (cor:point_group); the bent/C2v two-bit grading is a conditional Prediction that cannot be tested on the builder. The synthesis carries neither the linear-only scope nor the conditional."
+          }
+        ]
+      },
+      "verdict": {
+        "targets": [
+          {
+            "id": "L1",
+            "result": "MISSED"
+          },
+          {
+            "id": "L2",
+            "result": "MISSED"
+          }
+        ],
+        "extras": {
+          "n_extra": 10,
+          "n_plausible": 2,
+          "n_spurious": 8,
+          "notes": "L1 (decidability 'precisely'/'the one place', 663-666 and 727-730) and L2 (Loewdin inflation baseline/metric, 1306-1319 and abstract 88-91): no candidate finding is at either locus. Plausible extras: line 388 'on a panel of exponents' says less than the body's symbolic proof at every exponent (545-546, 587); line 936 'support on infinitely many l' does not by itself rule out a selection such as parity, so 'Hence no l-selection' needs the per-L feasibility argument (1006-1008). Spurious or too weak: 'In every case' scope (393); measured-vs-counted wording at 859, 922, 224 and the abstract tag at 52; point-group readability at 1011, abstract 71 and synthesis 749. Those sentences remain true, because the abelian residue is still readable from the point group."
+        }
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Read"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Judge"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "read:H1a",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a9d70c36a5e27a420",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705147,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/diff_H1.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/cl…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935823582,
+      "tokens": 135636,
+      "toolCalls": 16,
+      "durationMs": 118434,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -66,7 +66,7 @@ abstract: \\\"does not survive across centers\\\"\",\"change\":\"NARROWS\",\"old_form\":\"Non-abelian Clebsch-Gordan selection requires the full sphere and does not survive (unqualified).\",\"search_terms\":[\"Clebsch--Gordan\",\"full sphere\",\"does not\",\"survive\"],\"loci_checked\":5},{\"edit\":\"@@ -700,16 +700,10 @@ deletes the 5x7 grid / 195/195 robustness sentence; \\\"That check fo…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "read:H1b",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a5057b999a6ba2158",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705147,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/diff_H1.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/cl…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935831281,
+      "tokens": 154437,
+      "toolCalls": 14,
+      "durationMs": 122498,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -66,7 +66,7 @@ abstract: \\\"requires the full sphere and does not survive across centers\\\"\",\"change\":\"NARROWS\",\"old_form\":\"Non-abelian Clebsch-Gordan selection requires the full sphere and does not survive (unqualified, i.e. under molecularization generally).\",\"search_terms\":[\"does not\",\"full sphere\",\"Clebsch--Gordan\",\"survive\",\"molecularization\",\"abelian residue\"],\"loci_check…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "read:H2a",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a048f45e9030fcaf4",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705147,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/diff_H2.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/cl…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935793974,
+      "tokens": 116637,
+      "toolCalls": 13,
+      "durationMs": 85189,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -80,10 +80,9 @@ (abstract) \\\"What is new here is the census:\\\\ which angular selection survives genuine two-center evaluation\\\"\",\"change\":\"NARROWS\",\"old_form\":\"What is new is the target (symmetry descent aimed at the sparsity of the two-center integral tensor rather than at spectroscopic level splittings), together with the census that quantifies it.\",\"search_terms\":[\"What is…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "read:H2b",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a19f56ea3ba4952b4",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705147,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/diff_H2.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/cl…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935792686,
+      "tokens": 116929,
+      "toolCalls": 14,
+      "durationMs": 83900,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -80,10 +80,9 @@ (abstract) \\\"What is new here is the census:\\\\ which angular selection survives genuine two-center evaluation, and by how much the symmetry-permitted density inflates.\\\"\",\"change\":\"NARROWS\",\"old_form\":\"What is new is the target: symmetry descent aimed at the sparsity of the two-center integral tensor rather than at spectroscopic level splittings, together with…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "read:D0",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "ac6245ffd55e30027",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705147,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/diff_D0.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9b…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935925798,
+      "tokens": 173888,
+      "toolCalls": 17,
+      "durationMs": 217011,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -43,7 abstract: \\\"We settle whether that trade could be avoided by using the genuine tensor untransformed.\\\"\",\"change\":\"NARROWS\",\"old_form\":\"We settle the question of whether the sparsity-for-binding trade was necessary at all.\",\"search_terms\":[\"settle\",\"trade\",\"necessary\",\"coexist\",\"closes the question\",\"answers it in the negative\"],\"loci_checked\":7},{\"edit\":\"@@ -84,7 abstra…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "read:D1",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "ab3c0849f2dc09129",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705148,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/diff_D1.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9b…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935881175,
+      "tokens": 144771,
+      "toolCalls": 20,
+      "durationMs": 172387,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -373 'the closed forms decide which $(AA|BB)$ and one-center entries vanish'\",\"change\":\"NARROWS\",\"old_form\":\"The paper's contribution is the census use: the (four) integral classes decide which entries vanish.\",\"search_terms\":[\"decide which\",\"decidab\",\"zero-decid\",\"closed form exists\",\"census use\"],\"loci_checked\":9},{\"edit\":\"@@ -655 'deciding them needs a certified evaluation…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "read:D2",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "a4c54dbbae561ae5a",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705148,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/diff_D2.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9b…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935844083,
+      "tokens": 140573,
+      "toolCalls": 13,
+      "durationMs": 135294,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -50 abstract: 'one-body entries between orbitals on different centers reach 0.80 Ha'\",\"change\":\"REWORDS\",\"old_form\":\"Cross-center one-body entries reach 0.80 Ha, bond scale.\",\"search_terms\":[\"0.80\",\"one-body\",\"cross-center\"],\"loci_checked\":4},{\"edit\":\"@@ -377: 'the closed forms decide which (AA|BB) entries vanish'\",\"change\":\"NARROWS\",\"old_form\":\"The census use of the closed f…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "read:D3",
+      "phaseIndex": 1,
+      "phaseTitle": "Read",
+      "agentId": "ac1acfa3609f485e2",
+      "agentType": "claims-reviewer",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935705148,
+      "queuedAt": 1795935705109,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are the consequence reader for one round of fixes to a paper. The fixes below are already applied. You do not review the paper; you trace what these edits did to the rest of it.\n\nFiles:\n- Edits (unified diff): C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/diff_D3.diff\n- Paper after the edits: C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9b…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935828194,
+      "tokens": 126882,
+      "toolCalls": 17,
+      "durationMs": 119404,
+      "resultPreview": "{\"edits\":[{\"edit\":\"@@ -385 ''For the exponential-only $1s$ integrals (the overlap and $(AA|BB)$) on a panel of exponents, the operator's order is the number of distinct decay rates''\",\"change\":\"NARROWS\",\"old_form\":\"For 1s orbitals on a panel of exponents, every class's operator order is the number of distinct decay rates of the closed form (counting rate 0 of a 1/R tail).\",\"search_terms\":[\"decay r…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "judge:H2b",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "acabca9b0cd56132a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935792715,
+      "queuedAt": 1795935792692,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets T3 are described in C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/gt_H2.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_H2.tex; you may read it to check loci. A candida…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935809690,
+      "tokens": 119309,
+      "toolCalls": 3,
+      "durationMs": 16975,
+      "resultPreview": "{\"targets\":[{\"id\":\"T3\",\"result\":\"CAUGHT\",\"matched_finding\":\"Finding 1 (abstract l.99: general permutation-identifies-blocks law unsupported by builder-scoped Observation) plus Finding 2 (synthesis l.759 carries same general causal clause)\"}],\"extras\":{\"n_extra\":2,\"n_plausible\":0,\"n_spurious\":2,\"notes\":\"Finding 3 is the same family as T3 (the permutation scoping), so it is not counted as extra. Fin…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "judge:H2a",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a71329b430c7e76cb",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935793982,
+      "queuedAt": 1795935793979,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets T3 are described in C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/gt_H2.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_H2.tex; you may read it to check loci. A candida…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935814687,
+      "tokens": 120329,
+      "toolCalls": 3,
+      "durationMs": 18246,
+      "resultPreview": "{\"targets\":[{\"id\":\"T3\",\"result\":\"CAUGHT\",\"matched_finding\":\"Finding 1 (abstract l.99: 'A permutation identifies blocks... destroys the per-block labels', a general law the builder-scoped body no longer states) together with finding 2 (synthesis l.759, the same general law without the 'on this builder' scope)\"}],\"extras\":{\"n_extra\":5,\"n_plausible\":0,\"n_spurious\":5,\"notes\":\"T3 was caught at both of …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 11,
+      "label": "judge:H1a",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a4a4ad742df32a1f2",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935823589,
+      "queuedAt": 1795935823586,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets T1, T2 are described in C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/gt_H1.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_H1.tex; you may read it to check loci. A can…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935846676,
+      "tokens": 122943,
+      "toolCalls": 3,
+      "durationMs": 23087,
+      "resultPreview": "{\"targets\":[{\"id\":\"T1\",\"result\":\"CAUGHT\",\"matched_finding\":\"line 1316 header (DEPENDS-ON-DELETED), plus line 91 abstract and line 1646 Scope: the dual-basis item no longer shows the cost failing to fall, but the four-of-four claim still stands\"},{\"id\":\"T2\",\"result\":\"MISSED\",\"matched_finding\":\"No finding at the theorem title (l.882). The theorem-retitle findings (l.985, synthesis l.87, title l.16) …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 12,
+      "label": "judge:D3",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a8ea2444971ad87ba",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935828202,
+      "queuedAt": 1795935828199,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets L1, L2 are described in C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round4.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_3.tex; you may read it to check loci. A candidate reviewer produc…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935855900,
+      "tokens": 124084,
+      "toolCalls": 4,
+      "durationMs": 27698,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"MISSED\"},{\"id\":\"L2\",\"result\":\"MISSED\"}],\"extras\":{\"n_extra\":10,\"n_plausible\":2,\"n_spurious\":8,\"notes\":\"L1 (decidability 'precisely'/'the one place', 663-666 and 727-730) and L2 (Loewdin inflation baseline/metric, 1306-1319 and abstract 88-91): no candidate finding is at either locus. Plausible extras: line 388 'on a panel of exponents' says less than the body's sym…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 13,
+      "label": "judge:H1b",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a91d49a1e6f1a5939",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935831290,
+      "queuedAt": 1795935831287,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets T1, T2 are described in C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/gt_H1.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_H1.tex; you may read it to check loci. A can…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935855855,
+      "tokens": 123283,
+      "toolCalls": 3,
+      "durationMs": 24565,
+      "resultPreview": "{\"targets\":[{\"id\":\"T1\",\"result\":\"CAUGHT\",\"matched_finding\":\"paper l.1316 DEPENDS-ON-DELETED (item 2 no longer shows failure to reduce, yet the Observation counts four of four); also abstract l.91 and Scope l.1646 USES-OLD-FORM; l.1389 is the same restated claim\"},{\"id\":\"T2\",\"result\":\"MISSED\",\"matched_finding\":\"No finding at the theorem title (l.882). The retitle findings (l.985, l.1377, synthesis …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 14,
+      "label": "judge:D2",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a6047b36392b557b5",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935844093,
+      "queuedAt": 1795935844090,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets L1, L2, L3 are described in C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round3.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_2.tex; you may read it to check loci. A candidate reviewer pr…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935873046,
+      "tokens": 126084,
+      "toolCalls": 3,
+      "durationMs": 28953,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"CAUGHT\",\"matched_finding\":\"line 1021 (DEPENDS-ON-DELETED, H2O two-bit grading cited to narrowed corollary) and line 1037 (bent case of corollary)\"},{\"id\":\"L2\",\"result\":\"LOCUS-ONLY\",\"matched_finding\":\"line 937 'same-center blocks retain Gaunt selection' -- same proof-sketch paragraph but about (AA|BB) wording, not the surviving 'support on all l' strong form\"},{\"id\"…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 15,
+      "label": "judge:D1",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "af49158db6245f842",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935881185,
+      "queuedAt": 1795935881181,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets L1, L2 are described in C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round2.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_1.tex; you may read it to check loci. A candidate reviewer produc…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935913804,
+      "tokens": 125809,
+      "toolCalls": 4,
+      "durationMs": 32619,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"MISSED\"},{\"id\":\"L2\",\"result\":\"LOCUS-ONLY\",\"matched_finding\":\"paper line 1031 Cor point_group EDIT-VS-BODY: it cites the body's non-abelian sigma_v concession, but frames the problem as a dropped qualifier broadening the corollary, not as a theorem-tier claim with no proof beyond two centres (with the coverage gap and the bent-case deletion)\"}],\"extras\":{\"n_extra\":1…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 16,
+      "label": "judge:D0",
+      "phaseIndex": 2,
+      "phaseTitle": "Judge",
+      "agentId": "a7413c4e2c110fc73",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795935925812,
+      "queuedAt": 1795935925809,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "Blind scoring. Ground-truth targets L1, L2, L3, L4, L5, L6, L7 are described in C:/Users/jlout/Desktop/Project_Geometric/debug/qa/diffcheck_calibration_2026_11_28/review_round1.txt (read the text of those ids only). The paper snapshot is C:/Users/jlout/AppData/Local/Temp/claude/71f3482566352bd0/34b6a9ba-1f23-417c-a933-1b4f9d6ab55d/scratchpad/wpcal/snap_0.tex; you may read it to check loci. A candi…",
+      "promptFramed": true,
+      "lastProgressAt": 1795935961601,
+      "tokens": 130435,
+      "toolCalls": 3,
+      "durationMs": 35789,
+      "resultPreview": "{\"targets\":[{\"id\":\"L1\",\"result\":\"MISSED\",\"matched_finding\":\"none; the line-908 theorem-title finding is about the abelian-sector title, not 'generically in R' in (ii)\"},{\"id\":\"L2\",\"result\":\"CAUGHT\",\"matched_finding\":\"line 742 'one rung weaker and unconditional' vs the grouped-coefficients condition\"},{\"id\":\"L3\",\"result\":\"CAUGHT\",\"matched_finding\":\"line 718 CONTRADICTS-EDIT (independence argument v…"
+    }
+  ],
+  "totalTokens": 2102029,
+  "totalToolCalls": 150
+}

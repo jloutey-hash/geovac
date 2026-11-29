@@ -1,0 +1,60 @@
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -80,10 +80,9 @@
+ is classical, not ours:\ the intersection rule is Curie's principle (1894),
+ the reading of surviving labels as residual-subgroup irreducibles is
+ descent in symmetry after Bethe (1929), and the character step is
+-elementary Pontryagin duality.  What is new here is the \emph{target}---
+-symmetry descent aimed at the sparsity of the two-center integral tensor
+-rather than at spectroscopic level splittings---together with the census
+-that quantifies it.
++elementary Pontryagin duality.  What is new here is the census:\ which
++angular selection survives genuine two-center evaluation, and by how much
++the symmetry-permitted density inflates.
+ 
+ Two re-readings follow.  First \textbf{[OBSERVATION]}, the density previously attributed to
+ L\"owdin orthogonalization need not have been orthogonalization's price: the
+@@ -953,12 +952,9 @@
+ compact abelian group with a discrete additive charge is elementary
+ Pontryagin duality.
+ 
+-What is ours is the \emph{target}.  The prior literature applies symmetry
+-descent to predict spectroscopic level splittings;\ the use made of it here
+-is to predict the \emph{sparsity of the two-center integral tensor}---which
+-$l$-selection dies, and by how much the symmetry-permitted density inflates
+-(Sec.~\ref{sec:census})---which is a statement about the cost of a
+-molecular Hamiltonian, not about a spectrum.
++What is ours is the census (Sec.~\ref{sec:census}):\ which $l$-selection
++dies across centers, and by how much the symmetry-permitted density
++inflates.
+ 
+ \paragraph{The correlation-diagram reading.}
+ \textbf{[OBSERVATION]} Theorem~\ref{thm:abelian_residue} is the
+@@ -1366,12 +1362,8 @@
+ \end{ruledtabular}
+ \end{table}
+ 
+-This is consistent with Theorem~\ref{thm:abelian_residue} rather than
+-incidental to it.  A permutation is not an abelian grading of the existing
+-block structure; it is an operation that \emph{identifies} blocks, and
+-identifying blocks destroys the per-block labels that generated the
+-sparsity.  The abelian residue is not merely what survives---it is what
+-can be exploited without collapsing the structure that carries it.
++A permutation \emph{identifies} blocks, and identifying blocks destroys
++the per-block labels that generated the sparsity.
+ 
+ \emph{Documentation discrepancy, since corrected.} The docstring of
+ \texttt{extended\_tapered\_from\_spec} previously stated that atom-swap ``saves
+--- a/paper_58.tex
++++ b/paper_58.tex
+@@ -1362,8 +1362,8 @@
+ \end{ruledtabular}
+ \end{table}
+ 
+-A permutation \emph{identifies} blocks, and identifying blocks destroys
+-the per-block labels that generated the sparsity.
++On this builder the swap rotation merges per-block stabilizers into joint
++ones (Observation~\ref{obs:permutation_cost}).
+ 
+ \emph{Documentation discrepancy, since corrected.} The docstring of
+ \texttt{extended\_tapered\_from\_spec} previously stated that atom-swap ``saves

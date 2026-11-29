@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.25.0] - 2026-11-28
+
+/qa L1 gains a whole-paper consequence reader after every round of fixes, calibrated on held-out Paper 58 rounds (PI-approved; /qa skill change, automatic MINOR). Paper 58's NaH criterion is re-frozen at the paper's own tier.
+
+### Measured
+- Why: the Sonnet diff check catches near-field fix defects and misses the far field, meaning restatements elsewhere in the paper or synthesis of a claim the fix narrowed. In loop run 2 those surfaced one or more rounds later, through the lens readers or C16.
+- First version: one Opus reader per round, given the whole paper, the synthesis, and the round's full diff, scored by a blind Opus judge on the four replayed loop run 1 rounds. It caught 0 of the 8 targets the diff check missed (bar: 4), and 4 of 14 overall. FAIL. Its extras were mostly real (18 of 20), but it graded low.
+- Revision: per edit, record the claim's old form, grep the paper and synthesis for it, and check every hit; check the edit's own wording against the body; no severity grading. Scored on held-out rounds from loop run 2 (fix rounds R1 and F1, three targets, two readers each): **4 of 6 caught, against a pre-registered bar of 4. PASS.** It missed the too-broad retitle "survives only in the abelian sector" twice, reading it as a narrowing. On the tuning rounds it caught 6 of 14 (2 of the 8 diff-check misses). Of the 90 extras, 31 were spurious. Record: `debug/qa/diffcheck_calibration_2026_11_28/README.md`.
+
+### Changed
+- `.claude/workflows/qa-round.js`: `mode: "diffcheck"` also runs the consequence reader (Opus) in parallel, taking `synthesis`; `consequence: false` skips it on the capped re-checks. It returns `consequences` and `edits`.
+- `.claude/commands/qa.md`: new L1 step (c″) with its calibration; the per-round record adds the reader's candidates and verified LARGEs.
+- `docs/qa/paper_58.done.md`: headline 5 and W5 are re-frozen from PANEL-VERIFIED to MEASURED (PI-directed), the tier `tab:backing` gives and the rule headlines 10 onward follow. Paper 58's abstract tag matches. The debt entry is closed.
+
 ## [v6.24.0] - 2026-11-28
 
 /qa paper_58 loop run 2 = OFF-RAMP 3 (prose follow-up), no verdict. First run on the new L1 shape. L1 converged clean (5, 1, 1, 1, 2, 0, 0); the convergence prediction failed (7 rounds against <= 4). /qa skill change, automatic MINOR.

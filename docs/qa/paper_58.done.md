@@ -120,7 +120,7 @@ zero-parameter asserted as exactly that.
   block), NOT shared-p₀ Coulomb-Sturmian. The abstract fix (≈line 31) must hold; no
   stale "Coulomb-Sturmian describes the builder" anywhere in the body.
 - **W5 — NaH demo forfeits sparsity + is minimal-basis quality [benchmarking].** NaH
-  R_eq +4.8% / 91.1% in-basis FCI is a PANEL-VERIFIED binding *demonstration* that
+  R_eq +4.8% / 91.1% in-basis FCI is a MEASURED binding *demonstration* that
   explicitly forfeits the sparsity and makes no sparsity claim; it is minimal-basis
   quality, not production accuracy. Must read as such.
 - **W6 — [INTERNAL THEOREM] tier + novelty honesty [C3].** The abelian residue is an
@@ -150,8 +150,10 @@ zero-parameter asserted as exactly that.
    0 missed — counted density = true density on that block. `g`-row OVERALL = COUNTED.
 4. **Closed forms.** All four classes closed; weight-one, π-free over `{E₁, ln, γ}`;
    ordered-ξ integral agrees with quadrature ~1e-13 / 6.3e-16, σ≠0 to 2.5e-14.
-5. **NaH [PANEL-VERIFIED].** R_eq = 3.736 a₀ (+4.8%), 91.1% of in-basis FCI binding,
-   3 fragment-native determinants; demo forfeits sparsity.
+5. **NaH [MEASURED].** R_eq = 3.736 a₀ (+4.8%), 91.1% of in-basis FCI binding,
+   3 fragment-native determinants; demo forfeits sparsity. ~~NaH [PANEL-VERIFIED].~~ (re-frozen
+   2026-11-28, PI-directed: stated at the tier the paper gives it, as headlines 10 onward are;
+   tab:backing has MEAS.)
 6. **Tapering [OBSERVATION].** Equivalent-atom-swap reduces the qubit saving
    (BeH₂ 12→9, N₂ 22→19, F₂ 22→15), inflates Pauli 2.3–3.6×.
 7. **Löwdin re-reading [OBSERVATION].** (Re-frozen 2026-11-20, PI: the 17.9× figure removed.) The density blamed on Löwdin was at least partly already owed —
