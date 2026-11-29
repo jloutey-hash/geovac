@@ -170,7 +170,7 @@ def test_absolute_front_threshold_t_c():
     t_c = brentq(f, 1.5, 6.0, xtol=1e-12)
     assert abs(t_c - 2.664) < 1e-3, t_c
     assert abs(t_c - 2.7456) > 0.05          # the rejected scan-grid value
-    # S(R) is monotone decreasing for every ratio, so S(0) is the maximum and
+    # S(R) is monotone decreasing at each ratio checked here (R in [0, 2]), so S(0) is the maximum and
     # the crossing is lost exactly at t_c: present just below, absent just above.
     Rs = np.linspace(0.0, 2.0, 201)
     for t in (2.5, 2.65, 2.68, 3.0):

@@ -93,3 +93,18 @@ Non-MATCHES, verified by the PM:
   B-b (abstract QFD no credit), B-c (Thm 1 no inline tier tag), B-d (Scope/Intro mechanism without credit), NITs.
 - Source-note correction (run 3, round 3): silverstone1967 is not UNREADABLE for the odd-term family; loop run 2's L3 citation
   check confirmed it from the source text (CHANGELOG v6.24.0). The round-3 UNBACKED on l.398 was rejected on that record.
+
+## Run 4 L0b (2026-11-29; scoped to the run-3 L1 hunks, 13 paper + 4 synthesis, plus absences and later records)
+
+35 rows MATCHES. Non-MATCHES rows, verified by the PM:
+- l.1125 heading "analytic, with a bounded rate" and l.1178 "rate-bounded interpolation": OVERSTATES (the note, l.1186: the
+  bound is verified numerically on the oblate branch, on the grid) -> LARGE, fixed (heading "The continuity is analytic.";
+  "what happens between them is analytic in $c^2$").
+- l.1138 "Three consequences ..., all verified against the solver": CONTRADICTS (four items; the analyticity item is a
+  citation) -> SMALL in the opened unit, fixed ("Four consequences follow:").
+- l.1384 "supplying genuine end-to-end integrals should bind NaH": OVERSTATES (basis changed too, l.1403) -> LARGE, fixed
+  (names the basis).
+- tab:nah caption "minimal-basis error": CONTRADICTS the seven-orbital label -> SMALL in the opened unit, fixed.
+- Abstract l.113 "the diatomic integrals are made quadrature-free": absence (sec:qfd l.1590: the closed forms are classical)
+  -> LARGE, fixed ("evaluated quadrature-free from their classical closed forms").
+- l.1234-1242 front residuals: UNBACKED as stated (registry-only; test bar 0.01 vs printed 0.006) -> SMALL, debt (test owed).

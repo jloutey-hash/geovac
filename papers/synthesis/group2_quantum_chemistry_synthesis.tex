@@ -711,9 +711,9 @@ matching cross-center $V_{ne}$ are energetically unbalanced ($29\%$
 error, worse than PK), and a harmonic-driven orthogonalization wall
 blocks second-row hydrides such as NaH, which PK cross-center coupling
 reduces but does not close~\cite{loutey_paper19}.  That NaH wall is
-crossed in Paper~58 (next subsection), by evaluating the integrals over
-genuine two-center orbital products rather than atomic-sector
-surrogates---at the cost of the label-generated
+crossed in Paper~58 (next subsection), in a seven-orbital basis with
+integrals over genuine two-center orbital products rather than
+atomic-sector surrogates---at the cost of the label-generated
 sparsity~\cite{loutey_paper58}.
 
 \subsection{The abelian residue:\ why the sparsity is atomic-sector (Paper 58)}
@@ -721,7 +721,7 @@ sparsity~\cite{loutey_paper58}.
 Paper~58~\cite{loutey_paper58} closes the question the balanced-coupled
 work leaves open---whether the label-generated sparsity and the genuine
 cross-center physics can coexist---and the answer is group-theoretic
-rather than technical.  Every prior molecular builder evaluates its
+rather than technical.  Both earlier builders, composed and balanced, evaluate their
 integrals in the \emph{atomic sector}:\ each orbital product entering an
 integral sits on a single nucleus, and inter-nuclear coupling enters
 through a surrogate (the composed builder's $Z_{\mathrm{eff}}$ screening;
@@ -744,11 +744,11 @@ about the internuclear axis is a single global one-parameter
 group---while $l$ names irreducible representations of a rotation group
 attached to one center.  The intersection of the two centers' rotation
 groups is exactly the axial $U(1)$, whose character group is $\mathbb{Z}$
-by Pontryagin duality; abelian selection rules are additive charge
-conservation and stay forced across centers, whereas non-abelian Clebsch--Gordan selection
-needs the full sphere and does not.  \emph{The surviving cross-center
-sparsity is the abelian residue of the molecular point group, readable in
-advance.}
+by Pontryagin duality; the $U(1)$ selection rule is additive charge
+conservation and stays forced across centers, whereas non-abelian Clebsch--Gordan selection
+needs the full sphere and does not.  \emph{Of the per-center angular labels, the one
+the symmetry forces cross-center is the axial one, readable from the
+molecular point group in advance.}
 
 Two re-readings follow.  First, the density previously charged to
 L\"owdin orthogonalization was at least partly a bill already owed
@@ -762,7 +762,7 @@ the qubit saving while inflating the Pauli count, because the
 swap rotation merges per-block abelian gradings into joint stabilizers.
 
 The corresponding gain is a measured demonstration.  All-electron
-twelve-electron NaH in a seven-orbital basis---the framework's hardest documented binding failure,
+twelve-electron NaH in a seven-orbital basis---the framework's documented binding failure,
 which six Phillips--Kleinman modifications, an explicit-core
 Hartree--Fock treatment, and a DMRG cross-check had each left
 unbound---binds at $R_{\mathrm{eq}} = 3.736\,a_0$ ($+4.8\%$ versus
@@ -1206,15 +1206,14 @@ classical-solver arc.
 architecture sits at $5$--$7\%$ LiH bond-length error at its
 $l_{\max}=2$ operating point, a drift intrinsic to the composed
 approximation~\cite{loutey_paper17}.  Whether the label-generated
-sparsity and binding can coexist on the second-row wall W1e (NaH's
-inner-region overattraction) was a
+sparsity can be kept together with the genuine cross-center physics, at the
+second-row wall W1e (NaH's inner-region overattraction), was a
 central open chemistry question of the classical-solver arc; Paper~58
-answers it in the negative on that system and gives the reason~\cite{loutey_paper58}.
+answers it in the negative and gives the reason~\cite{loutey_paper58}.
 The $l$-selection sparsity is exact only in the atomic sector---it is lost
 under genuine two-center evaluation, where only the abelian ($m$) residue
-survives---so closing
-the bond requires forming the two-center orbital products that destroy
-it.  On NaH this corroborates the localization of W1e to the Hamiltonian
+survives---so keeping the cross-center physics means forming the
+two-center orbital products that destroy it.  On NaH this corroborates the localization of W1e to the Hamiltonian
 specification rather than the correlation treatment (a DMRG cross-check
 reproduces FCI bit-identically without binding).  What remains open
 is quantitative:\ how much of the residual a genuine-integral

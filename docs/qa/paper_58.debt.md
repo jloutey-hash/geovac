@@ -223,3 +223,45 @@ Once each:
   l.976 drops "cross-center"; "the framework's reported H2O geometry error" vs the 106.3 deg angular build (1016); the
   many-electron front paragraph names no backing and its test is slow, debug-driver, skip-if-missing (1235); "~15x" mixes the
   n_max=2 (13.8x) and n_max=3 (15.0x) counts (1291).
+- Run 4 L0b: promoted to OWNER-LARGE and fixed (same families run 3 graded LARGE): the NaH-demo attribution to genuine
+  integrals (l.~1416-1433 above; now names the basis too), the abstract "made quadrature-free" (l.~114 above; now "from
+  their classical closed forms"), and the synthesis l.750 "abelian residue" (above; now copies the owner's per-center
+  wording). New SMALLs: the bold front bound "nothing else moves it by more than 1.2%" is pinned only by registry entries
+  `front_resid_*` from a debug driver, and `test_ladder_quick_h2_pointwise_residual` asserts |dcos| <= 0.01 against the
+  printed 0.006 (test owed: pin the four front residuals); synthesis l.639 "and given a group-theoretic mechanism" (Thm 1
+  explains the sparsity loss; W1e is read as the construction's cost, l.236); synthesis l.640 "(Papers 19 and 20; Ref.
+  loutey_paper19)" cites one of the two (no Paper 20 bibitem); synthesis l.1217 DMRG parenthesis is Papers 19/20 evidence
+  beside Paper 58's "corroborates".
+- Run 4 L1 round 1 SMALLs (new ones; recurring ones above): "We give the mechanism [INTERNAL THEOREM]" beside "the
+  mechanism is classical, not ours" (61); swap-cost Observation's N2/F2 values, 2.3-3.6x and merging mechanism not asserted
+  (test pins the BeH2 sign only) (95); Paper 14 restatement without "matched qubits, not matched accuracy" (144, NIT,
+  names owner); "The sparsity was never a discovered property" beside the census's 70% label-forced zeros (229); "matched
+  minimal basis" across different radial families (247); "the next two paragraphs" inside one LaTeX paragraph (440, 502);
+  "a closed form now exists for every class" at unequal exponents (717); E1-value / gamma open-problem statement uncited
+  (729; cite e.g. Lagarias 2013, Bull. AMS 50, 527 after checking it); "narrower" comparison displaced (774); "that
+  distinction" referent (797); stale "the exact statement still awaits the engine" (814); "only axial" vs sigma_v (826);
+  Thm 1(iii) no inline tag, no tab:backing row (897); same-centre S zeros include radial orthogonality (906); m<=2 checked
+  with only the m=0 dictionary derived (1141); analyticity moved from A to "the coupling" (1149); slope "rises" while the
+  values fall (1166; recurring); DLMF 30.3.4 on the oblate branch may follow from Hellmann-Feynman (1186; upgrade
+  candidate, needs a proof); "[MEASURED]" compound-matrix extension on two-electron systems only (1221); Lowdin covalent
+  row -38.0% with no R_eq vs -153% at R = 3.5 (1447); +4.8% vs 3.736/3.5667 = +4.75% (1453, headline 5 rounding; check
+  the unrounded R_eq); Obs. truncation as a general law on LiH and NaH (1477); truncation test pins only an inequality
+  (1491); "every integral matches an independent literature closed form" named for two (1540); tau-tail bound assumes
+  the ratios keep decreasing (1547); tab:backing caption points corroboration to sec:scope (1644; recurring).
+- Run 4 L1 round 2 SMALLs (new ones; recurring 61/144/169/236/247/797/824/897/1148/1221/1287/1476/1545 above): 838
+  (identity-included) beside the identity-excluded 27.90 Q linearity, neither convention named (39, 143); the
+  inflation limit "saturates rather than diverging" for all n_max rests on unproved count identities and a fitted
+  quasi-polynomial (841); the decay-length law listed as an addition of the front vs "inherited" (1059; recurring); seed
+  e^a E_1(a) attributed to sec:qfd, which never introduces it (1116); "did not previously exist in the engine" beside
+  sec:census's exact two-centre S and h (1513); "[SYMBOLIC] ... all tau > 2 are exact zeros" with a test comparing
+  tau_max 2 vs 5 at one precision (1529); "status" sentence beside the minimal-basis model constants (1587). Round-2
+  UNBACKED "This is bond-order collapse---the k-th compound" DELETED (no derivation; 2nd compound of the 2x2 overlap is
+  1 - S^2, not the HL S^2).
+- Run 4 L3 citation caveats (verdict on the abstract's "classical closed forms": CORRECT): the hybrid row's classical
+  status rests on "analytical formulae, which exist [barnett_coulson1951]" (Barnett-Coulson not fetched; UNVERIFIABLE)
+  while census l.372 tags only the first and last rows [PRIOR ART]; l.1513 "did not previously exist in the engine;
+  they are derived" reads as a new derivation (it is the credited Mulliken route); Lesiuk I's "elementary functions"
+  wording for the Coulomb integral not found in pp.1-4 (UNVERIFIABLE).
+- Run 4 L1 round 3 SMALLs (new ones): "fewer correlation degrees of freedom than the runs that failed" vs the
+  single-determinant explicit-core HF among them (106; sec:nah limits it to FCI/DMRG); "The framework neglects the
+  overlap" drops "the builder" (161); l.372, 658, 1108, 1126, 1507, 1659 consistency NITs (see round-3 record).

@@ -13234,7 +13234,50 @@ REGISTRY = [
                    # round-3 consequence reader: the mechanism premise "abelian rules ... survive" beside the
                    # narrowed "forced" conclusion; the front residual attributed wholly to shape (H2 HF -> FCI moves it).
                    r"|conservation\s+and\s+survive"
-                   r"|That\s+residual\s+is\s+a\s+shape\s+term",
+                   r"|That\s+residual\s+is\s+a\s+shape\s+term"
+                   # loop run 4, L0b: run-3 families not closed.  The DLMF rate bound stated unscoped in the heading
+                   # and the summary line (the note: verified numerically on the oblate branch, on the grid); NaH
+                   # binding credited to the integrals alone (basis changed too) in the owner, Paper 32 and the
+                   # synthesis; "Paper 58 localizes W1e" (Papers 19/20 localized it); the abstract presenting the
+                   # classical closed forms as made quadrature-free here.
+                   r"|The\s+continuity\s+is\s+analytic,\s+with\s+a\s+bounded\s+rate"
+                   r"|analytic,\s+rate-bounded\s+interpolation"
+                   r"|supplying\s+genuine\s+end-to-end\s+integrals\s+should\s+bind"
+                   r"|with\s+genuine\s+end-to-end\s+integrals\s+NaH\s+binds"
+                   r"|Paper~58\s+localizes\s+W1e"
+                   r"|crossed\s+in\s+Paper~58\s+\(next\s+subsection\),\s+by\s+evaluating"
+                   r"|integrals\s+are\s+made\s+\\emph\{quadrature-free\}"
+                   # loop run 4, L0b synthesis: "the surviving cross-center sparsity is the abelian residue" (owner:
+                   # it names what survives among the continuous per-center labels, not everything); the W1e
+                   # question restated as sparsity-and-binding (owner: sparsity and the genuine cross-center physics).
+                   r"|surviving\s+cross-center\s+sparsity\s+is\s+the\s+abelian\s+residue"
+                   r"|answers\s+it\s+in\s+the\s+negative\s+on\s+that\s+system"
+                   r"|closing\s+the\s+bond\s+requires\s+forming"
+                   # loop run 4, round 1: "Abelian selection rules ... stay forced across centers" (a per-center
+                   # abelian grading, e.g. l-parity, is not forced; Thm 1(iii): those of the common axial subgroup);
+                   # "Every previous/prior molecular builder" (Papers 11/12/60 form two-center products; the paper
+                   # contrasts two composed generations); "correlation touches decompactification in exactly one
+                   # place" / "rather than any length" (zeta_eff moves 12% HF -> FCI and screening moves the front).
+                   r"|[Aa]belian\s+selection\s+rules\s+are\s+additive"
+                   r"|Every\s+(previous\s+\\textsc\{GeoVac\}|prior)\s+molecular\s+builder"
+                   r"|touches\s+decompactification\s+in\s+exactly"
+                   r"|the\s+one\s+place\s+correlation\s+enters"
+                   r"|occupation\s+numbers\s+rather\s+than\s+any\s+length"
+                   # round-1 diff check / consequence reader: the proof of (iii) stated for every abelian symmetry;
+                   # Paper 32 crediting Paper 58 with the localization, and the PM's own fix putting "the neglected
+                   # inter-center overlap" (Paper 58's reading) on Papers 19/20 (theirs: the projection to integrals).
+                   r"|Selection\s+rules\s+from\s+abelian\s+symmetry\s+are\s+additive"
+                   r"|localized\s+to\s+the\s+Hamiltonian\s+specification\s+\(Paper~58\)"
+                   r"|localize\s+W1e\s+to\s+the\s+Hamiltonian\s+specification\s+\(the\s+neglected"
+                   # round 2 UNBACKED -> DELETE: M_2's drift read as "the k-th compound of the same one-electron
+                   # overlap" (nothing derives it; the 2nd compound of the 2x2 overlap is 1 - S^2, not the HL S^2).
+                   r"|This\s+is\s+bond-order\s+collapse"
+                   # round 3 UNBACKED -> TIER: "the framework's hardest documented (binding) failure" (body: "the
+                   # framework's documented failure", no ranking); Cor. point_group "worth a multiplicative factor"
+                   # (Thm 1 gives the Z grading only; no derivation or test of a factor).
+                   r"|hardest\s+documented\s+(binding\s+)?failure"
+                   r"|grading,\s+worth\s+a\s+multiplicative"
+                   r"|two\s+qubits,\s+not\s+a\s+multiplicative\s+factor",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

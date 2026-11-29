@@ -361,3 +361,14 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   `p58-overclaims-loop2` (now ~50 phrasings; every run-3 pattern fires on the retired text, silent corpus-wide).
   Off-ramp reason, stated plainly: the pool is still draining (0 fix-introduced in three rounds), but two steps without
   a decrease is the rule. Coverage 0/15.
+- 2026-11-29 -- **/qa loop run 4 (PI-invoked; first under the v6.26.0 draining-pool rule) = L1 CLEAN, L3 clean;
+  checkpoint v6.26.1 before L5.** L0 15/15 PASS after C22 caught the run-3 Herring clause left in claim_test_matrix:630.
+  L0b (run-3 hunks + absences + later records): 3 OWNER-LARGE (DLMF rate bound unscoped in heading/summary; NaH lead
+  credits the integrals alone; abstract "made quadrature-free" without the body's classical credit) + 4 SURFACE-LARGE
+  (synthesis x3, Paper 32 "Paper 58 localizes W1e"), all run-3 families not closed. L1 rounds **3, 0, 0** (R1: abstract
+  "Abelian selection rules ... stay forced" vs per-center l-parity; "Every previous builder" vs Papers 11/12/60;
+  "exactly one place" vs the 12% HF/FCI zeta_eff shift; 2 exposed, 1 pre-existing, 0 fix-introduced). Diff check caught
+  the PM's fix-introduced Paper 32 misattribution; consequence reader caught proof (iii) stated for every abelian
+  symmetry. UNBACKED: bond-order-collapse identification DELETED; "hardest documented failure" and Cor. point_group
+  "multiplicative factor" TIERED (corollary retitled "Axial grading for linear molecules"). L2 none; L3 docstring check
+  clean, citation check CORRECT. Coverage 0/15. Next: L5.

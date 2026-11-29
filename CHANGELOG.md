@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.1] - 2026-11-29
+
+/qa paper_58 loop run 4: **L1 CLEAN** (rounds 3, 0, 0), L3 clean; L4 checkpoint before L5. No fix-introduced OWNER-LARGE.
+
+### Run (PI-invoked)
+- L0 deterministic 15/15 PASS after one gate-demanded fix: C22's check C caught `docs/claim_test_matrix.md:630` still carrying the Herring attribution that run 3 deleted from the paper.
+- L0a: no citation sentence added.
+- L0b, scoped to the run-3 L1 hunks plus the absences and later-records checks. 35 rows matched. All of the following were siblings of run-3 families left unclosed:
+  - 3 OWNER-LARGE fixed:
+    - The DLMF rate bound was still stated generally in a heading and a summary line. The paper's own note: verified numerically on the oblate branch.
+    - The NaH section lead credited the binding to the integrals alone. The basis changed too.
+    - The abstract presented the classical closed forms as "made quadrature-free" here.
+  - 4 SURFACE-LARGE fixed:
+    - synthesis "the surviving cross-center sparsity is the abelian residue", where the owner says it is not everything that survives;
+    - the W1e question restated as sparsity-and-binding;
+    - "crossed ... by evaluating the integrals";
+    - Paper 32 "Paper~58 localizes W1e".
+- L1, verified OWNER-LARGE per round: **3, 0, 0**. Round 1:
+  - The abstract's "Abelian selection rules ... stay forced across centers". A per-center l-parity grading is abelian and not forced. Thm 1(iii) covers the common U(1) only.
+  - "Every previous GeoVac molecular builder", against Papers 11/12/60.
+  - "Correlation touches decompactification in exactly one place", while ζ_eff moves 12% from HF to FCI.
+  - Origins: 2 exposed, 1 pre-existing, 0 fix-introduced.
+- Diff check:
+  - It caught the PM's own fix-introduced misattribution in Paper 32: "(the neglected inter-center overlap)", which is Paper 58's reading, was placed on Papers 19/20, whose reading is the projection to integrals.
+  - Round 3 found the Corollary title and the abstract's singular "documented failure" left stronger than their trimmed bodies.
+- Consequence reader:
+  - It caught proof (iii) still stated for every abelian symmetry.
+  - It caught a second Paper 32 "localized ... (Paper~58)".
+- UNBACKED dispositions:
+  - "This is bond-order collapse—the k-th compound": DELETE. Nothing derives it, and the 2nd compound of the 2×2 overlap is 1−S², not the Heitler-London S².
+  - "the framework's hardest documented failure": TIER (body wording), with its synthesis twin.
+  - Cor. point_group "worth a multiplicative factor": TIER (the ℤ grading only; retitled "Axial grading for linear molecules").
+  - E1/γ open-problem statement: debt (cite).
+  - "Two-centre exchange builds the same curve": rejected (Paper 59 backs it).
+- L2: no BUILD this run.
+- L3:
+  - Docstring check on two comment-only test changes: clean. The stale "monotone for every ratio" comment in `test_paper58_decompactification_front.py` was scoped first.
+  - Citation check on the abstract's "classical closed forms": CORRECT (Lesiuk–Moszynski I/II fetched).
+- C16 `p58-overclaims-loop2` gains the run-4 phrasings. Every one fires on its retired text, and the family is silent corpus-wide (IGNORECASE, papers + syntheses).
+- SMALLs appended to `docs/qa/paper_58.debt.md`; inventory Run 4 L0b section.
+- Coverage 0/15 (no stamps until a clean certify).
+- Next: L5 (claim-search DELTA, then FULL if clean).
+
 ## [v6.26.0] - 2026-11-29
 
 /qa stop rule: a draining pool does not trip "no decrease" (PI-approved; /qa skill change, automatic MINOR).
