@@ -13416,6 +13416,18 @@ REGISTRY = [
                    r"|adds\s+nothing\s+to\s+that\s+continuous\s+apparatus"
                    r"|What\s+is\s+new\s+is\s+not\s+the\s+integrals"
                    r"|W1d/W1e\s+diagnosis"
+                   # run 5 second L5: the polyatomic scope comparison called "matched correlation (FCI on both sides)";
+                   # the generation-1 figures are Paper 17's composed-solver values, not FCI.
+                   r"|FCI\s+on\s+both\s+sides"
+                   r"|matched-?\s*correlation"
+                   r"|like-for-like\s+10\.0"
+                   # same L5, surfaces: README row headlined the classical closed forms as Paper 58's key result under
+                   # a non-title; synthesis "closes the two-center tensor in closed form"; stale test/doc statements.
+                   r"|Two-centre\s+integrals,\s+exactly"
+                   r"|Every\s+two-centre\s+Slater\s+integral\s+class\s+in\s+closed\s+form"
+                   r"|closes\s+the\s+two-center\s+tensor\s+in\s+closed\s+form"
+                   r"|pending\s+an\s+independence\s+argument\s+over"
+                   r"|\"Exactly\s+9\"\s+stays\s+measured"
                    r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",

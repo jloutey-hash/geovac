@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.6] - 2026-11-29
+
+`/qa paper_58` loop run 5 = OFF-RAMP 3 (second L5 failure). No verdict.
+
+### Run record
+- **Second L5 = DEFECTS: 1 OWNER-LARGE, 1 SURFACE-LARGE.** Three fresh reviewers (owner read in full; two claim families).
+  - OWNER-LARGE (pre-existing since v5.11.17): the intro Scope paragraph compared the polyatomic FCI anchors with generation 1 "at matched correlation treatment (FCI on both sides)". The generation-1 figures (about 18%, 19.4%) are Paper 17's composed-solver values, not FCI. Now stated as two figures in a different basis and treatment; "an observable generation 1 cannot represent at all" deleted.
+  - SURFACE-LARGE: README row 58 carried a non-title ("Two-centre integrals, exactly") and headlined the classical closed forms as the paper's key result. Now the owner title and INDEX wording.
+  - Claim family "atomic-sector sparsity / abelian residue": about 45 loci, 0 OWNER-LARGE, 0 SURFACE-LARGE.
+- **Also fixed (SMALL, units open):** abstract credits the W1e localization to Paper 20; synthesis "closes the two-center tensor in closed form"; claim-matrix rows 592 and 614; three stale test docstrings (order exactly 9 is proved; LiH is rebuilt in-suite; composed side is not FCI).
+- C16 `p58-overclaims-loop2` gained each retired wording, proved to fire and stay silent.
+- Run totals: L5 #1 2 OWNER; return to L1 2, 2, 1, 1, 0, 0 (0 fix-introduced); four guards built; second L5 1 OWNER + 1 SURFACE. Coverage 0/15.
+
 ## [v6.26.5] - 2026-11-29
 
 `/qa paper_58` loop run 5 (PI-invoked, started at the certify step): first L5 DEFECTS, return to L1 clean. Checkpoint before the second L5; no verdict yet.

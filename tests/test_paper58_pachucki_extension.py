@@ -31,7 +31,7 @@ WHAT IS PROVED, AND WHAT IS NOT.
     (i) the jets being the derivatives of the reviewed transcription (test A1), (ii) the numerical tests.
   * Uniqueness by decay is used at every multi-index, so "for every t > 1" needs the denominators and the decay
     of every intermediate, not only of K (tests C).
-  * NOT proved: order exactly 9.  That needs the nine functions independent over C(R).  The rank 9 computed here
+  * NOT proved in this file: order exactly 9 (see tests/test_paper58_exact_order.py).  That needs the nine functions independent over C(R).  The rank 9 computed here
     is a rank of coordinates in the formal span (test_formal_rank_nine_is_measured_in_the_formal_span_only).
   * NOT covered: m != 0 on the axis (2p+-1 1s exchange, 3d+-2), real 2p_x-2p_x exchange.
 
@@ -363,7 +363,7 @@ def test_formal_rank_nine_is_measured_in_the_formal_span_only():
 
     This is NOT a proof that the order is exactly 9, and the test does not claim it: the coordinates are formal,
     and order >= 9 for the function needs the nine functions to be linearly independent over C(R), which nothing
-    here establishes.  "Exactly 9" stays measured (the guessed operators), as before.
+    here establishes.  Exactly 9 is proved elsewhere (tests/test_paper58_exact_order.py), not in this file.
 
     Rejects: a formal rank 8 (a tie the nine-function list missed, i.e. a span stated larger than needed), and
     rank 9 failing at a collision value of t.

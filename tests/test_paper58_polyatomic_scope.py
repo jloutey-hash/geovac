@@ -23,7 +23,7 @@ What this file recomputes:
 
 Driver-only: the intermediate rungs L1, L2 (not quoted in the paper), the
 n_gauss = 6 vs 10 control, and BeH2 D_e (not quoted). The composed-builder
-side of the like-for-like comparison (~18%, 19.4%) is Paper 17's and is not
+side of the comparison (~18%, 19.4%; composed solvers, not FCI) is Paper 17's and is not
 recomputed here.
 """
 

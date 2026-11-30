@@ -20,8 +20,7 @@ Pins:
   3. LiH-type heteronuclear exchange (Li 1s / H 1s at R=3.015): the tau-series
      does NOT terminate; the tau_max=4 and tau_max=6 values are pinned and the
      step |v6-v4| is small and frozen (the full certified LiH energy, 30 digits
-     net of the tau-tail bound, lives in the certified table; reproducing it
-     in-suite is too slow).
+     net of the tau-tail bound, is rebuilt in tests/test_paper58_lih_certified.py).
 """
 import mpmath as mp
 import pytest

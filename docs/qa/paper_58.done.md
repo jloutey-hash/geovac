@@ -391,3 +391,5 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   run starting at L5.
 
 - **2026-11-29, loop run 5 (v6.26.5), checkpoint before the second L5.** Started at L5 (PI). L5 #1 DEFECTS, 2 OWNER (one fix-introduced from run 4, one pre-existing). Return to L1: 2, 2, 1, 1, 0, 0, all pre-existing. Four guards built and reviewed; two paper errors found by them and fixed. Coverage 0/15.
+
+- **2026-11-29, loop run 5 (v6.26.6) = OFF-RAMP 3 (second L5 failure), no verdict.** Second L5: 1 OWNER-LARGE (intro Scope, "matched correlation (FCI on both sides)"; pre-existing; fixed), 1 SURFACE-LARGE (README row 58; fixed + C16). The abelian-residue family was clean over about 45 loci. Coverage 0/15.
