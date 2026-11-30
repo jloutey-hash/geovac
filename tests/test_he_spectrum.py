@@ -284,12 +284,24 @@ class TestSpectrumConvergence:
 
     @pytest.mark.slow
     def test_triplet_converges(self):
-        """Triplet 2^3S should converge with n_max."""
-        r3 = compute_he_spectrum(n_max=3, max_L=0)
-        r4 = compute_he_spectrum(n_max=4, max_L=0)
-        E3 = r3['states']['2_3S']['energy']
-        E4 = r4['states']['2_3S']['energy']
+        """Triplet 2^3S converges from above with n_max, for helium's physical
+        Hamiltonian (h1_method='exact').
+
+        Until 2026-11-29 this ran the default hop-augmented model, whose 2^3S
+        level sits below the exact value and moves away from it (-0.0532 Ha at
+        n_max = 3, -0.0593 at n_max = 4), so it asserted the convergence of a
+        retired model and failed."""
         ref = HE_NR_REFERENCE['2_3S']
-        err3 = abs(E3 - ref)
-        err4 = abs(E4 - ref)
-        assert err4 < err3, f"n_max=4 should be closer to exact than n_max=3"
+        errs = []
+        for n_max in (3, 4, 5):
+            r = compute_he_spectrum(n_max=n_max, max_L=0, h1_method='exact')
+            errs.append(r['states']['2_3S']['energy'] - ref)
+        assert all(e > 0 for e in errs), f"not variational: {errs}"
+        assert errs[2] < errs[1] < errs[0] < 0.01, errs
+
+    @pytest.mark.slow
+    def test_hop_model_triplet_is_not_variational(self):
+        """The default (hop-augmented) model is not helium: its 2^3S level is
+        below the exact one at n_max = 3.  Guards the docstring warning."""
+        r = compute_he_spectrum(n_max=3, max_L=0)
+        assert r['states']['2_3S']['energy'] < HE_NR_REFERENCE['2_3S'] - 0.04

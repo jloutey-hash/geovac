@@ -1403,8 +1403,15 @@ def compute_he_spectrum(
     n_states: int = 3,
     max_L: int = 2,
     subblock: Optional[Tuple[int, int]] = None,
+    h1_method: str = 'hybrid',
 ) -> Dict:
     """Compute the He atomic spectrum from graph-native CI.
+
+    ``h1_method`` is passed to ``build_graph_native_fci``.  The default
+    ``'hybrid'`` is the legacy hop-augmented MODEL (kept bit-identical); it is
+    not the atom's Hamiltonian and is not variational: its 2^3S level falls
+    0.05 Ha BELOW the exact value from ``n_max = 3`` on.  Use
+    ``h1_method='exact'`` for helium itself.
 
     Builds the FCI matrix in each (spin, M_L) sector and extracts
     eigenvalues.
@@ -1476,7 +1483,8 @@ def compute_he_spectrum(
     for L in range(min(max_L + 1, n_max)):
         for spin in ['singlet', 'triplet']:
             H = build_graph_native_fci(Z=Z, n_max=n_max, m_total=L,
-                                       spin=spin, subblock=subblock)
+                                       spin=spin, subblock=subblock,
+                                       h1_method=h1_method)
             dim = H.shape[0]
             if dim == 0:
                 continue

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.9] - 2026-11-29
+
+Diagnostic of the failing slow test `test_he_spectrum.py::TestSpectrumConvergence::test_triplet_converges` (PI-approved).
+
+### Finding
+- `casimir_ci.compute_he_spectrum` builds its matrices with the default `h1_method='hybrid'`, the hop-augmented model retired as a description of helium on 2026-09-25. That model is not variational: its 2^3S level is +0.0511 Ha above the exact value at n_max = 2 and -0.0532, -0.0593, -0.0614 Ha below it at n_max = 3, 4, 5. The test asserted that this error shrinks.
+- With helium's physical Hamiltonian (`h1_method='exact'`) the 2^3S level is above the exact value and converges: +0.0052, +0.0041, +0.0036, +0.0034 Ha at n_max = 3..6.
+- No paper number is affected: Paper 34's He 2^1S-2^3S entries were re-measured with the physical Hamiltonian on 2026-09-25 and name the hop figures as withdrawn.
+
+### Changed
+- `compute_he_spectrum` takes `h1_method` and passes it on; the default is unchanged (bit-identical), and the docstring now says the default is the hop model.
+- `test_triplet_converges` runs the physical Hamiltonian and asserts a variational, monotone approach at n_max = 3, 4, 5; `test_hop_model_triplet_is_not_variational` guards the docstring warning.
+
+### Open (PI)
+- Whether `compute_he_spectrum`'s default should become the physical Hamiltonian, as `AtomicSolver`'s did. The other tests in `test_he_spectrum.py` still exercise the hop model through the default.
+
 ## [v6.26.8] - 2026-11-29
 
 Speed diagnostic of the energy routes, and three fixes (PI-directed). Paper 58's /qa is shelved (PI).
