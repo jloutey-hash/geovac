@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.10] - 2026-11-29
+
+H2 explicit-r12 (Paper 12): precision diagnostic and two speed changes (PI-approved).
+
+### Finding
+- The high precision in the conditioned solve is needed; its cost was the pure-Python arithmetic. Working at 30, 40 or 50 digits costs about the same. The assembly recomputed the same few hundred one-electron moments hundreds of thousands of times.
+
+### Changed
+- `geovac/prolate_r12_mpf.py::solve_canonical_mpf` takes `backend` ('auto', 'flint', 'mpmath'). The python-flint path does the eigen-decomposition of S and the product V^T H V in compiled ball arithmetic, forms V^T H V once for all thresholds, and falls back to mpmath when flint does not import.
+- `_kern_even` and `kinetic_mixed_mpf` memoize their one-electron moments (`_ov`, `_kin`, `_kin_grad_mu0`) per call.
+
+### Measured (no profiler)
+| basis | assembly | solve | total | energy error |
+|---|---|---|---|---|
+| (2,2), n = 90 | 11.1 -> 2.8 s | 15.0 -> 0.8 s | 26 -> 3.6 s | -0.166592 mHa, unchanged |
+| (3,2), n = 160 | 33.9 -> 7.2 s | 89.4 -> 3.8 s | 123 -> 11 s | -0.078695 mHa, unchanged |
+- Assembled S and H are bit-identical to the previous ones (max difference 0). The flint energy differs from the mpmath one by 6e-15 Ha (n = 90) and 4e-15 Ha (n = 160).
+
+### Tests
+- `tests/test_speed_equivalence.py::test_r12_flint_solve_matches_mpmath_solve`. Consumers of the two modules, slow included: 16 passed.
+
 ## [v6.26.9] - 2026-11-29
 
 Diagnostic of the failing slow test `test_he_spectrum.py::TestSpectrumConvergence::test_triplet_converges` (PI-approved).

@@ -66,3 +66,20 @@ def test_fit_sto_shape_cache_returns_independent_copies():
     d1[:] = -1.0
     a2, d2, q2 = E.fit_sto_shape(0, 1, n_gauss=4)
     assert np.array_equal(a2, keep_a) and np.array_equal(d2, keep_d) and q2 == q1
+
+
+def test_r12_flint_solve_matches_mpmath_solve():
+    """prolate_r12_mpf.solve_canonical_mpf: the python-flint backend gives the
+    mpmath backend's energy, threshold and kept dimension on the (2,0) n = 18
+    explicit-r12 H2 problem (cond(S) ~ 5e8)."""
+    pytest.importorskip("flint")
+    from geovac import prolate_r12_mpf as engine
+    from geovac.prolate_r12_h2 import build_basis
+
+    basis = build_basis(2, 0, p_set=(0, 1))
+    S, H = engine.assemble_mixed(basis, 1.4011, 1.0, mpf_out=True)
+    e_m, tol_m, kept_m = engine.solve_canonical_mpf(S, H, backend="mpmath")
+    e_f, tol_f, kept_f = engine.solve_canonical_mpf(S, H, backend="flint")
+    assert abs(e_f - e_m) < 1e-12 and (tol_f, kept_f) == (tol_m, kept_m)
+    with pytest.raises(ValueError):
+        engine.solve_canonical_mpf(S, H, backend="numpy")

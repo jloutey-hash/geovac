@@ -730,6 +730,28 @@ def kinetic_mixed_mpf(basis_p, R, alpha, l_neumann=40, dps=40, to_float=True, go
         pref_odd = h6 * (2 * mp.pi) ** 2 * (2 / mp.mpf(R))     # p0p1 odd
         if godd is None:
             godd = _odd_context(basis_p, alpha, l_neumann)
+        # The one-electron moments depend only on small integer labels, and the
+        # pair loop asks for the same ones many thousands of times: memoize.
+        _memo: dict = {}
+
+        def ov(p_: int, q_: int):
+            key = ("o", p_, q_)
+            if key not in _memo:
+                _memo[key] = pr._ov(p_, q_, 0, A)
+            return _memo[key]
+
+        def kin1(ja_: int, la_: int, jb_: int, lb_: int):
+            key = ("k", ja_, la_, jb_, lb_)
+            if key not in _memo:
+                _memo[key] = pr._kin(ja_, la_, jb_, lb_, 0, alpha, A)
+            return _memo[key]
+
+        def kgrad(ja_: int, la_: int, jb_: int, lb_: int, d_: int, e_: int):
+            key = ("g", ja_, la_, jb_, lb_, d_, e_)
+            if key not in _memo:
+                _memo[key] = _kin_grad_mu0(ja_, la_, jb_, lb_, alpha, A, d_, e_)
+            return _memo[key]
+
         n = len(basis_p)
         T = np.empty((n, n), object)
         for i in range(n):
@@ -740,23 +762,23 @@ def kinetic_mixed_mpf(basis_p, R, alpha, l_neumann=40, dps=40, to_float=True, go
                 if P == 0:
                     ja, la, ka, ma = bi.j, bi.l, bi.k, bi.m
                     jb, lb, kb, mb = bj.j, bj.l, bj.k, bj.m
-                    k1, _ = pr._kin(ja, la, jb, lb, 0, alpha, A)
-                    k2, _ = pr._kin(ka, ma, kb, mb, 0, alpha, A)
-                    o1 = pr._ov(ja + jb, la + lb, 0, A)
-                    o2 = pr._ov(ka + kb, ma + mb, 0, A)
+                    k1, _ = kin1(ja, la, jb, lb)
+                    k2, _ = kin1(ka, ma, kb, mb)
+                    o1 = ov(ja + jb, la + lb)
+                    o2 = ov(ka + kb, ma + mb)
                     val = pref_T00 * cc * (k1 * o2 + o1 * k2)
                 elif P == 2:
                     ja, la, ka, ma = bi.j, bi.l, bi.k, bi.m
                     jb, lb, kb, mb = bj.j, bj.l, bj.k, bj.m
                     KG = mp.mpf(0)
                     for (co, d1, e1, d2, e2) in A_TERMS:
-                        k1 = _kin_grad_mu0(ja, la, jb, lb, alpha, A, d1, e1)
-                        o2 = pr._ov(ka + kb + d2, ma + mb + e2, 0, A)
-                        o1 = pr._ov(ja + jb + d1, la + lb + e1, 0, A)
-                        k2 = _kin_grad_mu0(ka, ma, kb, mb, alpha, A, d2, e2)
+                        k1 = kgrad(ja, la, jb, lb, d1, e1)
+                        o2 = ov(ka + kb + d2, ma + mb + e2)
+                        o1 = ov(ja + jb + d1, la + lb + e1)
+                        k2 = kgrad(ka, ma, kb, mb, d2, e2)
                         KG += co * (k1 * o2 + o1 * k2)
                     KG *= pref_T * cc
-                    OV = h6 * cc * pr._ov(ja + jb, la + lb, 0, A) * pr._ov(ka + kb, ma + mb, 0, A)
+                    OV = h6 * cc * ov(ja + jb, la + lb) * ov(ka + kb, ma + mb)
                     val = hR2 * KG - 2 * OV
                 else:   # P == 1, odd: u = p0 fn, v = p1 fn
                     (bu, bv) = (bi, bj) if ppi == 0 else (bj, bi)
@@ -839,17 +861,27 @@ def _kern_even(basis_g, R, alpha, power, dps=40):
         cc = 4 * mp.pi ** 2
         n = len(basis_g)
         M = np.empty((n, n), object)
+        # pr._ov(p, q, 0, A) depends only on the two integer powers, and the pair
+        # loop asks for the same few hundred (p, q) many thousands of times.
+        ov_memo: dict = {}
+
+        def ov(p_: int, q_: int):
+            key = (p_, q_)
+            if key not in ov_memo:
+                ov_memo[key] = pr._ov(p_, q_, 0, A)
+            return ov_memo[key]
+
         for i in range(n):
             bi = basis_g[i]
             for jj in range(i, n):
                 bj = basis_g[jj]
                 j1, k1, l1, m1 = bi.j + bj.j, bi.k + bj.k, bi.l + bj.l, bi.m + bj.m
                 if power == 0:
-                    val = h6 * cc * pr._ov(j1, l1, 0, A) * pr._ov(k1, m1, 0, A)
+                    val = h6 * cc * ov(j1, l1) * ov(k1, m1)
                 else:  # power == 2
                     acc = mp.mpf(0)
                     for (co, d1, e1, d2, e2) in A_TERMS:
-                        acc += co * pr._ov(j1 + d1, l1 + e1, 0, A) * pr._ov(k1 + d2, m1 + e2, 0, A)
+                        acc += co * ov(j1 + d1, l1 + e1) * ov(k1 + d2, m1 + e2)
                     val = h6 * hR2 * cc * acc
                 M[i, jj] = M[jj, i] = val
         return M
@@ -910,14 +942,70 @@ def assemble_mixed(basis_p: Sequence[Tuple[Any, int]], R: float, alpha: float, l
         return _tofloat(S), _tofloat(H)
 
 
+def _solve_canonical_flint(S: Any, H: Any, dps: int,
+                           thresholds: Sequence[float]
+                           ) -> Optional[Tuple[Any, float, int]]:
+    """The same canonical orthogonalization as the mpmath path, with the
+    high-precision eigen-decomposition of S and the product V^T H V done by
+    python-flint (compiled ball arithmetic).  V^T H V is formed once and each
+    threshold selects and scales a sub-block of it."""
+    import flint
+    n = S.shape[0]
+    old = flint.ctx.dps
+    flint.ctx.dps = dps
+    try:
+        def to_arb(M: Any) -> Any:
+            return flint.arb_mat(n, n, [flint.arb(mp.nstr(M[i, j], dps + 5))
+                                        for i in range(n) for j in range(n)])
+        Sa, Ha = to_arb(S), to_arb(H)
+        vals, vecs = flint.acb_mat(Sa).eig(right=True, algorithm="approx")
+        V = flint.arb_mat(n, n, [vecs[i, j].real for i in range(n) for j in range(n)])
+        sval = np.array([float(v.real.mid()) for v in vals])
+        Y = (V.transpose() * Ha * V).tolist()
+        G = (V.transpose() * V).tolist()
+        Yf = np.array([[float(Y[i][j].mid()) for j in range(n)] for i in range(n)])
+        norm2 = np.array([float(G[k][k].mid()) for k in range(n)])
+    finally:
+        flint.ctx.dps = old
+    order = np.argsort(sval)
+    smax = sval[order[-1]]
+    best = None
+    for tol in thresholds:
+        idx = [int(k) for k in order if sval[k] > tol * smax]
+        if not idx:
+            continue
+        scale = 1.0 / np.sqrt(sval[idx] * norm2[idx])
+        Hof = Yf[np.ix_(idx, idx)] * scale[:, None] * scale[None, :]
+        Hof = 0.5 * (Hof + Hof.T)
+        e = float(np.linalg.eigvalsh(Hof)[0])
+        if best is None or e < best[0]:
+            best = (e, tol, len(idx))
+    return best
+
+
 def solve_canonical_mpf(S: Any, H: Any, dps: int = 50,
-                        thresholds: Sequence[float] = (1e-20, 1e-18, 1e-16, 1e-14, 1e-12)
+                        thresholds: Sequence[float] = (1e-20, 1e-18, 1e-16, 1e-14, 1e-12),
+                        backend: str = "auto",
                         ) -> Optional[Tuple[Any, float, int]]:
     """mpf canonical-orthogonalization eigensolve of the generalized problem
     (S, H are mpf object ndarrays).  Diagonalize S in mpf, drop directions below
     tol*max, form H_o = X^T H X in the retained subspace, mp.eigsy -> lowest E.
     Returns (E_min, tol, kept).  This is the wall-breaker: the float64 downcast
-    of an ill-conditioned S loses the correlation energy; mpf does not."""
+    of an ill-conditioned S loses the correlation energy; mpf does not.
+
+    ``backend``: ``'mpmath'`` is the original pure-Python path; ``'flint'`` does
+    the same algebra in python-flint (measured 2026-11-29: same energy to 1e-14
+    Ha, the solve 89 s -> a few seconds at n = 160); ``'auto'`` uses flint when
+    it imports and mpmath otherwise."""
+    if backend not in ("auto", "flint", "mpmath"):
+        raise ValueError(f"backend must be 'auto', 'flint' or 'mpmath', got {backend!r}")
+    if backend != "mpmath":
+        try:
+            import flint  # noqa: F401
+            return _solve_canonical_flint(S, H, dps, thresholds)
+        except ImportError:
+            if backend == "flint":
+                raise
     with mp.workdps(dps):
         n = S.shape[0]
         Smp = mp.matrix([[S[i, j] for j in range(n)] for i in range(n)])
