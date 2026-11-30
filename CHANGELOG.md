@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.0] - 2026-11-30
+
+`/qa` loop tightened after a cost measurement (PI-approved, all six changes; MINOR: a `/qa` skill change).
+
+### Measured (`debug/qa/qa_cost_2026_11_30.md`, scripts in `debug/qa/qa_cost_2026_11_30/`)
+- Paper 58 runs 4, 5, 6 cost about 42M, 41M and 25M input-equivalent tokens (subagents plus PM session); runs 1-6 together about 200M with no verdict. Per-run cost is not above earlier runs (Paper 63 run 3: 50M); the number of restarts is what rose.
+- L1 rounds took 57-79% of subagent spend, ~2.7M a round: lens reads ~55%, Sonnet locate agents ~25%, diff check + consequence reader ~20%. The eight zero rounds of runs 4-6 cost ~22M and every one of those runs then failed at L5.
+- L5 claim-family searches found defects at about half the cost per finding of L1 rounds (indicative; the pools differ).
+
+### Changed (`.claude/commands/qa.md`, `.claude/workflows/qa-round.js`)
+1. L1 lenses read a `read_scope` (summary surfaces, edited units, units whose claims an edit touched); units read clean twice and unedited are settled. Whole-paper reads only in round 1 of a target's first run and in the FULL.
+2. The per-lens Sonnet locate agents are removed; the PM locates quotes at verification.
+3. One zero round is clean when it covered every edited unit and the previous round had zero fix-introduced LARGE.
+4. The consequence reader runs only on diffs that move a claim's scope, a number, or a title/abstract/theorem/summary surface.
+5. A second L5 that finds only pre-existing OWNER-LARGEs no longer ends the run: fix, diff check + consequence reader, one scoped claim-family re-check; clean reaches the verdict (RESEARCH-GRADE possible, PASS still needs a clean FULL).
+6. A run after an L5-only off-ramp, on an unchanged paper, runs the gates and starts at L5.
+- Prediction on record: the next Paper 58 run reaches a verdict for under 20M tokens total; if not, these changes are re-examined.
+
 ## [v6.26.13] - 2026-11-30
 
 `/qa paper_58` loop run 6 = OFF-RAMP 3 (second L5 failure). No verdict.

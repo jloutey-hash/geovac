@@ -1,16 +1,15 @@
 export const meta = {
   name: 'qa-round',
-  description: 'One /qa L1 round: three lens reviewers read the owner paper in parallel, findings located; or a diff check of the PM fixes',
+  description: 'One /qa L1 round: three lens reviewers read the owner paper (or its read scope) in parallel; or a diff check of the PM fixes',
   whenToUse: 'Called by /qa loop mode. args.mode = "round" (L1 read) or "diffcheck" (after the PM applies a round of fixes). The PM still verifies and fixes in the main session.',
   phases: [
-    { title: 'Read', detail: 'three fresh Opus claims-reviewers, one lens each, whole paper' },
-    { title: 'Locate', detail: 'one batched Sonnet lookup per lens: confirm quotes, attach paragraph and cited backing (no judgment)', model: 'sonnet' },
+    { title: 'Read', detail: 'three fresh Opus claims-reviewers, one lens each, whole paper or args.read_scope' },
     { title: 'Diffcheck', detail: 'fresh Sonnet claims-reviewer on the fix diff only', model: 'sonnet' },
     { title: 'Consequence', detail: 'fresh Opus claims-reviewer: whole paper + synthesis, traces each edit to the sentences it affects', model: 'opus' },
   ],
 }
 
-// args: { mode, paper, criteria, inventory?, edited_loci?: [str], queued?: [str], diff?: path, round?: n,
+// args: { mode, paper, criteria, inventory?, edited_loci?: [str], queued?: [str], read_scope?: [str], diff?: path, round?: n,
 //         synthesis?: path, consequence?: false (diffcheck mode: skip the whole-paper consequence reader) }
 const A = args || {}
 if (!A.paper) throw new Error('args.paper is required')
@@ -35,18 +34,6 @@ const FINDINGS = {
     },
   },
   required: ['findings'],
-}
-
-const LOCATED = {
-  type: 'object',
-  properties: {
-    found: { type: 'boolean' },
-    line: { type: 'integer' },
-    paragraph: { type: 'string' },
-    backing_excerpt: { type: 'string', description: 'verbatim text of the cited backing locus, or "" if NONE / not found' },
-    note: { type: 'string' },
-  },
-  required: ['found', 'line', 'paragraph', 'backing_excerpt', 'note'],
 }
 
 const DIFFCHECK = {
@@ -76,7 +63,10 @@ const COMMON = [
   A.inventory ? `Claim inventory with source notes for prior-art sentences: ${A.inventory}.` : '',
   A.edited_loci && A.edited_loci.length ? `Loci the loop has edited so far (weight these): ${A.edited_loci.join('; ')}.` : '',
   A.queued && A.queued.length ? `Claims already queued for test building (do not re-report): ${A.queued.join('; ')}.` : '',
-  'Read the WHOLE paper in full (chunk by section if needed). You are not shown any earlier round. Report OWNER-LARGE (a load-bearing sentence that claims more than its backing, or contradicts the paper), OWNER-SMALL, and UNBACKED (no derivation, test or citation). Quote verbatim. Do not propose rewrites. Return an empty list if you find nothing in your lens; do not pad.',
+  A.read_scope && A.read_scope.length
+    ? `READ SCOPE (v6.27.0): read in full only these parts of the paper: ${A.read_scope.join('; ')}. The rest is settled (read clean twice, unedited since); open it only to check a backing these parts rely on, and do not report findings located in it. You are not shown any earlier round.`
+    : 'Read the WHOLE paper in full (chunk by section if needed). You are not shown any earlier round.',
+  ' Report OWNER-LARGE (a load-bearing sentence that claims more than its backing, or contradicts the paper), OWNER-SMALL, and UNBACKED (no derivation, test or citation). Quote verbatim. Do not propose rewrites. Return an empty list if you find nothing in your lens; do not pad.',
 ].filter(Boolean).join('\n')
 
 const LENSES = [
@@ -86,42 +76,25 @@ const LENSES = [
 ]
 
 if ((A.mode || 'round') === 'round') {
-  const all = await pipeline(
-    LENSES,
-    lens => agent(`${COMMON}\n\n${lens.text}`, {
+  // v6.27.0: no separate Sonnet locate agents (about 25% of a round's cost). Reviewers give the line;
+  // the PM opens every quote at verification and greps any that does not match verbatim
+  // (a markup variant such as \textsc{GeoVac} can defeat a verbatim match: never drop such a finding).
+  const all = await parallel(LENSES.map(lens => async () => {
+    const res = await agent(`${COMMON}\n\n${lens.text}`, {
       label: `read:${lens.key}`, phase: 'Read', agentType: 'claims-reviewer', schema: FINDINGS,
-    }),
-    // One batched Sonnet lookup per lens (round 1 of P58 run 2 used one agent per finding: 44 agents).
-    async (res, lens) => {
-      const fs = (res && res.findings) || []
-      if (!fs.length) return []
-      const list = fs.map((f, i) => `[${i}] near line ${f.line}; backing named: "${f.backing}"\nQUOTE: ${f.quote}`).join('\n\n')
-      const out = await agent(
-        `Mechanical lookup, no judgment of merit. In ${A.paper}, find each quote below (it may be off by whitespace or line wrap). ` +
-        'For each, in the same order, return found=false if it is not in the file; otherwise its actual line, the full paragraph containing it verbatim, and the verbatim text of the backing it names if that is a locus you can find in the paper or the repo (equation, theorem, test function, bibitem), else "".\n\n' + list,
-        { label: `locate:${lens.key}`, phase: 'Locate', model: 'sonnet', effort: 'low',
-          schema: { type: 'object', properties: { items: { type: 'array', items: LOCATED } }, required: ['items'] } },
-      )
-      const items = (out && out.items) || []
-      return fs.map((f, i) => ({ ...f, lens: lens.key, loc: items[i] || null }))
-    },
-  )
-  const flat = all.filter(Boolean).flat().filter(Boolean)
-  // A quote not found is KEPT and flagged, never discarded: in P58 run 2 round 6 a real finding was
-  // "not found" only because the paper writes \textsc{GeoVac}.  The PM verifies it like any other.
-  const dropped = flat.filter(f => !f.loc || !f.loc.found)
-  for (const f of dropped) f.loc = { found: false, line: f.line, paragraph: '', backing_excerpt: '', note: (f.loc && f.loc.note) || 'lookup failed' }
-  const kept = flat
+    })
+    return ((res && res.findings) || []).map(f => ({ ...f, lens: lens.key }))
+  }))
+  const flat = all.filter(Boolean).flat()
   // Merge across lenses by line (within 2 lines) — plain code; keep every lens's reason.
   const merged = []
-  for (const f of kept.sort((a, b) => a.loc.line - b.loc.line)) {
-    const m = merged.find(x => Math.abs(x.line - f.loc.line) <= 2)
+  for (const f of flat.sort((a, b) => a.line - b.line)) {
+    const m = merged.find(x => Math.abs(x.line - f.line) <= 2)
     if (m) { m.lenses.push(f.lens); m.reasons.push(`[${f.lens}/${f.severity}/${f.klass}] ${f.why}`); if (f.severity === 'OWNER-LARGE') m.severity = 'OWNER-LARGE' }
-    else merged.push({ line: f.loc.line, quote: f.quote, severity: f.severity, lenses: [f.lens], reasons: [`[${f.lens}/${f.severity}/${f.klass}] ${f.why}`], backing: f.backing, paragraph: f.loc.paragraph, backing_excerpt: f.loc.backing_excerpt })
+    else merged.push({ line: f.line, quote: f.quote, severity: f.severity, lenses: [f.lens], reasons: [`[${f.lens}/${f.severity}/${f.klass}] ${f.why}`], backing: f.backing })
   }
-  if (dropped.length) log(`${dropped.length} finding(s) not located verbatim: kept and flagged (result.unlocated); verify by hand`)
   log(`round ${A.round || '?'}: ${merged.length} merged findings, ${merged.filter(m => m.severity === 'OWNER-LARGE').length} claimed OWNER-LARGE (unverified)`)
-  return { mode: 'round', round: A.round || null, findings: merged, unlocated: dropped.map(d => ({ lens: d.lens, line: d.line, severity: d.severity, quote: d.quote, note: d.loc.note })) }
+  return { mode: 'round', round: A.round || null, findings: merged }
 }
 
 const CONSEQ = {
