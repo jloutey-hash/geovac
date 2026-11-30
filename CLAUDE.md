@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.26.10 (November 29, 2026)
+**Version:** v6.26.11 (November 29, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **He spectrum default = physical Hamiltonian; H2 r12 is not at a plateau (2026-11-29, v6.26.11, PI-approved):** (4,4) n=650 reaches 0.0445 mHa below the printed 0.053; paper unchanged pending PI. CHANGELOG v6.26.11.
 - **H2 explicit-r12 route about 11x faster (2026-11-29, v6.26.10, PI-approved diagnostic):** n = 160 total 123 -> 11 s; matrices bit-identical, energy to 1e-14; the precision was needed, the pure-Python arithmetic was not. CHANGELOG v6.26.10.
 - **He triplet convergence test ran the retired hop model (2026-11-29, v6.26.9, PI-approved diagnostic):** repointed to the physical Hamiltonian (variational, converging); no paper number affected. CHANGELOG v6.26.9.
 - **Speed diagnostic + three fixes (2026-11-29, v6.26.8, PI-directed):** time goes to bookkeeping, not integrals; balanced LiH n_max=3 build 525 -> 207 s, water point 22.8 -> 12.5 s, He 143 -> 97 s; results unchanged to 1e-10. CHANGELOG v6.26.8.

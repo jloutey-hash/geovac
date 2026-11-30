@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.11] - 2026-11-29
+
+Open items from the speed work (PI-approved recommendations).
+
+### Changed
+- **`casimir_ci.compute_he_spectrum` defaults to helium's physical Hamiltonian** (`h1_method='exact'`). The legacy hop-augmented model, retired as a description of helium on 2026-09-25, is still available with `h1_method='hybrid'`. Two tests that pinned hop-model values (`test_he_spectrum.py::test_ground_state_error_reasonable`, `test_casimir_ci.py::test_compute_he_spectrum_subblock_ss_ground_state`) now request it explicitly; the physical values there are 2.09% and -2.83945 Ha at n_max = 3, above the HF limit. No paper, claim-matrix row or README line cites either pin or the old default. Helium test files: 124 and 180 passed.
+
+### Measured
+- **H2 explicit-r12 (Paper 12) does not plateau at n = 416.** `debug/h2_r12_plateau_check.py`, R = 1.4011, alpha = 1.0, p in {0, 1}, data `debug/data/h2_r12_plateau_check.json`:
+
+| basis | n | error vs exact | kept |
+|---|---|---|---|
+| (3,4) | 416 | 0.05355 mHa (reproduces the registry) | 416 |
+| (3,5) | 576 | 0.05293 mHa | 576 |
+| (4,4) | 650 | 0.04454 mHa | 643 |
+
+  - Variational (above exact) at every rung. The (4,4) energy is identical to 1e-11 mHa with assembly at 40 and 60 digits and the solve at 50 and 70 digits.
+  - Angular functions alone add little (0.6 uHa); a radial power with them takes 17% off the residual.
+  - The registry provenance "PLATEAUS here ... microhartree needs r12 powers p >= 2" is corrected. Paper 12's printed 0.053 mHa at (3,4) stays true and unchanged; whether to raise the headline to the (4,4) value is the PI's.
+
+### Records
+- `debug/data/speed_diag/` and `debug/data/speed_diag_before/`: the per-route profiles behind v6.26.8.
+
 ## [v6.26.10] - 2026-11-29
 
 H2 explicit-r12 (Paper 12): precision diagnostic and two speed changes (PI-approved).

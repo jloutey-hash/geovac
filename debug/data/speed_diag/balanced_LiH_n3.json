@@ -1,0 +1,210 @@
+{
+ "route": "balanced_LiH_n3",
+ "wall_s": 206.722,
+ "result": {
+  "max_n": 3,
+  "Q": 84,
+  "N_pauli": 127855,
+  "keys": [
+   "M",
+   "N_pauli",
+   "N_pauli_composed",
+   "Q",
+   "blocks",
+   "cross_block_eri_count",
+   "cross_block_h1_info",
+   "cross_vne_count",
+   "cross_vne_details",
+   "eri",
+   "fermion_op",
+   "h1",
+   "h1_balanced",
+   "h1_cross_block"
+  ]
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:116:_simplify",
+   "calls": 5756127,
+   "own_s": 55.226,
+   "cum_s": 131.291
+  },
+  {
+   "where": "~:0:<built-in method builtins.sorted>",
+   "calls": 5570132,
+   "own_s": 43.246,
+   "cum_s": 64.722
+  },
+  {
+   "where": "geovac/measurement_grouping.py:143:qwc_groups",
+   "calls": 2,
+   "own_s": 27.327,
+   "cum_s": 47.146
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:121:<lambda>",
+   "calls": 398061452,
+   "own_s": 21.397,
+   "cum_s": 21.397
+  },
+  {
+   "where": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+   "calls": 589087,
+   "own_s": 17.13,
+   "cum_s": 17.13
+  },
+  {
+   "where": "~:0:<method 'append' of 'list' objects>",
+   "calls": 136249285,
+   "own_s": 11.604,
+   "cum_s": 11.604
+  },
+  {
+   "where": "openfermion/ops/operators/symbolic_operator.py:354:__imul__",
+   "calls": 773168,
+   "own_s": 8.077,
+   "cum_s": 139.535
+  },
+  {
+   "where": "geovac/cross_block_mp2.py:51:_compute_rk_integrals_cross",
+   "calls": 2,
+   "own_s": 3.224,
+   "cum_s": 4.826
+  },
+  {
+   "where": "geovac/qubit_encoding.py:287:build_fermion_op_from_integrals",
+   "calls": 3,
+   "own_s": 3.066,
+   "cum_s": 3.905
+  },
+  {
+   "where": "openfermion/ops/operators/symbolic_operator.py:421:__iadd__",
+   "calls": 194063,
+   "own_s": 2.277,
+   "cum_s": 5.266
+  },
+  {
+   "where": "~:0:<method 'get' of 'dict' objects>",
+   "calls": 2978234,
+   "own_s": 1.455,
+   "cum_s": 1.455
+  },
+  {
+   "where": "~:0:<built-in method builtins.abs>",
+   "calls": 12591372,
+   "own_s": 1.129,
+   "cum_s": 1.129
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:132:<lambda>",
+   "calls": 1,
+   "own_s": 0.041,
+   "cum_s": 206.722
+  },
+  {
+   "where": "debug/speed_diag_profile.py:80:_balanced_lih",
+   "calls": 1,
+   "own_s": 0.034,
+   "cum_s": 206.681
+  },
+  {
+   "where": "geovac/balanced_coupled.py:411:build_balanced_hamiltonian",
+   "calls": 1,
+   "own_s": 0.055,
+   "cum_s": 202.476
+  },
+  {
+   "where": "openfermion/transforms/opconversions/jordan_wigner.py:22:jordan_wigner",
+   "calls": 3,
+   "own_s": 0.001,
+   "cum_s": 146.192
+  },
+  {
+   "where": "openfermion/transforms/opconversions/jordan_wigner.py:61:_jordan_wigner_fermion_operator",
+   "calls": 3,
+   "own_s": 0.896,
+   "cum_s": 146.191
+  },
+  {
+   "where": "openfermion/ops/operators/symbolic_operator.py:354:__imul__",
+   "calls": 773168,
+   "own_s": 8.077,
+   "cum_s": 139.535
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:116:_simplify",
+   "calls": 5756127,
+   "own_s": 55.226,
+   "cum_s": 131.291
+  },
+  {
+   "where": "geovac/composed_qubit.py:575:build_composed_hamiltonian",
+   "calls": 2,
+   "own_s": 0.06,
+   "cum_s": 69.153
+  },
+  {
+   "where": "~:0:<built-in method builtins.sorted>",
+   "calls": 5570132,
+   "own_s": 43.246,
+   "cum_s": 64.722
+  },
+  {
+   "where": "geovac/measurement_grouping.py:143:qwc_groups",
+   "calls": 2,
+   "own_s": 27.327,
+   "cum_s": 47.146
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:121:<lambda>",
+   "calls": 398061452,
+   "own_s": 21.397,
+   "cum_s": 21.397
+  },
+  {
+   "where": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+   "calls": 589087,
+   "own_s": 17.13,
+   "cum_s": 17.13
+  },
+  {
+   "where": "~:0:<method 'any' of 'numpy.ndarray' objects>",
+   "calls": 169992,
+   "own_s": 0.39,
+   "cum_s": 16.816
+  },
+  {
+   "where": "numpy/_core/_methods.py:55:_any",
+   "calls": 169992,
+   "own_s": 0.073,
+   "cum_s": 16.425
+  },
+  {
+   "where": "~:0:<method 'append' of 'list' objects>",
+   "calls": 136249285,
+   "own_s": 11.604,
+   "cum_s": 11.604
+  },
+  {
+   "where": "openfermion/ops/operators/symbolic_operator.py:421:__iadd__",
+   "calls": 194063,
+   "own_s": 2.277,
+   "cum_s": 5.266
+  },
+  {
+   "where": "geovac/cross_block_mp2.py:174:compute_cross_block_eri",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 4.851
+  },
+  {
+   "where": "geovac/cross_block_mp2.py:262:_compute_cross_eri_pair",
+   "calls": 2,
+   "own_s": 0.018,
+   "cum_s": 4.851
+  }
+ ]
+}

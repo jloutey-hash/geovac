@@ -1022,8 +1022,10 @@ class TestSubblockMisc:
         """compute_he_spectrum with subblock=(0,0) gives sensible 1¹S ground state.
 
         The ss-block at n_max=3 reproduces the sprint's E(1¹S) = -2.88958 Ha.
+        That sprint value is the legacy hop-augmented model, so it is requested
+        explicitly (the default became the physical Hamiltonian, 2026-11-29).
         """
-        result = compute_he_spectrum(n_max=3, subblock=(0, 0))
+        result = compute_he_spectrum(n_max=3, subblock=(0, 0), h1_method='hybrid')
         assert '1_1S' in result['states']
         E_1S = result['states']['1_1S']['energy']
         # Sprint reference at n_max=3: -2.88957801 Ha

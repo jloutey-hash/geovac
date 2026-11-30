@@ -1452,9 +1452,13 @@ MEASURED = {
                    "mHa in the same coordinates, with EXACT algebraic integrals. "
                    "Verified: monotone from ABOVE over (2,0)->(2,2)->(3,2), "
                    "-20.66 -> -0.167 -> -0.079 mHa; block engine validated vs "
-                   "quadrature to 1.4e-4. PLATEAUS here: p<=1 single-alpha space "
-                   "near-spanned (cond 1e19); alpha not the lever (scan optimum "
-                   "~1.0-1.2, a=1.40 HURTS); microhartree needs r12 powers p>=2",
+                   "quadrature to 1.4e-4. alpha not the lever (scan optimum "
+                   "~1.0-1.2, a=1.40 HURTS). NOT a plateau (re-measured "
+                   "2026-11-29, debug/h2_r12_plateau_check.py): (3,4) n=416 "
+                   "reproduced at 0.05355; (3,5) n=576 0.05293 (angular alone "
+                   "~0.6 uHa); (4,4) n=650 0.04454 mHa, 643/650 kept, identical "
+                   "to 1e-11 mHa at assembly dps 40/60 and solve dps 50/70. "
+                   "The printed value stays the (3,4) one; raising it is a PI call",
         aliases={0.0528: "best point, (4,3) n=400 mpf",
                  0.0535: "(3,4) n=416, all vectors kept"}),
     "p12_r12_heh_err_mha": dict(

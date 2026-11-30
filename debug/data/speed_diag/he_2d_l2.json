@@ -1,0 +1,190 @@
+{
+ "route": "he_2d_l2",
+ "wall_s": 1.204,
+ "result": null,
+ "error": "TypeError: float() argument must be a string or a real number, not 'list'",
+ "top_own": [
+  {
+   "where": "scipy/linalg/_decomp.py:284:eigh",
+   "calls": 1,
+   "own_s": 0.225,
+   "cum_s": 0.227
+  },
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 554,
+   "own_s": 0.223,
+   "cum_s": 0.223
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 2326,
+   "own_s": 0.118,
+   "cum_s": 0.118
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 60,
+   "own_s": 0.059,
+   "cum_s": 0.059
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 89,
+   "own_s": 0.045,
+   "cum_s": 0.047
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 514,
+   "own_s": 0.038,
+   "cum_s": 0.038
+  },
+  {
+   "where": "~:0:<built-in method _wmi.exec_query>",
+   "calls": 2,
+   "own_s": 0.03,
+   "cum_s": 0.03
+  },
+  {
+   "where": "~:0:<method 'read' of '_io.BufferedReader' objects>",
+   "calls": 534,
+   "own_s": 0.021,
+   "cum_s": 0.021
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:101:_path_join",
+   "calls": 3903,
+   "own_s": 0.02,
+   "cum_s": 0.028
+  },
+  {
+   "where": "~:0:<built-in method _imp.exec_dynamic>",
+   "calls": 89,
+   "own_s": 0.019,
+   "cum_s": 0.083
+  },
+  {
+   "where": "C:/Python314/Lib/re/_compiler.py:39:_compile",
+   "calls": 1269,
+   "own_s": 0.01,
+   "cum_s": 0.018
+  },
+  {
+   "where": "C:/Python314/Lib/inspect.py:789:cleandoc",
+   "calls": 526,
+   "own_s": 0.01,
+   "cum_s": 0.018
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:106:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 1.204
+  },
+  {
+   "where": "debug/speed_diag_profile.py:46:_he_2d",
+   "calls": 1,
+   "own_s": 0.001,
+   "cum_s": 1.204
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 659,
+   "own_s": 0.003,
+   "cum_s": 0.952
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 657,
+   "own_s": 0.003,
+   "cum_s": 0.952
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 641,
+   "own_s": 0.002,
+   "cum_s": 0.951
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 2096,
+   "own_s": 0.003,
+   "cum_s": 0.951
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 534,
+   "own_s": 0.001,
+   "cum_s": 0.951
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 558,
+   "own_s": 0.009,
+   "cum_s": 0.949
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 1054,
+   "own_s": 0.001,
+   "cum_s": 0.768
+  },
+  {
+   "where": "geovac/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.676
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 552,
+   "own_s": 0.001,
+   "cum_s": 0.573
+  },
+  {
+   "where": "geovac/lattice.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.544
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:829:get_code",
+   "calls": 534,
+   "own_s": 0.005,
+   "cum_s": 0.407
+  },
+  {
+   "where": "scipy/sparse/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.365
+  },
+  {
+   "where": "scipy/sparse/_base.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.333
+  },
+  {
+   "where": "scipy/sparse/_sputils.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.33
+  },
+  {
+   "where": "scipy/_lib/_util.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.329
+  },
+  {
+   "where": "scipy/_lib/_array_api.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.327
+  }
+ ]
+}

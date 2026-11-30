@@ -1,0 +1,194 @@
+{
+ "route": "water_M19_rhf_point",
+ "wall_s": 29.807,
+ "result": {
+  "M": 19,
+  "E": -75.81169401426853,
+  "phase_point_s": 22.77474180003628
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "geovac/noci_engine.py:94:boys",
+   "calls": 65275,
+   "own_s": 14.101,
+   "cum_s": 14.101
+  },
+  {
+   "where": "geovac/noci_engine.py:440:basis_mat",
+   "calls": 7579,
+   "own_s": 3.456,
+   "cum_s": 3.456
+  },
+  {
+   "where": "geovac/noci_engine.py:217:eri_md",
+   "calls": 18145,
+   "own_s": 2.161,
+   "cum_s": 22.455
+  },
+  {
+   "where": "geovac/noci_engine.py:444:resid",
+   "calls": 7574,
+   "own_s": 1.78,
+   "cum_s": 5.644
+  },
+  {
+   "where": "geovac/noci_engine.py:105:R",
+   "calls": 364943,
+   "own_s": 1.761,
+   "cum_s": 1.761
+  },
+  {
+   "where": "geovac/noci_engine.py:71:_E",
+   "calls": 524231,
+   "own_s": 1.411,
+   "cum_s": 1.411
+  },
+  {
+   "where": "numpy/lib/_stride_tricks_impl.py:373:_broadcast_to",
+   "calls": 74518,
+   "own_s": 0.512,
+   "cum_s": 0.636
+  },
+  {
+   "where": "geovac/noci_engine.py:130:__init__",
+   "calls": 37259,
+   "own_s": 0.479,
+   "cum_s": 1.919
+  },
+  {
+   "where": "geovac/noci_engine.py:98:_R_hermite",
+   "calls": 18715,
+   "own_s": 0.424,
+   "cum_s": 16.286
+  },
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 598,
+   "own_s": 0.266,
+   "cum_s": 0.266
+  },
+  {
+   "where": "geovac/noci_engine.py:157:hermite_components",
+   "calls": 36860,
+   "own_s": 0.241,
+   "cum_s": 1.776
+  },
+  {
+   "where": "numpy/lib/_function_base_impl.py:5050:meshgrid",
+   "calls": 37259,
+   "own_s": 0.213,
+   "cum_s": 1.215
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:128:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 29.807
+  },
+  {
+   "where": "debug/speed_diag_profile.py:59:_water_m19",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 29.807
+  },
+  {
+   "where": "tests/test_paper58_polyatomic_scope.py:93:total",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 22.775
+  },
+  {
+   "where": "geovac/noci_engine.py:241:integral_set_md",
+   "calls": 1,
+   "own_s": 0.126,
+   "cum_s": 22.747
+  },
+  {
+   "where": "geovac/noci_engine.py:217:eri_md",
+   "calls": 18145,
+   "own_s": 2.161,
+   "cum_s": 22.455
+  },
+  {
+   "where": "geovac/noci_engine.py:98:_R_hermite",
+   "calls": 18715,
+   "own_s": 0.424,
+   "cum_s": 16.286
+  },
+  {
+   "where": "geovac/noci_engine.py:94:boys",
+   "calls": 65275,
+   "own_s": 14.101,
+   "cum_s": 14.101
+  },
+  {
+   "where": "geovac/noci_engine.py:427:fit_sto_shape",
+   "calls": 5,
+   "own_s": 0.004,
+   "cum_s": 6.069
+  },
+  {
+   "where": "scipy/optimize/_minimize.py:54:minimize",
+   "calls": 5,
+   "own_s": 0.0,
+   "cum_s": 5.895
+  },
+  {
+   "where": "scipy/optimize/_optimize.py:700:_minimize_neldermead",
+   "calls": 5,
+   "own_s": 0.111,
+   "cum_s": 5.894
+  },
+  {
+   "where": "scipy/optimize/_optimize.py:555:function_wrapper",
+   "calls": 7574,
+   "own_s": 0.028,
+   "cum_s": 5.69
+  },
+  {
+   "where": "geovac/noci_engine.py:444:resid",
+   "calls": 7574,
+   "own_s": 1.78,
+   "cum_s": 5.644
+  },
+  {
+   "where": "geovac/noci_engine.py:440:basis_mat",
+   "calls": 7579,
+   "own_s": 3.456,
+   "cum_s": 3.456
+  },
+  {
+   "where": "geovac/noci_engine.py:130:__init__",
+   "calls": 37259,
+   "own_s": 0.479,
+   "cum_s": 1.919
+  },
+  {
+   "where": "geovac/noci_engine.py:157:hermite_components",
+   "calls": 36860,
+   "own_s": 0.241,
+   "cum_s": 1.776
+  },
+  {
+   "where": "geovac/noci_engine.py:105:R",
+   "calls": 364943,
+   "own_s": 1.761,
+   "cum_s": 1.761
+  },
+  {
+   "where": "geovac/noci_engine.py:143:E_dim",
+   "calls": 216116,
+   "own_s": 0.138,
+   "cum_s": 1.52
+  },
+  {
+   "where": "geovac/noci_engine.py:71:_E",
+   "calls": 524231,
+   "own_s": 1.411,
+   "cum_s": 1.411
+  }
+ ]
+}

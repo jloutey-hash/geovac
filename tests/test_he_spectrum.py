@@ -176,8 +176,10 @@ class TestHeSpectrum:
         assert len(result['transitions']) > 0
 
     def test_ground_state_error_reasonable(self):
-        """Ground state error should be < 1% at n_max=3."""
-        result = compute_he_spectrum(n_max=3)
+        """Legacy hop-augmented model (pinned explicitly since the default
+        became the physical Hamiltonian, 2026-11-29): ground state error < 1% at
+        n_max=3.  The physical fixed-k CI is 2.09% there, above the HF limit."""
+        result = compute_he_spectrum(n_max=3, h1_method='hybrid')
         gs = result['states']['1_1S']
         assert gs['error_pct'] < 1.0, f"Ground state error {gs['error_pct']:.2f}% > 1%"
 
@@ -301,7 +303,7 @@ class TestSpectrumConvergence:
 
     @pytest.mark.slow
     def test_hop_model_triplet_is_not_variational(self):
-        """The default (hop-augmented) model is not helium: its 2^3S level is
+        """The legacy hop-augmented model is not helium: its 2^3S level is
         below the exact one at n_max = 3.  Guards the docstring warning."""
-        r = compute_he_spectrum(n_max=3, max_L=0)
+        r = compute_he_spectrum(n_max=3, max_L=0, h1_method='hybrid')
         assert r['states']['2_3S']['energy'] < HE_NR_REFERENCE['2_3S'] - 0.04

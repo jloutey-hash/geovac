@@ -1,0 +1,195 @@
+{
+ "route": "qfd_H2_dps30",
+ "wall_s": 3.009,
+ "result": {
+  "dps": 30,
+  "E": "(mpf('-1.106556606091358",
+  "phase_symbolic_s": 0.9649234999669716,
+  "phase_evaluate_s": 0.30643839994445443
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 895,
+   "own_s": 0.397,
+   "cum_s": 0.397
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 3521,
+   "own_s": 0.19,
+   "cum_s": 0.19
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 853,
+   "own_s": 0.094,
+   "cum_s": 0.094
+  },
+  {
+   "where": "mpmath/identification.py:17:pslq",
+   "calls": 202,
+   "own_s": 0.092,
+   "cum_s": 0.126
+  },
+  {
+   "where": "sympy/core/cache.py:69:wrapper",
+   "calls": 83302,
+   "own_s": 0.075,
+   "cum_s": 0.927
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 57,
+   "own_s": 0.061,
+   "cum_s": 0.061
+  },
+  {
+   "where": "sympy/core/mul.py:205:flatten",
+   "calls": 3571,
+   "own_s": 0.058,
+   "cum_s": 0.354
+  },
+  {
+   "where": "~:0:<built-in method builtins.isinstance>",
+   "calls": 540740,
+   "own_s": 0.058,
+   "cum_s": 0.062
+  },
+  {
+   "where": "sympy/core/basic.py:497:__eq__",
+   "calls": 76591,
+   "own_s": 0.052,
+   "cum_s": 0.079
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 83,
+   "own_s": 0.044,
+   "cum_s": 0.046
+  },
+  {
+   "where": "~:0:<method 'read' of '_io.BufferedReader' objects>",
+   "calls": 874,
+   "own_s": 0.043,
+   "cum_s": 0.043
+  },
+  {
+   "where": "sympy/core/sympify.py:124:sympify",
+   "calls": 49644,
+   "own_s": 0.042,
+   "cum_s": 0.131
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:134:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.009
+  },
+  {
+   "where": "debug/speed_diag_profile.py:105:_qfd_h2",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.009
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 1004,
+   "own_s": 0.005,
+   "cum_s": 1.741
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 1003,
+   "own_s": 0.005,
+   "cum_s": 1.741
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 977,
+   "own_s": 0.003,
+   "cum_s": 1.739
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 874,
+   "own_s": 0.002,
+   "cum_s": 1.739
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 963,
+   "own_s": 0.015,
+   "cum_s": 1.738
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 2989,
+   "own_s": 0.002,
+   "cum_s": 1.737
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 1285,
+   "own_s": 0.002,
+   "cum_s": 1.553
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 8911,
+   "own_s": 0.017,
+   "cum_s": 1.531
+  },
+  {
+   "where": "geovac/qfd_assemble.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 1.024
+  },
+  {
+   "where": "geovac/qfd_assemble.py:133:build_g",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.94
+  },
+  {
+   "where": "geovac/qfd_assemble.py:80:eri_closed_form",
+   "calls": 6,
+   "own_s": 0.0,
+   "cum_s": 0.94
+  },
+  {
+   "where": "sympy/core/cache.py:69:wrapper",
+   "calls": 83302,
+   "own_s": 0.075,
+   "cum_s": 0.927
+  },
+  {
+   "where": "sympy/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.765
+  },
+  {
+   "where": "geovac/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.712
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:829:get_code",
+   "calls": 874,
+   "own_s": 0.008,
+   "cum_s": 0.711
+  },
+  {
+   "where": "geovac/lattice.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.571
+  }
+ ]
+}

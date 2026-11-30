@@ -1,0 +1,195 @@
+{
+ "route": "h2_r12_j2l0_n18",
+ "wall_s": 4.587,
+ "result": {
+  "n_basis": 18,
+  "err_mHa": -20.655716029249092,
+  "phase_assemble_s": 2.756807900033891,
+  "phase_solve_s": 0.0006395999807864428
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 855,
+   "own_s": 0.407,
+   "cum_s": 0.407
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 90,
+   "own_s": 0.271,
+   "cum_s": 0.274
+  },
+  {
+   "where": "<string>:2:__mul__",
+   "calls": 416329,
+   "own_s": 0.259,
+   "cum_s": 0.665
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 3463,
+   "own_s": 0.199,
+   "cum_s": 0.199
+  },
+  {
+   "where": "geovac/prolate_recondition.py:313:_corr_mp",
+   "calls": 3262,
+   "own_s": 0.183,
+   "cum_s": 1.095
+  },
+  {
+   "where": "~:0:<built-in method __new__ of type object at 0x00007FFA67846D90>",
+   "calls": 1096593,
+   "own_s": 0.168,
+   "cum_s": 0.171
+  },
+  {
+   "where": "mpmath/ctx_mp_python.py:47:__new__",
+   "calls": 166841,
+   "own_s": 0.16,
+   "cum_s": 0.372
+  },
+  {
+   "where": "mpmath/libmp/libmpf.py:850:gmpy_mpf_mul",
+   "calls": 312115,
+   "own_s": 0.15,
+   "cum_s": 0.227
+  },
+  {
+   "where": "~:0:<built-in method gmpy2.gmpy2._mpmath_normalize>",
+   "calls": 927416,
+   "own_s": 0.149,
+   "cum_s": 0.149
+  },
+  {
+   "where": "mpmath/libmp/libmpf.py:702:mpf_add",
+   "calls": 231392,
+   "own_s": 0.135,
+   "cum_s": 0.19
+  },
+  {
+   "where": "~:0:<built-in method builtins.hasattr>",
+   "calls": 1097168,
+   "own_s": 0.125,
+   "cum_s": 0.457
+  },
+  {
+   "where": "<string>:2:__add__",
+   "calls": 203977,
+   "own_s": 0.124,
+   "cum_s": 0.336
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:102:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 4.586
+  },
+  {
+   "where": "debug/speed_diag_profile.py:28:_h2_r12",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 4.586
+  },
+  {
+   "where": "geovac/qed_two_loop.py:74:wrapper",
+   "calls": 7202,
+   "own_s": 0.006,
+   "cum_s": 2.757
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:879:assemble_mixed",
+   "calls": 1,
+   "own_s": 0.001,
+   "cum_s": 2.756
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 957,
+   "own_s": 0.005,
+   "cum_s": 1.829
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 954,
+   "own_s": 0.005,
+   "cum_s": 1.829
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 931,
+   "own_s": 0.003,
+   "cum_s": 1.828
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 822,
+   "own_s": 0.002,
+   "cum_s": 1.828
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 2946,
+   "own_s": 0.003,
+   "cum_s": 1.827
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 896,
+   "own_s": 0.019,
+   "cum_s": 1.825
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 1309,
+   "own_s": 0.002,
+   "cum_s": 1.644
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 889,
+   "own_s": 0.002,
+   "cum_s": 1.614
+  },
+  {
+   "where": "geovac/prolate_recondition.py:331:_build_Xtab_mp",
+   "calls": 2,
+   "own_s": 0.006,
+   "cum_s": 1.526
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:700:_odd_context",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 1.496
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.008,
+   "cum_s": 1.122
+  },
+  {
+   "where": "geovac/prolate_recondition.py:313:_corr_mp",
+   "calls": 3262,
+   "own_s": 0.183,
+   "cum_s": 1.095
+  },
+  {
+   "where": "geovac/hylleraas.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 1.022
+  },
+  {
+   "where": "geovac/_numba_kernels.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.793
+  }
+ ]
+}

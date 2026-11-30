@@ -1,0 +1,195 @@
+{
+ "route": "he_2d_l4",
+ "wall_s": 1.739,
+ "result": {
+  "l_max": 4,
+  "E": -2.902179993086528,
+  "error_pct": 0.05318631340516314,
+  "dim_total": 1875
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "scipy/linalg/_decomp.py:284:eigh",
+   "calls": 1,
+   "own_s": 0.72,
+   "cum_s": 0.724
+  },
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 554,
+   "own_s": 0.225,
+   "cum_s": 0.225
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 2326,
+   "own_s": 0.12,
+   "cum_s": 0.12
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 60,
+   "own_s": 0.059,
+   "cum_s": 0.059
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 89,
+   "own_s": 0.045,
+   "cum_s": 0.047
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 514,
+   "own_s": 0.039,
+   "cum_s": 0.039
+  },
+  {
+   "where": "~:0:<built-in method _wmi.exec_query>",
+   "calls": 2,
+   "own_s": 0.031,
+   "cum_s": 0.031
+  },
+  {
+   "where": "numpy/lib/_shape_base_impl.py:1080:kron",
+   "calls": 4,
+   "own_s": 0.025,
+   "cum_s": 0.025
+  },
+  {
+   "where": "~:0:<method 'read' of '_io.BufferedReader' objects>",
+   "calls": 534,
+   "own_s": 0.02,
+   "cum_s": 0.02
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:101:_path_join",
+   "calls": 3903,
+   "own_s": 0.02,
+   "cum_s": 0.028
+  },
+  {
+   "where": "geovac/level3_variational.py:903:solve_he_variational_2d",
+   "calls": 1,
+   "own_s": 0.019,
+   "cum_s": 0.778
+  },
+  {
+   "where": "~:0:<built-in method _imp.exec_dynamic>",
+   "calls": 89,
+   "own_s": 0.018,
+   "cum_s": 0.078
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:126:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 1.738
+  },
+  {
+   "where": "debug/speed_diag_profile.py:46:_he_2d",
+   "calls": 1,
+   "own_s": 0.006,
+   "cum_s": 1.738
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 659,
+   "own_s": 0.003,
+   "cum_s": 0.955
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 657,
+   "own_s": 0.003,
+   "cum_s": 0.955
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 2096,
+   "own_s": 0.005,
+   "cum_s": 0.954
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 641,
+   "own_s": 0.002,
+   "cum_s": 0.954
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 534,
+   "own_s": 0.001,
+   "cum_s": 0.954
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 558,
+   "own_s": 0.01,
+   "cum_s": 0.953
+  },
+  {
+   "where": "geovac/level3_variational.py:903:solve_he_variational_2d",
+   "calls": 1,
+   "own_s": 0.019,
+   "cum_s": 0.778
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 1054,
+   "own_s": 0.001,
+   "cum_s": 0.766
+  },
+  {
+   "where": "scipy/_lib/_util.py:1203:wrapper",
+   "calls": 3,
+   "own_s": 0.0,
+   "cum_s": 0.725
+  },
+  {
+   "where": "scipy/linalg/_decomp.py:284:eigh",
+   "calls": 1,
+   "own_s": 0.72,
+   "cum_s": 0.724
+  },
+  {
+   "where": "geovac/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.672
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 552,
+   "own_s": 0.001,
+   "cum_s": 0.57
+  },
+  {
+   "where": "geovac/lattice.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.538
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:829:get_code",
+   "calls": 534,
+   "own_s": 0.005,
+   "cum_s": 0.405
+  },
+  {
+   "where": "scipy/sparse/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.36
+  },
+  {
+   "where": "scipy/sparse/_base.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.328
+  }
+ ]
+}

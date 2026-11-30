@@ -1,0 +1,195 @@
+{
+ "route": "h2_r12_j3l2_n160_mpf",
+ "wall_s": 318.778,
+ "result": {
+  "n_basis": 160,
+  "err_mHa": -0.07869500663937323,
+  "phase_assemble_s": 94.83957369998097,
+  "phase_solve_s": 222.50722889997996
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "mpmath/ctx_mp_python.py:892:fdot",
+   "calls": 247620,
+   "own_s": 34.546,
+   "cum_s": 100.694
+  },
+  {
+   "where": "mpmath/libmp/libmpf.py:850:gmpy_mpf_mul",
+   "calls": 69893099,
+   "own_s": 32.548,
+   "cum_s": 43.581
+  },
+  {
+   "where": "<string>:2:__mul__",
+   "calls": 31150399,
+   "own_s": 18.25,
+   "cum_s": 49.868
+  },
+  {
+   "where": "mpmath/matrices/matrices.py:432:__getitem__",
+   "calls": 22206582,
+   "own_s": 15.521,
+   "cum_s": 22.783
+  },
+  {
+   "where": "~:0:<built-in method builtins.hasattr>",
+   "calls": 146560193,
+   "own_s": 15.084,
+   "cum_s": 15.402
+  },
+  {
+   "where": "~:0:<method 'get' of 'dict' objects>",
+   "calls": 79870307,
+   "own_s": 13.922,
+   "cum_s": 13.924
+  },
+  {
+   "where": "mpmath/matrices/matrices.py:497:__setitem__",
+   "calls": 10303078,
+   "own_s": 12.864,
+   "cum_s": 20.094
+  },
+  {
+   "where": "mpmath/matrices/matrices.py:587:<genexpr>",
+   "calls": 39866820,
+   "own_s": 12.171,
+   "cum_s": 25.996
+  },
+  {
+   "where": "~:0:<built-in method builtins.isinstance>",
+   "calls": 141225675,
+   "own_s": 12.082,
+   "cum_s": 12.082
+  },
+  {
+   "where": "mpmath/libmp/libmpf.py:702:mpf_add",
+   "calls": 21533108,
+   "own_s": 12.02,
+   "cum_s": 17.1
+  },
+  {
+   "where": "~:0:<built-in method gmpy2.gmpy2._mpmath_normalize>",
+   "calls": 60326518,
+   "own_s": 10.749,
+   "cum_s": 10.749
+  },
+  {
+   "where": "mpmath/matrices/eigen_symmetric.py:377:tridiag_eigen",
+   "calls": 1,
+   "own_s": 10.544,
+   "cum_s": 78.447
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:104:<lambda>",
+   "calls": 1,
+   "own_s": 0.008,
+   "cum_s": 318.778
+  },
+  {
+   "where": "debug/speed_diag_profile.py:28:_h2_r12",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 318.77
+  },
+  {
+   "where": "geovac/qed_two_loop.py:74:wrapper",
+   "calls": 529690,
+   "own_s": 0.429,
+   "cum_s": 317.347
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:913:solve_canonical_mpf",
+   "calls": 1,
+   "own_s": 0.204,
+   "cum_s": 222.49
+  },
+  {
+   "where": "mpmath/matrices/eigen_symmetric.py:504:eigsy",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 117.386
+  },
+  {
+   "where": "mpmath/matrices/matrices.py:575:__mul__",
+   "calls": 10,
+   "own_s": 2.023,
+   "cum_s": 103.416
+  },
+  {
+   "where": "mpmath/ctx_mp_python.py:892:fdot",
+   "calls": 247620,
+   "own_s": 34.546,
+   "cum_s": 100.694
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:879:assemble_mixed",
+   "calls": 1,
+   "own_s": 0.024,
+   "cum_s": 94.824
+  },
+  {
+   "where": "mpmath/matrices/eigen_symmetric.py:377:tridiag_eigen",
+   "calls": 1,
+   "own_s": 10.544,
+   "cum_s": 78.447
+  },
+  {
+   "where": "geovac/prolate_recondition.py:197:_ov",
+   "calls": 393360,
+   "own_s": 2.338,
+   "cum_s": 55.584
+  },
+  {
+   "where": "<string>:2:__mul__",
+   "calls": 31150399,
+   "own_s": 18.25,
+   "cum_s": 49.868
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:832:_kern_even",
+   "calls": 2,
+   "own_s": 0.371,
+   "cum_s": 44.809
+  },
+  {
+   "where": "mpmath/libmp/libmpf.py:850:gmpy_mpf_mul",
+   "calls": 69893099,
+   "own_s": 32.548,
+   "cum_s": 43.581
+  },
+  {
+   "where": "geovac/prolate_r12_mpf.py:717:kinetic_mixed_mpf",
+   "calls": 1,
+   "own_s": 0.227,
+   "cum_s": 40.967
+  },
+  {
+   "where": "mpmath/matrices/eigen_symmetric.py:44:r_sy_tridiag",
+   "calls": 1,
+   "own_s": 5.077,
+   "cum_s": 38.937
+  },
+  {
+   "where": "~:0:<built-in method builtins.sum>",
+   "calls": 1918226,
+   "own_s": 2.449,
+   "cum_s": 34.702
+  },
+  {
+   "where": "mpmath/matrices/matrices.py:587:<genexpr>",
+   "calls": 39866820,
+   "own_s": 12.171,
+   "cum_s": 25.996
+  },
+  {
+   "where": "mpmath/ctx_mp_python.py:47:__new__",
+   "calls": 11853880,
+   "own_s": 10.162,
+   "cum_s": 23.732
+  }
+ ]
+}

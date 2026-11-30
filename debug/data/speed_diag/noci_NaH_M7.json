@@ -1,0 +1,195 @@
+{
+ "route": "noci_NaH_M7",
+ "wall_s": 3.814,
+ "result": {
+  "M": 7,
+  "E_fci_elec": -164.77018317547538,
+  "phase_integrals_s": 0.24542920000385493,
+  "phase_fci_s": 0.05880340002477169
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "geovac/noci_engine.py:465:basis_mat",
+   "calls": 3413,
+   "own_s": 1.403,
+   "cum_s": 1.403
+  },
+  {
+   "where": "geovac/noci_engine.py:469:resid",
+   "calls": 3411,
+   "own_s": 0.739,
+   "cum_s": 2.308
+  },
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 598,
+   "own_s": 0.258,
+   "cum_s": 0.258
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 2595,
+   "own_s": 0.137,
+   "cum_s": 0.137
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 83,
+   "own_s": 0.066,
+   "cum_s": 0.066
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 556,
+   "own_s": 0.049,
+   "cum_s": 0.049
+  },
+  {
+   "where": "geovac/noci_engine.py:95:boys",
+   "calls": 462,
+   "own_s": 0.047,
+   "cum_s": 0.047
+  },
+  {
+   "where": "scipy/optimize/_optimize.py:700:_minimize_neldermead",
+   "calls": 2,
+   "own_s": 0.045,
+   "cum_s": 2.409
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 78,
+   "own_s": 0.045,
+   "cum_s": 0.046
+  },
+  {
+   "where": "geovac/noci_engine.py:232:eri_md",
+   "calls": 406,
+   "own_s": 0.042,
+   "cum_s": 0.224
+  },
+  {
+   "where": "numpy/lib/_function_base_impl.py:4910:trapezoid",
+   "calls": 3429,
+   "own_s": 0.041,
+   "cum_s": 0.089
+  },
+  {
+   "where": "~:0:<built-in method _wmi.exec_query>",
+   "calls": 2,
+   "own_s": 0.035,
+   "cum_s": 0.035
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:88:_noci_nah",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.813
+  },
+  {
+   "where": "tests/test_paper58_nah_ladder.py:62:_shapes",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.582
+  },
+  {
+   "where": "geovac/noci_engine.py:442:fit_sto_shape",
+   "calls": 2,
+   "own_s": 0.0,
+   "cum_s": 2.582
+  },
+  {
+   "where": "geovac/noci_engine.py:454:_fit_sto_shape_cached",
+   "calls": 2,
+   "own_s": 0.002,
+   "cum_s": 2.582
+  },
+  {
+   "where": "scipy/optimize/_minimize.py:54:minimize",
+   "calls": 2,
+   "own_s": 0.0,
+   "cum_s": 2.409
+  },
+  {
+   "where": "scipy/optimize/_optimize.py:700:_minimize_neldermead",
+   "calls": 2,
+   "own_s": 0.045,
+   "cum_s": 2.409
+  },
+  {
+   "where": "scipy/optimize/_optimize.py:555:function_wrapper",
+   "calls": 3411,
+   "own_s": 0.011,
+   "cum_s": 2.326
+  },
+  {
+   "where": "geovac/noci_engine.py:469:resid",
+   "calls": 3411,
+   "own_s": 0.739,
+   "cum_s": 2.308
+  },
+  {
+   "where": "geovac/noci_engine.py:465:basis_mat",
+   "calls": 3413,
+   "own_s": 1.403,
+   "cum_s": 1.403
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 693,
+   "own_s": 0.003,
+   "cum_s": 1.097
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 691,
+   "own_s": 0.004,
+   "cum_s": 1.096
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 673,
+   "own_s": 0.002,
+   "cum_s": 1.093
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 577,
+   "own_s": 0.002,
+   "cum_s": 1.093
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 2106,
+   "own_s": 0.007,
+   "cum_s": 1.091
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 640,
+   "own_s": 0.02,
+   "cum_s": 1.091
+  },
+  {
+   "where": "tests/test_paper58_nah_ladder.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 0.923
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 1011,
+   "own_s": 0.001,
+   "cum_s": 0.64
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 658,
+   "own_s": 0.001,
+   "cum_s": 0.601
+  }
+ ]
+}

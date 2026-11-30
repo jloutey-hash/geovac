@@ -1,0 +1,210 @@
+{
+ "route": "balanced_LiH_n2",
+ "wall_s": 6.954,
+ "result": {
+  "max_n": 2,
+  "Q": 30,
+  "N_pauli": 2726,
+  "keys": [
+   "M",
+   "N_pauli",
+   "N_pauli_composed",
+   "Q",
+   "blocks",
+   "cross_block_eri_count",
+   "cross_block_h1_info",
+   "cross_vne_count",
+   "cross_vne_details",
+   "eri",
+   "fermion_op",
+   "h1",
+   "h1_balanced",
+   "h1_cross_block"
+  ]
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 2346,
+   "own_s": 1.044,
+   "cum_s": 1.044
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:116:_simplify",
+   "calls": 143339,
+   "own_s": 0.598,
+   "cum_s": 1.367
+  },
+  {
+   "where": "geovac/cross_block_mp2.py:51:_compute_rk_integrals_cross",
+   "calls": 2,
+   "own_s": 0.547,
+   "cum_s": 0.856
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 9042,
+   "own_s": 0.497,
+   "cum_s": 0.497
+  },
+  {
+   "where": "~:0:<built-in method builtins.sorted>",
+   "calls": 143173,
+   "own_s": 0.449,
+   "cum_s": 0.657
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 2270,
+   "own_s": 0.24,
+   "cum_s": 0.24
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:121:<lambda>",
+   "calls": 3599868,
+   "own_s": 0.206,
+   "cum_s": 0.206
+  },
+  {
+   "where": "openfermion/ops/operators/symbolic_operator.py:354:__imul__",
+   "calls": 20860,
+   "own_s": 0.158,
+   "cum_s": 1.527
+  },
+  {
+   "where": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+   "calls": 84000,
+   "own_s": 0.157,
+   "cum_s": 0.157
+  },
+  {
+   "where": "~:0:<method 'append' of 'list' objects>",
+   "calls": 1413742,
+   "own_s": 0.136,
+   "cum_s": 0.136
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 368,
+   "own_s": 0.127,
+   "cum_s": 0.127
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 207,
+   "own_s": 0.105,
+   "cum_s": 0.107
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:131:<lambda>",
+   "calls": 1,
+   "own_s": 0.001,
+   "cum_s": 6.954
+  },
+  {
+   "where": "debug/speed_diag_profile.py:80:_balanced_lih",
+   "calls": 1,
+   "own_s": 0.001,
+   "cum_s": 6.954
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 2595,
+   "own_s": 0.014,
+   "cum_s": 4.233
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 2586,
+   "own_s": 0.015,
+   "cum_s": 4.233
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 2539,
+   "own_s": 0.009,
+   "cum_s": 4.231
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 2308,
+   "own_s": 0.006,
+   "cum_s": 4.231
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 7797,
+   "own_s": 0.009,
+   "cum_s": 4.222
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 2400,
+   "own_s": 0.05,
+   "cum_s": 4.221
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 2826,
+   "own_s": 0.005,
+   "cum_s": 4.018
+  },
+  {
+   "where": "geovac/balanced_coupled.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.501
+  },
+  {
+   "where": "openfermion/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.422
+  },
+  {
+   "where": "geovac/balanced_coupled.py:411:build_balanced_hamiltonian",
+   "calls": 1,
+   "own_s": 0.001,
+   "cum_s": 2.729
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 2850,
+   "own_s": 0.005,
+   "cum_s": 2.622
+  },
+  {
+   "where": "openfermion/hamiltonians/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.494
+  },
+  {
+   "where": "openfermion/hamiltonians/general_hubbard.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.476
+  },
+  {
+   "where": "openfermion/utils/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.475
+  },
+  {
+   "where": "openfermion/utils/commutators.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.413
+  },
+  {
+   "where": "openfermion/transforms/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.411
+  }
+ ]
+}

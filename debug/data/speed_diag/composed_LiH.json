@@ -1,0 +1,194 @@
+{
+ "route": "composed_LiH",
+ "wall_s": 5.352,
+ "result": {
+  "name": "LiH",
+  "n_qubits": 30,
+  "n_terms": 838
+ },
+ "error": null,
+ "top_own": [
+  {
+   "where": "~:0:<built-in method _io.open_code>",
+   "calls": 2893,
+   "own_s": 1.218,
+   "cum_s": 1.218
+  },
+  {
+   "where": "~:0:<built-in method nt.stat>",
+   "calls": 11014,
+   "own_s": 0.632,
+   "cum_s": 0.632
+  },
+  {
+   "where": "~:0:<built-in method marshal.loads>",
+   "calls": 2811,
+   "own_s": 0.258,
+   "cum_s": 0.258
+  },
+  {
+   "where": "~:0:<built-in method _imp.create_dynamic>",
+   "calls": 197,
+   "own_s": 0.242,
+   "cum_s": 0.245
+  },
+  {
+   "where": "~:0:<method 'read' of '_io.BufferedReader' objects>",
+   "calls": 2852,
+   "own_s": 0.157,
+   "cum_s": 0.157
+  },
+  {
+   "where": "~:0:<built-in method builtins.compile>",
+   "calls": 375,
+   "own_s": 0.153,
+   "cum_s": 0.153
+  },
+  {
+   "where": "openfermion/ops/operators/qubit_operator.py:116:_simplify",
+   "calls": 31489,
+   "own_s": 0.121,
+   "cum_s": 0.276
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:101:_path_join",
+   "calls": 17322,
+   "own_s": 0.094,
+   "cum_s": 0.133
+  },
+  {
+   "where": "~:0:<built-in method builtins.sorted>",
+   "calls": 35265,
+   "own_s": 0.091,
+   "cum_s": 0.135
+  },
+  {
+   "where": "~:0:<method '__exit__' of '_io._IOBase' objects>",
+   "calls": 3027,
+   "own_s": 0.089,
+   "cum_s": 0.089
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:512:_compile_bytecode",
+   "calls": 2811,
+   "own_s": 0.072,
+   "cum_s": 0.334
+  },
+  {
+   "where": "C:/Python314/Lib/inspect.py:789:cleandoc",
+   "calls": 8358,
+   "own_s": 0.065,
+   "cum_s": 0.114
+  }
+ ],
+ "top_cum": [
+  {
+   "where": "debug/speed_diag_profile.py:108:<lambda>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 5.352
+  },
+  {
+   "where": "debug/speed_diag_profile.py:54:_composed",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 5.352
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1360:_find_and_load",
+   "calls": 3144,
+   "own_s": 0.015,
+   "cum_s": 4.958
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1308:_find_and_load_unlocked",
+   "calls": 3134,
+   "own_s": 0.017,
+   "cum_s": 4.958
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:914:_load_unlocked",
+   "calls": 3073,
+   "own_s": 0.01,
+   "cum_s": 4.956
+  },
+  {
+   "where": "<frozen importlib._bootstrap_external>:756:exec_module",
+   "calls": 2852,
+   "own_s": 0.008,
+   "cum_s": 4.955
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:483:_call_with_frames_removed",
+   "calls": 9394,
+   "own_s": 0.007,
+   "cum_s": 4.951
+  },
+  {
+   "where": "~:0:<built-in method builtins.exec>",
+   "calls": 2956,
+   "own_s": 0.052,
+   "cum_s": 4.949
+  },
+  {
+   "where": "~:0:<built-in method builtins.__import__>",
+   "calls": 3361,
+   "own_s": 0.006,
+   "cum_s": 4.798
+  },
+  {
+   "where": "geovac/ecosystem_export.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 4.261
+  },
+  {
+   "where": "openfermion/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 3.357
+  },
+  {
+   "where": "<frozen importlib._bootstrap>:1401:_handle_fromlist",
+   "calls": 3442,
+   "own_s": 0.005,
+   "cum_s": 2.994
+  },
+  {
+   "where": "openfermion/hamiltonians/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.458
+  },
+  {
+   "where": "openfermion/hamiltonians/general_hubbard.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.44
+  },
+  {
+   "where": "openfermion/utils/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.439
+  },
+  {
+   "where": "openfermion/utils/commutators.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.38
+  },
+  {
+   "where": "openfermion/transforms/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.379
+  },
+  {
+   "where": "openfermion/transforms/opconversions/__init__.py:1:<module>",
+   "calls": 1,
+   "own_s": 0.0,
+   "cum_s": 2.371
+  }
+ ]
+}
