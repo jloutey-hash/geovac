@@ -818,6 +818,21 @@ CLAIMS = {
                   r"supplying\s+genuine\s+end-to-end\s+integrals\s+should\s+bind|relocated,\s+on\s+NaH|"
                   r"hardest\s+documented",
         load_bearing=False, changed="2026-11-29"),
+    # 2026-11-30 (/qa paper_58 loop run 6, L5 claim-search DELTA, gate-first): the polyatomic-scope family
+    # whose wording moved at the end of run 5 (the "matched correlation (FCI on both sides)" fix).
+    "p58-polyatomic-scope": dict(
+        statement="Polyatomic extension (BeH2, H2O) is SCOPE, not a result of Paper 58: minimal-basis FCI anchors "
+                  "+10.0% / +14.9% in R_eq; generation 1's Paper 17 composed-solver figures (~18%, 19.4%) are in a "
+                  "different basis AND a different treatment; the RHF ladder (+7.4%->+1.4%, +8.8%->+2.5%) uses "
+                  "Gaussian-fitted Slater shapes, is not at its accuracy limit; the engine closes two-center classes only.",
+        owner=P58, owner_anchor=r"A polyatomic extension has since been measured",
+        owner_tier=r"as scope, not as a result", tier="MEASURED", owner_window=12,
+        mention=r"10\.0\s?\\?%[^|]{0,120}14\.9|14\.9\s?\\?%[^|]{0,120}10\.0|7\.4\s?\\?%[^|]{0,60}1\.4\s?\\?%|"
+                r"8\.8\s?\\?%[^|]{0,60}2\.5\s?\\?%|106\.3",
+        qualifier=r"scope|different (basis|treatment)|RHF|not (as )?a result",
+        overclaim=r"matched[- ]correlation|FCI on both sides|cannot represent at all|"
+                  r"Paper~?\s?58[^.;|]{0,40}(reaches|extends to|treats)[^.;|]{0,20}(three|polyatomic)",
+        load_bearing=False, changed="2026-11-30"),
 }
 
 TIER_TAGS = ["SYMBOLIC PROOF", "MEASURED", "PANEL-VERIFIED", "INTERNAL THEOREM", "CONDITIONAL",

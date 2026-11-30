@@ -104,7 +104,7 @@ $R_{\rm eq} = 3.736\,a_0$ ($+4.8\%$ vs experiment; the coarse-grid
 dissociation-scan well minimum, now test-backed) with
 $91.1\%$ of
 in-basis FCI binding from three fragment-native determinants---\emph{fewer}
-correlation degrees of freedom than the runs that failed, which is what
+correlation degrees of freedom than the FCI and DMRG runs that failed, which is what
 makes the inference go through.  This corroborates, on this system, the
 localization of W1e to the Hamiltonian specification rather than the
 correlation treatment (Paper~20~\cite{loutey_paper20}).  The demonstration deliberately
@@ -149,7 +149,7 @@ than matched accuracy (Paper~20~\cite{loutey_paper20}).
 
 The framework's documented failure is chemical binding for second-row
 diatomics.  Named W1e, it has resisted an unusually thorough sequence of
-attacks: six Phillips--Kleinman modifications, basis-level Schmidt
+attacks: a Phillips--Kleinman cross-center barrier and a bonding-orbital Phillips--Kleinman projector, basis-level Schmidt
 orthogonalization, core-correlation estimates, basis enlargement to
 $n_{\max} = 4$, an explicit-core Hartree--Fock treatment with twelve
 electrons, and a DMRG cross-check that reproduced FCI bit-identically at
@@ -235,11 +235,7 @@ Over the whole genuine tensor the permitted density inflates by $13.8\times$ ove
 The demonstration in Sec.~\ref{sec:nah} is the corresponding gain.  NaH is
 the system the prior generations could not bind under any modification
 attempted, and it binds here, in a seven-orbital basis, with three
-fragment-native determinants.  We
-therefore read W1e not as a defect to be repaired within the atomic-sector
-construction, but as the accumulated cost of that construction---which
-makes the present route a replacement for it rather than a correction to
-it.  What the replacement forfeits is precisely the qubit-resource
+fragment-native determinants.  What this route forfeits is precisely the qubit-resource
 proposition Paper~14 rests on; Sec.~\ref{sec:rereadings} states that
 trade as an observed pattern rather than a defeat.
 
@@ -251,10 +247,10 @@ is a diatomic.  A polyatomic extension has since been measured
 anchors are $+10.0\%$ (BeH$_2$) and $+14.9\%$ (H$_2$O) in $R_{\rm eq}$;\
 generation~1's composed-solver figures for the same molecules are ${\sim}18\%$ and
 $19.4\%$ in magnitude (Paper~17~\cite{loutey_paper17}), in a different basis and a different treatment.  Enlarging the basis under a common
-RHF treatment then drives the $R_{\rm eq}$ error down from $+7.4\%$ to $+1.4\%$
-(BeH$_2$) and $+8.8\%$ to $+2.5\%$ (H$_2$O)---so geometry is basis-limited over
-this ladder, though RHF's neglect of correlation means the ladder is not at its
-accuracy limit.  The H$_2$O bond angle comes out at $106.3^\circ$ against an experimental
+RHF treatment then drives the $R_{\rm eq}$ error down from $+7.4\%$ at the minimal basis to $+1.4\%$
+(BeH$_2$) and $+8.8\%$ to $+2.5\%$ (H$_2$O).  Correlation is not small on this
+scale:\ at the minimal basis it moves the error from the RHF starting values to the FCI
+anchors above, so the ladder's endpoints are not at the accuracy limit.  The H$_2$O bond angle comes out at $106.3^\circ$ against an experimental
 $104.5^\circ$.  The ladder figures use RHF over Gaussian-fitted Slater shapes
 in the same engine used for Sec.~\ref{sec:nah}; the anchors
 are FCI.  They are reported here as scope, not as a result of this paper.
@@ -366,7 +362,7 @@ class & closed form & transcendental content \\
 \hline
 one-center, $(AA|BB)$ & yes & none---elementary \\
 $(AA|AB)$, $(AB|BB)$  & yes & $\{E_1, \mathrm{Ei}, \ln\}$; $\gamma$ at equal rates;\ none if the $AA$ pair is $s$-type \\
-$(AB|AB)$             & yes & $\{E_1, \ln, \gamma\}$ per Neumann term;\ for the seven integrals of the text the sum is weight two at $a<b$ (master integral) \\
+$(AB|AB)$             & yes & $\{E_1, \ln, \gamma\}$ per Neumann term;\ for the seven integrals of the text the sum is weight two at $a<b$ (master integral;\ the $m\neq0$ pair given Pachucki's Eq.~(16)) \\
 \hline\hline
 \end{tabular}
 \end{center}
@@ -717,8 +713,9 @@ tensor---remain counted:\ no certified evaluation of their entries has been run.
 We state the outlook carefully, because neither natural reading holds as stated.
 The pessimistic one---that the seed set escalates---is wrong term by term:\ every
 Neumann term of every class is weight one, and every class has closed-form machinery.
-The pessimistic reading is right for the summed exchange integrals at unequal exponents, as functions of $R$:\ the seven of
-Sec.~\ref{sec:census} need the master integral, a two-fold iterated integral of weight two for $0<a<b$.  And the optimistic one---that the remaining independence argument is
+The pessimistic reading is right for the seven exchange integrals of Sec.~\ref{sec:census}, summed, as functions of $R$
+for $0<a<b$ (the $m\neq0$ pair given Pachucki's Eq.~(16)):\ they need the master integral, a two-fold iterated
+integral of weight two ($a>b$ is not checked).  And the optimistic one---that the remaining independence argument is
 therefore \emph{ordinary work}---is wrong, because \emph{weight one is
 not the same as decidable}.  The $(AA|BB)$ decision went through only because
 that class is a place no $E_1$, $\ln$ or
@@ -1385,7 +1382,7 @@ principal angles $7.6^\circ$/$44.7^\circ$/$67.3^\circ$.
 
 If the wall is the Hamiltonian specification, then a different
 specification---genuine end-to-end integrals, in the basis below---should
-bind NaH \emph{without needing more} correlation than the failing runs used.  It does---with considerably less.
+bind NaH \emph{without needing more} correlation than the failing FCI and DMRG runs used.  It does---with considerably less.
 
 Two scope conditions govern what follows, and the argument is weaker
 without them.  First, this construction \textbf{makes no sparsity claim}:
@@ -1396,7 +1393,7 @@ a McMurchie--Davidson engine~\cite{mcmurchie1978} and a dense
 non-orthogonal Slater--Condon solver, so it forfeits precisely the
 label-generated sparsity this paper is about---it is item~4 of
 Observation~\ref{obs:cost_conservation}, not an escape from it.  Second,
-the correlation treatment is not held fixed: the framework's failing runs
+the correlation treatment is not held fixed: the framework's failing correlated runs
 were FCI and DMRG in an orthogonal second-quantized space, whereas this is
 three non-orthogonal determinants.  That asymmetry is what makes the
 inference go through---binding appears with \emph{less} correlation, so
@@ -1636,7 +1633,7 @@ Prediction~\ref{pred:angular} reads a finite grading when linearity is lost,
 for abelian point groups of order $2^k$.  \emph{Distance sparsity}---approximate
 near-zeros from spatial locality, exploited by screening, density
 fitting, and density-matrix truncation---is what linear-scaling
-electronic structure runs on, and it \emph{improves} with system size.
+electronic structure runs on, and it \emph{improves} with system size~\cite{goedecker1999}.
 The framework's label-generated sparsity is of the first kind.
 
 \begin{table}[b]
@@ -1755,6 +1752,10 @@ on molecular structure.\ II.\ The two-center exchange integrals,''
 P.-O.~L\"owdin, ``On the non-orthogonality problem connected with the use
 of atomic wave functions in the theory of molecules and crystals,''
 \textit{J.\ Chem.\ Phys.}\ \textbf{18}, 365--375 (1950).
+
+\bibitem{goedecker1999}
+S.~Goedecker, ``Linear scaling electronic structure methods,''
+\textit{Rev.\ Mod.\ Phys.}\ \textbf{71}, 1085--1123 (1999).
 
 \bibitem{mcmurchie1978}
 L.~E.~McMurchie and E.~R.~Davidson, ``One- and two-electron integrals

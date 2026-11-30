@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.12] - 2026-11-30
+
+`/qa paper_58` loop run 6 (PI-invoked), checkpoint before the second L5. No verdict yet.
+
+### Run record
+- **L0:** deterministic gates 15/15 PASS on scope paper_58 (C25 whole-corpus). C25 gained `p58-polyatomic-scope` (gate-first; fires on the retired "matched correlation (FCI on both sides)" wordings, silent on the current text; selftest probe added).
+- **L5 #1 = DEFECTS: 3 OWNER-LARGE.** Four fresh reviewers (owner read in full; families p58-polyatomic-scope and p58-nah-corroboration; code check of the v6.26.8 noci_engine speed change).
+  - l.720 outlook (run 5's own wording): weight two stated for all unequal-exponent exchange integrals; the body proves it for the seven named integrals at 0<a<b (the m!=0 pair given Pachucki's Eq. (16)), a>b unchecked. Narrowed; the consequence reader found the same unscoped form in the (AB|AB) table cell, the group2 synthesis, the field guide, the period ladder, Papers 18, 34 and 57; all scoped.
+  - l.152: "six Phillips--Kleinman modifications" listed as W1e attacks; those six are Paper 19's LiH composed-accuracy arc. Now the two W1e-era variants (cross-center barrier; bonding-orbital projector); synthesis l.765 likewise.
+  - l.254 polyatomic Scope: "so geometry is basis-limited" beside the paragraph's own numbers (correlation moves R_eq at the minimal basis by +2.6 / +6.1 points, as much as the whole RHF ladder). Now: correlation is not small on this scale, so the ladder's endpoints are not at the accuracy limit.
+  - Family searches: polyatomic ~34 loci, NaH ~38 loci, no OWNER-LARGE (SMALLs to debt). Code: boys_ladder stable and accurate (worst 3.7e-14 vs 50-digit mpmath over the engine's real range); every Paper 58 printed number reproduces; 3 SMALL guard gaps.
+- **Return to L1: rounds 1, 1, 0, 0 verified OWNER-LARGE, all pre-existing, 0 fix-introduced -> L1 CLEAN.** R1: l.239 "We therefore read W1e ... as the accumulated cost of that construction ... a replacement" (general reading from one system where basis, integrals and correlation all changed) deleted. R2: abstract/sec:nah/synthesis "fewer correlation degrees of freedom than the runs that failed" (the failed list includes a one-determinant explicit-core HF run) scoped to the FCI and DMRG runs. Diff checks and consequence readers after each round: all MATCHES after the follow-up scoping.
+- **L2 (guards, separate step):** tests/test_paper58_nah_ladder.py::test_paper58_nah_abstract_numbers_at_printed_precision pins +4.8%, 1.071 eV, 1.175 eV, 91.1% and 55% at the printed digits (were +-3e-3 / +-5e-3 windows); fire-tested 5 plants, guard-reviewed SOUND. tests/test_speed_equivalence.py: Boys ladder over the engine's real x range (to 1e11), an independent mpmath reference including x = 30-60, and a cache-key test over l, n_r, n_gauss, r_max, n_grid; fire-tested 6 plants, guard-reviewed (gaps it found closed and re-fired).
+- **L3:** one UNBACKED (l.1633, linear-scaling distance sparsity) cited Goedecker, Rev. Mod. Phys. 71, 1085 (1999); citation reviewer GROUNDED (read via the arXiv preprint). Prose follow-up: 0 OWNER-LARGE.
+- C16 `p58-overclaims-loop2` gained 14 retired phrasings this run, each proved to fire on its retired text and silent corpus-wide.
+- A reported intermittent failure of the new NaH guard was the code reviewer's in-place fire-test plant in noci_engine.py overlapping a run, not flakiness; geovac/ verified clean afterwards.
+- SMALL debt: about 45 items appended to docs/qa/paper_58.debt.md (run 6 lines).
+- Coverage 0/15 (no stamps). Next: the second L5 (an OWNER-LARGE there is off-ramp 3).
+
 ## [v6.26.11] - 2026-11-29
 
 Open items from the speed work (PI-approved recommendations).

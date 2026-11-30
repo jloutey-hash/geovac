@@ -367,3 +367,39 @@ def test_paper58_nah_fci_well_minimum_reproduces():
     assert r_eq == pytest.approx(3.595, abs=3e-3), f"FCI R_eq = {r_eq:.4f} vs Table II 3.595"
     pct = 100.0 * (r_eq / 3.5667 - 1.0)
     assert round(pct, 1) == 0.8, f"FCI R_eq is {pct:+.2f}% of experiment, paper prints +0.8%"
+
+
+@pytest.mark.slow
+def test_paper58_nah_abstract_numbers_at_printed_precision():
+    """Abstract + Table II at the precision PRINTED: three-determinant R_eq is
+    +4.8% of experiment (3.5667 a0), its D_e is 91.1% of the in-basis FCI D_e
+    (1.175 eV), and 55% of the experimental 1.961 eV (sec:nah).
+
+    The well-minimum test above pins R_eq and D_e only to +-3e-3 a0 / +-5e-3 eV,
+    which admits +4.7% and 90.7-91.6%; this one checks the printed digits.
+    Both rows use the table's method (0.25-a0 grid, 3-point parabola, the
+    atom-only dissociation reference E_NA_REF + E_H_REF).
+    Wrong answers rejected: +4.7% (R_eq 3.733); 91.5% (an FCI D_e of 1.170);
+    the ratio taken against the 3-det D_e itself (100%); 54% of experiment.
+    """
+    sh = _shapes()
+    grid = np.arange(2.0, 6.01, 0.25)
+    dets3 = _ladders()["cov+ionH (3 dets)"]
+    y3, yf = [], []
+    for R in grid:
+        s, h, g, vnn = _nah_integrals(float(R), sh)
+        y3.append(E.noci_ground_gensc(dets3, s, h, g)[0] + vnn)
+        ht, gt = E.transform_integrals(E.lowdin_orbitals(s), h, g)
+        yf.append(E.fci_ground(ht, gt, 12) + vnn)
+    ev = 27.211386245988
+    e_diss = E_NA_REF + E_H_REF
+    r3, m3 = _parabola_min(grid, np.array(y3))
+    _rf, mf = _parabola_min(grid, np.array(yf))
+    d3, dfci = (e_diss - m3) * ev, (e_diss - mf) * ev
+    pct = 100.0 * (r3 / 3.5667 - 1.0)
+    assert round(pct, 1) == 4.8, f"3-det R_eq {pct:+.3f}% of experiment; abstract prints +4.8%"
+    assert round(dfci, 3) == 1.175, f"FCI D_e {dfci:.4f} eV; Table II prints 1.175"
+    assert round(d3, 3) == 1.071, f"3-det D_e {d3:.4f} eV; Table II prints 1.071"
+    frac = 100.0 * d3 / dfci
+    assert round(frac, 1) == 91.1, f"3-det D_e is {frac:.3f}% of FCI; abstract prints 91.1%"
+    assert round(100.0 * d3 / 1.961) == 55, f"3-det D_e {100*d3/1.961:.2f}% of 1.961 eV; text prints 55%"

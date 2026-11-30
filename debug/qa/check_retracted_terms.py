@@ -13428,7 +13428,24 @@ REGISTRY = [
                    r"|closes\s+the\s+two-center\s+tensor\s+in\s+closed\s+form"
                    r"|pending\s+an\s+independence\s+argument\s+over"
                    r"|\"Exactly\s+9\"\s+stays\s+measured"
-                   r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
+                   r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian"
+                   # run 6 L5 #1: weight two stated for all unequal-exponent exchange integrals (backed: the seven,
+                   # 0<a<b); the six PK modifications of the LiH accuracy arc listed as W1e attacks; polyatomic
+                   # "geometry is basis-limited" beside a correlation shift as large as the basis ladder's.
+                   r"|right\s+for\s+the\s+summed\s+exchange\s+integrals\s+at\s+unequal"
+                   r"|six\s+Phillips--Kleinman\s+modifications"
+                   r"|geometry\s+is\s+basis-limited"
+                   r"|unequal-exponent\s+exchange\s+sum\s+is\s+weight\s+two"
+                   r"|exchange\s+integral\s+at\s+unequal\s+exponents\s+sums\s+to\s+weight\s+two"
+                   r"|at\s+unequal\s+exponents\s+the\s+exchange\s+sum\s+carries"
+                   r"|does\s+not\s+stop,\s+and\s+its\s+sum\s+carries\s+the\s+two-centre\s+master"
+                   # run 6 L1 return round 1: W1e read, from one system, as the construction's accumulated cost.
+                   r"|accumulated\s+cost\s+of\s+that\s+construction"
+                   r"|replacement\s+for\s+it\s+rather\s+than\s+a\s+correction"
+                   # run 6 L1 return round 2: "fewer correlation ... than the runs that failed" while the failed list
+                   # includes a one-determinant explicit-core HF run; the comparison holds against FCI/DMRG only.
+                   r"|of\s+freedom\s+than\s+the\s+runs\s+that\s+failed"
+                   r"|correlation\s+than\s+the\s+failing\s+runs\s+used",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

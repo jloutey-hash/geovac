@@ -325,6 +325,8 @@ def selftest() -> int:
                                 "the abelian residue: only the axial m-rule is forced cross-center"),
         "p58-nah-corroboration": ("NaH binds once the integrals are genuine; this localizes W1e",
                                   "NaH binds in a seven-orbital basis; this corroborates, on this system, the localization"),
+        "p58-polyatomic-scope": ("FCI anchors +10.0% and +14.9% beat generation 1 at matched correlation (FCI on both sides)",
+                                 "FCI anchors +10.0% and +14.9%, reported as scope, in a different basis and treatment"),
     }
     missing = set(R.CLAIMS) - set(probes) - {"pi-source-case-exhaustion"} | (set(probes) - set(R.CLAIMS))
     if missing - {"pi-source-case-exhaustion"}:

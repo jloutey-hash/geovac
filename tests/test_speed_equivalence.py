@@ -59,6 +59,48 @@ def test_boys_ladder_matches_the_per_order_function():
             assert np.allclose(ladder[n], E.boys(n, x), rtol=1e-11, atol=0.0), (nmax, n)
 
 
+def test_boys_ladder_over_the_engines_real_range():
+    """The engine calls the ladder with x up to ~3e10 (nmax 0-1), ~1e5 (nmax 2)
+    and ~1e4 (nmax 3-4) on Paper 58's tests (L5 code probe, 2026-11-30); the
+    grid above stops at 400.  Compared with the per-order function here."""
+    x = np.geomspace(1e-2, 1e11, 120)
+    for nmax in (0, 1, 2, 4):
+        ladder = E.boys_ladder(nmax, x)
+        for n in range(nmax + 1):
+            assert np.allclose(ladder[n], E.boys(n, x), rtol=1e-11, atol=0.0), (nmax, n)
+
+
+def test_boys_ladder_against_an_independent_reference():
+    """mpmath closed form F_n(x) = gamma(n+1/2, x) / (2 x^(n+1/2)), not the
+    scipy hyp1f1 that also seeds the ladder's top order."""
+    import mpmath as mp
+    mp.mp.dps = 40
+    for nmax, xs in ((4, (1e-3, 0.7, 12.0, 30.0, 45.0, 60.0, 158.0, 1.1e4)),
+                     (8, (30.0, 45.0, 60.0)), (12, (0.3, 25.0, 400.0)), (1, (2.6e10,))):
+        ladder = E.boys_ladder(nmax, np.array(xs))
+        for n in range(nmax + 1):
+            for j, xv in enumerate(xs):
+                X = mp.mpf(xv)
+                ref = mp.gammainc(n + mp.mpf(1) / 2, 0, X) / (2 * X ** (n + mp.mpf(1) / 2))
+                assert abs(ladder[n][j] / float(ref) - 1.0) < 1e-12, (nmax, n, xv)
+
+
+def test_fit_sto_shape_cache_keys_on_every_argument():
+    a4, d4, _ = E.fit_sto_shape(0, 1, n_gauss=4)
+    a6, d6, _ = E.fit_sto_shape(0, 1, n_gauss=6)
+    assert len(a4) == 4 and len(a6) == 6
+    a2s, _, _ = E.fit_sto_shape(0, 2, n_gauss=4)
+    assert not np.array_equal(a4, a2s)
+    a2p, _, _ = E.fit_sto_shape(1, 2, n_gauss=4)
+    assert not np.array_equal(a2s, a2p), "cache key ignores l"
+    # r_max and n_grid: each distinct value must be its own cache entry
+    info0 = E._fit_sto_shape_cached.cache_info()
+    E.fit_sto_shape(0, 1, n_gauss=4, r_max=20.0)
+    E.fit_sto_shape(0, 1, n_gauss=4, n_grid=3000)
+    info1 = E._fit_sto_shape_cached.cache_info()
+    assert info1.currsize - info0.currsize == 2, "cache key ignores r_max or n_grid"
+
+
 def test_fit_sto_shape_cache_returns_independent_copies():
     a1, d1, q1 = E.fit_sto_shape(0, 1, n_gauss=4)
     keep_a, keep_d = a1.copy(), d1.copy()
