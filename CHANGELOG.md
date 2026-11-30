@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.7] - 2026-11-29
+
+Atlas: an "Evaluation route" column (PI-directed).
+
+### Added
+- **`docs/atlas.md`, last column.** For each of the 32 doors: how the price is computed (exact arithmetic, closed form, recurrence, convergent or asymptotic series, differential operator, quadrature) and the recorded convergence law, copied from the owner papers. 26 doors have a route; doors 8, 15, 19, 26, 31, 32 read "not assessed". Nothing was computed for the column.
+- **Guard:** `tests/test_atlas_register.py::test_every_door_has_an_evaluation_route` (fails on an empty cell, a missing cell, a missing header).
+
 ## [v6.26.6] - 2026-11-29
 
 `/qa paper_58` loop run 5 = OFF-RAMP 3 (second L5 failure). No verdict.

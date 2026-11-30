@@ -381,3 +381,19 @@ def test_gate_rejects_uncited_released_axis(texts):
     bad_seam = seam.replace("| J9 |", "| J9 |", 1) + "\n| J42 | planted | **F** | x | Chemistry | 1 | none | N/A |\n"
     problems = check_atlas(atlas, bad_seam, REPO_ROOT)
     assert any("J42" in p and "cited by no atlas row" in p for p in problems)
+
+
+def test_every_door_has_an_evaluation_route(texts):
+    """docs/atlas.md, last column (added 2026-11-29): every door states how its
+    price is evaluated, or says "not assessed".  Rejects a row left without the
+    cell and a header that lost the column."""
+    atlas = texts[0]
+    header = next(l for l in atlas.splitlines() if l.startswith("| # | Door |"))
+    assert header.rstrip().endswith("| Evaluation route |")
+    n_cols = len(_split_cells(header.strip().strip("|")))
+    rows = [l for l in atlas.splitlines() if _ROW_RE.match(l)]
+    assert len(rows) == 32
+    for line in rows:
+        cells = _split_cells(line.strip().strip("|"))
+        assert len(cells) == n_cols, line[:40]
+        assert cells[-1].strip(), line[:40]
