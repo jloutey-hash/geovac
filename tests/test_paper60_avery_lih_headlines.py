@@ -8,8 +8,8 @@ WHAT IS LIVE AND WHAT IS RECORD-ONLY
 * RECORD-LEVEL (checks the derivation from stored data, NOT a recomputation of the ladder, which costs ~2 h):
   - L2's 1-norm exponent 0.970: least-squares slope of log ||T||_1 against log K over the stored K = 6, 20, 50,
     105 (identity form, ||T||_1; faithful form, ||N^-1 T||_1), exactly as record L2 states it;
-  - L3's r = lambda_T p / lambda_H at n_orb = 5, 6 (49.95 / 64.20 identity, 50.01 / 64.24 faithful; the paper
-    prints 50--64) and its growth exponents lambda_T p ~ n_orb^4.02 identity / 4.03 faithful (record "4.02, both
+  - L3's r = lambda_T p / lambda_H at n_orb = 5, 6 (49.95 / 64.20 identity, 50.01 / 64.24 faithful; RETIRED from
+    the paper 2026-11-30, entrywise |T| against a Pauli-norm H) and its growth exponents lambda_T p ~ n_orb^4.02 identity / 4.03 faithful (record "4.02, both
     forms"; paper 4.0) and lambda_H ~ n_orb^1.75, via
     geovac.avery_lih_cost.avery_side / score (the record's own code) on the stored ladder and stored lambda_H.
   The Avery-side inputs (||T||_1, ||N^-1 T||_1 and the energies giving p) are record-only throughout.
@@ -99,8 +99,10 @@ def test_L3_r_and_exponents_record_level(L2, L3, paper):
         # the stored score is the same derivation (no silent drift between the record json and its code)
         assert all(abs(a - b) < 1e-12 for a, b in zip(sc[form]["r"], L3["score"]["1.7"][form]["r"]))
     assert round(sc["exp_lambdaH_vs_norb"], 2) == 1.75
-    assert "{p60_avery_lih_r_matched_low}{50}" in paper and "{p60_avery_lih_r_matched_high}{64}" in paper
-    assert "{p60_avery_lih_lambdaTp_exponent}{4.0}" in paper
+    # 2026-11-30: the entrywise r (50-64) and lambda_T p ~ n_orb^4.0 are retired from the paper (asymmetric norms;
+    # record 2026-11-30_avery_symmetric_cost). They stay pinned here as RECORD values; the paper now prints the
+    # Pauli-norm ratios, guarded by tests/test_avery_symmetric_cost.py.
+    assert "{p60_avery_lih_r_matched_low}{50}" not in paper and "{p60_avery_lih_r_matched_high}{64}" not in paper
     assert "{p60_avery_lih_lambdaH_exponent}{1.75}" in paper
 
 

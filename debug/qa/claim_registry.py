@@ -753,13 +753,15 @@ CLAIMS = {
                   "1-norm of Avery and Avery's four-electron molecular-Sturmian secular matrix grows as K^0.970 "
                   "over K = 6..105 (four points; the diagonal carries 84% at K = 105 and falls per configuration, "
                   "the off-diagonal grows ~K^1.25 at the top). The energy plateau is the orbital space (standard "
-                  "CI on the same six orbitals within 5-10 mHa). At matched accuracy (n_orb = 5-6) Avery's cost "
-                  "figure lambda_T p is 50-64x the identity-excluded JW 1-norm lambda_H of the standard "
-                  "Hamiltonian on the same orbitals, rising with n_orb (fits over n_orb = 3..6: lambda_T p ~ "
-                  "n_orb^4.0, lambda_H ~ n_orb^1.75); Avery's form uses fewer qubits (7 vs 12) and lies far lower "
-                  "in energy at n_orb = 3-4, where accuracy is not matched. Record cost model (LCU on H; sparse "
-                  "access to T on a log2 K register); one geometry, one basis, sigma only; pre-registered "
-                  "decision rule (STANDARD-CHEAPER).",
+                  "CI on the same six orbitals within 5-10 mHa). Costed with the identity-excluded Pauli 1-norm on "
+                  "BOTH sides (record 2026-11-30_avery_symmetric_cost; the 2026-11-27 entrywise-|T| figure 50-64x "
+                  "is retired), at matched accuracy (n_orb = 5-6) Avery's cost figure lambda_T p is 2.19-2.28x "
+                  "the JW 1-norm lambda_H of the standard Hamiltonian on the same orbitals, flat in n_orb "
+                  "(lambda_T p ~ n_orb^1.79, lambda_H ~ n_orb^1.75); NOT encoding-independent (half T's spectral "
+                  "spread gives 0.23-0.51; mean-diagonal padding 0.89-1.88). Avery's form uses fewer qubits "
+                  "(7 vs 12) and lies far lower in energy at n_orb = 3-4, where accuracy is not matched. Stated "
+                  "LCU cost model; one geometry, one basis, sigma only; pre-registered decision rule "
+                  "(STANDARD-CHEAPER). On H2 the same model gives AVERY-CHEAPER at every n_orb = 2..10.",
         owner=P60, owner_anchor=r"LiH in Avery and Avery's molecular-Sturmian form",
         owner_tier=r"\[MEASURED", tier="MEASURED (pre-registered decision rule)", owner_window=2,
         mention=r"(Avery|molecular-Sturmian|secular\s+matrix)[^.;|]{0,120}(\\lambda_H|lambda_H|standard\s+"
@@ -772,7 +774,7 @@ CLAIMS = {
                   r"standard|"
                   r"standard[^.;|]{0,60}(always|for\s+(all|every)\s+molecules?|in\s+general)[^.;|]{0,40}"
                   r"(cheaper|costs?\s+less)",
-        load_bearing=True, changed="2026-11-27"),
+        load_bearing=True, changed="2026-11-30"),
     "p60-molecular-posing": dict(
         statement="For molecules the Shibuya-Wulfman metric returns, and the one-electron isoenergetic problem "
                   "is again generalized, in the fixed-R atom-centred posing; a fixed-S (S = kR) posing is a "

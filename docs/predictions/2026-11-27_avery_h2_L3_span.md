@@ -113,3 +113,7 @@ falls over the top three points (1.012, 0.849, 0.738), but r(10) = 0.738 is abov
 - **What follows (as registered):** Paper 60 states the H2 crossing with this measured span dependence. It is not
   stated as a cost advantage beyond the measured range. The Avery letter draft's H2 sentence is corrected the
   same way.
+
+*Re-scored 2026-11-30 (record 2026-11-30_avery_symmetric_cost.md):* under the Pauli 1-norm on both sides r at
+n_orb = 10 is 0.036 / 0.043 / 0.047 at N_b = 3 / 4 / 5; it still rises with the basis, but there is no crossing
+to move out.

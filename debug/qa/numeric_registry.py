@@ -603,39 +603,45 @@ MEASURED = {
                    "record-only (debug data).",
         aliases={0.958: "fit over K >= 20", 1.25: "off-diagonal local exponent at the top (approx.)"}),
     "p60_avery_h2_r10_nb3": dict(
-        value=0.53392, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 3 (six sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        value=0.03612, convention="H2 ratio r_P = lambda_T^P p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 3 (six sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_T^P = identity-excluded Pauli 1-norm of the zero-padded secular matrix T; lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals (one norm on both sides)",
         q=None,
-        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md (AVERY-CHEAPER at every n_orb = 2..10). T rebuilt at the stored energy of records 2026-11-27_avery_h2_L3[_span]. RETIRED: 0.53392, the entrywise-sum ratio of those records (entrywise |T| against H's Pauli norm; /qa paper_60 run 3). Guard tests/test_avery_symmetric_cost.py."),
     "p60_avery_h2_r10_nb4": dict(
-        value=0.67331, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 4 (ten sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        value=0.04324, convention="H2 ratio r_P = lambda_T^P p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 4 (ten sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_T^P = identity-excluded Pauli 1-norm of the zero-padded secular matrix T; lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals (one norm on both sides)",
         q=None,
-        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md (AVERY-CHEAPER at every n_orb = 2..10). T rebuilt at the stored energy of records 2026-11-27_avery_h2_L3[_span]. RETIRED: 0.67331, the entrywise-sum ratio of those records (entrywise |T| against H's Pauli norm; /qa paper_60 run 3). Guard tests/test_avery_symmetric_cost.py."),
     "p60_avery_h2_r10_nb5": dict(
-        value=0.73794, convention="H2 ratio r = lambda_T p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 5 (fifteen sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals",
+        value=0.04743, convention="H2 ratio r_P = lambda_T^P p / lambda_H at n_orb = 10 (K = 31), identity form, R = 1.4 bohr, N_b = 5 (fifteen sigma functions per center), k = k_best by the n_orb = 10 FCI energy. lambda_T^P = identity-excluded Pauli 1-norm of the zero-padded secular matrix T; lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma orbitals (one norm on both sides)",
         q=None,
-        provenance="MEASURED 2026-11-27, records docs/predictions/2026-11-27_avery_h2_L3.md and 2026-11-27_avery_h2_L3_span.md (MIXED / CROSSING; span rule WEAKENED). Guard tests/test_avery_h2_l3.py."),
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md (AVERY-CHEAPER at every n_orb = 2..10). T rebuilt at the stored energy of records 2026-11-27_avery_h2_L3[_span]. RETIRED: 0.73794, the entrywise-sum ratio of those records (entrywise |T| against H's Pauli norm; /qa paper_60 run 3). Guard tests/test_avery_symmetric_cost.py."),
     "p60_avery_lih_r_matched_low": dict(
-        value=49.95, convention="ratio r = lambda_T p / lambda_H at n_orb = 5 (K = 50), identity form, "
-                                "k = 1.70: the LOW end of the matched-accuracy range (energies within "
-                                "20 mHa). lambda_H = identity-excluded JW 1-norm of the standard "
+        value=2.192, convention="ratio r_P = lambda_T^P p / lambda_H at n_orb = 6 (K = 105), identity form "
+                                "(faithful 2.197), k = 1.70: the LOW end of the matched-accuracy range (energies "
+                                "within 20 mHa). lambda_T^P = identity-excluded Pauli 1-norm of the zero-padded "
+                                "secular matrix; lambda_H = identity-excluded JW 1-norm of the standard "
                                 "Hamiltonian on the same n_orb sigma orbitals; p = sqrt(-2E_electronic)",
         q=None,
-        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md (STANDARD-CHEAPER, "
-                   "pre-registered decision rule). r at n_orb = 3 pinned in "
-                   "tests/test_avery_lih_l3.py::test_r_pin_n3 (13.61); this point is derived from the sha-pinned "
-                   "stored ladder in tests/test_paper60_avery_lih_headlines.py (lambda_H half live).",
-        aliases={49.74: "same point at k = 1.75", 50.01: "faithful form, n_orb = 5 (accuracy NOT matched)"}),
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md (STANDARD-CHEAPER, r_P flat at ~2.2). RETIRED: 49.95, "
+                   "the entrywise-sum ratio of record 2026-11-27_avery_lih_L3 (/qa paper_60 run 3). Floor ratio "
+                   "(spectral spread of T) 0.23 here, so not encoding-independent. Guard tests/test_avery_symmetric_cost.py.",
+        aliases={2.197: "faithful form, n_orb = 6", 2.145: "identity form at k = 1.75", 1.884: "mean-diagonal padding"}),
     "p60_avery_lih_r_matched_high": dict(
-        value=64.24, convention="ratio r = lambda_T p / lambda_H at n_orb = 6 (K = 105), faithful form "
-                                "(identity 64.20), k = 1.70: the HIGH end of the matched-accuracy range. "
-                                "lambda_H = identity-excluded JW 1-norm of the standard Hamiltonian on "
-                                "the same n_orb sigma orbitals; p = sqrt(-2E_electronic)",
+        value=2.281, convention="ratio r_P = lambda_T^P p / lambda_H at n_orb = 5 (K = 50), identity form, "
+                                "k = 1.70: the HIGH end of the matched-accuracy range. lambda_T^P = "
+                                "identity-excluded Pauli 1-norm of the zero-padded secular matrix; lambda_H = "
+                                "identity-excluded JW 1-norm of the standard Hamiltonian on the same n_orb sigma "
+                                "orbitals; p = sqrt(-2E_electronic)",
         q=None,
-        provenance="MEASURED 2026-11-27, record docs/predictions/2026-11-27_avery_lih_L3.md. Derived from the "
-                   "sha-pinned stored ladder in tests/test_paper60_avery_lih_headlines.py; lambda_H half "
-                   "recomputed live there, the Avery half record-only.",
-        aliases={64.20: "identity form, n_orb = 6", 62.81: "identity form at k = 1.75",
-                 62.84: "faithful form at k = 1.75"}),
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md. RETIRED: 64.24 (faithful) / 64.20 (identity) at n_orb = 6, "
+                   "the entrywise-sum ratio of record 2026-11-27_avery_lih_L3. Guard tests/test_avery_symmetric_cost.py.",
+        aliases={2.272: "identity form at k = 1.75", 1.719: "mean-diagonal padding"}),
+    "p60_avery_lih_lambdaTPp_exponent": dict(
+        value=1.79, convention="exponent: log-log fit of lambda_T^P p (identity-excluded Pauli 1-norm of the "
+                               "zero-padded secular matrix times p) vs n_orb over n_orb = 3..6, LiH, identity form "
+                               "(faithful 1.80). NOT a growth law: four points",
+        q=None,
+        provenance="MEASURED 2026-11-30, record docs/predictions/2026-11-30_avery_symmetric_cost.md. Guard tests/test_avery_symmetric_cost.py.",
+        aliases={1.80: "faithful form"}),
     "p60_avery_lih_lambdaTp_exponent": dict(
         value=4.02, convention="exponent: log-log fit of lambda_T p vs n_orb over n_orb = 3..6 (both forms), "
                                "LiH; includes the n_orb = 3, 4 points where accuracy is NOT matched",

@@ -11798,6 +11798,51 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p60-avery-lih-entrywise-50-64",
+        # Record 2026-11-30_avery_symmetric_cost (PI-approved after /qa paper_60 run 3 off-ramp 1). The LiH cost
+        # ratio 50-64x compared the ENTRYWISE sum |T_ij| of Avery's secular matrix with the Pauli 1-norm of H.
+        # With the Pauli 1-norm on both sides it is 2.19-2.28 at matched accuracy, flat in n_orb. Owner:
+        # Paper 60 sec:manyelectron. Retired: "50-64x" (any dash/"to" form) as a cost comparison.
+        "pattern": r"(?<![\d.])\$?50\$?\s*(?:--|-|\u2013|to)\s*\$?64\$?\s*(?:\\times|x\b|\u00d7|times)",
+        "exempt_if_nearby": withdrawal_marker("p60-avery-lih-entrywise-50-64") + r"|\bretired\b|RETIRED",
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (record 2026-11-30_avery_symmetric_cost: asymmetric norms).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group2_quantum_chemistry_synthesis.tex":
+                "remediated 2026-11-30 (PM) -- Avery paragraph restated from the Paper 60 owner",
+        },
+    },
+    {
+        "id": "p60-h2-crossing-entrywise",
+        # Same record. Under the entrywise model the H2 ratio crossed below 1 only at n_orb = 7-9 and the
+        # crossing "moved out" as the basis grew. With one norm on both sides r < 1 at every n_orb = 2..10.
+        # Retired: the crossing at 7-9 orbitals and the crossing-moves-out reading, stated as the finding.
+        "pattern": r"(falls|drops|crosses)\s+below\s+\$?1\$?\s+at\s+\$?7\$?\s+to\s+\$?9\$?|"
+                   r"crossing\s+(moves|move)\s+out\s+as\s+the\s+one-electron\s+basis\s+grows",
+        "exempt_if_nearby": withdrawal_marker("p60-h2-crossing-entrywise") + r"|\bretired\b|RETIRED",
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (record 2026-11-30_avery_symmetric_cost: asymmetric norms).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p60-sublinear-not-construction",
         # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. The paper denied the construction any share of the sublinear
         # 1-norm ("belongs to the growth rule rather than to the construction"), while its own full-shell data stay

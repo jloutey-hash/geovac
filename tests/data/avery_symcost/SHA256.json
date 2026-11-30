@@ -1,0 +1,41 @@
+{
+ "source": "debug/data/avery_symcost_* (record docs/predictions/2026-11-30_avery_symmetric_cost.md)",
+ "files": {
+  "avery_symcost_h2_A.json": {
+   "sha256": "fbe03899c4e49261cce3199eedd32544bd7309d8d818a14c0832e0a29227cadc"
+  },
+  "avery_symcost_h2_B.json": {
+   "sha256": "3f1905969457e805615d8ee7d3e3fbfbd29b1fb97505416298ec70577860e2cb"
+  },
+  "avery_symcost_h2_C.json": {
+   "sha256": "eacbffe0f6819ef3ce3a9afe400800a89f5bd80979c935444dd5a6834cef7ec8"
+  },
+  "avery_symcost_h2_P.json": {
+   "sha256": "79dbada6aeab088446ba6e7adff26bd78ab8e76306d9aac2de09bbcfb7f4b342"
+  },
+  "avery_symcost_lih_T_3_faithful.npy": {
+   "sha256": "d1c70672dd0130a1f607e5b7d3e1b742a5786e0b6d6a31490ecc415b96a9b575"
+  },
+  "avery_symcost_lih_T_3_identity.npy": {
+   "sha256": "37b649cc48633575af713dde897801e8e1d72d75bc2096fccb17ad5d2b2c78f4"
+  },
+  "avery_symcost_lih_T_4_faithful.npy": {
+   "sha256": "c295dae94573f3e8e0c665251e5b728ab6ed2c3d693058c0ed6599e544eb55b0"
+  },
+  "avery_symcost_lih_T_4_identity.npy": {
+   "sha256": "2b71935fa24c518beae7a49a3c84fdd7f1c4ca25259f909567e900028cad3256"
+  },
+  "avery_symcost_lih_T_5_faithful.npy": {
+   "sha256": "5f57e3d1d7849c71a9f9707efa8a0d33cd150a64a0a3e75f534feeb8c4790024"
+  },
+  "avery_symcost_lih_T_5_identity.npy": {
+   "sha256": "cb6fd477927384714d7a11f18fea753f4a2c57e848c5c7c70e9cc6625e7a00c1"
+  },
+  "avery_symcost_lih_T_6_faithful.npy": {
+   "sha256": "9b95c65ceb8d7f618eed134fbd7a0b9471cb2274a03ffac7613e38f122c696a7"
+  },
+  "avery_symcost_lih_T_6_identity.npy": {
+   "sha256": "3c496e1f27033d2296bd4bce8efc0904a938b063a8a9ccb167cce41a3cb36c91"
+  }
+ }
+}

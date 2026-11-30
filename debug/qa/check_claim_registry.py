@@ -317,8 +317,8 @@ def selftest() -> int:
         "p60-molecular-sturmian-sublinear": ("Avery's molecular-Sturmian form is sublinear for all molecules",
                                              "Avery's molecular-Sturmian form grows more slowly than K on H2, a fit over that range"),
         "p60-avery-lih-standard-cheaper": ("On LiH Avery's molecular-Sturmian form is cheaper than the standard Hamiltonian",
-                                           "on LiH at matched accuracy Avery's cost figure is 50-64x the standard "
-                                           "Hamiltonian's 1-norm on the same orbitals (one geometry, the record's cost model)"),
+                                           "on LiH at matched accuracy Avery's cost figure is about 2.2x the standard "
+                                           "Hamiltonian's 1-norm on the same orbitals (one geometry, Pauli cost model on both sides)"),
         "p62-hring-contrast": ("so the matched-accuracy margin is a property of these two molecules, not of exponential functions",
                                "so the cc-pV matched-accuracy margin is a property of these two molecules, not of exponential functions"),
         "p58-abelian-residue": ("the abelian residue: abelian selection rules are additive charge conservation and stay forced",

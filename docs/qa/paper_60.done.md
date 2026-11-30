@@ -13,6 +13,12 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
+> **UPDATE (2026-11-30, after run 3): the off-ramp-1 item is settled.** PI approved the symmetric re-measurement;
+> record `docs/predictions/2026-11-30_avery_symmetric_cost.md` (registered 609412bc before computing) scored LiH
+> STANDARD-CHEAPER at r = 2.19-2.28 (flat; not encoding-independent) and H2 AVERY-CHEAPER at every n_orb. Paper 60,
+> the group2 synthesis and items 30-31 restated; C16 x2, C21 x5 keys, C25 updated. No verdict yet: the loop
+> resumes at L1 on the changed units when the PI next invokes /qa paper_60.
+>
 > **STATUS (2026-11-30): /qa loop run 3 = OFF-RAMP 1 (code/computation), no verdict.** The v6.17.0
 > RESEARCH-GRADE below does not cover the Avery molecular-Sturmian H2/LiH material added since (v6.19.1-v6.21.3),
 > and the L3 code review found its cost comparison asymmetric: lambda_T is the entrywise sum |T_ij| (sparse-access
@@ -772,20 +778,25 @@ registered rather than guessed.
     not a growth law; polynomial in the orbital count; no qubit encoding or loading cost
     computed. Stating a growth law, an asymptotic sublinearity, or a qubit-cost advantage =
     MATERIAL. Backing `tests/test_paper60_avery_molecular_onenorm.py`, `tests/test_avery_h2_l3.py`.
-30. **LiH in Avery's form: no cost advantage at matched accuracy [MEASURED] (added 2026-11-30;
-    owner v6.21.2).** One geometry, one basis, sigma orbitals: norm ~K^0.970 over K = 6-105
-    (C21 `p60_avery_lih_onenorm_exponent`), sublinear part = the diagonal; at matched accuracy,
-    same orbitals, stated cost model, Avery's form costs 50-64x the standard JW 1-norm
-    (`p60_avery_lih_r_matched_low/high`), ratio rising with orbital count, fewer qubits.
-    Dropping the one-geometry/one-basis/cost-model scope, or reading sublinearity in K as a
-    cost advantage = MATERIAL. Backing `tests/test_paper60_avery_lih_headlines.py`,
-    `tests/test_avery_lih_l2.py`, `tests/test_avery_lih_l3.py`.
-31. **H2 cost crossing recedes with the basis [MEASURED] (added 2026-11-30; owner v6.21.3).**
-    Ratio < 1 at 7-9 sigma orbitals (standard CI still 1-8 mHa lower), but at ten orbitals it
-    rises 0.53 / 0.67 / 0.74 with six / ten / fifteen functions per center
-    (`p60_avery_h2_r10_nb3/4/5`); not shown to survive a complete basis. Presenting the
-    crossing as an advantage of Avery's form without the receding-with-basis caveat, or
-    without the energy gap = MATERIAL.
+30. **LiH in Avery's form: standard posing about 2x cheaper at matched accuracy [MEASURED]
+    (added 2026-11-30; owner v6.21.2; RE-FROZEN 2026-11-30 after record
+    2026-11-30_avery_symmetric_cost, PI-approved).** One geometry, one basis, sigma orbitals: entrywise
+    norm ~K^0.970 over K = 6-105 (C21 `p60_avery_lih_onenorm_exponent`), sublinear part = the diagonal;
+    with the identity-excluded Pauli 1-norm on BOTH sides, at matched accuracy, same orbitals, Avery's
+    form costs 2.19-2.28x the standard JW 1-norm (`p60_avery_lih_r_matched_low/high`), flat in the
+    orbital count, fewer qubits, NOT encoding-independent (half T's spectral spread gives 0.23-0.51).
+    Dropping the one-geometry/one-basis/cost-model scope or the encoding caveat, restating the retired
+    entrywise 50-64x (C16 `p60-avery-lih-entrywise-50-64`), or reading sublinearity in K as a cost
+    advantage = MATERIAL. Backing `tests/test_avery_symmetric_cost.py`,
+    `tests/test_paper60_avery_lih_headlines.py`, `tests/test_avery_lih_l2.py`, `tests/test_avery_lih_l3.py`.
+31. **H2: Avery's form the cheaper posing at every orbital count measured [MEASURED] (added
+    2026-11-30; owner v6.21.3; RE-FROZEN 2026-11-30, same record).** Same model: r < 1 at every
+    n_orb = 2-10, both bond lengths, three basis sizes; at ten orbitals 0.036 / 0.043 / 0.047 with six /
+    ten / fifteen functions per center (`p60_avery_h2_r10_nb3/4/5`), rising slightly with the basis;
+    the standard CI up to 8 mHa lower from seven orbitals. Stating it without the energy gap, as
+    surviving a complete basis, beyond sigma / H2, or restating the retired entrywise crossing at 7-9
+    orbitals (C16 `p60-h2-crossing-entrywise`) = MATERIAL. Backing `tests/test_avery_symmetric_cost.py`,
+    `tests/test_avery_h2_l3.py`.
 
 > **Pre-registration completed 2026-09-12 (PI-confirmed) for v5.11.0–v5.11.4.** Headlines
 > 15–27 cover the preconditioner lever, the water `A_1` transfer, the M-centre rate scoping,

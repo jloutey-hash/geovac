@@ -7,7 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
-## [v6.27.2] - 2026-11-30
+## [v6.27.3] - 2026-11-30
+
+Paper 60's Avery-versus-standard cost comparison redone with one norm on both sides (PI-approved after run 3's off-ramp 1). Pre-registered record `docs/predictions/2026-11-30_avery_symmetric_cost.md`, committed alone (609412bc) before computing.
+
+### Measured
+- **Method.** T was rebuilt by one `secular()` call at each stored self-consistent energy, about 25 min for all points, not the ~2 h estimated. Driver `debug/mh_avery_h2/symmetric_cost.py`; data `debug/data/avery_symcost_*`.
+- **Cost measure.** lambda_T is now the identity-excluded Pauli 1-norm of the zero-padded estimated matrix, the same kind of norm as lambda_H.
+- **Controls.**
+  - S1 HELD: rebuilt T reproduces the stored entrywise norms to <= 6e-15.
+  - S2 HELD: the Walsh-Hadamard route matches the brute-force Pauli route to 1e-15.
+- **LiH: STANDARD-CHEAPER**, both forms, both k.
+  - r_P = 2.14 / 2.28 / 2.28 / 2.19 at n_orb = 3-6: flat, not rising. lambda_T p ~ n_orb^1.79, lambda_H ~ n_orb^1.75.
+  - At matched accuracy r_P = 2.19-2.28. The entrywise model had given 50-64.
+  - Not encoding-independent: half T's spectral spread gives a ratio of 0.23-0.51, and mean-diagonal padding gives 0.89 at n_orb = 3.
+- **H2: AVERY-CHEAPER** at every n_orb = 2-10 in all four setups.
+  - r_P at n_orb = 10 is 0.036 / 0.036 (R = 2.0) / 0.043 / 0.047, rising slightly with the basis.
+  - The entrywise "crossing at 7-9 orbitals, receding with the basis" was an artifact of the asymmetric norms.
+  - The standard CI is still up to 8 mHa lower in energy from n_orb = 7.
+- **Predictions.**
+  - P1 and P2 (H2 Avery-cheaper) held.
+  - P3 (LiH standard-cheaper) held on the verdict but missed its range: 2.19, against a predicted [3, 15].
+  - P4 (floor > 1) missed.
+
+### Changed
+- **Paper 60.** Abstract, sec:manyelectron (LiH and H2 cost paragraphs), the molecular discussion and the conclusion restated from the record. "The measured molecular savings" became "the other measured molecular savings" at two loci, since the H2 result is now one.
+- **Group2 synthesis.** The Avery paragraph (gvc span) restated.
+- **Criteria.** Items 30-31 re-frozen. The done.md status block now records that the off-ramp item is settled.
+- **Registries.**
+  - C21: five keys re-pointed to the Pauli-norm values, old values recorded as RETIRED in provenance; new key `p60_avery_lih_lambdaTPp_exponent`.
+  - C25: `p60-avery-lih-standard-cheaper` statement and selftest probe updated.
+  - C16: `p60-avery-lih-entrywise-50-64` and `p60-h2-crossing-entrywise` added, discrimination-tested (fire on old text and probes, silent on new).
+- **Matrix, INDEX and records.** claim_test_matrix rows and the INDEX row restated. The three 2026-11-27 records gained a re-scored pointer line.
+- **Tests.** `tests/test_paper60_avery_lih_headlines.py` keeps the entrywise values as record pins and now asserts that the paper no longer prints them.
+
+### Added
+- **Guard `tests/test_avery_symmetric_cost.py`** (11 fast + 1 slow).
+  - LiH matrices are stored sha-pinned in `tests/data/avery_symcost/` and tied to the L2 ladder by their entrywise sums. The Pauli norms, ratios and floor are computed in the test.
+  - H2 n_orb = 2 (and 10 under --slow) is rebuilt live.
+  - Every paper literal under the cost keys is checked.
+  - Fire-tested 6/6: entrywise norm, identity included, p dropped, mean padding, wrong literal (fired only after the check was widened to every locus), edited matrix.
+
+### Flagged
+- **Outreach draft.** `docs/outreach/avery_message_draft_2026_11_06.md` (never committed; outward = PI) still says "50 to 64 times". It needs rewording before any send.
+- The Avery reading map (`docs/outreach/avery_hyperspherical_map.tex`) carried the 50-64x figure. Fixed at two loci and the PDF rebuilt. The two new C16 entries now also scan `docs/outreach/*.tex`; this file was outside every prior glob. Old map text fires once, new text 0.
+
 
 `/qa paper_60` loop run 3 (PI-requested re-run after the Avery H2/LiH edits of v6.19.1-v6.21.3) = **OFF-RAMP 1, no verdict**. Criteria: RESEARCH-GRADE no longer requires full coverage (PI-approved).
 
