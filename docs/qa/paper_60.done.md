@@ -13,7 +13,16 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **STATUS (2026-11-24): /qa loop run 2 (v6.15.0-v6.17.0, PI-directed): RESEARCH-GRADE EARNED at L5 claim-search
+> **STATUS (2026-11-30): /qa loop run 3 = OFF-RAMP 1 (code/computation), no verdict.** The v6.17.0
+> RESEARCH-GRADE below does not cover the Avery molecular-Sturmian H2/LiH material added since (v6.19.1-v6.21.3),
+> and the L3 code review found its cost comparison asymmetric: lambda_T is the entrywise sum |T_ij| (sparse-access
+> model) while lambda_H is the Pauli LCU 1-norm. On H2 a Pauli normalization of T moves the crossing from
+> n_orb 7-9 to about 3-4 (PM-verified, setup P); on LiH any block-encoding normalization is >= ||T|| = p, so
+> r >= p^2/lambda_H = 0.75 at n_orb = 6, and "50-64x" (items 30-31) is not established. Settling it needs the LiH
+> T rebuilt (~2 h) and a symmetric cost model: PI decision. Coverage of the run: L0 15/15; L0a 0 WRONG;
+> L0b 1 OWNER-LARGE fixed (C16 p60-h2-crossing-no-energy-gap); L1 round 1 = 0 (clean under one-zero).
+>
+> **Previous STATUS (2026-11-24): /qa loop run 2 (v6.15.0-v6.17.0, PI-directed): RESEARCH-GRADE EARNED at L5 claim-search
 > DELTA #2** (0 OWNER-LARGE; 1 SURFACE-LARGE, the Avery map's unscoped "for molecules the cost moves into the SW
 > metric", fixed and converted to C16; gates 14/14 incl. C25). Path: L1 clean, L2 nothing to build, L3 clean, prose
 > follow-up clean; DELTA #1 = DEFECTS (1 OWNER-LARGE: molecular "metric returns" unscoped; ~25 SURFACE-LARGE), all
@@ -756,6 +765,27 @@ registered rather than guessed.
     `tests/test_paper60_sigma_basis.py`, `tests/test_paper60_sigma_redundancy.py`. Claiming
     a sigma-basis preconditioner, presenting overcompleteness as a symbol zero, or claiming
     the canonical-orthogonalization remedy as ours = MATERIAL.
+29. **Avery's molecular-Sturmian form on H2: 1-norm sublinear in K over the measured range
+    [MEASURED] (added 2026-11-30, loop run 3 L0, adds a check, relaxes none; owner v6.19.1-v6.19.2).**
+    Entrywise 1-norm of the secular matrix ~K^0.85 for K up to 30-31, two bond lengths, two
+    sigma basis sizes; faithful form's V0-weighted metric cond <= 1.26. A FIT OVER THAT RANGE,
+    not a growth law; polynomial in the orbital count; no qubit encoding or loading cost
+    computed. Stating a growth law, an asymptotic sublinearity, or a qubit-cost advantage =
+    MATERIAL. Backing `tests/test_paper60_avery_molecular_onenorm.py`, `tests/test_avery_h2_l3.py`.
+30. **LiH in Avery's form: no cost advantage at matched accuracy [MEASURED] (added 2026-11-30;
+    owner v6.21.2).** One geometry, one basis, sigma orbitals: norm ~K^0.970 over K = 6-105
+    (C21 `p60_avery_lih_onenorm_exponent`), sublinear part = the diagonal; at matched accuracy,
+    same orbitals, stated cost model, Avery's form costs 50-64x the standard JW 1-norm
+    (`p60_avery_lih_r_matched_low/high`), ratio rising with orbital count, fewer qubits.
+    Dropping the one-geometry/one-basis/cost-model scope, or reading sublinearity in K as a
+    cost advantage = MATERIAL. Backing `tests/test_paper60_avery_lih_headlines.py`,
+    `tests/test_avery_lih_l2.py`, `tests/test_avery_lih_l3.py`.
+31. **H2 cost crossing recedes with the basis [MEASURED] (added 2026-11-30; owner v6.21.3).**
+    Ratio < 1 at 7-9 sigma orbitals (standard CI still 1-8 mHa lower), but at ten orbitals it
+    rises 0.53 / 0.67 / 0.74 with six / ten / fifteen functions per center
+    (`p60_avery_h2_r10_nb3/4/5`); not shown to survive a complete basis. Presenting the
+    crossing as an advantage of Avery's form without the receding-with-basis caveat, or
+    without the energy gap = MATERIAL.
 
 > **Pre-registration completed 2026-09-12 (PI-confirmed) for v5.11.0–v5.11.4.** Headlines
 > 15–27 cover the preconditioner lever, the water `A_1` transfer, the M-centre rate scoping,
@@ -779,6 +809,22 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-30 — **/qa loop run 3 (v6.27.2, PI-requested re-run after the Avery H2/LiH edits) = OFF-RAMP 1, no
+  verdict.** Criteria items 29-31 added at L0 (Avery H2 1-norm fit, LiH matched-accuracy cost, H2 crossing; adds
+  checks, relaxes none). L0 deterministic 15/15 PASS (re-run green after fixes: C10, C11, C16, C19, C25). L0a
+  (scoped to new/re-worded citations; one Opus): 0 WRONG; 1 OVERSTATED fixed (abstract: Avery's remedy scoped to
+  the two-center density expansion, copied from body l.1207); avery2017 unreachable this run, agrees with the
+  2026-10-09 read. L0b (scoped to the hunks since v6.17.0, ~50 sentences): 1 OWNER-LARGE (l.1809 H2 crossing
+  restated without the C8#31 energy gap; fixed from body l.1727; C16 p60-h2-crossing-no-energy-gap fires on the
+  old line only, silent on the fix and corpus-wide), 1 number fixed (l.1728 "14 to 21" -> "11 to 21" mHa, from
+  tests/data/avery_h2_l3.json). L1 round 1 (three lenses, scoped read ~600 lines): 0 OWNER-LARGE, 6 SMALL to debt;
+  clean under the one-zero rule. L2: nothing to build. **L3 code (scoped to the Avery modules): 1 LARGE ->
+  off-ramp 1.** The cost ratio r compares the entrywise sum |T_ij| with the Pauli 1-norm of H. PM recomputed
+  setup P (R = 1.4, N_b = 3): r = 4.46 / 3.42 / 2.21 / 1.41 / 0.86 entrywise vs 2.62 / 1.14 / 0.62 / 0.23 / 0.11
+  Pauli at n_orb = 2 / 3 / 4 / 6 / 8. LiH: lower bound r >= p^2/lambda_H = 2.51 / 1.72 / 1.17 / 0.75 at
+  n_orb = 3-6. Other L3 SMALLs (off-diagonal "local exponent 1.25" is a 3-point fit, local 1.80/1.40/1.07;
+  "singlet sector" is S_z = 0; beta_j and two ERI checks record-only; H2 exponents bounded not pinned; H2 JSONs
+  not sha-pinned) to debt. Cost ~1.3M reviewer tokens + PM session.
 - 2026-11-24 — **/qa loop run 2, continued (v6.16.0) = L5 DELTA #1 DEFECTS, fixed; return to L1 2, 0, 1, 1, 0 =
   CLEAN under the PI's widened rule (zeros separated only by 1s count as consecutive; v6.16.0, MINOR).** L5 claim-search DELTA (five fresh reviewers: owner full read + claim search on four
   families newly registered in C25 and discrimination-tested): DEFECTS. OWNER-LARGE: abstract, Sec. 5 and

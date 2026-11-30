@@ -639,8 +639,11 @@ checks that every unit is either in the plan or carries a current stamp. A first
 cert (no stamps) is therefore an ordinary whole-target FULL. **An AUDIT unit that
 yields a LARGE means the stamps are leaking:** record it in the run line, and the
 next run doubles the audit fraction (`--plan` takes the fraction from the record by
-hand; or run with every unit treated as NEW). PASS and RESEARCH-GRADE require every
-unit to carry a current stamp at the end of the run.
+hand; or run with every unit treated as NEW). PASS requires every unit to carry a
+current stamp at the end of the run. RESEARCH-GRADE does not: it is governed by its
+definition above (dispatched dimensions exercised, gates green, zero OWNER-LARGE,
+SURFACE-LARGEs fixed and guarded), and the coverage line reports how far it is from
+PASS (PI decision 2026-11-30; Papers 59, 60, 58 earned it below full coverage).
 
 **3. Stamping.** After the run's LARGE findings are remediated AND the self-check
 has returned zero OWNER-LARGE (below), stamp the units the run reviewed whose text the

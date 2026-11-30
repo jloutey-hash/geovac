@@ -551,3 +551,41 @@ Scope l.~1555 and Conclusion "structural and measured" do not separate proved M 
 SMALL logged: Conclusion gerade sentence lacks an inline "s-sector"; "flat in basis size" for cond(G) (2.096 ->
 2.229) and water (38.45 -> 44.06), same shape as the gerade LARGE but criterion 15 freezes "FLAT in n" (a criteria
 wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
+
+
+### Loop run 3 (2026-11-30), L0a + L0b SMALL / NIT
+- L0a: hartman_wintner1954 page range 867-882; serra1997 651-665 (bibitem metadata). l.1640 cite placed after
+  "T^0 included" can read as attributing the full off-diagonal T^0 assembly to Avery (NIT). l.1645-1647 could say
+  the faithful equation is eq:general_v0 normalized (optional SMALL).
+- L0b: "cond(N) rises with K within each" (abstract l.155, body l.1651) is non-decreasing only at 4 decimals (dips
+  ~1e-6: R1.4_nb3 n=3->4; R2.0_nb3 n=3->4, 8->9; R1.4_nb4 n=7->8->9). Abstract l.153-155 and Conclusion l.1860
+  drop "evaluated at the identity-form energy" for the faithful norms (owner l.1650).
+- NIT: l.1651 "within 1.5%" (1.53% at R1.4_nb3); l.157 "costs 50-64x the 1-norm" (cost model, not raw 1-norm);
+  l.1872 "beyond the range measured" understates LiH; intro roadmap l.212-218 omits sec:manyelectron;
+  l.1641-1643 two mixed-scale ERI checks record-only; l.1760 Paper 58 pointer drops the multi-zeta 1s scope.
+- Record docs/predictions/2026-11-27_avery_h2_L3.md l.157 carries "14-21 mHa" (setup A is 11-12); dated record,
+  left as is; the paper is corrected.
+
+### Loop run 3, L1 round 1 (2026-11-30): 0 OWNER-LARGE, 6 OWNER-SMALL (to debt)
+- Abstract l.153 "and so does that of its faithful form": drops "evaluated at the identity-form energy" and the
+  non-symmetric-N cap (owner l.1650, l.1664-1666); same family as the L0b SMALL.
+- Abstract l.165 and body l.1809-1810 "the metric levers ... are the measured molecular savings" reads as exclusive
+  beside the H2 crossing (r = 0.53-0.74 at ten orbitals, range-bound, receding, standard CI 1-8 mHa lower). Move
+  the two copies together in a sweep (e.g. "the measured molecular savings that hold across the bases tested").
+- l.1626 cites averyphd for the molecular identity-form equation; body l.808-810 and acknowledgments credit
+  avery2017 (L0a notes: averyphd's molecular N-electron equations carry a metric). Citation key, credit stays Avery's.
+- l.1791 "a faithful 1-norm of that form" reuses "faithful" (defined l.1645 for TB = p N B, measured) for the
+  unmeasured configuration-scaled form; referent ambiguity.
+- l.1851/1857 Conclusion "Established ... on water's bent A_1 block" / "removable" without the abstract's
+  [MEASURED on water] split (water backed by N = 12, 48, 192 only); criterion 17's own wording is "established".
+
+### Loop run 3, L3 code SMALL (2026-11-30)
+- l.1682 "off-diagonal part ... local exponent about 1.25 at the top" is the 3-point fit over K = 20-105; local
+  exponents 1.80, 1.40, 1.07 (record docs/predictions/2026-11-27_avery_lih_L2.md l.91 carries the same label).
+- l.1714 "four-electron singlet sector": code and test use N = 4, S_z = 0 (avery_lih_cost.sector_lowest).
+- Record-only, no test: l.1673-1675 beta_j vs exact prolate separation (4e-5 / 1e-5); l.1641-1643 two of three
+  mixed-scale l <= 2 ERI checks; l.1723 faithful-tracks-identity 1.3% and neighbouring-k verdict; l.161/1727 the
+  1-8 mHa gap (data support 1.6-7.9).
+- Printed H2 exponents/slopes/cond(N) are bounded (slope < 0.9, cond < 1.3), not pinned; tests/data/paper60_mh_ladder.json
+  and avery_h2_l3.json carry no sha pin (LiH data do); setup C (0.74) has no second copy.
+- l.1692 guard list omits tests/test_paper60_avery_lih_headlines.py (the test that pins 0.970 and 50-64).

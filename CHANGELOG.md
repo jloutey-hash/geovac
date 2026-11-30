@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.2] - 2026-11-30
+
+`/qa paper_60` loop run 3 (PI-requested re-run after the Avery H2/LiH edits of v6.19.1-v6.21.3) = **OFF-RAMP 1, no verdict**. Criteria: RESEARCH-GRADE no longer requires full coverage (PI-approved).
+
+### Run record
+- **L0.** Criteria items 29-31 added (Avery H2 1-norm fit; LiH matched-accuracy cost; H2 crossing). They add checks and relax none. Deterministic gates 15/15 PASS; C10, C11, C16, C19 and C25 re-run green after the fixes.
+- **L0a sources** (scoped to new or re-worded citations): 0 WRONG. One OVERSTATED, fixed: the abstract now scopes Avery's remedy to the two-center density expansion, applied here to the metric (copied from body l.1207). The avery2017 book was unreachable this run; the text agrees with the 2026-10-09 read.
+- **L0b inventory** (scoped to the hunks since v6.17.0, ~50 sentences):
+  - 1 OWNER-LARGE, fixed: l.1809 restated the H2 crossing without the C8#31 energy gap (standard CI still 1-8 mHa lower). Registered in C16 `p60-h2-crossing-no-energy-gap`, which fires on the old line only.
+  - l.1728 "14 to 21 mHa above exact" -> "11 to 21" (from the stored data: setup A is 11.2-12.2). The dated record carries the same wrong summary and is left unedited.
+- **L1 round 1** (three lenses, scoped read ~600 of 2203 lines): 0 OWNER-LARGE, 6 SMALL to debt. Clean under the one-zero rule.
+- **L2:** nothing to build.
+- **L3 code** (Avery modules and tests, 68 + 8 slow tests pass): 1 LARGE -> off-ramp 1.
+  - The cost ratio r = lambda_T p / lambda_H takes lambda_T as the entrywise sum |T_ij| (sparse-access model) but lambda_H as the Pauli LCU 1-norm.
+  - PM-verified on H2 setup P: with T's Pauli 1-norm, r is 2.62 / 1.14 / 0.62 / 0.23 / 0.11 at n_orb = 2 / 3 / 4 / 6 / 8, against 4.46 / 3.42 / 2.21 / 1.41 / 0.86 entrywise. The crossing moves from 7-9 to about 3-4.
+  - LiH: any block-encoding normalization of T is >= ||T|| = p, so r >= p^2/lambda_H = 0.75 at n_orb = 6. "Avery's form costs 50-64x" (abstract, body, criteria 30-31) is therefore not established.
+  - Settling it needs the LiH T rebuilt (~2 h) and a symmetric cost model chosen: PI decision. Paper text on the cost comparison is unchanged pending that decision.
+- Other L3 SMALLs to debt: the "local exponent 1.25" is a 3-point fit; "singlet sector" should be S_z = 0; record-only checks; H2 numbers bounded, not pinned.
+- **Criteria** (`docs/qa/criteria.md`, incremental-certification paragraph): PASS requires every unit stamped; RESEARCH-GRADE follows its definition, and the coverage line reports the distance to PASS (PI-approved after run 7 of Paper 58). This changes what the gate certifies, so the PI may prefer a MINOR bump.
+
 ## [v6.27.1] - 2026-11-30
 
 `/qa paper_58` loop run 7 (PI-invoked; first run under v6.27.0) = claim-search DELTA DEFECTS (surface only). **RESEARCH-GRADE earned.** Not PASS.

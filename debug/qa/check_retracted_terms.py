@@ -11777,6 +11777,27 @@ REGISTRY = [
         },
     },
     {
+        "id": "p60-h2-crossing-no-energy-gap",
+        # /qa paper_60 loop run 3, L0b (2026-11-30), OWNER-LARGE under criterion C8#31. The H2 cost crossing was
+        # restated, set against LiH's "favours the standard posing", without the energy gap (standard CI still
+        # 1-8 mHa lower than Avery's form where Avery's is the cheaper posing). Owner: sec:manyelectron l.1717-1728.
+        # Retired: the crossing restated with only the receding-with-basis caveat, closing on the section pointer.
+        "pattern": r"crosses\s+below\s+\$1\$\s+at\s+the\s+top\s+of\s+the\s+measured\s+range\s+by\s+a\s+margin\s+"
+                   r"that\s+shrinks\s+with\s+the\s+basis\s*\(",
+        "exempt_if_nearby": withdrawal_marker("p60-h2-crossing-no-energy-gap"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (/qa paper_60 loop run 3 L0b: C8#31 energy gap dropped).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p60-sublinear-not-construction",
         # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. The paper denied the construction any share of the sublinear
         # 1-norm ("belongs to the growth rule rather than to the construction"), while its own full-shell data stay

@@ -59,3 +59,44 @@ SMALLs fixed inside the opened units: l.771 general-V0 collapse tagged [SYMBOLIC
 Conclusion); l.1636 "validated at" -> "to be validated at"; the acknowledgments' credit/citation mismatch (L0a edit).
 
 All other non-MATCHES rows (SMALL / NIT / UNBACKED) are in `docs/qa/paper_60.debt.md`, run-1 L0b block.
+
+
+## L0a source notes, loop run 3 (2026-11-30; scoped to citations new/re-worded since v6.17.0; one Opus citation reviewer)
+
+0 WRONG; 1 OVERSTATED (SMALL, fixed before L0b: abstract "Avery and Avery's remedy" -> "... for the two-center
+density expansion applied here to the metric", copying body l.1207-1210). The avery2017 book was unreachable this
+run; its new citing sentences agree with the 2026-10-09 direct read (CHANGELOG v5.20.7/v5.20.8).
+
+| key | what the source covers | verdict / action |
+|---|---|---|
+| li2025effective | arXiv:2510.08088 (v1 2025-10-09, v3 2026-08-29), Li, Ong, Lin, Chen, Lin, Hsieh. Abstract: Feshbach effective-Hamiltonian subspace eigenvalue algorithm; eigenvalues via "a local secant fixed-point search" needing O(log log(1/eps)) evaluations "under stated local regularity conditions". Body unread. | CORRECT (l.771-773) |
+| hartman_wintner1954 | Amer. J. Math. 76 (1954) 867-882. Secondaries (Basor-Boettcher-Ehrhardt, Bull. AMS 59 (2022)) credit it with: spectrum of a selfadjoint Toeplitz operator = convex hull of the symbol's essential range. Primary paywalled. | CORRECT on secondaries / primary UNREADABLE (l.1181-1185). Debt: page range. |
+| avery2017 (new l.1628, l.1639-1647; restated l.149-156, l.1805-1807, l.1859-1862) | Book unreachable this run. Agrees with the 2026-10-09 read: identity-form molecular secular equation keeps T0 diagonal with numerically found beta; general-V0 form = (7.13)/(7.59). Normalization and T0/T' definitions agree with averyphd (6.10), (6.35). Faithful TB = p N B is eq:general_v0 normalized; not claimed as new. | UNREADABLE this run; attribution split CORRECT on the prior read. NIT: cite placement after "T0 included" (l.1640). |
+| avery2017 (H2+ table, l.328-333) | Ch. 8, column a, 11 values R = 0.1-8 (tests/test_paper60_avery_h2p_table.py); v5.20.7 read. | UNREADABLE this run; agrees with the record |
+| avery2017/avery2013 remedy (abstract) | Phase-out of smallest eigenvectors is Avery's remedy for the two-centre density expansion; body l.1207-1210 scoped. | OVERSTATED (SMALL) -> fixed |
+| serra1997 (re-worded l.1341-1343, l.1357-1359) | Math. Comp. 66 (1997) 651-665; band-Toeplitz preconditioners sharing the symbol's zeros. Paper applies the argument to Toeplitz-minus-Hankel without attributing that case to Serra. | UNREADABLE (primary), secondaries consistent; CORRECT scoping |
+| loutey_paper8 (internal) | Paper 8 sec. "The beta_k Eigenvalue Problem". | CORRECT |
+| loutey_paper58 (internal) | Paper 58 sec:continuous. | CORRECT |
+| kac_murdock_szego1953, bottcher_widom2005 (re-worded) | Run-1 note stands; rewording narrows. | CORRECT |
+
+
+## L0b inventory, loop run 3 (2026-11-30; scoped to the hunks since v6.17.0 + whole-paper absences/later records)
+
+~50 result sentences in the changed ranges (abstract l.104-163, l.328-333, 770-776, 883-925, 1177-1184, 1328-1375,
+1543-1546, the new Avery molecular-Sturmian H2/LiH material l.1628-1735, 1753-1809, Conclusion 1859-1873).
+All MATCHES except:
+- l.1808-1809 OVERSTATES, OWNER-LARGE (C8#31): H2 crossing restated against LiH's "favours the standard posing"
+  without the energy gap. FIXED (adds "the standard CI there still 1 to 8 mHa lower", copied from body l.1727;
+  backing tests/data/avery_h2_l3.json gaps 1.56-7.94 mHa). C16 p60-h2-crossing-no-energy-gap.
+- l.1726-1728 CONTRADICTS (SMALL, number vs stored data; fixed in the unit the LARGE opened): "both lie 14 to 21 mHa
+  above the exact energy" -> 11 to 21 (setup A standard CI above the crossing 11.2-12.2 mHa above E_exact(R=2.0) =
+  -1.638133; Avery max 20.9 mHa at R=1.4). The same wrong summary stands in the dated record
+  docs/predictions/2026-11-27_avery_h2_L3.md l.157 (record, not edited).
+- SMALL to debt: "cond(N) rises with K" (abstract l.155, body l.1651) dips ~1e-6 at several steps; abstract and
+  Conclusion drop "evaluated at the identity-form energy" for the faithful norms.
+- NITs to debt: "within 1.5%" is 1.53% at R1.4_nb3; "costs 50-64x the 1-norm" (raw 1-norm ratio is 3.3-15.2;
+  cost-model qualifier covers it); Conclusion "beyond the range measured" understates LiH (r > 1 everywhere);
+  introduction roadmap omits sec:manyelectron; two of three mixed-scale ERI checks record-only (l.1641-1643).
+Absences: credit, tier tags and hypotheses of the Avery results reach abstract and Conclusion; acknowledgments
+claim only the measurements. Later records: H2 MH -> robust -> faithful -> L3 -> span; LiH L1 -> L2 -> plateau ->
+L3; the paper reflects the latest of each.
