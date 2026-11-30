@@ -16,10 +16,8 @@ which exist in no other backing:
       docstring of extended_tapered_from_spec advertises "BeH2 +1"; the
       measured value is -1 (Hopf-only baseline) / -3 (Hopf + ell baseline).
 
-Backfill still owed for Paper 58 (census, bra/ket certificate, m-rule theorem,
-NaH ladder): those live in exploratory drivers and must be migrated
-self-contained into tests/ before the paper is a finished artifact, per the
-cite-permanent-records policy.  See the paper's backing table.
+The census, bra/ket certificate, m-rule theorem and NaH ladder have their own
+test files (tests/test_paper58_*.py); see the paper's backing table.
 """
 
 from __future__ import annotations
@@ -207,6 +205,62 @@ def test_paper58_swap_null_control():
         "swap flag changed the result for a molecule with no equivalent "
         f"atoms: delta_Q {dq_base}->{dq_swap}, Pauli {pauli_base}->{pauli_swap}"
     )
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("name,ell", [
+    ("BeH2", True), ("BeH2", False), ("N2", True), ("F2", True), ("F2", False),
+])
+def test_paper58_swap_mechanism_is_joint_stabilizers(name, ell):
+    """Obs. permutation_cost, the mechanism: "the swap rotation merges the
+    per-block Hopf and ell-parity stabilizers into joint SWAP_JOINT
+    stabilizers, so one permutation stabilizer is bought at the price of
+    several per-block abelian gradings", on every Table III row.
+
+    Read from the retained stabilizer labels, not from delta_Q.  Wrong answers
+    rejected: the swap leg merely dropping stabilizers with no joint ones; the
+    per-block stabilizers of the swapped sub-blocks surviving beside the swap
+    one; a qubit loss that the label bookkeeping does not account for.
+    """
+    from geovac import molecular_spec as ms
+    from geovac.extended_tapering import extended_tapered_from_spec
+
+    spec = getattr(ms, name.lower() + "_spec")()
+    nuclei = _linear_symmetric_nuclei(4.0, 1.0, spec.R) if name == "BeH2" else spec.nuclei
+    assert nuclei, f"{name}: no nuclei for the swap leg"
+
+    def kinds(swap: bool):
+        out = extended_tapered_from_spec(
+            spec, use_hopf=True, use_ell_parity=ell,
+            use_atom_swap=swap, use_inversion=False, nuclei=nuclei,
+        )
+        return list(out["kinds_kept"]), out["delta_Q"], out["swap_diag"]
+
+    base, dq_base, _ = kinds(False)
+    swp, dq_swap, diag = kinds(True)
+
+    assert not any("SWAP_JOINT" in k for k in base) and "atom_swap" not in base
+    assert swp.count("atom_swap") == 1, swp
+
+    swapped = [lab for d in diag for pair in d["sub_block_pairs"] for lab in pair]
+    n_pairs = sum(len(d["sub_block_pairs"]) for d in diag)
+    assert n_pairs >= 1, "no swapped sub-blocks; the mechanism leg would be vacuous"
+    families = ("hopf", "ell_parity") if ell else ("hopf",)
+    merged = 0
+    for fam in families:
+        per_block_base = [k for k in base if k.startswith(fam + ":") and any(repr(s) in k for s in swapped)]
+        per_block_swp = [k for k in swp if k.startswith(fam + ":") and "SWAP_JOINT" not in k
+                         and any(repr(s) in k for s in swapped)]
+        joint = [k for k in swp if k.startswith(fam + ":") and "SWAP_JOINT" in k]
+        # no per-block grading on a swapped sub-block survives; each is replaced pairwise by a joint one
+        assert per_block_swp == [], (name, fam, per_block_swp)
+        assert len(joint) >= 1, (name, fam)
+        assert 2 * len(joint) == len(per_block_base), (name, fam, joint, per_block_base)
+        merged += len(per_block_base) - len(joint)
+
+    # the label bookkeeping accounts for the whole qubit loss: +1 swap, -1 per merged pair
+    assert merged >= 2, (name, ell, merged)
+    assert dq_swap - dq_base == 1 - merged, (name, ell, dq_base, dq_swap, merged)
 
 
 # ===========================================================================

@@ -86,9 +86,8 @@ intra-atomic kinetic energy, producing a monotonically attractive
 potential-energy surface with no equilibrium~\cite{loutey_fci_mol}.  A
 later genuine two-center census sharpens where the sparsity lives:\ evaluated
 over orbital products that span two nuclei the Gaunt $l$-selection rule
-fails and only the axial $m$-rule survives, so the $l$-selection sparsity is an
-\emph{atomic-sector} property---the abelian residue of the molecular
-point group~\cite{loutey_paper58}.
+fails while the axial $m$-rule survives, so the $l$-selection sparsity is an
+\emph{atomic-sector} property~\cite{loutey_paper58}.
 \emph{Third}, honest accuracy ceilings:\ the framework reaches
 machine precision for $\mathrm{H}_2^+$, \gvc{he-bracket}{$0.022\%$ (properly variational, raw
 $l_{\max}=7$) and $0.020\%$ with the Schwartz cusp tail at $l_{\max}=4$,
@@ -722,13 +721,13 @@ Paper~58~\cite{loutey_paper58} closes the question the balanced-coupled
 work leaves open---whether the label-generated sparsity and the genuine
 cross-center physics can coexist---and the answer is group-theoretic
 rather than technical.  Both earlier builders, composed and balanced, evaluate their
-integrals in the \emph{atomic sector}:\ each orbital product entering an
-integral sits on a single nucleus, and inter-nuclear coupling enters
+two-body integrals in the \emph{atomic sector}:\ each orbital product entering a
+repulsion integral sits on a single nucleus, and inter-nuclear coupling enters
 through a surrogate (the composed builder's $Z_{\mathrm{eff}}$ screening;
-the balanced builder's displaced-nucleus one-body term, with both
-orbitals still on one center).  Because neither ever forms a genuine
-two-center orbital product, the Gaunt $l$-selection rule is exact for
-them \emph{by construction}, and the sparsity follows.
+the balanced builder's default displaced-nucleus one-body term, with both
+orbitals still on one center).  Neither forms a
+two-center orbital product in its two-body tensor, and the Gaunt $l$-selection rule is exact
+there \emph{by construction} (the balanced builder imposes it on the repulsion it restores), so the sparsity follows.
 
 Evaluated instead over orbital products that genuinely span two nuclei,
 $\langle \chi^A | \cdot | \chi^B \rangle$, in exact rational arithmetic
@@ -751,7 +750,7 @@ the symmetry forces cross-center is the axial one, readable from the
 molecular point group in advance.}
 
 Two re-readings follow.  First, the density previously charged to
-L\"owdin orthogonalization was at least partly a bill already owed
+L\"owdin orthogonalization on the balanced LiH integrals was at least partly a bill already owed
 \textbf{[OBSERVATION]}:\ the genuine tensor's own permitted density, most of
 it in cross classes neither builder forms, is present before any
 transformation, so orthogonalization need not be the cause of the
@@ -771,8 +770,7 @@ fragment-native determinants, and with \emph{fewer} correlation degrees
 of freedom than the runs that failed---which is what carries the
 inference.  This corroborates, on this system, the localization of W1e to
 the Hamiltonian specification rather than the correlation treatment.  The demonstration
-deliberately forfeits the sparsity, because the sparsity and the
-atomic-sector evaluation are the same choice.
+deliberately forfeits the sparsity:\ it makes no sparsity claim.
 
 A subsequently supplied two-center electron-repulsion engine closes all
 four integral classes in exact form (at transcendence weight one,
@@ -1168,9 +1166,9 @@ result, its scaling exponents, and its molecular benchmarks belong to
 the quantum-computing arc (Group~4) and are referenced here, not
 re-derived.  Paper~58~\cite{loutey_paper58} sharpens the scope of that
 payoff:\ the $l$-selection component of the sparsity is an atomic-sector
-property, exact for the composed encoding precisely because it evaluates
-per center, so the favorable scaling characterizes small systems
-evaluated in the atomic sector rather than genuine multi-center
+property, exact for the composed encoding precisely because its two-body
+tensor is evaluated per center, so the favorable scaling characterizes the atomic-sector
+builder rather than genuine multi-center
 integration.  Those Pauli comparisons are at matched qubits, not matched
 accuracy;\ the matched-accuracy cost comparison is Paper~62's, on tuned
 exponential bases~\cite{loutey_paper62}.  This synthesis establishes the chemistry-side foundation of
@@ -1211,7 +1209,7 @@ second-row wall W1e (NaH's inner-region overattraction), was a
 central open chemistry question of the classical-solver arc; Paper~58
 answers it in the negative and gives the reason~\cite{loutey_paper58}.
 The $l$-selection sparsity is exact only in the atomic sector---it is lost
-under genuine two-center evaluation, where only the abelian ($m$) residue
+across centers under genuine two-center evaluation, where the axial ($m$) rule
 survives---so keeping the cross-center physics means forming the
 two-center orbital products that destroy it.  On NaH this corroborates the localization of W1e to the Hamiltonian
 specification rather than the correlation treatment (a DMRG cross-check

@@ -13369,6 +13369,53 @@ REGISTRY = [
                    r"|genuinely-deep\s+correlation"
                    r"|deep\s+correlation\s+effect\s+beyond\s+Hartree"
                    r"|wall\s+is\s+deep\s+multi-determinant\s+correlation"
+                   # loop run 5, L5: "each orbital product entering an integral sits on a single nucleus" / "never
+                   # form a two-center orbital product" (both builders carry the opt-in cross-block h1 of Paper 19,
+                   # <psi_A|T+V|psi_B> between s orbitals; true of the two-body tensor and the overlap only); the
+                   # correlation-diagram closing sentence, deleted after three rewrites each graded LARGE; matrix
+                   # and synthesis restatements ("the symmetry label the ... rule sorts by"; "small systems").
+                   r"|each\s+orbital\s+product\s+entering\s+an\s+integral\s+sits"
+                   r"|never\s+form\s+a\s+two-center\s+orbital\s+product"
+                   r"|which\s+never\s+forms\s+a\s+two-center\s+product"
+                   r"|neither\s+ever\s+forms\s+a\s+genuine"
+                   r"|step\s+neither\s+prior\s+generation\s+takes\."
+                   r"|cross-center\s+label\s+that\s+survives\s+molecularization"
+                   r"|is\s+the\s+symmetry\s+label\s+the\s+von"
+                   r"|characterizes\s+small\s+systems"
+                   r"|Argument\s+tier,\s+not\s+theorem\s+tier"
+                   r"|Backfill\s+still\s+owed\s+for\s+Paper\s+58"
+                   # run 5 return-to-L1 round 1: one-center products given as the CAUSE of the exact l-rule (the
+                   # (AA|BB) census has one-center products and no Gaunt-forbidden quartet; generation 2 imposes the
+                   # rule); the Lowdin re-reading extended to the heterogeneous-nested experiment (a mixed-exponent
+                   # single-space negative the two-center census does not re-price).
+                   r"|Because\s+generations\s+1\s+and\s+2\s+form\s+no"
+                   r"|Because\s+neither\s+forms\s+a\s+two-center"
+                   r"|inflation\s+in\s+the\s+earlier\s+heterogeneous-nested"
+                   r"|L\\\"owdin\s+orthogonalization\s+need\s+not\s+have\s+been"
+                   r"|charged\s+to\s+L\\\"owdin\s+orthogonalization\s+was"
+                   r"|is\s+what\s+preserves\s+the\s+sparsity"
+                   r"|atomic-sector\s+evaluation\s+are\s+the\s+same\s+choice"
+                   # run 5 return round 2: "only the axial m-rule survives" as a summary (owner l.73-79: not
+                   # everything that survives; the abstract says "while the axial m-rule does"); the [PRIOR ART]
+                   # line crediting the whole exchange row, weight-two sum included, to the literature.
+                   r"|fails---only\s+the\s+axial\s+\$m\$-rule\s+survives"
+                   r"|fails\s+and\s+only\s+the\s+axial\s+\$m\$-rule\s+survives"
+                   r"|only\s+the\s+abelian\s+\(\$m\$\)\s+residue"
+                   r"|first\s+and\s+last\s+rows\s+are\s+known"
+                   # run 5 return round 3 (W10 family): "both natural readings are wrong" beside the paper's own
+                   # weight-two result for the summed exchange integrals; "a closed form now exists for every class".
+                   r"|both\s+natural\s+readings\s+are\s+wrong"
+                   r"|closed\s+form\s+now\s+exists\s+for\s+every"
+                   # run 5 L2 guard review: the H2 Gaussian residual attributed to the kinetic energy alone (at ten
+                   # primitives the nuclear-attraction error is ~2x the kinetic one); "at two determinants" with the
+                   # pair unnamed (the printed figures are the two covalent determinants').
+                   r"|lag\s+because\s+kinetic\s+energy\s+probes"
+                   r"|At\s+two\s+determinants\s+the\s+errors"
+                   # run 5 return round 4: intro "adds nothing to that continuous apparatus / What is new is not the
+                   # integrals" beside the body's own [SYMBOLIC PROOF] results on the exchange integrals; undefined W1d.
+                   r"|adds\s+nothing\s+to\s+that\s+continuous\s+apparatus"
+                   r"|What\s+is\s+new\s+is\s+not\s+the\s+integrals"
+                   r"|W1d/W1e\s+diagnosis"
                    r"|fill-in\s+\\emph\{within\}\s+them\s+from\s+the\s+loss\s+of\s+the\s+non-abelian",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",

@@ -98,3 +98,41 @@ def test_ladder_quick_h2_pointwise_residual():
                 assert a["M2"] <= a["M1"] + 1e-9, (mol, rung, a["M2"], a["M1"])
                 checked += 1
     assert checked >= 4
+
+
+@pytest.mark.slow
+def test_m2_front_crossings_at_fci():
+    """Paper 58, the two-electron front: the signed coherence M2 "crosses
+    1/sqrt2 inward at FCI by 23% (H2: 0.987 vs 1.285 bohr) and 9% (HeH+:
+    0.690 vs 0.758)", while at HF it coincides with the principal-angle
+    measure M1.
+
+    Recomputed from the ladder driver at two bracketing separations per
+    molecule, crossing by linear interpolation.  Wrong answers rejected: an
+    M2 front that stays at the principal-angle front under correlation (M2
+    would still exceed 1/sqrt2 at these R, as M1 and the HF M2 do), and
+    crossings other than the printed ones.
+    """
+    mod = _load_ladder()
+    mod.log = lambda *a, **k: None
+    level = 2.0 ** -0.5
+    for name, (r_lo, r_hi), front, (p_lo, p_hi), pred, shift in (
+        ("H2", (0.98, 0.99), 0.987, (1.28, 1.29), 1.285, 23.0),
+        ("HeH+", (0.68, 0.70), 0.690, (0.75, 0.76), 0.758, 9.0),
+    ):
+        lo, hi, q_lo, q_hi = mod.sweep_molecule(
+            name, "base", [r_lo, r_hi, p_lo, p_hi])["records"]
+        # the comparison figure: the 1s-1s-law front at the FCI zeta_eff
+        c_lo, c_hi = q_lo["FCI"]["cos_pred_B"], q_hi["FCI"]["cos_pred_B"]
+        assert c_lo > level > c_hi, (name, c_lo, c_hi)
+        pred_star = p_lo + (c_lo - level) / (c_lo - c_hi) * (p_hi - p_lo)
+        assert pred_star == pytest.approx(pred, abs=0.001), (name, pred_star)
+        m_lo, m_hi = lo["FCI"]["M2"], hi["FCI"]["M2"]
+        assert m_lo > level > m_hi, (name, m_lo, m_hi)
+        r_star = r_lo + (m_lo - level) / (m_lo - m_hi) * (r_hi - r_lo)
+        assert r_star == pytest.approx(front, abs=0.001), (name, r_star)
+        assert 100.0 * (pred - r_star) / pred == pytest.approx(shift, abs=0.5), name
+        for rec in (lo, hi):
+            # no inward shift without correlation, or in the unsigned measure
+            assert rec["HF"]["M2"] == pytest.approx(rec["HF"]["M1"], abs=1e-9)
+            assert rec["HF"]["M2"] > level + 0.02 and rec["FCI"]["M1"] > level + 0.02

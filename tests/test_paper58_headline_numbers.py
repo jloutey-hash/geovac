@@ -175,3 +175,66 @@ def test_paper58_native_h2_fci_energy():
     g = step1.build_g(verbose=False)
     energy = step1.solve(S, h, g)
     assert energy == pytest.approx(-1.106556606091, abs=1e-9)
+
+
+@pytest.mark.slow
+def test_paper58_gaussian_fit_converges_onto_native_h2():
+    """Paper 58 sec:census compose check, the Gaussian side: "Evaluating the
+    identical basis through Gaussian-fitted integrals converges monotonically
+    onto that value as the fit deepens (2.7e-3, 3.0e-4, 4.5e-5, 8.0e-6, 1.9e-6
+    Ha at 4, 6, 8, 10, 12 primitives) ... The residual sits in h, not in g:
+    the electron-repulsion tensors agree to 1.9e-8 and the overlaps to 1.5e-8
+    at ten primitives, while the one-electron terms lag".
+
+    Two engines: the native closed forms (geovac.native_h2_molecule) and the
+    McMurchie-Davidson engine on least-squares Gaussian fits of the 1s Slater
+    shape (geovac.noci_engine).  Wrong answers rejected: a ladder that is not
+    monotone or approaches from below; printed gaps that are not these; a
+    residual that sits in g or S instead of h; a lag carried by the kinetic
+    energy alone (the nuclear attraction lags by about twice as much).
+    """
+    import math
+    import numpy as np
+    from geovac import native_h2_molecule as native
+    from geovac import noci_engine as E
+
+    NATIVE = -1.106556606091
+    R = 1.4
+    cA, cB = np.array([0.0, 0.0, 0.0]), np.array([0.0, 0.0, R])
+
+    def gaussian_set(n_gauss):
+        a, dco, _q = E.fit_sto_shape(0, 1, n_gauss=n_gauss)
+        sh = {"1s": (a, dco)}
+        orbs = [E.sto_shape_basis(c, "1s", 1.0, sh, (0, 0, 0)) for c in (cA, cB)]
+        return E.integral_set_md(orbs, [(cA, 1.0), (cB, 1.0)]), orbs
+
+    printed = {4: 2.7e-3, 6: 3.0e-4, 8: 4.5e-5, 10: 8.0e-6, 12: 1.9e-6}
+    gaps = []
+    for n_gauss, want in printed.items():
+        (s, h, g), _orbs = gaussian_set(n_gauss)
+        ht, gt = E.transform_integrals(E.lowdin_orbitals(s), h, g)
+        gap = float(E.fci_ground(ht, gt, 2)) + 1.0 / R - NATIVE
+        assert gap == pytest.approx(want, rel=0.02), (n_gauss, gap, want)
+        gaps.append(gap)
+    assert all(b < a for a, b in zip(gaps, gaps[1:])) and gaps[-1] > 0, gaps
+
+    S0, h0 = native.build_S_h()
+    g0 = native.build_g(verbose=False)
+    (s, h, g), orbs = gaussian_set(10)
+    S0, h0 = np.array(S0, float), np.array(h0, float)
+    d_s = float(np.abs(s - S0).max())
+    d_h = float(np.abs(h - h0).max())
+    d_g = float(np.abs(g - np.array(g0, float)).max())
+    assert d_s == pytest.approx(1.5e-8, rel=0.05), d_s
+    assert d_g == pytest.approx(1.9e-8, rel=0.05), d_g
+    assert d_h > 100 * max(d_s, d_g), (d_h, d_s, d_g)
+
+    # which one-electron term lags: analytic 1s kinetic integrals (zeta = 1),
+    # T_aa = 1/2 and T_ab = -S_ab/2 + (1 + R) e^{-R}; V = h - T on each side.
+    t_ab = -S0[0, 1] / 2.0 + (1.0 + R) * math.exp(-R)
+    t_exact = np.array([[0.5, t_ab], [t_ab, 0.5]])
+    t_gauss = np.array([[E.kinetic_md(p, q) for q in orbs] for p in orbs])
+    d_t = float(np.abs(t_gauss - t_exact).max())
+    d_v = float(np.abs((h - t_gauss) - (h0 - t_exact)).max())
+    assert d_t > 100 * max(d_s, d_g) and d_v > 100 * max(d_s, d_g), (d_t, d_v)
+    assert d_v / d_t == pytest.approx(2.0, abs=0.3), (d_t, d_v)

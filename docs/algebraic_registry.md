@@ -54,7 +54,7 @@ Tracks which matrix elements at each level are computed algebraically vs numeric
 | Nuclear coupling (split-region Legendre) | algebraic | Gaunt integrals, exact via 3j triangle inequality (Paper 15). |
 | Cusp factor f(α) | negative result | Alpha-only cusp factor f(α) = 1 + (R_e/2)sin(2α) does not improve D_e. Cusp is 2D in (α, θ₁₂), not separable in α alone. Slow convergence dominated by θ₁₂ Gegenbauer expansion. (Track U, v2.0.14) |
 | 1/r₁₂ graph absorption | structural obstruction | Cannot absorb 1/r₁₂ into conformally weighted S⁵ Laplacian. Green's function singularity mismatch: 1/d³ (S⁵) vs 1/d¹ (Coulomb). Cusp is an embedding exchange constant. (Track W, v2.0.14) |
-| Cusp energy correction | corrective (post-processing) | Schwartz partial-wave extrapolation: ΔE_cusp ~ -A/(l_max+2)⁴. A = (10/π)⟨δ³(r₁₂)⟩. He: 0.10% at l_max=2 (from 0.24%). H₂: R-dependent, ~1.7 mHa differential, ~1.0 pp D_e. Basis-dependent, not exchange constant. (Track X, v2.0.14) |
+| Cusp energy correction | corrective (post-processing) | Schwartz partial-wave tail: increment ΔE_l ~ −A/(l+½)⁴, so ΔE_cusp = −A Σ_{l>l_max} (l+½)⁻⁴ (Paper 15 eq:schwartz; `geovac/cusp_correction.py`). He: A = 0.074226 Ha (Bromley–Mitroy 2006); at l_max = 4 the tail is −0.194 mHa, giving 0.020% above exact (Paper 13; non-variational). Basis-dependent, not an exchange constant. |
 
 ### Level 4N (Full N-Electron Mol-Frame Hyperspherical — LiH)
 

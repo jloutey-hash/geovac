@@ -318,3 +318,13 @@ Once each:
   "fully-correlated all-electron treatment" and "acceptance of scope" (l.2257-2262); l.2065-2067 "addressed only by F4"
   vs F4 RULED OUT; the H1-class reading (l.2298). Paper 34 l.7170 "the bridge to W1e is the deepest cross-domain
   pattern in the multi-focal-composition arc" and l.8169 "second-row binding energetics" as calibration data.
+- Run 5 first L5 SMALLs/NITs: l.236-239 "W1e ... the accumulated cost of that construction" (W1e was named after the
+  opt-in cross-block h1 was added, Paper 19 l.1977; the reading now leans on "two-body atomic-sector"); synthesis
+  l.1213 and l.1241 ("past two centers is the open polyatomic question": the route is measured as scope, the open item
+  is the three-centre class); tab:backing caption legend defines "owed" with no owed row and not "proof sketch";
+  matrix rows 617 ("driver-level ... 30-digit LiH", now rebuilt in-suite) and 608 ("OWED" beside the migrated test);
+  test_paper58_eri_census.py:146 "the cross-center tensor is dense" (counted); atlas door 11 survivor column omits
+  sigma_v; claims_register row 22 tier "MEASURED + SYMBOLIC" (owner: INTERNAL THEOREM); Paper 14 l.1729 "100% of its
+  m-conservation limit (LiH)" vs the 5.6-6.3% same-centre Gaunt removal (different object? reconcile); Paper 34
+  l.8162 and Paper 19 l.2282 "does not autonomously generate ... second-row binding energetics".
+- Run 5 return rounds 3-6 SMALLs (not fixed): l.40/143 838 is identity-included beside 'exactly linear'; l.144 exponent comparison has no matched condition; l.177 credit to Avery vs the Slater two-centre tradition the census uses; l.238 'replacement' from one system; l.251 polyatomic comparison at unmatched basis; l.278 'the reason this census can make a claim about exact zeros'; l.353 'partially supplied' vs 'all four classes'; l.404 a_d = a_c undefined at first use; l.46 'We settle' over a COUNTED g row; l.117 'explicit tail bound' rests on a measured monotone trend; H2 guard d_h/d_g margin 240 vs asserted 100.

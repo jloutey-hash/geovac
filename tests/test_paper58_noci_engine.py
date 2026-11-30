@@ -175,9 +175,41 @@ def test_paper58_truncation_damage():
         f"err_low={err_low:.6f} Ha.  Paper 58 Obs. 'orthogonalization damages "
         "only truncated spaces' would need revisiting."
     )
-    # The paper's claim is a large gap, not a marginal one (LiH: 97.6% vs 15%).
+    # The paper's claim is a large gap, not a marginal one (LiH: +1.32 vs +40.52 mHa).
     assert err_low > 5.0 * err_noci, (
         f"gap too small to support the paper's framing: err_noci="
         f"{err_noci:.6f} Ha, err_low={err_low:.6f} Ha "
         f"(ratio {err_low / err_noci:.2f}x, expected >5x)"
     )
+
+
+def test_paper58_truncation_damage_magnitudes():
+    """Paper 58 sec:nah, the fixed-geometry LiH figures: complete-space FCI
+    -8.887049 Ha; three fragment-native determinants +1.32 mHa above it, the
+    same three on Loewdin-orthogonalized orbitals +40.52 mHa (30.6x); at two
+    determinants +19.4 and +118.7 mHa (6.1x).
+
+    test_paper58_truncation_damage guards the direction; this pins the printed
+    magnitudes, including the two-determinant leg.  Wrong answers rejected: the
+    retired "97.6% vs 15%" figures, and a two-determinant ratio equal to the
+    three-determinant one.
+    """
+    s, h, g = _lih_system()
+    cov_a, cov_b, ion_h = _ladder_dets()
+    x = E.lowdin_orbitals(s)
+    h_o, g_o = E.transform_integrals(x, h, g)
+    e_fci = float(E.fci_ground(h_o, g_o, 4))
+    assert e_fci == pytest.approx(-8.887049, abs=1e-6)
+    s_id = np.eye(h.shape[0])
+
+    def errors_mha(dets):
+        e_n, _ = E.noci_ground_gensc(dets, s, h, g)
+        e_l, _ = E.noci_ground_gensc(dets, s_id, h_o, g_o)
+        return 1e3 * (float(e_n) - e_fci), 1e3 * (float(e_l) - e_fci)
+
+    n3, l3 = errors_mha([cov_a, cov_b, ion_h])
+    assert n3 == pytest.approx(1.32, abs=0.005) and l3 == pytest.approx(40.52, abs=0.005)
+    assert l3 / n3 == pytest.approx(30.6, abs=0.05)
+    n2, l2 = errors_mha([cov_a, cov_b])
+    assert n2 == pytest.approx(19.4, abs=0.05) and l2 == pytest.approx(118.7, abs=0.05)
+    assert l2 / n2 == pytest.approx(6.1, abs=0.05)

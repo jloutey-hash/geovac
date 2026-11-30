@@ -164,8 +164,10 @@ zero-parameter asserted as exactly that.
    the genuine tensor's permitted density (79.5% in cross classes neither builder forms) is present before any transformation; ~15× is over the one-center builder only. ~~genuine tensor inflates ~15× before any transformation.~~ (re-frozen 2026-11-28, PM under the PI's standing rule: the Löwdin measurement was on the balanced integrals, not the one-center builder the 15× is taken over)
 8. **H₂ native FCI** = −1.106556606091 Ha (1s-per-centre basis); Gaussian converges onto
    it as the fit deepens (a basis-limited value, NOT the exact H₂ energy — W1).
-9. **Polyatomic (SCOPE, not a result):** BeH₂ +10.0%→+1.4%, H₂O +14.9%→+2.5%, bond
-   angle 106.3° vs 104.5°.
+9. **Polyatomic (SCOPE, not a result):** minimal-basis FCI anchors BeH₂ +10.0%, H₂O +14.9%;
+   an RHF basis ladder +7.4%→+1.4% (BeH₂) and +8.8%→+2.5% (H₂O); bond angle 106.3° vs 104.5°.
+   ~~BeH₂ +10.0%→+1.4%, H₂O +14.9%→+2.5%~~ (re-frozen 2026-11-29, PM under the PI's standing rule:
+   the paper separates the FCI anchors from the RHF ladder; the old line joined the two treatments).
 
 ## 2026-11-20 re-cert additions (FROZEN with the PI, 2026-11-20)
 
@@ -387,3 +389,5 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
   inflates", 13.8x is COUNTED) fixed + C16; the W1e correlation-wall reading in Papers 17/34/19 dated paragraphs is a PI
   item. Run totals: L0b 3+4S; L1 3,0,0; L5#1 DEFECTS; return 1,1,1,0,0; L5#2 2 -> off-ramp. Coverage 0/15. Path: a fresh
   run starting at L5.
+
+- **2026-11-29, loop run 5 (v6.26.5), checkpoint before the second L5.** Started at L5 (PI). L5 #1 DEFECTS, 2 OWNER (one fix-introduced from run 4, one pre-existing). Return to L1: 2, 2, 1, 1, 0, 0, all pre-existing. Four guards built and reviewed; two paper errors found by them and fixed. Coverage 0/15.

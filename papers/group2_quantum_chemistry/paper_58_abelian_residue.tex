@@ -85,7 +85,7 @@ angular selection survives genuine two-center evaluation, and by how much
 the symmetry-permitted density inflates.
 
 Two re-readings follow.  First \textbf{[OBSERVATION]}, the density previously attributed to
-L\"owdin orthogonalization need not have been orthogonalization's price: the
+L\"owdin orthogonalization on the balanced LiH integrals need not have been orthogonalization's price: the
 genuine tensor's own permitted density, most of it in cross classes neither
 builder forms, is present before any transformation, so L\"owdin was paying a bill that was at least partly already owed.  Second \textbf{[OBSERVATION]}, four previously attempted
 relocations of the non-orthogonality---into the operator, into a dual
@@ -162,8 +162,8 @@ integrals---rather than to the treatment of correlation.
 This paper answers the question that localization leaves open.  The
 framework neglects the overlap between orbitals on different centers,
 treating a non-orthogonal basis as though it were orthonormal, and its
-same-center construction, which never forms a two-center product, is what
-preserves the sparsity.  Was there an alternative?  Could
+same-center two-body construction forms no two-center product and keeps the
+Gaunt rule by construction, which preserves the sparsity.  Was there an alternative?  Could
 one keep the genuine cross-center physics \emph{and} the label-generated
 sparsity, by declining to transform the integral tensor at all?
 
@@ -179,9 +179,8 @@ co-workers on the many-center hyperspherical-harmonic
 foundation~\cite{avery1989, avery2006}, and the framework's cross-center
 one-body couplings are closely related to the Shibuya--Wulfman
 integrals~\cite{shibuya1965} of that theory
-(Paper~19~\cite{loutey_paper19}).  \textsc{GeoVac} adds nothing to that
-continuous apparatus.  What is new is not the integrals but the
-\emph{discrete} reading of them:\ which of the continuous theory's
+(Paper~19~\cite{loutey_paper19}).  The subject here is the
+\emph{discrete} reading of those integrals:\ which of the continuous theory's
 couplings survive as exact, label-forced zeros when the angular content
 is carried to a qubit Hamiltonian, and which do not.  In that sense this
 paper is the discrete/combinatorial skeleton of a continuous
@@ -191,9 +190,12 @@ their Gaunt and Wigner origins, now traced into the two-center case.
 It is worth stating plainly what this paper does differently, because the
 step is easy to mistake for an incremental improvement in integral quality.
 It is not.  The two earlier generations of the composed \textsc{GeoVac}
-builder evaluate their integrals in the \emph{atomic sector}: each orbital product entering an
-integral sits on a single nucleus, and inter-nuclear coupling enters
-through a surrogate.  Three generations, distinguished by what they do at
+builder evaluate their two-body integrals in the \emph{atomic sector}: each orbital product entering a
+repulsion integral sits on a single nucleus, and inter-nuclear coupling enters
+through a surrogate.  (An opt-in extension of both, the cross-block $h_1$ of
+Paper~19~\cite{loutey_paper19}, adds one-body elements between $s$ orbitals on
+different centers, with the basis still treated as orthonormal and the two-body
+tensor unchanged.)  Three generations, distinguished by what they do at
 the bond:
 
 \begin{enumerate}
@@ -207,24 +209,26 @@ the bond:
   (Papers~19/20~\cite{loutey_paper19,loutey_paper20}).  The pseudopotential
   is eliminated and cross-block repulsion is restored, balanced by a
   cross-center nuclear-attraction term.  But both restored pieces remain
-  atomic-sector objects: the cross-center one-body integral is
+  atomic-sector objects: the default cross-center one-body integral is
   $\langle \psi^{A}_{nlm} | -Z_B/|\mathbf{r}-\mathbf{R}_B| |
   \psi^{A}_{n'l'm'} \rangle$, with \emph{both} orbitals on center $A$ and
   only the nucleus displaced, and the restored cross-block repulsion is
   constructed so as to continue obeying Gaunt triangle selection.  The
-  orbital products are still one-center; the two-body tensor keeps the
+  two-body orbital products are still one-center; the two-body tensor keeps the
   $l$-selection rule.
 
 \item \textbf{This paper.}  The integrals are evaluated over orbital
   products that genuinely span two nuclei, $\langle \chi^{A} | \cdot |
-  \chi^{B} \rangle$.  That is the step neither prior generation takes.
+  \chi^{B} \rangle$, in the overlap and the two-body tensor as well as the
+  one-body terms.  That is the step neither prior generation takes there.
 \end{enumerate}
 
 The distinction is not cosmetic, and the census below counts its price.
-Because generations 1 and 2 never form a two-center orbital
-product, the Gaunt $l$-selection rule is exact in their two-body tensors by construction,
-and the label-generated sparsity follows.  Once the product genuinely
-spans two centers, that rule fails---only the axial $m$-rule survives.
+Generations 1 and 2 form no two-center orbital
+product in their two-body tensors, and the Gaunt $l$-selection rule is exact there by construction
+(generation~1 has no cross-block repulsion;\ generation~2 imposes the rule on the repulsion it restores),
+so the label-generated sparsity follows.  Once the product genuinely
+spans two centers, that rule fails, while the axial $m$-rule survives.
 Over the whole genuine tensor the permitted density inflates by $13.8\times$ over the one-center
 (generation-1) count at $n_{\max} = 2$.
 
@@ -368,10 +372,10 @@ $(AB|AB)$             & yes & $\{E_1, \ln, \gamma\}$ per Neumann term;\ for the 
 \end{tabular}
 \end{center}
 
-\textbf{[PRIOR ART]} The first and last rows are known:\ the two-center Coulomb
+\textbf{[PRIOR ART]} The first row and the per-term content of the last are known:\ the two-center Coulomb
 integral over Slater orbitals reduces to elementary functions, and the exchange
-integral's closed form carries $E_1$, $\ln$ and Euler's $\gamma$
-(Refs.~\cite{lesiuk2014a,lesiuk2014b}, which attribute the general exchange form to
+integral's closed form carries $E_1$, $\ln$ and Euler's $\gamma$ per Neumann term
+(Refs.~\cite{lesiuk2014a,lesiuk2014b};\ Ref.~\cite{lesiuk2014b} attributes the general exchange form to
 Maslen and Trefry;\ for $1s$, Refs.~\cite{sugiura1927,ruedenberg1951}).
 Ref.~\cite{lesiuk2014a} evaluates the overlap-like remainder of the hybrid class by
 one-dimensional quadrature, to avoid the digital erosion of the analytical formulae,
@@ -711,12 +715,12 @@ The $g$ row's overall tier is nonetheless unchanged, because $(AA|BB)$ and
 the one-centre classes together are only $20.5\%$ of the tensor.  The three genuinely cross classes---$79.5\%$ of the
 tensor---remain counted:\ no certified evaluation of their entries has been run.
 
-We state the outlook carefully, because both natural readings are wrong.
+We state the outlook carefully, because neither natural reading holds as stated.
 The pessimistic one---that the seed set escalates---is wrong term by term:\ every
-Neumann term of every class is weight one, and a closed form now exists for every
-class (at unequal exponents the summed closed forms of the seven exchange integrals of
-Sec.~\ref{sec:census} also need the master integral, a two-fold iterated integral, of weight two for $0<a<b$).  But the optimistic one---that the remaining independence argument is
-therefore \emph{ordinary work}---is wrong too, because \emph{weight one is
+Neumann term of every class is weight one, and every class has closed-form machinery.
+The pessimistic reading is right for the summed exchange integrals at unequal exponents, as functions of $R$:\ the seven of
+Sec.~\ref{sec:census} need the master integral, a two-fold iterated integral of weight two for $0<a<b$.  And the optimistic one---that the remaining independence argument is
+therefore \emph{ordinary work}---is wrong, because \emph{weight one is
 not the same as decidable}.  The $(AA|BB)$ decision went through only because
 that class is a place no $E_1$, $\ln$ or
 $\gamma$ appears: pure $\{e^{-\lambda R}\}$, which Lindemann--Weierstrass
@@ -789,7 +793,8 @@ $8.0\times10^{-6}$, $1.9\times10^{-6}$~Ha at $4, 6, 8, 10, 12$
 primitives), confirming the native value is the exact in-basis one.  The residual
 sits in $h$, not in $g$: the electron-repulsion tensors agree to
 $1.9\times10^{-8}$ and the overlaps to $1.5\times10^{-8}$ at ten
-primitives, while the one-electron terms lag because kinetic energy probes
+primitives, while the one-electron terms lag (kinetic and nuclear
+attraction both, the latter by about twice as much):\ they probe
 the nuclear cusp, where a sum of Gaussians converges slowly by
 construction.
 
@@ -858,8 +863,7 @@ between orbitals on different centers reach bond scale:\ the largest overlap
 is $0.52$ and the largest one-body entry is $0.80$~Ha.  These are \emph{maxima}, not a range---the census block also
 contains much smaller entries (the smallest overlap is $0.011$, on the
 $(2p_{0}, 2p_{0})$ pair).  They
-are not droppable as small corrections---an independent quantification of
-the W1d/W1e diagnosis.
+are not droppable as small corrections.
 
 \emph{A complementary contemporaneous metric.}  A perspective on
 angular-momentum--structured Coulomb tensors~\cite{peng2026} independently
@@ -966,15 +970,13 @@ $R \to \infty$, where each center carries its own $l$.  The one rule
 that organizes the connections is the non-crossing rule of von~Neumann
 and Wigner~\cite{neumann_wigner1929}:\ as $R$ varies, two levels of the
 same symmetry cannot cross.  For a linear molecule that symmetry
-includes the surviving axial character $m$ (the $\sigma/\pi/\delta$
+includes the surviving axial character $m$ (its magnitude is the $\sigma/\pi/\delta$
 label), together with $g/u$ for a homonuclear pair and, for
 many-electron states, spin.  Read along $R$, part~(i)---$m$ conserved
 cross-center at every $R$---supplies the axial part of the classification the non-crossing
 rule sorts by, and part~(ii)---$l$ not shared---is why there is a
 diagram to draw at all:\ were $l$ shared, united-atom and separated-atom
-labels would coincide and the diagram would be trivial.  So the cross-center label
-that survives molecularization is the axial label the $\sigma/\pi/\delta$
-bookkeeping of orbital crossings uses.  This is an identification with a standard result, not a new
+labels would coincide and the diagram would be trivial.  This is an identification with a standard result, not a new
 claim; the theorem's backing is unchanged.
 
 The theorem is independently corroborated by the framework's own
@@ -1109,9 +1111,8 @@ Paper~8~\cite{loutey_paper8}, the principal
 angles~\cite{amos_hall1961,king1967,west_ruedenberg2013} between the two
 center projectors (which reproduce the LiH values
 $7.6^\circ/44.7^\circ/67.3^\circ$ of Paper~32's composition remark at
-its bond length), the aggregate $l$-mixing, and the argument of the
-closed-form seed $e^{a}E_1(a)$ of Sec.~\ref{sec:qfd}, $a(R) = R$---are
-all smooth in $R$ (chronicle:\ CHANGELOG v5.10.2).  \textbf{[OBSERVATION]}
+its bond length), and the aggregate $l$-mixing---were
+found smooth in $R$ in the same study (record only, no test:\ CHANGELOG v5.10.2).  \textbf{[OBSERVATION]}
 So the picture is:\ the label is Boolean, the coupling is continuous, and
 the continuous knob is the decay length.  The abelian residue is the
 Boolean half of the two-center problem; this front is its continuous half;
@@ -1256,7 +1257,7 @@ $M_2 = \mathrm{Tr}(P_{AB}S_{BA})/\sqrt{\mathrm{Tr}(P_{AA}S_{AA})\,\mathrm{Tr}(P_
 coincides with the principal-angle front at HF (one occupied orbital) but
 crosses $1/\sqrt2$ inward at FCI by $\gvq{coherence_shift_h2}{23}\%$
 (H$_2$:\ $0.987$ vs $1.285$~bohr) and $\gvq{coherence_shift_heh}{9}\%$
-(HeH$^+$:\ $0.690$ vs $0.758$).  In the two-orbital form the mechanism is
+(HeH$^+$:\ $0.690$ vs $0.758$), each against the $1s$--$1s$-law front at the FCI $\zeta_{\rm eff}$.  In the two-orbital form the mechanism is
 explicit:\ with natural-orbital occupations $n_g, n_u$ and per-center
 weights $w_g^2 = 1/(2(1+S))$, $w_u^2 = 1/(2(1-S))$,
 \begin{equation}
@@ -1286,8 +1287,7 @@ CHANGELOG v5.10.2.
 
 The corpus previously read the Pauli inflation measured when L\"owdin
 orthogonalization~\cite{lowdin1950} was retrofitted onto the balanced LiH
-integrals (CHANGELOG v4.73.1), and the inflation in the earlier
-heterogeneous-nested experiment, as the price of orthogonalization, and
+integrals (CHANGELOG v4.73.1) as the price of orthogonalization, and
 orthogonalization was accordingly treated as the sparsity-destroying move.
 
 \textbf{[OBSERVATION]} The
@@ -1375,7 +1375,7 @@ incorrect or the behavior regressed.
 
 Observation~\ref{obs:cost_conservation} is labeled an observation, not a
 theorem: it is a pattern, not a proof that no further currency exists.  The underlying obstruction
-has been characterized in the framework as non-commuting center
+has been characterized in the framework (Paper~32's composition remark) as non-commuting center
 projections, with $\|[P_A, P_B]\| = 0.50$ at LiH equilibrium and
 principal angles $7.6^\circ$/$44.7^\circ$/$67.3^\circ$.
 
@@ -1494,9 +1494,10 @@ The mechanism is also visible at \emph{fixed} geometry, without reference
 to a dissociation limit, which makes it the cleanest form to check.  On
 LiH at $R = 3.25\,a_0$ in a three-orbital fitted-Slater basis, against a
 complete-space electronic FCI of $-8.887049$~Ha: three fragment-native determinants
+(two covalent, one ionic Li$^+$H$^-$)
 land $+1.32$~mHa above it, while the \emph{same three} determinants built
 on L\"owdin-orthogonalized orbitals land $+40.52$~mHa above---a
-$30.6\times$ larger error at identical determinant count.  At two
+$30.6\times$ larger error at identical determinant count.  At the two covalent
 determinants the errors are $+19.4$~mHa and $+118.7$~mHa
 ($6.1\times$).  The complete spaces agree to machine precision, so the
 damage is attributable to truncation and not to the orthogonalization
@@ -1661,6 +1662,7 @@ axial invariance & MEASURED & \textsc{live} \\
 Eq.~\eqref{eq:braket_certificate} & SYMBOLIC & \textsc{live} \\
 Thm.~\ref{thm:abelian_residue}(i) & INT. & \textsc{live} \\
 Thm.~\ref{thm:abelian_residue}(ii) & INT. & \textsc{live} \\
+Thm.~\ref{thm:abelian_residue}(iii) & INT. & proof sketch (no test) \\
 2-center machinery & SYMB. & \textsc{live} \\
 Obs.~\ref{obs:no_angle} & MEASURED & \textsc{live} \\
 Pred.~\ref{pred:angular} & UNTESTABLE & (needs angular build) \\
@@ -1671,7 +1673,7 @@ Eq.~\eqref{eq:dlmf_rate_bound}, $dA/d(c^2) = \langle\eta^2\rangle$ & SYMBOLIC PR
 Eq.~\eqref{eq:tail_geometric}, $t_c$ & MEASURED / SYMB. & \textsc{live} \\
 Obs.~\ref{obs:permutation_cost} & MEASURED & \textsc{live} \\
 Tab.~\ref{tab:nah}, fixed $R$ & MEAS. & \textsc{live} \\
-Tab.~\ref{tab:nah}, minima & MEAS. & \textsc{live} (3-det row);\ other rows driver \\
+Tab.~\ref{tab:nah}, minima & MEAS. & \textsc{live} (3-det and FCI rows);\ other rows driver \\
 NaH atom-only $\zeta$ & MEAS. & \textsc{live} \\
 Obs.~\ref{obs:truncation} & MEASURED & \textsc{live} \\
 fit quality, span id. & MEASURED & \textsc{live} \\

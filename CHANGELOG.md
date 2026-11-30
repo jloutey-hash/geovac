@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.5] - 2026-11-29
+
+`/qa paper_58` loop run 5 (PI-invoked, started at the certify step): first L5 DEFECTS, return to L1 clean. Checkpoint before the second L5; no verdict yet.
+
+### Run record
+- **L5 #1 = DEFECTS, 2 OWNER-LARGE.** The correlation-diagram closing sentence (fix-introduced in run 4; deleted). "Generations 1 and 2 never form a two-center product" against the opt-in cross-block h1 of Paper 19 (pre-existing; scoped to the two-body tensor, the opt-in extension named).
+- **Return to L1: 2, 2, 1, 1, 0, 0.** All pre-existing, 0 fix-introduced, so the draining-pool rule (v6.26.0) kept the loop running through the equal steps.
+  - R1: causal "Because" on the sparsity; the heterogeneous-nested clause in the Loewdin re-reading.
+  - R2: "only the axial m-rule survives"; [PRIOR ART] claimed for the whole exchange row (now the per-term content).
+  - R3: "both natural readings are wrong" beside the paper's own weight-two result for the summed exchange integrals.
+  - R4: intro "adds nothing to that continuous apparatus" beside the body's proofs on the exchange integrals; undefined "W1d".
+- **Guards built (test-or-tier = BUILD), each fire-tested and reviewed by a fresh reader:**
+  - `test_paper58_abelian_residue.py::test_paper58_swap_mechanism_is_joint_stabilizers` (Obs. permutation cost, five Table III rows).
+  - `test_paper58_headline_numbers.py::test_paper58_gaussian_fit_converges_onto_native_h2` (the five printed gaps; S, g vs h; kinetic vs attraction).
+  - `test_paper58_noci_engine.py::test_paper58_truncation_damage_magnitudes` (LiH +1.32 / +40.52 mHa, two-determinant leg).
+  - `test_paper58_coherence_front.py::test_m2_front_crossings_at_fci` (0.987 / 0.690 and the comparison fronts 1.285 / 0.758).
+- **Two paper errors found by writing the guards.** The H2 Gaussian residual was attributed to the kinetic energy alone; at ten primitives the nuclear-attraction error is about twice the kinetic one. "At two determinants" did not say which two; the figures are the two covalent determinants'.
+- **Tiered:** the companion curves' smoothness is "record only, no test" (CHANGELOG v5.10.2).
+- **Also:** `docs/algebraic_registry.md` Schwartz row corrected to -A/(l+1/2)^4.
+- C16 `p58-overclaims-loop2` gained the retired wordings of each round, each proved to fire and stay silent. Coverage 0/15.
+
 ## [v6.26.4] - 2026-11-29
 
 Paper 58: the DLMF rate bound is now proved (PI-approved strengthening). W1e correlation-wall readings in Papers 17/19/34 now point to Paper 20 (PI-delegated).
