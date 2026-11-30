@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.27.0 (November 30, 2026)
+**Version:** v6.27.1 (November 30, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **/qa paper_58 loop run 7 = DELTA DEFECTS (surface only), RESEARCH-GRADE earned (2026-11-30, v6.27.1, PI-invoked):** 0 OWNER-LARGE; 4 restatements fixed + C16/C25; ~5M tokens vs 25-42M; coverage 0/12. CHANGELOG v6.27.1.
 - **/qa loop tightened after a cost measurement (2026-11-30, v6.27.0, PI-approved, MINOR):** scoped L1 reads, no locate agents, single-zero stop, L5 tail for pre-existing findings; P58 runs 4-6 cost 25-42M each. CHANGELOG v6.27.0.
 - **/qa paper_58 loop run 6 = OFF-RAMP 3 (second L5 failure), no verdict (2026-11-30, v6.26.13, PI-invoked):** abstract "at the cost of ... W1e" fixed; 4 weight-two restatements scoped; coverage 0/15. CHANGELOG v6.26.13.
 - **/qa paper_58 loop run 6: L5 #1 DEFECTS (3 OWNER), return to L1 CLEAN (1,1,0,0); checkpoint before second L5 (2026-11-30, v6.26.12, PI-invoked):** 0 fix-introduced; NaH abstract numbers pinned; coverage 0/15. CHANGELOG v6.26.12.

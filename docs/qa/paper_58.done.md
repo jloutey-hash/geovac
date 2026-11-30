@@ -13,7 +13,12 @@
 > **Inherits the shared criteria in [`docs/qa/criteria.md`](criteria.md).** This
 > file supplies only the Paper-58 scope + deltas + watch-notes.
 
-> **STATUS: FULL #3 2026-11-20 (seeded) — FAIL, remediated (v6.8.1); NOT re-certified; RESEARCH-GRADE not earned.** See the change log.
+> **STATUS: loop run 7 claim-search DELTA 2026-11-30 (unseeded) — DEFECTS (surface only), remediated (v6.27.1);
+> 0 OWNER-LARGE, 4 SURFACE-LARGE fixed and converted to C16/C25; RESEARCH-GRADE EARNED. Not PASS: the FULL
+> certifying run has not fired (the DELTA was not clean) and coverage is 0/12. Previous: FULL #3 2026-11-20
+> (seeded) — FAIL, remediated (v6.8.1).** See the change log.
+>
+> **RESEARCH-GRADE:** 2026-11-30 @ v6.27.1 (claim-search DELTA, loop run 7)
 >
 > *(earlier)* **RE-RUN 2026-09-07 — FAIL, remediated; NOT re-certified.**
 > `/qa` (PI-invoked) over the papers edited in the v5.10.x arc. Deterministic
@@ -397,3 +402,5 @@ Sonnet) get 2 seeds each. Answer key → `debug/qa/paper_58_seed_key.json`.
 - **2026-11-30, loop run 6 (v6.26.12), checkpoint before the second L5.** Started at L5 (paper text unchanged since run 5; noci_engine sped up in v6.26.8). L5 #1 DEFECTS, 3 OWNER-LARGE (one fix-introduced from run 5: the outlook weight-two scope; two pre-existing: six PK modifications as W1e attacks; polyatomic "basis-limited"). Return to L1: 1, 1, 0, 0, all pre-existing. Guards: NaH abstract numbers at printed precision; Boys-ladder/cache equivalence widened. L3: Goedecker 1999 cited, GROUNDED; prose follow-up 0. Coverage 0/15.
 
 - **2026-11-30, loop run 6 (v6.26.13) = OFF-RAMP 3 (second L5 failure), no verdict.** Second L5: 1 OWNER-LARGE (abstract "at the cost of a documented binding failure ... that trade": the sparse construction read as W1e's cause; pre-existing; fixed with the intro heading) and 4 SURFACE-LARGE (weight-two restatements in Paper 59, the period inventory, the seam, Paper 57's abstract; claims_register "structurally tied to the sparsity"; all fixed + C16). Owner read in full clean. Coverage 0/15.
+
+- **2026-11-30, loop run 7 (v6.27.1) = claim-search DELTA DEFECTS (surface only), RESEARCH-GRADE earned.** First run under v6.27.0: resumed at L5 (Change 6; paper unchanged since v6.26.13). L0 deterministic 15/15 PASS. Three fresh Opus reviewers: summary surfaces vs body (abstract, intro, Scope; ~78 sentences + 28 table rows enumerated: 0 OWNER-LARGE, 3 SMALL, 1 NIT; title "Multi-Center" SMALL, joins the PI title item); family search p58-abelian-residue + two-centre exchange weight; family search p58-nah-corroboration + p58-polyatomic-scope. Code and citation dimensions out of scope (no tests/, geovac/ or bibliography change since v6.26.13). 4 SURFACE-LARGE, all fixed: group2 synthesis "the genuine two-center construction of Paper 58 crosses it" (the second-row wall as a class) -> the owner's NaH wording; period_ladder and docs/certified_reference_values.md "the sum carries the master integral" for every unequal-exponent exchange integral (run 6's retired owner form) -> scoped to the seven; claims_register row 22 tier "MEASURED + SYMBOLIC" -> "+ mechanism INTERNAL THEOREM". C16 p58-overclaims-loop2 +3 patterns and two files widened; C25 p58-nah-corroboration and p58-abelian-residue overclaim patterns +1 each; all fire on the retired text, silent on the fix and corpus-wide; C16 named exactly the four lines before the fix. Diff check of the fixes: 5 MATCHES, 1 neighbour NIT; consequence reader not run (no owner edit). Two of the four had been logged SMALL by runs 5/6 and were regraded STRONGER. Cost ~2.3M reviewer + ~3M PM tokens (runs 4-6: 25-42M). Coverage 0/12.

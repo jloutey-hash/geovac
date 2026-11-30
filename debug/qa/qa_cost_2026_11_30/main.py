@@ -33,3 +33,5 @@ for f in glob.glob(ROOT + r"\*.jsonl"):
 for _, n in tagt:
     if n >= "v6.10" and agg.get(n):
         print(f"{n:10s} main~{agg[n]/1e6:6.2f}M  turns={calls[n]}")
+
+print(f"untagged   main~{agg.get("untagged",0)/1e6:6.2f}M  turns={calls.get("untagged",0)}")

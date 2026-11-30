@@ -13459,7 +13459,13 @@ REGISTRY = [
                    r"|unequal-exponent\s+exchange\s+sum\s+carries\s+the\s+weight-two"
                    r"|weight-one\s+logarithms\s+at\s+two\s+centres,\s+an\s+elliptic"
                    r"|At\s+unequal\s+exponents\s+it\s+does\s+not\s+stop,\s+and\s+the\s+sum\s+carries"
-                   r"|sparsity\s+bought,\s+and\s+what\s+it\s+cost",
+                   r"|sparsity\s+bought,\s+and\s+what\s+it\s+cost"
+                   # run 7 L5 (v6.27.0): one NaH point read as the construction crossing the second-row wall as a class.
+                   r"|construction\s+of\s+Paper~?\s?58\s+crosses\s+it"
+                   r"|Paper~?\s?58\s+crosses\s+(?:it|the\s+(?:second-row\s+|orthogonali[sz]ation\s+)?wall)"
+                   # run 7 L5: the period ladder kept run 6's retired owner form (master integral for every
+                   # unequal-exponent exchange integral; backed for the seven only).
+                   r"|At\s+unequal\s+exponents\s+the\s+series\s+does\s+not\s+stop,\s+and\s+the\s+sum\s+carries",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -13472,6 +13478,9 @@ REGISTRY = [
             "docs/claims_register.md",
             "docs/atlas.md",
             "docs/forced_free_seam.md",
+            # widened run 7 L5 (2026-11-30): both carried the retired exchange-sum form outside the scan.
+            "docs/certified_reference_values.md",
+            "docs/chemistry_period_inventory.md",
             "tests/test_paper58_*.py",
         ],
         "cited_by": {},

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.1] - 2026-11-30
+
+`/qa paper_58` loop run 7 (PI-invoked; first run under v6.27.0) = claim-search DELTA DEFECTS (surface only). **RESEARCH-GRADE earned.** Not PASS.
+
+### Run record
+- Resumed at L5 under v6.27.0 Change 6 (run 6's only stop was the second-L5 off-ramp; paper unchanged since v6.26.13). L0 deterministic gates 15/15 PASS.
+- **Summary surfaces vs body** (fresh Opus; abstract, introduction, Scope enumerated, ~78 sentences + 28 backing-table rows): 0 OWNER-LARGE. SMALLs to debt: the title's "Multi-Center" against a two-nucleus theorem (joins the open PI title item); the abstract's 91.1% in-basis binding without the body's D_e caveat; Scope's "the one route the roadmap had left".
+- **Claim-family searches** (two fresh Opus reviewers; p58-abelian-residue and the two-centre exchange weight; p58-nah-corroboration and p58-polyatomic-scope): 0 OWNER-LARGE, 4 SURFACE-LARGE, all fixed:
+  - group2 synthesis l.1234: "the genuine two-center construction of Paper 58 crosses it" (the second-row wall as a class) -> the owner's wording (NaH binds in a seven-orbital basis; corroborates on this system; forfeits the sparsity); the polyatomic sentence beside it now notes the measured BeH2/H2O extension is scope.
+  - period_ladder l.530 and docs/certified_reference_values.md l.125: "the sum carries the master integral" for every unequal-exponent exchange integral, run 6's retired owner form -> scoped to the seven integrals.
+  - docs/claims_register.md row 22: tier "MEASURED + SYMBOLIC" over the residue mechanism the owner tags [INTERNAL THEOREM] -> "+ mechanism INTERNAL THEOREM".
+  - C16 `p58-overclaims-loop2` +3 patterns, its file list widened to certified_reference_values.md and chemistry_period_inventory.md; C25 overclaim patterns +1 on p58-nah-corroboration and p58-abelian-residue. Each fires on its retired text and is silent on the fix and corpus-wide; before the fix C16 named exactly these loci. C25 selftest PASS.
+- Diff check of the fixes (Sonnet): 5 MATCHES, 1 neighbour NIT. Consequence reader not run (no edit inside the owner paper; v6.27.0 Change 4).
+- Regrade: the synthesis "crosses it" line and the register tier had been logged SMALL by runs 6 and 5; this run's reviewers showed each STRONGER than its owner.
+- Code and citation dimensions out of DELTA scope (no tests/, geovac/ or bibliography change since v6.26.13). FULL not fired (the DELTA was not clean).
+- **Cost (prediction on record, v6.27.0):** ~2.3M reviewer tokens + ~3M PM-session tokens, against 25-42M for each of runs 4-6. Prediction held (<20M to a verdict). Most of the saving is Change 6 (no L1 rounds were needed), so the scoped-read changes are not yet scored.
+- Coverage 0/12. SMALL debt appended (`docs/qa/paper_58.debt.md`, run 7 lines).
+- Open for the PI: the criteria file's incremental-certification section (l.642) says PASS and RESEARCH-GRADE require every unit stamped current, while the RESEARCH-GRADE definition (l.22-32) does not; Papers 59, 60 and now 58 earned it under the definition with coverage below 100%.
+
 ## [v6.27.0] - 2026-11-30
 
 `/qa` loop tightened after a cost measurement (PI-approved, all six changes; MINOR: a `/qa` skill change).

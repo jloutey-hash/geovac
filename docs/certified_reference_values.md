@@ -122,9 +122,10 @@ difficulty: `(AA|BB)` is elementary at any angular momentum, the hybrid class
 picks up `E_1` and a logarithm once the one-centre pair has `l > 0`, and the
 exchange class additionally carries Euler's `gamma`.  Term by term in the
 Neumann expansion all of them close at weight one -- no dilogarithm appears in any
-term.  At unequal exponents the exchange series does not stop, and its sum carries
-the two-centre master integral, which is not a combination of these seeds with
-rational coefficients (Paper 58); the exchange-class values below are single terms (tau = 0).
+term.  At unequal exponents the exchange series does not stop, and for Paper 58's
+seven exchange integrals, as functions of R for 0 < a < b, the sum carries the
+two-centre master integral, which is not a combination of these seeds with
+coefficients rational in R (Paper 58); the exchange-class values below are single terms (tau = 0).
 
 
 ## Contents

@@ -801,7 +801,10 @@ CLAIMS = {
         overclaim=r"surviving\s+cross-center\s+sparsity\s+is\s+the\s+abelian|"
                   r"abelian\s+selection\s+rules\s+(are|stay|survive)|"
                   r"selection\s+survives\s+subgroup\s+restriction|"
-                  r"survives\s+only\s+in\s+the\s+abelian|only\s+the\s+axial\s+one\s+survives",
+                  r"survives\s+only\s+in\s+the\s+abelian|only\s+the\s+axial\s+one\s+survives|"
+                  # run 7 L5: claims_register row 22 carried the residue (INTERNAL THEOREM, proof sketch) under
+                  # a bare MEASURED + SYMBOLIC tier.
+                  r"Paper\s?58\s*\|\s*MEASURED\s*\+\s*SYMBOLIC\s*\|",
         load_bearing=False, changed="2026-11-29"),
     "p58-nah-corroboration": dict(
         statement="All-electron NaH binds [MEASURED] in a seven-orbital basis with three fragment-native "
@@ -816,7 +819,9 @@ CLAIMS = {
                   r"Papers?~?\s?(19|20)",
         overclaim=r"Paper~?\s?58\s+locali[sz]es|This\s+locali[sz]es\s+W1e|once\s+the\s+integrals\s+are\s+genuine|"
                   r"supplying\s+genuine\s+end-to-end\s+integrals\s+should\s+bind|relocated,\s+on\s+NaH|"
-                  r"hardest\s+documented",
+                  r"hardest\s+documented|"
+                  # run 7 L5 (2026-11-30): one NaH point read as crossing the second-row wall as a class
+                  r"Paper~?\s?58\s+cross(es)?\s+it|construction[^.;]{0,40}\bcross(es)?\s+(it|the\s+(second-row\s+)?wall)",
         load_bearing=False, changed="2026-11-29"),
     # 2026-11-30 (/qa paper_58 loop run 6, L5 claim-search DELTA, gate-first): the polyatomic-scope family
     # whose wording moved at the end of run 5 (the "matched correlation (FCI on both sides)" fix).
