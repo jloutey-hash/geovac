@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.26.7 (November 29, 2026)
+**Version:** v6.26.8 (November 29, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **Speed diagnostic + three fixes (2026-11-29, v6.26.8, PI-directed):** time goes to bookkeeping, not integrals; balanced LiH n_max=3 build 525 -> 207 s, water point 22.8 -> 12.5 s, He 143 -> 97 s; results unchanged to 1e-10. CHANGELOG v6.26.8.
 - **Atlas gains an evaluation-route column (2026-11-29, v6.26.7, PI-directed):** how each door's price is computed and how fast, copied from the owners; 26 doors have a route, 6 not assessed; guarded. CHANGELOG v6.26.7.
 - **/qa paper_58 loop run 5 = OFF-RAMP 3 (second L5 failure), no verdict (2026-11-29, v6.26.6, PI-invoked):** second L5 1 OWNER (polyatomic scope "FCI on both sides", fixed) + README row; coverage 0/15. CHANGELOG v6.26.6.
 - **/qa paper_58 loop run 5: L5 #1 DEFECTS, return to L1 CLEAN (2,2,1,1,0,0); pre-L5 checkpoint (2026-11-29, v6.26.5, PI-invoked):** 0 fix-introduced; 4 guards built, 2 paper errors found by them; coverage 0/15. CHANGELOG v6.26.5.

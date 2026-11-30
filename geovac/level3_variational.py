@@ -996,11 +996,10 @@ def solve_he_variational_2d(
     S += np.kron(S_R, I_alpha)
 
     # Solve generalized eigenvalue problem
-    evals, evecs = eigh(H, S)
-
-    # Select lowest n_states
-    idx = np.argsort(evals)
-    energies = evals[idx[:n_states]]
+    # Only the lowest n_states are used, so ask LAPACK for those alone
+    # (the full spectrum was ~97% of the wall time at l_max >= 4).
+    energies = eigh(H, S, eigvals_only=True,
+                    subset_by_index=[0, n_states - 1])
 
     E_gs = energies[0]
     error_pct = abs((E_gs - E_EXACT) / E_EXACT) * 100.0

@@ -25,6 +25,7 @@ Running this module directly executes the validation suite:
 from __future__ import annotations
 
 import json
+import functools
 import math
 import os
 from itertools import combinations
@@ -95,11 +96,25 @@ def boys(n: int, x: np.ndarray) -> np.ndarray:
     return hyp1f1(n + 0.5, n + 1.5, -x) / (2.0 * n + 1.0)
 
 
+def boys_ladder(nmax: int, x: np.ndarray) -> List[np.ndarray]:
+    """F_0 .. F_nmax at the same argument: one hypergeometric evaluation at the
+    top order, then the downward recurrence
+    F_n = (2 x F_{n+1} + e^{-x}) / (2n + 1), which is stable in that direction."""
+    top = boys(nmax, x)
+    if nmax == 0:
+        return [top]
+    ex = np.exp(-x)
+    out = [top]
+    for n in range(nmax - 1, -1, -1):
+        out.append((2.0 * x * out[-1] + ex) / (2.0 * n + 1.0))
+    return out[::-1]
+
+
 def _R_hermite(tmax: int, umax: int, vmax: int, alpha, X, Y, Z) -> Dict:
     """Hermite Coulomb integrals R^0_{tuv} as arrays; standard recursion."""
     r2 = X * X + Y * Y + Z * Z
     nmax = tmax + umax + vmax
-    Fn = [boys(n, alpha * r2) for n in range(nmax + 1)]
+    Fn = boys_ladder(nmax, alpha * r2)
     cache: Dict[Tuple[int, int, int, int], np.ndarray] = {}
 
     def R(n, t, u, v):
@@ -428,7 +443,17 @@ def fit_sto_shape(l: int, n_r: int, n_gauss: int = 6,
                   r_max: float = 40.0, n_grid: int = 6000):
     """Least-squares fit of the zeta=1 Slater radial shape r^{n_r-1} e^{-r}
     by n_gauss Gaussians r^l exp(-a_i r^2) (radial part of an l-primitive).
-    Returns (alphas, dcoeffs_on_normalized_primitives, fit_overlap)."""
+    Returns (alphas, dcoeffs_on_normalized_primitives, fit_overlap).
+
+    The fit is deterministic in its arguments and is cached per process; each
+    call returns fresh copies of the arrays."""
+    a, dco, quality = _fit_sto_shape_cached(l, n_r, n_gauss, float(r_max), n_grid)
+    return a.copy(), dco.copy(), quality
+
+
+@functools.lru_cache(maxsize=None)
+def _fit_sto_shape_cached(l: int, n_r: int, n_gauss: int,
+                          r_max: float, n_grid: int):
     from scipy.optimize import minimize
 
     r = np.linspace(1e-6, r_max, n_grid)

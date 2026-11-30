@@ -31,6 +31,8 @@ Date: March 2026
 from dataclasses import dataclass
 from typing import Dict, List, Tuple, Optional
 
+import numpy as np
+
 from openfermion import QubitOperator
 
 
@@ -164,26 +166,78 @@ def qwc_groups(
     Verteletskyi, Yen & Izmaylov, JCP 152, 124114 (2020).
     """
     terms = _insertion_order(list(qubit_op.terms.items()))
+    if not terms:
+        return []
 
-    # Groups: list of (term_list, merged_ops_dict)
+    # Each Pauli string is two bit masks over the qubits (X: x; Z: z; Y: both),
+    # packed into 64-bit words.  A group keeps the OR of its members' masks, and
+    # a term fits a group when the two agree on every qubit both act on.  The
+    # test against all existing groups is one vectorized pass, and the term goes
+    # to the FIRST group that fits, so the partition is the same as the
+    # term-by-term loop's (``_qwc_groups_reference``).
+    n_qubits = 1 + max((q for term, _ in terms for q, _p in term), default=0)
+    n_words = (n_qubits + 63) // 64
+
+    def _masks(term: PauliTerm) -> Tuple[np.ndarray, np.ndarray]:
+        x = [0] * n_words
+        z = [0] * n_words
+        for q, p in term:
+            bit = 1 << (q % 64)
+            if p != 'Z':
+                x[q // 64] |= bit
+            if p != 'X':
+                z[q // 64] |= bit
+        return np.array(x, dtype=np.uint64), np.array(z, dtype=np.uint64)
+
+    cap = 64
+    gx = np.zeros((cap, n_words), dtype=np.uint64)
+    gz = np.zeros((cap, n_words), dtype=np.uint64)
+    n_groups = 0
+    members: List[List[Tuple[PauliTerm, complex]]] = []
+
+    for term, coeff in terms:
+        x, z = _masks(term)
+        target = -1
+        if n_groups:
+            ax, az = gx[:n_groups], gz[:n_groups]
+            overlap = (ax | az) & (x | z)
+            clash = (((ax ^ x) | (az ^ z)) & overlap).any(axis=1)
+            fits = np.flatnonzero(~clash)
+            if fits.size:
+                target = int(fits[0])
+        if target < 0:
+            if n_groups == cap:
+                cap *= 2
+                gx = np.concatenate([gx, np.zeros_like(gx)])
+                gz = np.concatenate([gz, np.zeros_like(gz)])
+            target = n_groups
+            n_groups += 1
+            members.append([])
+        gx[target] |= x
+        gz[target] |= z
+        members[target].append((term, coeff))
+
+    return members
+
+
+def _qwc_groups_reference(
+    qubit_op: QubitOperator,
+) -> List[List[Tuple[PauliTerm, complex]]]:
+    """The term-by-term greedy loop that ``qwc_groups`` vectorizes; kept as the
+    reference its tests compare against."""
+    terms = _insertion_order(list(qubit_op.terms.items()))
     groups: List[Tuple[List[Tuple[PauliTerm, complex]], Dict[int, str]]] = []
-
     for term, coeff in terms:
         placed = False
         for group_terms, group_ops in groups:
             if _qwc_compatible_with_group(term, group_ops):
-                # Add term to this group and update merged ops
                 group_terms.append((term, coeff))
                 for q, p in term:
                     group_ops[q] = p
                 placed = True
                 break
-
         if not placed:
-            # Create new group
-            new_ops: Dict[int, str] = {q: p for q, p in term}
-            groups.append(([(term, coeff)], new_ops))
-
+            groups.append(([(term, coeff)], {q: p for q, p in term}))
     return [group_terms for group_terms, _ in groups]
 
 

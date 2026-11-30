@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.8] - 2026-11-29
+
+Speed diagnostic of the energy routes, and three fixes (PI-directed). Paper 58's /qa is shelved (PI).
+
+### Diagnostic
+- `debug/speed_diag_profile.py` profiles fifteen calculations over six routes. In every slow case the time went to something other than the integrals or a series tail:
+  - balanced LiH build, n_max = 3 (525 s): 366 s in the QWC measurement-grouping count, about 130 s in OpenFermion's operator simplification;
+  - H2 explicit-r12, 160 functions (319 s): arbitrary-precision arithmetic one scalar at a time (solve 223 s, assembly 95 s);
+  - He production solve (143 s): 139 s in dense generalized eigensolves returning the full spectrum;
+  - water, 19 orbitals, one geometry (22.8 s): 14 s in the Boys function through a general hypergeometric routine;
+  - the closed-form H2 energy at 60 digits evaluates in 0.3 s.
+- Not measured: the LiH explicit-r12 engine, Paper 62's water route, the H2 explicit-r12 route after any change.
+
+### Changed (code)
+- `geovac/measurement_grouping.py::qwc_groups`: bit masks tested against all groups in one vectorized pass; the term goes to the first group that fits, so the partition is the old loop's (kept as `_qwc_groups_reference`). Balanced LiH n_max = 3: grouping 366 s -> 47 s, build 525 s -> 207 s, Pauli count and groups identical.
+- `geovac/noci_engine.py`: `boys_ladder` (one hypergeometric call at the top order plus the downward recurrence) replaces a call per order; `fit_sto_shape` is cached per process and returns copies. Water point 22.8 s -> 12.5 s; energy moves 8e-14 Ha.
+- `geovac/level3_variational.py::solve_he_variational_2d`: asks for the lowest `n_states` eigenvalues only. He production solve 143 s -> 97 s; energies move about 1e-10 Ha. A matrix-free preconditioned solve agreed to 1e-10 and was no faster; not adopted.
+
+### Added
+- `tests/test_speed_equivalence.py` (8 tests): each faster path against the one it replaced. Four planted production errors fire.
+
+### Tests
+- Consumers of the three modules: 278 passed (fast); 288 passed, 1 failed (slow). The failure, `tests/test_he_spectrum.py::TestSpectrumConvergence::test_triplet_converges` (2^3S error 0.0532 at n_max = 3, 0.0593 at n_max = 4), also fails without these changes.
+
 ## [v6.26.7] - 2026-11-29
 
 Atlas: an "Evaluation route" column (PI-directed).
