@@ -39,11 +39,10 @@ matrix elements are
 generated from quantum-number labels by Gaunt selection, with no spatial
 quadrature.  This yields structurally sparse qubit Hamiltonians---838
 Pauli terms for LiH at $Q = 30$, exactly linear in $Q$ across
-molecules at fixed basis (Paper~14)---at
-the cost of a documented binding failure for second-row diatomics
-(the W1e wall, Papers~19/20~\cite{loutey_paper19,loutey_paper20}).
+molecules at fixed basis (Paper~14);\ the same builders leave
+second-row diatomics unbound (the W1e wall, Papers~19/20~\cite{loutey_paper19,loutey_paper20}).
 
-We settle whether that trade could be avoided by using the genuine tensor
+We ask how much of that sparsity survives when the genuine tensor is used
 untransformed.  Using exact
 rational two-center machinery (Mulliken auxiliary functions $A_n$/$B_n$
 for overlaps; a hydrogenic eigen-trick for cross-center one-body terms,
@@ -130,7 +129,7 @@ permitted entries on the census configuration proven nonzero by Lindemann--Weier
 \maketitle
 
 %% ========================================================================
-\section{Introduction: what the sparsity bought, and what it cost}
+\section{Introduction: what the sparsity bought, and what it leaves out}
 \label{sec:intro}
 %% ========================================================================
 
@@ -604,8 +603,8 @@ equality, i.e.\ exact absorption, whenever $m_a$ and $m_b$ have opposite
 signs.  Verified to $2.5 \times 10^{-14}$ with no weight-two content at
 any $\sigma$ tested.  So the seed sets above form a weight-one filtration
 for every Neumann term, and for the whole integral at equal exponents, where the
-exchange series stops.  At unequal exponents it does not stop, and the sum
-carries the two-center master integral $f_0$.  By Pachucki's Eqs.~(62)--(63)~\cite{pachucki2009},
+exchange series stops.  At unequal exponents it does not stop, and for the
+seven exchange integrals of order~$9$ above the sum carries the two-center master integral $f_0$.  By Pachucki's Eqs.~(62)--(63)~\cite{pachucki2009},
 for $0<a<b$ it is a two-fold iterated integral,
 \begin{equation*}
 f_0(R)=c\sum_{i=1}^{6}k_i\int_R^\infty e^{\lambda_is}\,\mathrm{Ei}(\mu_is)\,\frac{ds}{s}

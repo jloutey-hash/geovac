@@ -13445,7 +13445,21 @@ REGISTRY = [
                    # run 6 L1 return round 2: "fewer correlation ... than the runs that failed" while the failed list
                    # includes a one-determinant explicit-core HF run; the comparison holds against FCI/DMRG only.
                    r"|of\s+freedom\s+than\s+the\s+runs\s+that\s+failed"
-                   r"|correlation\s+than\s+the\s+failing\s+runs\s+used",
+                   r"|correlation\s+than\s+the\s+failing\s+runs\s+used"
+                   # run 6 second L5: the abstract's "at the cost of" W1e / "that trade" (the sparse construction
+                   # read as W1e's cause, from one system where the basis changed too); claims_register "structurally
+                   # tied to the sparsity"; the master integral placed outside the weight-one seeds at every unequal
+                   # exponent or for the whole exchange class (backed: the seven, 0<a<b); Paper 57 abstract
+                   # "weight-one logarithms at two centres" without "term by term".
+                   r"|at\s+the\s+cost\s+of\s+a\s+documented\s+binding\s+failure"
+                   r"|We\s+settle\s+whether\s+that\s+trade"
+                   r"|structurally\s+tied\s+to\s+the\s+sparsity"
+                   r"|sum\s+carries\s+the\s+two-cent(?:er|re)\s+master\s+integral,\s+outside"
+                   r"|the\s+sum\s+also\s+carries\s+the\s+two-centre\s+master\s+integral,\s+outside\s+those\s+seeds"
+                   r"|unequal-exponent\s+exchange\s+sum\s+carries\s+the\s+weight-two"
+                   r"|weight-one\s+logarithms\s+at\s+two\s+centres,\s+an\s+elliptic"
+                   r"|At\s+unequal\s+exponents\s+it\s+does\s+not\s+stop,\s+and\s+the\s+sum\s+carries"
+                   r"|sparsity\s+bought,\s+and\s+what\s+it\s+cost",
         "exempt_if_nearby": withdrawal_marker("p58-overclaims-loop2"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.26.13] - 2026-11-30
+
+`/qa paper_58` loop run 6 = OFF-RAMP 3 (second L5 failure). No verdict.
+
+### Run record
+- **Second L5 = DEFECTS: 1 OWNER-LARGE, 4 SURFACE-LARGE.** Three fresh reviewers (owner read in full; families "two-centre exchange weight" and p58-nah-corroboration).
+  - OWNER-LARGE (pre-existing): the abstract said the sparse Hamiltonians come "at the cost of a documented binding failure (the W1e wall)" and asked whether "that trade could be avoided": the sparse construction read as W1e's cause, the reading deleted from the introduction in this run's round 1. The backing is one system on which the basis changed too, which the abstract itself scopes to "corroborates, on this system". Now: "the same builders leave second-row diatomics unbound (the W1e wall)"; "We ask how much of that sparsity survives when the genuine tensor is used untransformed". The intro heading "what the sparsity bought, and what it cost" -> "... and what it leaves out".
+  - SURFACE-LARGE: the master integral placed outside the weight-one seeds at every unequal exponent or for the whole exchange class (Paper 59 l.96-100, docs/chemistry_period_inventory.md row 3c, docs/forced_free_seam.md J1); Paper 57's abstract "weight-one logarithms at two centres" without "term by term"; docs/claims_register.md row 5 "structurally tied to the sparsity advantages" (deleted). All scoped to the owner (the seven integrals, 0<a<b, as functions of R); the owner sentence they copied (Paper 58 l.606, "the sum carries the master integral" for the whole class) scoped to the seven.
+  - Owner read in full: 0 new OWNER-LARGE (NaH fixed-R and table percentages recomputed from the stored energies; census arithmetic re-derived).
+  - C16 `p58-overclaims-loop2` +9 phrasings, each proved to fire on its retired text and silent corpus-wide. Diff check of the fixes: all MATCHES; consequence reader's one real candidate (an ambiguous "of the census" in the PM's own l.606 wording) fixed.
+- Run totals: L5 #1 3 OWNER; return to L1 1, 1, 0, 0 (0 fix-introduced); L2 two guards; L3 Goedecker GROUNDED; prose follow-up 0; L5 #2 1 OWNER + 4 SURFACE -> off-ramp 3.
+- SMALL debt appended (second-L5 lines). Coverage 0/15. Path: the debt file now holds about 60 SMALLs, many in the summary paragraphs where each L5 has found its LARGE; a SMALL sweep before run 7 is the PM's recommendation (PI call).
+
 ## [v6.26.12] - 2026-11-30
 
 `/qa paper_58` loop run 6 (PI-invoked), checkpoint before the second L5. No verdict yet.
