@@ -318,7 +318,8 @@ def selftest() -> int:
                                              "Avery's molecular-Sturmian form grows more slowly than K on H2, a fit over that range"),
         "p60-avery-lih-standard-cheaper": ("On LiH Avery's molecular-Sturmian form is cheaper than the standard Hamiltonian",
                                            "on LiH at matched accuracy Avery's cost figure is about 2.2x the standard "
-                                           "Hamiltonian's 1-norm on the same orbitals (one geometry, Pauli cost model on both sides)"),
+                                           "Hamiltonian's 1-norm on the same orbitals (one geometry, Pauli cost model on both sides; "
+                                           "not encoding-independent)"),
         "p60-avery-h2-cheaper-per-estimate": ("On H2 Avery's molecular-Sturmian form is the cheaper posing at every orbital count measured",
                                               "On H2 Avery's form is the cheaper posing per estimate at the self-consistent "
                                               "energy, the outer energy search unpriced"),

@@ -825,6 +825,12 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-30 — **/qa loop run 4, continued (v6.27.5) = L5 DELTA #1 DEFECTS, fixed; return to L1 0, 0 = CLEAN.** L5:
+  owner full read + two claim-family searches + code. 1 OWNER-LARGE fix-introduced (conclusion H2 gap "at the larger
+  orbital counts" dropped R = 2.0 from three; C16 p60-h2-gap-larger-counts); 3 SURFACE-LARGE (claim matrix "r = 50-64"
+  coverage clause; INDEX LiH row without the encoding caveat; test_avery_h2_l3 docstring presenting the retired
+  crossing) fixed and converted (C16 x2 widened, C25 LiH qualifier tightened). Guards tightened (count word at three
+  loci, n_orb = 5 boundary, 1e-9 tie), fire-tested. Return rounds 0 (2 SMALL fixed), 0. Next: second L5.
 - 2026-11-30 — **/qa loop run 4 (v6.27.4, PI-invoked) = L1 CLEAN, L3 1 OWNER-LARGE fixed, prose follow-up CLEAN;
   checkpointed before L5.** L0 gates green; L0a nothing new. L0b (v6.27.3 hunks): 2 OWNER-LARGE fixed (conclusion
   "reaches a second many-electron molecule, is open" beside the measured LiH; abstract configuration-count reason for

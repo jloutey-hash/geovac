@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.5] - 2026-11-30
+
+/qa paper_60 loop run 4, continued: L5 claim-search DELTA #1 = DEFECTS (1 OWNER-LARGE, fix-introduced), fixed; return to L1 0, 0 = CLEAN. Second L5 next. Coverage 2/12.
+
+### Run line
+- **L5 DELTA #1.** Four fresh reviewers: owner read in full, a claim search per changed family (H2, LiH), and a Sonnet code reviewer on the run-4 test edits. Citations were unchanged, so none was dispatched. Deterministic gates green.
+  - **OWNER-LARGE (fix-introduced, found by two reviewers independently).** My prose follow-up fix put H2's energy gap "at the larger orbital counts" in the conclusion. That drops the owner's "at R = 2.0 bohr from three" (criterion 31). Now copies the owner. New C16 entry `p60-h2-gap-larger-counts`.
+  - **OWNER-SMALL fixed in the opened paragraph.** The "registered verdict" sentence now says the verdict prices one estimate at the self-consistent energy. The consequence reader caught a first version that attributed that scope to the registration itself.
+- **SURFACE-LARGE, each converted:**
+  - `docs/claim_test_matrix.md` LiH row: a COVERAGE GAP clause still called "r = 50-64" a headline. Rewritten to the live backing. C16 `p60-avery-lih-entrywise-50-64` widened to catch "r = 50-64" without an "x"; discrimination-tested 4/4.
+  - `papers/INDEX.md`: "about 2.2x cheaper at matched accuracy" dropped the encoding caveat. Now carries the caps and the H2 energy gap. C25 `p60-avery-lih-standard-cheaper` qualifier tightened to require the encoding caveat, and its mention regex widened (a "2.2x" period defeated it). It fired on the old row; selftest probe updated.
+  - `tests/test_avery_h2_l3.py` docstring presented the retired entrywise crossing as live. Now marked RETIRED. The H2 matrix row re-scoped its backing. C16 `p60-h2-crossing-entrywise` widened ("crossing must move out") and now scans `tests/test_avery_*.py`; discrimination-tested 4/4.
+- **NIT fixed.** Docstrings of `geovac/avery_lih_cost.py` and `tests/test_avery_lih_l3.py` now mark their entrywise lambda_T as the retired model. The Avery map's LiH/H2 sentence carries the encoding caveat and the energy gap.
+- **Guards (L5 code, 4 SMALL; guard gaps are the PM's).** `test_h2_outer_search_margin` now:
+  - pins the count word at all three loci (abstract, Caps, conclusion), whitespace-normalized;
+  - checks the "below five" boundary (ceil(1/r) > 3 at n_orb = 5);
+  - tightens the eigenvalue tie to 1e-9.
+  - Fire-tested: "two steps" in the Caps and in the conclusion, the range 2-4 changed to 2-9, and r = 0.34 at n_orb = 5 all fire. The reviewer's proposed r = 0.30 plant does not falsify the claim (3 x 0.30 < 1), and the guard correctly accepts it.
+- **Return to L1.**
+  - Round 1: 0 OWNER-LARGE, 6 SMALL; two fixed in opened units ("at one estimate per step" in the conclusion; "11 to 21 mHa above exact" now scoped to n_orb = 10).
+  - Round 2: 0 OWNER-LARGE, 4 SMALL to debt (notably: "at matched accuracy" never states its 20 mHa tolerance in the summaries).
+  - CLEAN.
+
 ## [v6.27.4] - 2026-11-30
 
 /qa paper_60 loop run 4 (PI-invoked, unseeded): L1 CLEAN, L2 nothing to build, L3 code 1 OWNER-LARGE (fixed), prose follow-up CLEAN; checkpointed before L5. Coverage 2/12.

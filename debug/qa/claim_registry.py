@@ -769,8 +769,11 @@ CLAIMS = {
         mention=r"(Avery|molecular-Sturmian|secular\s+matrix)[^.;|]{0,120}(\\lambda_H|lambda_H|standard\s+"
                 r"(Jordan|JW|Hamiltonian|posing|second))|"
                 r"standard\s+(Jordan|JW|Hamiltonian|posing)[^.;|]{0,120}(Avery|molecular-Sturmian)|"
-                r"LiH[^.;|_/]{0,80}(Avery|molecular-Sturmian)|(Avery|molecular-Sturmian)[^.;|_/]{0,80}LiH",
-        qualifier=r"matched\s+accuracy|accuracy\s+is\s+matched|same\s+orbitals|one\s+geometry|cost\s+model",
+                r"LiH[^.;|_/]{0,80}(Avery|molecular-Sturmian)|(Avery|molecular-Sturmian)[^.;|_/]{0,80}LiH|"
+                r"LiH[^;|]{0,40}standard\s+posing[^;|]{0,60}cheaper",
+        # Tightened 2026-11-30 (/qa paper_60 run 4 L5): the INDEX row kept "matched accuracy" but dropped the
+        # encoding caveat criterion 30 makes MATERIAL; a restatement must now carry the caveat itself.
+        qualifier=r"encoding-independent|encoding\s+(caveat|dependent|specific)|spectral\s+spread",
         overclaim=r"(Avery|molecular-Sturmian|isoenergetic|secular\s+matrix)[^.;|]{0,80}(is\s+cheaper|costs?\s+less|"
                   r"less\s+costly|lower\s+(quantum\s+)?cost|cost\s+advantage)[^.;|]{0,40}(than|over)\s+(the\s+)?"
                   r"standard|"

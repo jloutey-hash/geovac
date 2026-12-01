@@ -11803,7 +11803,9 @@ REGISTRY = [
         # ratio 50-64x compared the ENTRYWISE sum |T_ij| of Avery's secular matrix with the Pauli 1-norm of H.
         # With the Pauli 1-norm on both sides it is 2.19-2.28 at matched accuracy, flat in n_orb. Owner:
         # Paper 60 sec:manyelectron. Retired: "50-64x" (any dash/"to" form) as a cost comparison.
-        "pattern": r"(?<![\d.])\$?50\$?\s*(?:--|-|\u2013|to)\s*\$?64\$?\s*(?:\\times|x\b|\u00d7|times)",
+        # Widened 2026-11-30 (/qa paper_60 run 4 L5): "r = 50-64 at n_orb = 5-6" with no "x" survived in the claim matrix.
+        "pattern": r"(?<![\d.])\$?50\$?\s*(?:--|-|\u2013|to)\s*\$?64\$?\s*(?:\\times|x\b|\u00d7|times)|"
+                   r"\br\$?\s*=\s*\$?50\$?\s*(?:--|-|\u2013|to)\s*\$?64\b",
         "exempt_if_nearby": withdrawal_marker("p60-avery-lih-entrywise-50-64") + r"|\bretired\b|RETIRED",
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11815,6 +11817,7 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "tests/test_avery_*.py",
         ],
         "cited_by": {
             "papers/synthesis/group2_quantum_chemistry_synthesis.tex":
@@ -11826,8 +11829,10 @@ REGISTRY = [
         # Same record. Under the entrywise model the H2 ratio crossed below 1 only at n_orb = 7-9 and the
         # crossing "moved out" as the basis grew. With one norm on both sides r < 1 at every n_orb = 2..10.
         # Retired: the crossing at 7-9 orbitals and the crossing-moves-out reading, stated as the finding.
+        # Widened 2026-11-30 (/qa paper_60 run 4 L5): "the crossing must move out" in a guard docstring; tests scanned.
         "pattern": r"(falls|drops|crosses)\s+below\s+\$?1\$?\s+at\s+\$?7\$?\s+to\s+\$?9\$?|"
-                   r"crossing\s+(moves|move)\s+out\s+as\s+the\s+one-electron\s+basis\s+grows",
+                   r"crossing\s+(moves|move)\s+out\s+as\s+the\s+one-electron\s+basis\s+grows|"
+                   r"crossing\s+(?:must\s+)?moves?\s+out",
         "exempt_if_nearby": withdrawal_marker("p60-h2-crossing-entrywise") + r"|\bretired\b|RETIRED",
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -11839,6 +11844,7 @@ REGISTRY = [
             "papers/INDEX.md",
             "docs/*.md",
             "docs/outreach/*.tex",
+            "tests/test_avery_*.py",
         ],
         "cited_by": {},
     },
@@ -11853,6 +11859,25 @@ REGISTRY = [
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
         "note": "Registered 2026-11-30 (/qa paper_60 run 4 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-h2-gap-larger-counts",
+        # /qa paper_60 run 4 L5 (2026-11-30), OWNER-LARGE, fix-introduced. The conclusion put H2's energy gap "at the
+        # larger orbital counts", dropping the owner's "at R = 2.0 bohr from n_orb = 3" (criterion 31).
+        "pattern": r"lower\s+at\s+the\s+larger\s+orbital\s+counts",
+        "exempt_if_nearby": withdrawal_marker("p60-h2-gap-larger-counts"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (/qa paper_60 run 4 L5).",
         "files": [
             "papers/group*/*.tex",
             "papers/synthesis/*.tex",

@@ -5,6 +5,11 @@ paragraph); record ``docs/predictions/2026-11-27_avery_lih_L3.md``.  Promoted ve
 record's driver so that the paper-backing test ``tests/test_avery_lih_l3.py`` does not import from the prunable
 ``debug/`` tree.
 
+RETIRED cost model (record docs/predictions/2026-11-30_avery_symmetric_cost.md): lambda_T below is the ENTRYWISE
+sum, not the Pauli 1-norm lambda_H is; the r and verdict ``score`` returns (about 50-64 at n_orb = 5-6) are that
+retired comparison. Paper 60's cost paragraph now uses the Pauli 1-norm on both sides
+(tests/test_avery_symmetric_cost.py); this module still backs lambda_H and the JW/CI checks.
+
 Avery side: the ladder of record L2 (``ladder`` of its json), no recomputation.  p = sqrt(-2 E) with E the
 ELECTRONIC energy (Avery's eigenvalue is p = sqrt(-2E) of the electronic problem; E_total = E + 3/R is added only
 for reporting).  lambda_T: identity form = ||T||_1 of the identity run; faithful form = ||N^-1 T||_1 of the

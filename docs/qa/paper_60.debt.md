@@ -616,3 +616,19 @@ wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
 - Prose follow-up NITs: the 2.7-7.9 mHa range is the identity form's (faithful 1.1-2.3 at n_orb = 3-6); the "less accurate"
   lists are not exhaustive (setup P n_orb = 5 by 0.09 mHa); abstract "up to 8 mHa" sits beside n_orb = 2 where accuracy
   is not matched (Avery 35-55 mHa lower).
+- Run 4 L5 consequence-reader NITs: the conclusion "up to 8 mHa lower from seven orbitals" drops the body's 0.2 mHa
+  exception (setup C, n_orb = 7); the abstract and the group2 synthesis \gvc span give "up to 8 mHa lower" with no
+  onset (seven orbitals; three at R = 2.0). The H2 energy gaps have no asserting test (record + frozen data only).
+- Run 4 L5 LiH claim search NITs: Paper 60 l.1670 "(below) costs less at matched accuracy" without caps (names its
+  owner); Avery map l.341 LiH drops one geometry/one basis/sigma.
+- Run 4 return-L1 round SMALLs: n_orb = 2 is an unmatched-accuracy point (Avery 35-55 mHa lower) that the body's
+  "r < 1 at every point" and the abstract never flag; "on the same orbitals" (LiH) vs Caps "matched in basis family
+  and orbital count, not identical" (l.1692-1693) and l.1821 contrasting LiH with H2 on that ground; "the H2 ladders
+  above" (l.1726) defines only six/ten functions per center while the comparison uses fifteen too; l.1629 cites
+  averyphd for the molecular identity form (inventory: avery2017; acknowledgments agree); setup P n_orb = 5 standard
+  lower by 0.09 mHa, an exception to "from n_orb = 7".
+- Run 4 return-L1 round 2 SMALLs: "at matched accuracy" (abstract l.159, discussion l.1822, conclusion l.1880) never
+  states the tolerance (energies within 20 mHa, l.1709-1711; more than ten times chemical accuracy); conclusion and
+  l.1822 "standard CI lower from seven orbitals" drop the 0.2 mHa exception; conclusion l.1864-1870 "Established" /
+  "bounds it flat" for water's A_1 against the abstract's [MEASURED on water], bounded at 44 to N = 192 (run 3 debt
+  family).

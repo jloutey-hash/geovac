@@ -1728,13 +1728,13 @@ orbitals of one-$k$ bases of the same family, $k$ chosen by the $n_{\rm orb}=10$
 every point, at both bond lengths and all three basis sizes, from $0.42$--$0.49$ at $n_{\rm orb}=2$;\ it falls
 overall, with a small rise from $n_{\rm orb}=3$ to $4$ (and from $7$ to $8$ in one setup).  At $n_{\rm orb}=10$ it is
 \gvq{p60_avery_h2_r10_nb3}{0.036} at $R=1.4$~bohr with six $\sigma$ functions per center, $0.036$ at $R=2.0$, and \gvq{p60_avery_h2_r10_nb4}{0.043} and
-\gvq{p60_avery_h2_r10_nb5}{0.047} with ten and fifteen per center.  The registered verdict is that Avery's form is the cheaper posing,
-in both forms (the faithful form, computed to $n_{\rm orb}=6$, tracks the identity form within $3\%$) and under either
+\gvq{p60_avery_h2_r10_nb5}{0.047} with ten and fifteen per center.  The registered verdict, which prices one estimate at the self-consistent energy, is
+that Avery's form is the cheaper posing, in both forms (the faithful form, computed to $n_{\rm orb}=6$, tracks the identity form within $3\%$) and under either
 padding (the neighbouring $k$ was not rescored).  The difference from LiH is in the growth rates:\ on H$_2$
 $\lambda_T p_\kappa\sim n_{\rm orb}^{1.15}$ to $n_{\rm orb}^{1.26}$ while $\lambda_H$ grows as $n_{\rm orb}^{2.6}$ to
 $n_{\rm orb}^{2.8}$;\ on LiH both grow as about $n_{\rm orb}^{1.8}$.  For $n_{\rm orb}\ge3$ the two energies lie
 within $10$~mHa of each other;\ from $n_{\rm orb}=7$ the standard CI is the lower by up to $8$~mHa (Avery's form by
-$0.2$~mHa at one point), and at $R=2.0$~bohr the standard CI is the lower from $n_{\rm orb}=3$ (by $2.7$ to $7.9$~mHa);\ both lie $11$ to $21$~mHa above the exact energy ($\sigma$ only).  As the one-electron
+$0.2$~mHa at one point), and at $R=2.0$~bohr the standard CI is the lower from $n_{\rm orb}=3$ (by $2.7$ to $7.9$~mHa);\ at $n_{\rm orb}=10$ both lie $11$ to $21$~mHa above the exact energy ($\sigma$ only).  As the one-electron
 basis grows, $\lambda_H$ flattens (exponent $2.80$, $2.66$, $2.59$ at six, ten and fifteen functions per center) and
 $r$ at $n_{\rm orb}=10$ rises slightly;\ part of that drift is the standard side's chosen $k$, which rises with the
 basis.  With the entrywise sum in place of $T$'s Pauli norm, the earlier records found $r$ crossing $1$ only at
@@ -1882,8 +1882,8 @@ accuracy, Avery's form costs $\gvq{p60_avery_lih_r_matched_low}{2.19}$--$\gvq{p6
 Hamiltonian, flat in the orbital count, on fewer qubits, and not encoding-independently (half the spectral spread
 of its matrix gives a ratio below $1$).  On $\mathrm{H}_2$ (one molecule, two geometries, $\sigma$ only) Avery's form is the cheaper posing per estimate at the
 self-consistent energy at every orbital count measured ($r=$\,\gvq{p60_avery_h2_r10_nb3}{0.036}, \gvq{p60_avery_h2_r10_nb4}{0.043}, \gvq{p60_avery_h2_r10_nb5}{0.047} at ten orbitals and $R=1.4$~bohr, with six, ten and
-fifteen functions per center, rising slightly with the basis), while the standard CI lies up to $8$~mHa lower at the larger orbital counts;\
-the outer search over the energy is unpriced (three of its steps undo the advantage below five orbitals), and whether the advantage survives a complete basis is open.
+fifteen functions per center, rising slightly with the basis), while the standard CI lies up to $8$~mHa lower from seven orbitals and at $R=2.0$~bohr from three;\
+the outer search over the energy is unpriced (at one estimate per step, three of its steps undo the advantage below five orbitals), and whether the advantage survives a complete basis is open.
 
 We have not run the algorithm on hardware, and we do not claim a resource
 advantage over production quantum chemistry: the systems where the encoding is

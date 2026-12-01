@@ -1,5 +1,8 @@
 """Guards for record docs/predictions/2026-11-27_avery_lih_L3.md (functions in geovac/avery_lih_cost.py):
-Avery's secular-matrix cost lambda_T p against the standard JW Hamiltonian's lambda_H on the same sigma space.
+Avery's secular-matrix cost lambda_T p against the standard JW Hamiltonian's lambda_H on the same sigma space, with
+lambda_T the ENTRYWISE sum: the r pinned here (13.6 at n_orb = 3) is the RETIRED cost model (record
+2026-11-30_avery_symmetric_cost; the live ratio is tests/test_avery_symmetric_cost.py). Paper 60 cites this file
+for the JW-versus-CI energy match and the two-route lambda_H only.
 
 Wrong answers excluded:
   * a JW Hamiltonian with a wrong two-body factor, sign or spin mapping (its N = 4, S_z = 0 lowest eigenvalue

@@ -1,13 +1,18 @@
 """Guards for records docs/predictions/2026-11-27_avery_h2_L3.md and ..._L3_span.md (H2, sigma-only, identity form):
-r = lambda_T * p / lambda_H, Avery's secular-matrix cost against the standard JW Hamiltonian's, n_orb = 2..10, for
-setups P (R=1.4, N_b=3), B (N_b=4), C (N_b=5) and A (R=2.0, N_b=3).
+r = lambda_T * p / lambda_H with lambda_T the ENTRYWISE sum ||T||_1, n_orb = 2..10, for setups P (R=1.4, N_b=3),
+B (N_b=4), C (N_b=5) and A (R=2.0, N_b=3).
+
+RETIRED as a cost comparison (record 2026-11-30_avery_symmetric_cost): the entrywise sum is not the same kind of
+norm as the Pauli lambda_H. The live verdict (Avery's form cheaper per estimate at every n_orb, no crossing) is
+guarded by tests/test_avery_symmetric_cost.py. This file still backs the lambda_H ladder, the lambda_H exponents
+and Paper 60's history sentence about the earlier records' entrywise crossing.
 
 Wrong answers excluded:
   * r without the p = sqrt(-2E) factor (the table pins r(10) and the crossing, which move);
   * a lambda_H that includes the identity term, or a moved JW lambda_H (live recomputation pins n_orb = 2..4 on both
     JW routes; the table pins the ladder);
   * a crossing claimed one step early/late (r(6) > 1 > r(7) in P etc.), or r not falling at every step;
-  * span dependence reversed (r(10) must rise P < B < C and the crossing must move out);
+  * span dependence reversed (r(10) must rise P < B < C and the entrywise crossing must move out; retired model);
   * a drifted Avery-side energy or ||T||_1 (slow live check of N_b = 3, n_orb = 2).
 The table tier checks the table's internal consistency from frozen inputs; the live tiers check the physics.
 """
@@ -54,7 +59,7 @@ def test_table_span_dependence():
     r10 = {k: r_series(k)[-1] for k in "PBC"}
     assert r10["P"] < r10["B"] < r10["C"]                         # r(10) rises with N_b
     cross = {k: crossing_last_above(r_series(k)) for k in "PBC"}
-    assert cross["P"] < cross["B"] < cross["C"]                   # crossing moves out
+    assert cross["P"] < cross["B"] < cross["C"]                   # entrywise crossing recedes (RETIRED model)
     assert cross["B"] - cross["P"] == 1 and cross["C"] - cross["B"] == 1
 
 
