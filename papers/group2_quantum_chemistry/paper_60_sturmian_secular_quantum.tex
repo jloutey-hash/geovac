@@ -159,10 +159,11 @@ the identity-excluded Pauli $1$-norm on both sides (a stated LCU model, not a co
 LiH costs, at matched accuracy, $\gvq{p60_avery_lih_r_matched_low}{2.19}$--$\gvq{p60_avery_lih_r_matched_high}{2.28}\times$ the $1$-norm of the standard
 Jordan--Wigner Hamiltonian, a ratio flat in the orbital count, on fewer qubits;\ an encoding of its matrix at half
 the matrix's spectral spread would cost less than the standard $1$-norm, so this verdict is not encoding-independent.  \textbf{[MEASURED]} On
-$\mathrm{H}_2$, whose configuration count grows only as about the square of the orbital count, Avery's form is the
-cheaper posing at every orbital count from $2$ to $10$ (ratio \gvq{p60_avery_h2_r10_nb3}{0.036}, \gvq{p60_avery_h2_r10_nb4}{0.043}, \gvq{p60_avery_h2_r10_nb5}{0.047} at ten
+$\mathrm{H}_2$ Avery's form is the
+cheaper posing per estimate at the self-consistent energy at every orbital count from $2$ to $10$ (ratio \gvq{p60_avery_h2_r10_nb3}{0.036}, \gvq{p60_avery_h2_r10_nb4}{0.043}, \gvq{p60_avery_h2_r10_nb5}{0.047} at ten
 orbitals with six, ten and fifteen functions per center, rising slightly with the basis), the standard CI up to
-$8$~mHa lower in energy;\ whether that survives a complete basis is open.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
+$8$~mHa lower in energy;\ the outer search over the energy that its matrix needs is not priced, and at one estimate per step three of its
+steps would undo the advantage below five orbitals;\ whether that survives a complete basis is open.  \textbf{[MEASURED]} A validated two-center CI (dissociating $\mathrm{H}_2$ correctly) has a
 \emph{standard} block-encoding $1$-norm growing polynomially ($\sim n_{\rm orb}^{2.2}$), with no
 sublinear behavior for that construction.  The other measured molecular savings are the metric levers (the band-Toeplitz
 preconditioner, the gerade sector, large separation)
@@ -1711,7 +1712,9 @@ $\gvq{p60_avery_lih_r_matched_low}{2.19}$--$\gvq{p60_avery_lih_r_matched_high}{2
 $n_{\rm orb}=3$ and $4$ it lies $298$ and $102$~mHa below the standard CI on the same orbital count, where accuracy
 is not matched.  The entrywise sum $\sum_{\mu\nu}|T_{\mu\nu}|$ is not the same kind of norm as $\lambda_H$:\ here it
 is $6$ to $29$ times $T$'s Pauli $1$-norm, and would put $r$ at $14$ to $64$.  \emph{Caps:}\ the cost model is
-stated, not derived or compiled (no circuit, no loading cost);\ the verdict is not encoding-independent, since half
+stated, not derived or compiled (no circuit, no loading cost);\ it prices one estimate at the self-consistent
+energy, while $T$ depends on $E$ and the outer search over $E$ that fixes it is not priced (it would only raise
+$r$);\ the verdict is not encoding-independent, since half
 the spectral spread of $T$ gives a ratio of only $0.23$ to $0.51$, and padding with the mean diagonal instead of
 zeros lowers $r$ to $0.89$ at $n_{\rm orb}=3$ and $1.88$ at $n_{\rm orb}=6$;\ one geometry, one basis, $\sigma$
 only.  Records \texttt{docs/predictions/2026-11-27\_avery\_lih\_L3.md} and
@@ -1722,7 +1725,7 @@ independent Jordan--Wigner routes to $7\times10^{-16}$ relative) and \texttt{tes
 \textbf{[MEASURED, pre-registered decision rule]} \emph{The same comparison on H$_2$.}  With the same cost model,
 on the H$_2$ ladders above ($n_{\rm orb}=2$--$10$, $K=2$ to $31$;\ standard side the lowest $n_{\rm orb}$ $\sigma$
 orbitals of one-$k$ bases of the same family, $k$ chosen by the $n_{\rm orb}=10$ energy), $r$ is below $1$ at
-every point, at both bond lengths and all three basis sizes, from $0.42$--$0.50$ at $n_{\rm orb}=2$;\ it falls
+every point, at both bond lengths and all three basis sizes, from $0.42$--$0.49$ at $n_{\rm orb}=2$;\ it falls
 overall, with a small rise from $n_{\rm orb}=3$ to $4$ (and from $7$ to $8$ in one setup).  At $n_{\rm orb}=10$ it is
 \gvq{p60_avery_h2_r10_nb3}{0.036} at $R=1.4$~bohr with six $\sigma$ functions per center, $0.036$ at $R=2.0$, and \gvq{p60_avery_h2_r10_nb4}{0.043} and
 \gvq{p60_avery_h2_r10_nb5}{0.047} with ten and fifteen per center.  The registered verdict is that Avery's form is the cheaper posing,
@@ -1731,14 +1734,16 @@ padding (the neighbouring $k$ was not rescored).  The difference from LiH is in 
 $\lambda_T p_\kappa\sim n_{\rm orb}^{1.15}$ to $n_{\rm orb}^{1.26}$ while $\lambda_H$ grows as $n_{\rm orb}^{2.6}$ to
 $n_{\rm orb}^{2.8}$;\ on LiH both grow as about $n_{\rm orb}^{1.8}$.  For $n_{\rm orb}\ge3$ the two energies lie
 within $10$~mHa of each other;\ from $n_{\rm orb}=7$ the standard CI is the lower by up to $8$~mHa (Avery's form by
-$0.2$~mHa at one point), and both lie $11$ to $21$~mHa above the exact energy ($\sigma$ only).  As the one-electron
+$0.2$~mHa at one point), and at $R=2.0$~bohr the standard CI is the lower from $n_{\rm orb}=3$ (by $2.7$ to $7.9$~mHa);\ both lie $11$ to $21$~mHa above the exact energy ($\sigma$ only).  As the one-electron
 basis grows, $\lambda_H$ flattens (exponent $2.80$, $2.66$, $2.59$ at six, ten and fifteen functions per center) and
 $r$ at $n_{\rm orb}=10$ rises slightly;\ part of that drift is the standard side's chosen $k$, which rises with the
 basis.  With the entrywise sum in place of $T$'s Pauli norm, the earlier records found $r$ crossing $1$ only at
 $n_{\rm orb}=7$ to $9$, receding with the basis;\ with one norm on both sides there is no crossing in this range.
 \emph{Caps:}\ whether the advantage survives in a complete basis is open;\ one molecule, two geometries, $\sigma$
-only;\ the cost model is stated, not compiled;\ from $n_{\rm orb}=7$ the cheaper posing is also slightly the less
-accurate one.  Records \texttt{docs/predictions/2026-11-27\_avery\_h2\_L3.md},
+only;\ the cost model is stated, not compiled;\ it prices one estimate at the self-consistent energy, and if each
+step of the unpriced outer search over $E$ costs one estimate, three steps undo the advantage at $n_{\rm orb}=2$--$4$
+($r=0.35$--$0.49$), while at $n_{\rm orb}=10$ it takes $22$ to $28$;\ from $n_{\rm orb}=7$ (at $R=2.0$~bohr from $n_{\rm orb}=3$) the
+cheaper posing is also slightly the less accurate one.  Records \texttt{docs/predictions/2026-11-27\_avery\_h2\_L3.md},
 \texttt{2026-11-27\_avery\_h2\_L3\_span.md} and \texttt{2026-11-30\_avery\_symmetric\_cost.md};\ guards
 \texttt{tests/test\_avery\_h2\_l3.py} and \texttt{tests/test\_avery\_symmetric\_cost.py}.
 
@@ -1814,7 +1819,7 @@ no sublinear behavior for this construction (a count in orbitals);\ the isoenerg
 in Avery and Avery's molecular-Sturmian form is measured in Sec.~\ref{sec:manyelectron}, where its entrywise
 $1$-norm is sublinear in the configuration count over the range computed and polynomial in the orbital
 count, so the two figures are not the same measure;\ on LiH, where the standard Hamiltonian is built on the
-same orbitals, the comparison at matched accuracy favours the standard posing by about $2\times$ under one Pauli norm on both sides (a verdict that is not encoding-independent), while on H$_2$ Avery's form is the cheaper posing at every orbital count measured, the standard CI up to $8$~mHa lower from seven orbitals (Sec.~\ref{sec:manyelectron}).  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
+same orbitals, the comparison at matched accuracy favours the standard posing by about $2\times$ under one Pauli norm on both sides (a verdict that is not encoding-independent), while on H$_2$ Avery's form is the cheaper posing per estimate at the self-consistent energy at every orbital count measured (the outer energy search unpriced), the standard CI up to $8$~mHa lower from seven orbitals and at $R=2.0$~bohr from three (Sec.~\ref{sec:manyelectron}).  The metric levers of Secs.~\ref{sec:resource}--\ref{sec:manyelectron}
 (the band-Toeplitz preconditioner, the gerade sector, large-$R$) are the other measured molecular savings --- the first two on the $s$-sector only, while on a full $\sigma$ basis large $R$ only delays the growth (Sec.~\ref{sec:molecular}).
 
 \section{Conclusion and scope}
@@ -1875,10 +1880,10 @@ geometry, one basis, $\sigma$ only;\ Sec.~\ref{sec:manyelectron}) that norm grow
 $K=6$--$105$;\ costed with the identity-excluded Pauli $1$-norm on both sides, on the same orbitals and at matched
 accuracy, Avery's form costs $\gvq{p60_avery_lih_r_matched_low}{2.19}$--$\gvq{p60_avery_lih_r_matched_high}{2.28}\times$ the standard Jordan--Wigner
 Hamiltonian, flat in the orbital count, on fewer qubits, and not encoding-independently (half the spectral spread
-of its matrix gives a ratio below $1$).  On $\mathrm{H}_2$ Avery's form is the cheaper posing at every orbital count
-measured ($r=$\,\gvq{p60_avery_h2_r10_nb3}{0.036}, \gvq{p60_avery_h2_r10_nb4}{0.043}, \gvq{p60_avery_h2_r10_nb5}{0.047} at ten orbitals and $R=1.4$~bohr, with six, ten and
-fifteen functions per center, rising slightly with the basis), while the standard CI there lies up to $8$~mHa lower;\
-whether that advantage survives a complete basis, or reaches a second many-electron molecule, is open.
+of its matrix gives a ratio below $1$).  On $\mathrm{H}_2$ (one molecule, two geometries, $\sigma$ only) Avery's form is the cheaper posing per estimate at the
+self-consistent energy at every orbital count measured ($r=$\,\gvq{p60_avery_h2_r10_nb3}{0.036}, \gvq{p60_avery_h2_r10_nb4}{0.043}, \gvq{p60_avery_h2_r10_nb5}{0.047} at ten orbitals and $R=1.4$~bohr, with six, ten and
+fifteen functions per center, rising slightly with the basis), while the standard CI lies up to $8$~mHa lower at the larger orbital counts;\
+the outer search over the energy is unpriced (three of its steps undo the advantage below five orbitals), and whether the advantage survives a complete basis is open.
 
 We have not run the algorithm on hardware, and we do not claim a resource
 advantage over production quantum chemistry: the systems where the encoding is

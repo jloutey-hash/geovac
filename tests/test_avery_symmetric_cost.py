@@ -8,8 +8,10 @@ Hamiltonian on the same orbitals; p = sqrt(-2 E_electronic).
 WHAT IS LIVE AND WHAT IS STORED
 -------------------------------
 * LiH: the rebuilt estimated matrices are stored, sha-pinned (tests/data/avery_symcost/*.npy). Their ENTRYWISE sum is
-  matched to the independently stored ladder of record L2 (tests/data/avery_lih/lih_L2.json) to 1e-10 relative,
-  which ties each stored matrix to the record; the Pauli norm, p, r_P and the floor are then computed HERE.
+  matched to the independently stored ladder of record L2 (tests/data/avery_lih/lih_L2.json) to 1e-10 relative, and
+  each top eigenvalue equals the stored p = sqrt(-2E) (the matrix is the self-consistent one at its energy). Both are
+  necessary checks, not a full tie: a sign change can keep both; the pinned r literals catch that. The Pauli norm, p,
+  r_P and the floor are then computed HERE.
 * H2: n_orb = 2 is rebuilt LIVE from geovac.avery_molecular_sturmian at the stored energy (fast); n_orb = 10 for
   setup P is rebuilt live under --slow. The r at n_orb = 10 for setups P, B, C comes from the stored score json.
 * The Pauli 1-norm is computed by a Walsh-Hadamard route and checked against the brute Kronecker route.
@@ -17,6 +19,10 @@ WHAT IS LIVE AND WHAT IS STORED
 Wrong answers excluded (fire-tested 2026-11-30): the entrywise sum in place of the Pauli norm (gives 50-64);
 the identity term included; p dropped; mean-diagonal padding in place of zero padding; a wrong printed literal;
 an edited stored matrix.
+
+OUTER-SEARCH SCOPE (/qa paper_60 run 4): r prices ONE estimate at the self-consistent energy; T depends on E and the
+outer search over E is unpriced. test_h2_outer_search_margin pins the paper's step counts: k steps cost k r, so the
+advantage is undone after ceil(1/r) steps -- three at every H2 point with n_orb = 2-4, 22 to 28 at n_orb = 10.
 """
 import hashlib
 import itertools
@@ -128,6 +134,8 @@ def test_lih_matrices_tie_to_record(lih):
     for (n, form), d in lih.items():
         assert d["M"].shape == ({3: 6, 4: 20, 5: 50, 6: 105}[n],) * 2
         assert abs(np.abs(d["M"]).sum() - d["ref"]) < 1e-10 * d["ref"], (n, form)
+        top = float(np.max(np.linalg.eigvals(d["M"]).real))
+        assert abs(top - d["p"]) < 1e-5 * d["p"], (n, form, top, d["p"])
 
 
 def test_lih_pauli_brute_n3(lih):
@@ -185,6 +193,20 @@ def test_h2_stored_scores(paper):
     assert r10["P"] < r10["B"] < r10["C"]                         # rises slightly with the basis
     for s, nb in zip("PBC", (3, 4, 5)):
         assert every_literal(paper, f"p60_avery_h2_r10_nb{nb}") == {f"{r10[s]:.3f}"}
+
+
+def test_h2_outer_search_margin(paper):
+    """Paper: three outer-search steps undo the H2 advantage below five orbitals; at ten orbitals it takes 22."""
+    small, r10 = [], []
+    for s in "PABC":
+        rows = json.loads((DATA / f"avery_symcost_h2_{s}.json").read_text())["rows"]
+        small += [row["identity"]["r_P"] for row in rows if row["n_orb"] <= 4]
+        r10.append(rows[-1]["identity"]["r_P"])
+    assert {math.ceil(1 / x) for x in small} == {3}
+    assert (min(math.ceil(1 / x) for x in r10), max(math.ceil(1 / x) for x in r10)) == (22, 28)
+    assert (round(min(small), 2), round(max(small), 2)) == (0.35, 0.49)
+    assert "three of its\nsteps would undo the advantage below five orbitals" in paper
+    assert "($r=0.35$--$0.49$), while at $n_{\\rm orb}=10$ it takes $22$ to $28$" in paper
 
 
 def _h2_live(n: int) -> float:

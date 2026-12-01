@@ -15,7 +15,8 @@
 
 > **UPDATE (2026-11-30, after run 3): the off-ramp-1 item is settled.** PI approved the symmetric re-measurement;
 > record `docs/predictions/2026-11-30_avery_symmetric_cost.md` (registered 609412bc before computing) scored LiH
-> STANDARD-CHEAPER at r = 2.19-2.28 (flat; not encoding-independent) and H2 AVERY-CHEAPER at every n_orb. Paper 60,
+> STANDARD-CHEAPER at r = 2.19-2.28 (flat; not encoding-independent) and H2 AVERY-CHEAPER at every n_orb (per
+> estimate at the self-consistent energy; outer energy search unpriced, scoped in run 4). Paper 60,
 > the group2 synthesis and items 30-31 restated; C16 x2, C21 x5 keys, C25 updated. No verdict yet: the loop
 > resumes at L1 on the changed units when the PI next invokes /qa paper_60.
 >
@@ -789,11 +790,15 @@ registered rather than guessed.
     entrywise 50-64x (C16 `p60-avery-lih-entrywise-50-64`), or reading sublinearity in K as a cost
     advantage = MATERIAL. Backing `tests/test_avery_symmetric_cost.py`,
     `tests/test_paper60_avery_lih_headlines.py`, `tests/test_avery_lih_l2.py`, `tests/test_avery_lih_l3.py`.
-31. **H2: Avery's form the cheaper posing at every orbital count measured [MEASURED] (added
+31. **H2: Avery's form the cheaper posing ~~at every orbital count measured~~ per estimate at the self-consistent
+    energy, at every orbital count measured, the outer energy search unpriced (re-frozen 2026-11-30, PM under the
+    PI's standing rule, run 4 L3: T depends on E; three search steps undo it at n_orb = 2-4; omitting this scope =
+    MATERIAL) [MEASURED] (added
     2026-11-30; owner v6.21.3; RE-FROZEN 2026-11-30, same record).** Same model: r < 1 at every
     n_orb = 2-10, both bond lengths, three basis sizes; at ten orbitals 0.036 / 0.043 / 0.047 with six /
     ten / fifteen functions per center (`p60_avery_h2_r10_nb3/4/5`), rising slightly with the basis;
-    the standard CI up to 8 mHa lower from seven orbitals. Stating it without the energy gap, as
+    the standard CI up to 8 mHa lower from seven orbitals (~~from seven orbitals~~ and at R = 2.0 bohr from three;
+    re-frozen 2026-11-30, PM under the PI's standing rule, run 4 L0b). Stating it without the energy gap, as
     surviving a complete basis, beyond sigma / H2, or restating the retired entrywise crossing at 7-9
     orbitals (C16 `p60-h2-crossing-entrywise`) = MATERIAL. Backing `tests/test_avery_symmetric_cost.py`,
     `tests/test_avery_h2_l3.py`.
@@ -820,6 +825,19 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-30 — **/qa loop run 4 (v6.27.4, PI-invoked) = L1 CLEAN, L3 1 OWNER-LARGE fixed, prose follow-up CLEAN;
+  checkpointed before L5.** L0 gates green; L0a nothing new. L0b (v6.27.3 hunks): 2 OWNER-LARGE fixed (conclusion
+  "reaches a second many-electron molecule, is open" beside the measured LiH; abstract configuration-count reason for
+  H2) + C16 x2 discrimination-tested; H2 energy gap at R = 2.0 from n_orb = 3 (criterion 31 re-frozen); 0.50 -> 0.49.
+  L1 round 1 (three lenses, scoped): 0, 5 SMALL to debt. L3 code: every ratio re-derived by an independent Pauli route,
+  14 wrong answers fire; 1 OWNER-LARGE: r prices one estimate at the self-consistent energy while T depends on E and
+  the outer energy search is unpriced (three steps undo H2 at n_orb = 2-4; 22-28 at ten) -> scoped at every locus, C25
+  `p60-avery-h2-cheaper-per-estimate`, criterion 31 re-frozen. Diff check + consequence reader: 2 SMALL fixed; re-check
+  MATCHES. Prose follow-up 0 OWNER-LARGE. Guards: tie test asserts top eig = p (sign-flip plant now fires); new
+  outer-search margin test fire-tested 3/3. Coverage 2/12. Next: L5.
+  **Decisions made under the standing rule:** (1) criterion 31 re-worded twice to follow the paper (energy-gap onset at
+  R = 2.0; per-estimate scope) -- both narrow what may be claimed, neither loosens; (2) the H2 headline narrowed to "per
+  estimate at the self-consistent energy" (deflation toward the body's cost model, applied rather than raised).
 - 2026-11-30 — **/qa loop run 3 (v6.27.2, PI-requested re-run after the Avery H2/LiH edits) = OFF-RAMP 1, no
   verdict.** Criteria items 29-31 added at L0 (Avery H2 1-norm fit, LiH matched-accuracy cost, H2 crossing; adds
   checks, relaxes none). L0 deterministic 15/15 PASS (re-run green after fixes: C10, C11, C16, C19, C25). L0a

@@ -761,7 +761,9 @@ CLAIMS = {
                   "spread gives 0.23-0.51; mean-diagonal padding 0.89-1.88). Avery's form uses fewer qubits "
                   "(7 vs 12) and lies far lower in energy at n_orb = 3-4, where accuracy is not matched. Stated "
                   "LCU cost model; one geometry, one basis, sigma only; pre-registered decision rule "
-                  "(STANDARD-CHEAPER). On H2 the same model gives AVERY-CHEAPER at every n_orb = 2..10.",
+                  "(STANDARD-CHEAPER). On H2 the same model gives AVERY-CHEAPER at every n_orb = 2..10 (claim "
+                  "p60-avery-h2-cheaper-per-estimate). The model prices one estimate at the self-consistent "
+                  "energy; the outer energy search (T depends on E) is not priced and would only raise r on LiH.",
         owner=P60, owner_anchor=r"LiH in Avery and Avery's molecular-Sturmian form",
         owner_tier=r"\[MEASURED", tier="MEASURED (pre-registered decision rule)", owner_window=2,
         mention=r"(Avery|molecular-Sturmian|secular\s+matrix)[^.;|]{0,120}(\\lambda_H|lambda_H|standard\s+"
@@ -774,6 +776,25 @@ CLAIMS = {
                   r"standard|"
                   r"standard[^.;|]{0,60}(always|for\s+(all|every)\s+molecules?|in\s+general)[^.;|]{0,40}"
                   r"(cheaper|costs?\s+less)",
+        load_bearing=True, changed="2026-11-30"),
+    "p60-avery-h2-cheaper-per-estimate": dict(
+        statement="On H2 (sigma orbitals; R = 1.4 and 2.0 bohr; six, ten, fifteen functions per centre), with the "
+                  "identity-excluded Pauli 1-norm on both sides, Avery's molecular-Sturmian form is the cheaper "
+                  "posing at every n_orb = 2..10 (r = 0.036 / 0.043 / 0.047 at ten orbitals, rising slightly with the "
+                  "basis), PER ESTIMATE AT THE SELF-CONSISTENT ENERGY: its matrix T depends on E, and the outer "
+                  "energy search that fixes E is not priced; each step is another estimate (cost k r after k steps), "
+                  "so three steps undo the advantage at n_orb = 2-4 (r = 0.35-0.49), while at ten orbitals "
+                  "it takes 22 to 28. The "
+                  "standard CI is up to 8 mHa lower from seven orbitals (at R = 2.0 bohr from three). Complete-basis "
+                  "survival open; stated LCU model, not compiled. Record 2026-11-30_avery_symmetric_cost; /qa "
+                  "paper_60 run 4 L3 added the outer-search scope.",
+        owner=P60, owner_anchor=r"The same comparison on H",
+        owner_tier=r"\[MEASURED", tier="MEASURED (pre-registered decision rule)", owner_window=2,
+        mention=r"H\$?_?\{?2\}?\$?[^.;|]{0,120}(Avery|molecular-Sturmian)[^.;|]{0,80}cheaper|"
+                r"(Avery|molecular-Sturmian)[^.;|]{0,80}cheaper[^.;|]{0,80}H\$?_?\{?2",
+        qualifier=r"outer\s+(energy\s+)?search|self-consistent\s+energy|per\s+estimate",
+        overclaim=r"(Avery|molecular-Sturmian)[^.;|]{0,80}cheaper[^.;|]{0,60}(complete\s+basis|in\s+general|"
+                  r"for\s+(all|every)\s+molecules?)",
         load_bearing=True, changed="2026-11-30"),
     "p60-molecular-posing": dict(
         statement="For molecules the Shibuya-Wulfman metric returns, and the one-electron isoenergetic problem "

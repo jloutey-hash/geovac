@@ -262,8 +262,9 @@ norm grows as $K^{0.970}$ over $K=6$--$105$, its sublinear part being the diagon
 with the identity-excluded Pauli 1-norm on both sides (a stated cost model), at matched accuracy your form costs
 $2.19$--$2.28\times$ the 1-norm of the standard Jordan--Wigner Hamiltonian, a ratio flat in the orbital count,
 while using fewer qubits, and the verdict is not encoding-independent. On $\mathrm{H}_2$ the same model makes your
-form the cheaper posing at every orbital count from $2$ to $10$, the standard CI up to $8$~mHa lower in energy
-(Paper~60).
+form the cheaper posing per estimate at the self-consistent energy at every orbital count from $2$ to $10$, the
+outer search over the energy being unpriced (three of its steps undo the advantage below five orbitals), and the
+standard CI up to $8$~mHa lower in energy (Paper~60).
 \end{itemize}
 
 \noindent In short:\ your isoenergetic formulation makes the atomic problem
@@ -338,7 +339,7 @@ functions per centre, $1.07$ at ten), and $N^{-1}T$ has the same slow growth. Ou
 Paper~8 solves your one-electron molecular Sturmian problem exactly, by prolate
 separation;\ here the weights come from the finite basis instead. On LiH the norm grows as about
 $K^{0.970}$ up to $K=105$, and on the same orbitals at matched accuracy the standard Hamiltonian costs about
-half as much under the stated cost model, while on $\mathrm{H}_2$ your form is the cheaper one (above). Still open:\ whether the norm stays below linear beyond $K=31$ on
+half as much under the stated cost model, while on $\mathrm{H}_2$ your form is the cheaper one per estimate, the outer energy search unpriced (above). Still open:\ whether the norm stays below linear beyond $K=31$ on
 $\mathrm{H}_2$ or $K=105$ on LiH, with $\pi$ orbitals, or for more than two centres.
 \item[A schedule for phasing out eigenvectors.] Phasing out works on the
 $\sigma$ basis. Each fixed threshold tested between $10^{-2}$ and $10^{-4}$

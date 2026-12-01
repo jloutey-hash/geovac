@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.4] - 2026-11-30
+
+/qa paper_60 loop run 4 (PI-invoked, unseeded): L1 CLEAN, L2 nothing to build, L3 code 1 OWNER-LARGE (fixed), prose follow-up CLEAN; checkpointed before L5. Coverage 2/12.
+
+### Run line
+- **L0.** Criteria quoted (items 30-31 as re-frozen in v6.27.3). Deterministic gates green at HEAD. L0a: no citation new or re-worded since run 3, so nothing to read.
+- **L0b** (one fresh Opus reviewer on the v6.27.3 hunks, about 38 rows MATCHES). Two OWNER-LARGE, both fixed:
+  - The conclusion called it open whether H2's Avery advantage "reaches a second many-electron molecule". The same paragraph reports LiH, a second molecule, measured standard-cheaper. Clause deleted.
+  - The abstract put H2's advantage down to its configuration count growing as the square of the orbital count. The body puts the difference in both sides' growth rates. Clause deleted.
+  - Both are new C16 entries (`p60-avery-second-molecule-open`, `p60-h2-advantage-config-count`). Each fires on the old line and is silent on the fix.
+- **L0b, also fixed.** The H2 energy gap read "from n_orb = 7". At R = 2.0 bohr the standard CI is already lower from n_orb = 3, by 2.7-7.9 mHa (data `h2_L3_R2.0_nb3.json` against `avery_symcost_h2_A.json`). Fixed in the body, the Caps and the molecular discussion. Criterion 31 re-frozen to match (PM under the standing rule).
+- **L0b, rounding.** The n_orb = 2 range 0.42-0.50 is now 0.42-0.49; the maximum is 0.4948.
+- **L1 round 1** (three lenses; scoped read of the abstract, introduction, the many-electron subsection and the conclusion): 0 OWNER-LARGE, 5 OWNER-SMALL plus 1 pre-existing UNBACKED to debt. Clean under the single-zero rule.
+- **L2.** Nothing to build.
+- **L3 code** (one fresh Opus reviewer on the v6.27.3 code). It re-derived every LiH and H2 ratio by its own Pauli route and rebuilt H2 B and C at n_orb = 10 live. Stored LiH T is bit-identical to a live rebuild. It fire-tested 14 wrong answers; all fire.
+- **L3 OWNER-LARGE: the cost model leaves out the outer energy search.** Avery's molecular T depends on E, and `solve()` iterates E to a fixed point. r prices one estimate at that fixed point. The paper names "an outer energy search" as one of the genre's two cost risks, absent only for atoms (l.95, l.772), but the molecular comparison never said it was unpriced.
+  - On LiH the omission can only raise r, so the verdict stands.
+  - On H2, with k steps costing k r, three steps undo the advantage at n_orb = 2-4 (r = 0.35-0.49). At n_orb = 10 it takes 22 to 28 steps.
+  - **Scoped** at every locus: abstract, both Caps, molecular discussion, conclusion, group2 synthesis (now `\gvc`), Avery map (two loci), INDEX, claim matrix, criterion 31 (re-frozen, PM under the standing rule).
+  - **New C25 claim** `p60-avery-h2-cheaper-per-estimate`, with qualifier "outer search | self-consistent energy | per estimate" and a selftest probe. It flagged INDEX, the abstract, the discussion and the conclusion before the fix.
+- **Diff check + consequence reader** on the fix diff: 2 SMALLs fixed.
+  - "it takes 22" was the worst setup only; now "22 to 28".
+  - A dangling "it" in the energy-gap clause.
+  - The Avery map's second locus was also scoped.
+- **Capped re-check:** all MATCHES; one NIT fixed (the conclusion's H2 sentence carries "one molecule, two geometries, sigma only" again).
+- **Prose follow-up** (fresh reviewer, same scope): 0 OWNER-LARGE, so CLEAN. Its two SMALLs were in opened units and fixed:
+  - "one estimate per step" is now stated as the model's assumption.
+  - The conclusion's "there" tied 8 mHa to the R = 1.4 points; it now reads "at the larger orbital counts".
+- **Guards** (separate step, fire-tested on scratch copies):
+  - `test_lih_matrices_tie_to_record` now also asserts top eig(T) = p. A sign-flipped off-diagonal pair with the same |T| sum was accepted before and now fires.
+  - New `test_h2_outer_search_margin` pins ceil(1/r) = 3 at every n_orb <= 4 point, 22-28 at n_orb = 10, and the 0.35-0.49 range against the paper's literals. Fires on "two steps", on a changed count, and on the scope sentence deleted.
+  - Stale docstrings fixed in `test_paper60_avery_lih_headlines.py` (the paper no longer prints 4.0 or 50-64; plain-text 50-64 is C16's job).
+- **SMALL to debt:** untested secondary literals (1.88, the k = 1.75 verdict, 6-29x, 0.005, H2 exponents); the faithful N^-1 T is not Hermitian (Pauli norm not directly a block-encoding cost; effect negligible).
+
+### Not done
+- L5 (claim-search DELTA, then the FULL certifying run) is next.
+- The outreach draft `docs/outreach/avery_message_draft_2026_11_06.md` (uncommitted, PI's) still says "50 to 64 times" and gives the configuration-count reason for H2; it needs rewording before any send.
+
 ## [v6.27.3] - 2026-11-30
 
 Paper 60's Avery-versus-standard cost comparison redone with one norm on both sides (PI-approved after run 3's off-ramp 1). Pre-registered record `docs/predictions/2026-11-30_avery_symmetric_cost.md`, committed alone (609412bc) before computing.

@@ -11843,6 +11843,47 @@ REGISTRY = [
         "cited_by": {},
     },
     {
+        "id": "p60-h2-advantage-config-count",
+        # /qa paper_60 run 4 L0b (2026-11-30), OWNER-LARGE. The abstract put H2's Avery advantage down to its
+        # configuration count growing as the square of the orbital count. The body's measured difference from LiH is in
+        # the growth rates of BOTH sides (lambda_H n^2.6-2.8 on H2 vs n^1.75 on LiH carries most of it); the
+        # configuration-count reading came from the retired entrywise L3 record.
+        "pattern": r"configuration\s+count\s+grows\s+only\s+as\s+about\s+the\s+square\s+of\s+the\s+orbital\s+count",
+        "exempt_if_nearby": withdrawal_marker("p60-h2-advantage-config-count"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (/qa paper_60 run 4 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p60-avery-second-molecule-open",
+        # /qa paper_60 run 4 L0b (2026-11-30), OWNER-LARGE. The conclusion called it open whether H2's Avery advantage
+        # "reaches a second many-electron molecule", in the paragraph that reports LiH (a second molecule) measured
+        # standard-cheaper at about 2x. Owner now: only the complete-basis question is open.
+        "pattern": r"or\s+reaches\s+a\s+second\s+many-electron\s+molecule,?\s+is\s+open",
+        "exempt_if_nearby": withdrawal_marker("p60-avery-second-molecule-open"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-11-30 (/qa paper_60 run 4 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/*.md",
+            "docs/outreach/*.tex",
+        ],
+        "cited_by": {},
+    },
+    {
         "id": "p60-sublinear-not-construction",
         # /qa paper_60 L0b (2026-11-24), OWNER-LARGE. The paper denied the construction any share of the sublinear
         # 1-norm ("belongs to the growth rule rather than to the construction"), while its own full-shell data stay

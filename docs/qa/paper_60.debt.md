@@ -589,3 +589,30 @@ wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
 - Printed H2 exponents/slopes/cond(N) are bounded (slope < 0.9, cond < 1.3), not pinned; tests/data/paper60_mh_ladder.json
   and avery_h2_l3.json carry no sha pin (LiH data do); setup C (0.74) has no second copy.
 - l.1692 guard list omits tests/test_paper60_avery_lih_headlines.py (the test that pins 0.970 and 50-64).
+
+### Loop run 4 (2026-11-30), L0b NIT + L1 round 1 OWNER-SMALL (to debt)
+- Abstract l.159 / Conclusion l.1876 "a ratio flat in the orbital count": flat under zero padding only; mean-diagonal
+  padding gives 0.89 at n_orb = 3 and 1.88 at 6 (body l.1715-1716). Verdict direction holds either way.
+- Abstract l.162 H2 "at every orbital count from 2 to 10": no accuracy condition stated; body confirms energies within
+  10 mHa only for n_orb >= 3 (Avery's form 34-55 mHa LOWER at n_orb = 2).
+- l.1740 Caps "from n_orb = 7 ... the cheaper posing is also slightly the less accurate one" vs l.1733 exception
+  (Avery's form lower by 0.2 mHa at one point, setup C n_orb = 7).
+- l.1817 molecular discussion: LiH "about 2x" lacks one geometry/one basis/sigma only/stated cost model; H2 lacks sigma
+  only and the open complete-basis question (both point to Sec. manyelectron, so SMALL).
+- Abstract H2 sentence lacks sigma only, one molecule/two geometries, 11-21 mHa above exact; l.150 "two sigma basis
+  sizes" (1-norm work) vs three for the cost comparison (ambiguous, not wrong). Conclusion LiH lacks "cost model
+  stated, not compiled"; Conclusion H2 lacks sigma only / two geometries.
+- NIT: record 2026-11-30_avery_symmetric_cost pre-registration prints the setup-P n_orb = 2 point as 0.50; data
+  0.4948 (paper 0.49 correct).
+- Pre-existing UNBACKED (re-surfaced): l.1893 acknowledgments credit the split-shell / in-out account to the Averys
+  with no readable source (L0a UNREADABLE, raised to PI 2026-11-24, still open).
+
+### Loop run 4, L3 code SMALL (2026-11-30)
+- Untested secondary literals in the cost paragraphs (all correct on recompute): "1.88 at n_orb = 6", "at k = 1.75 too",
+  "6 to 29 times / 14 to 64", "agree to 0.005", H2 exponents 1.15-1.26 and 2.80/2.66/2.59, "within 3%", "0.036 at R = 2.0"
+  (not \gvq-wrapped).
+- Faithful N^-1 T is not Hermitian (asymmetry up to 1.7e-4): its Pauli 1-norm is not directly a Hermitian block-encoding
+  cost; effect on r negligible; at most a one-clause caveat.
+- Prose follow-up NITs: the 2.7-7.9 mHa range is the identity form's (faithful 1.1-2.3 at n_orb = 3-6); the "less accurate"
+  lists are not exhaustive (setup P n_orb = 5 by 0.09 mHa); abstract "up to 8 mHa" sits beside n_orb = 2 where accuracy
+  is not matched (Avery 35-55 mHa lower).

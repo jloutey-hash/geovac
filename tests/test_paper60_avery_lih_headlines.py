@@ -10,7 +10,7 @@ WHAT IS LIVE AND WHAT IS RECORD-ONLY
     105 (identity form, ||T||_1; faithful form, ||N^-1 T||_1), exactly as record L2 states it;
   - L3's r = lambda_T p / lambda_H at n_orb = 5, 6 (49.95 / 64.20 identity, 50.01 / 64.24 faithful; RETIRED from
     the paper 2026-11-30, entrywise |T| against a Pauli-norm H) and its growth exponents lambda_T p ~ n_orb^4.02 identity / 4.03 faithful (record "4.02, both
-    forms"; paper 4.0) and lambda_H ~ n_orb^1.75, via
+    forms"; the paper no longer prints it) and lambda_H ~ n_orb^1.75, via
     geovac.avery_lih_cost.avery_side / score (the record's own code) on the stored ladder and stored lambda_H.
   The Avery-side inputs (||T||_1, ||N^-1 T||_1 and the energies giving p) are record-only throughout.
 * LIVE: lambda_H at n_orb = 5 and 6, k = 1.70, recomputed from the integrals by both Jordan-Wigner routes
@@ -20,8 +20,9 @@ WHAT IS LIVE AND WHAT IS RECORD-ONLY
 Wrong answers excluded (each fire-tested 2026-11-27): an edited stored ladder entry or stored lambda_H (sha
 manifest + frozen hashes; the derivation tests also move off the printed values); a wrong printed value; p from
 the total energy; a lambda_H moved by more than 1e-10, or a wrong two-body factor (live recomputation).  Not
-excluded: swapping the faithful form's ||N^-1 T||_1 for ||T||_1 in the L2 fit (both give 0.970).  Each printed
-literal is also located in the paper's .tex (not fire-tested: the paper was not mutated).
+excluded: swapping the faithful form's ||N^-1 T||_1 for ||T||_1 in the L2 fit (both give 0.970).  The paper prints
+only 0.970 and 1.75 of these (located in the .tex); the retired 50 / 64 are asserted absent only in their old \gvq
+spelling, so a plain-text "50-64" reinstatement is caught by C16 p60-avery-lih-entrywise-50-64, not here.
 """
 import hashlib
 import json
