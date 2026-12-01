@@ -11902,7 +11902,8 @@ REGISTRY = [
     {
         "id": "p62-pauli-count-no-canonical",
         # Paper 62 L0b (2026-11-30), OWNER-LARGE (criterion 2). 'Same/identical Pauli count' stated as a finding without 'in canonical orbitals'; HF has degenerate pi pairs, and the H6 ring shows canonical counts move under rotation.
-        "pattern": '(?:same|identical)\\s+(?:Jordan--Wigner\\s+)?Pauli\\s+count(?!s)(?![^.;]{0,60}canonical)|Pauli\\s+count\\s+is\\s+identical(?![^.;]{0,60}canonical)',
+        # Widened 2026-12-01 (record SA): HF's counts are stated in symmetry-adapted orbitals, an equally explicit scope.
+        "pattern": '(?:same|identical)\\s+(?:Jordan--Wigner\\s+)?Pauli\\s+count(?!s)(?![^.;]{0,60}(?:canonical|symmetry-adapted))|Pauli\\s+count\\s+is\\s+identical(?![^.;]{0,60}(?:canonical|symmetry-adapted))',
         "exempt_if_nearby": withdrawal_marker("p62-pauli-count-no-canonical"),
         "severity": "fail",
         "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
@@ -12033,6 +12034,26 @@ REGISTRY = [
             "README.md",
             "papers/INDEX.md",
             "docs/*.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p62-hf-canonical-counts",
+        # Record SA (2026-12-01; /qa paper_62 run 1 off-ramp 1, PI-delegated). HF's canonical Pauli counts and 1-norms
+        # (63,535 / 591,674; "Slater 1-norm 0.2% lower") depended on an arbitrary rotation inside degenerate pi/delta
+        # pairs. Restated in C2v-symmetry-adapted orbitals: 37,391 / 328,394; Slater DZP 0.3% higher.
+        "pattern": r"63(?:\\,|,)?\s?535|591(?:\\,|,)?\s?674|0\.2\\?%\s+lower",
+        "exempt_if_nearby": withdrawal_marker("p62-hf-canonical-counts") + r"|retired|RETIRED",
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (record SA).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claim_test_matrix.md",
+            "docs/claims_register.md",
         ],
         "cited_by": {},
     },

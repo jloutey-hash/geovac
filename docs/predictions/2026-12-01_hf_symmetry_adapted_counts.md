@@ -46,3 +46,36 @@ HS). Control: water cc-pVDZ. Driver: `debug/p62_hf_symadapt.py`; rows `debug/dat
 - SA4 holds: "about nine times the terms" stays with the measured ratio. SA4 fails: the measured ratio is stated.
 - The guards of `tests/test_paper62_hf_second_molecule.py` are rebuilt on the symmetry-adapted values as a separate
   step and fire-tested, including against the thread-count dependence they missed.
+
+## Disposition (2026-12-01, after computing; rows `debug/data/p62_hf_symadapt.jsonl`)
+
+| HF basis (fns) | canonical terms / lambda (this run) | symmetry-adapted terms / lambda | blocks |
+|---|---|---|---|
+| cc-pVDZ (19), 1 and 4 threads | 63,535 / 430.63 | 37,391 / 422.08 | 5 |
+| cc-pVDZ* (19) | 63,535 / 433.00 | 37,391 / 425.19 | 5 |
+| cc-pVDZ+TZpol (27), reported | 290,731 / 1087.67 | 158,859 / 1056.24 | 8 |
+| aug-cc-pVDZ (32), 1 and 4 threads | 591,658 / 1174.32 | 328,394 / 1134.37 | 9 |
+| Slater DZP (19, 12 G) | 63,535 / 436.09 | 37,391 / 426.42 | 5 |
+| cc-pVTZ (44), reported | 2,096,366 / 4433.89 | 1,104,686 / 4060.75 | 14 |
+
+Control: water cc-pVDZ 107,382 / 674.295, no degenerate block, identical canonical and adapted. Every adapted
+orbital has definite y-parity (mixed_after = 0 in every row). This run's canonical values differ from the registered
+ones (433.6, 591,674, 432.6), as the off-ramp found.
+
+- **SA1 HELD** (107,382 / 674.3).
+- **SA2 HELD** (identical integer and lambda at 1 and 4 threads, cc-pVDZ and aug-cc-pVDZ).
+- **SA3 HELD**: cc-pVDZ, cc-pVDZ* and the Slater DZP all give 37,391, inside 36,000-39,000.
+- **SA4 HELD**: aug-cc-pVDZ over the 19-function count 8.78, inside 8.4-9.2.
+- Reported: aug-cc-pVDZ 1-norm 2.66x the Slater DZP's (was 2.70 canonical); the Slater DZP's 1-norm is 0.3% above
+  cc-pVDZ*'s and 1.0% above cc-pVDZ's, so the canonical "0.2% lower" was rotation noise and is retired.
+
+Paper 62 Table tab:hf, sec:hf, the abstract, the conclusion, the hring cross-reference, the group2 synthesis, INDEX,
+the claim matrix, the numeric registry (p62_hf_pauli_fc, _aug_pauli_fc, _dzp/_ccpvdz/_aug_lambda_fc) and criterion
+row 9 restated per the decision rule; C16 `p62-hf-canonical-counts` blocks the canonical figures.
+
+**Provenance note (added 2026-12-01 after the /qa prose follow-up).** SA3 and SA4 were not blind for the Gaussian
+bases: the L3 code reviewer had already computed the symmetry-adapted cc-pVDZ count (37,391) and the aug-cc-pVDZ
+ratio (8.78) through PySCF integrals and the in-house counter before this record was written, and the bands were
+placed around those values. For those two numbers the in-house run is a second-route confirmation, not a prediction.
+Unknown when registered: the cc-pVDZ* and Slater DZP symmetry-adapted counts (SA3), SA2's thread-independence, and
+every symmetry-adapted 1-norm and the TZpol / cc-pVTZ counts (reported).

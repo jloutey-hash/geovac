@@ -159,3 +159,14 @@ tests/test_water_ccsd.py:1-13 docstring stale (no CCSD/CCSD(T) bracketing test; 
 path); S8 FNO lambda tolerance +-0.5 Ha; S9 native-kit 1-norms (405.1, 510.8, 620.0, 848.8) and pcseg-1/def2-SVP
 counts unasserted. L3 citations: nemec2010 "tuned for density-functional work" fixed to "general-purpose (ADF's TZP)";
 the citation round-2 re-check of that sentence is owed; lesiuk2015 bibitem title (PRA vs arXiv wording) UNVERIFIABLE.
+
+### Loop run 1, resumed after the PI delegation (2026-12-01): record SA, L3 re-check, prose follow-up
+- Record SA (HF in C2v-symmetry-adapted orbitals) done; off-ramp 1 resolved. SA provenance: the cc-pVDZ count and aug
+  ratio were known from the reviewer's PySCF route when SA was registered (now disclosed in the paper and record).
+- L3 code re-check SMALL: the Slater DZP's symmetry-adapted count and 1-norm, and the TZpol / cc-pVTZ counts and
+  1-norms, are READ (computed once by record SA; the docstring now says so); the 2.66x 1-norm ratio mixes a recomputed
+  aug value with the read DZP lambda; the scramble test covers cc-pVDZ only (aug's 9 blocks are covered by the 1 vs 4
+  thread rows of record SA, not by a test); the degeneracy tolerance 1e-6 sits 3.5 orders below the smallest level gap
+  (3.6e-3) on cc-pVDZ. Fixed as a guard step: cc-pVDZ* count and 1-norm now asserted (fire-tested).
+- Prose follow-up NIT: the abstract's 8.8x sits under the block tag [MEASURED, pre-registered] although HS6 reported
+  it and SA4's band was set around a known value (the body says so).

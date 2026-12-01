@@ -1689,20 +1689,20 @@ MEASURED = {
         value=-100.338356, convention="total energy, Ha, HF fc-CCSD(T), cc-pVTZ (44 fns)",
         provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
     "p62_hf_pauli_fc": dict(
-        value=63535, convention="Pauli, HF Slater DZP and cc-pVDZ fc Q=36 (identity included)",
-        provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
+        value=37391, convention="Pauli, HF Slater DZP, cc-pVDZ and cc-pVDZ* fc Q=36 (identity included), C2v-symmetry-adapted orbitals",
+        provenance="MEASURED 2026-12-01 in C2v-symmetry-adapted orbitals (record SA, docs/predictions/2026-12-01_hf_symmetry_adapted_counts.md; debug/data/p62_hf_symadapt.jsonl; identical at 1 and 4 threads). RETIRED: 63535 (canonical orbitals; rotation inside degenerate pi/delta pairs, not reproducible)"),
     "p62_hf_aug_pauli_fc": dict(
-        value=591674, convention="Pauli, HF aug-cc-pVDZ fc Q=62 (identity included)",
-        provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
+        value=328394, convention="Pauli, HF aug-cc-pVDZ fc Q=62 (identity included), C2v-symmetry-adapted orbitals",
+        provenance="MEASURED 2026-12-01 in C2v-symmetry-adapted orbitals (record SA, docs/predictions/2026-12-01_hf_symmetry_adapted_counts.md; debug/data/p62_hf_symadapt.jsonl; identical at 1 and 4 threads). RETIRED: 591674 (canonical orbitals; rotation inside degenerate pi/delta pairs, not reproducible)"),
     "p62_hf_dzp_lambda_fc": dict(
-        value=432.6, convention="non-identity 1-norm (Ha), HF Slater DZP fc Q=36",
-        provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
+        value=426.4, convention="non-identity 1-norm (Ha), HF Slater DZP fc Q=36, C2v-symmetry-adapted orbitals",
+        provenance="MEASURED 2026-12-01 in C2v-symmetry-adapted orbitals (record SA, docs/predictions/2026-12-01_hf_symmetry_adapted_counts.md; debug/data/p62_hf_symadapt.jsonl; identical at 1 and 4 threads). RETIRED: 432.6 (canonical orbitals; rotation inside degenerate pi/delta pairs, not reproducible)"),
     "p62_hf_ccpvdz_lambda_fc": dict(
-        value=433.6, convention="non-identity 1-norm (Ha), HF cc-pVDZ fc Q=36",
-        provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
+        value=422.1, convention="non-identity 1-norm (Ha), HF cc-pVDZ fc Q=36, C2v-symmetry-adapted orbitals",
+        provenance="MEASURED 2026-12-01 in C2v-symmetry-adapted orbitals (record SA, docs/predictions/2026-12-01_hf_symmetry_adapted_counts.md; debug/data/p62_hf_symadapt.jsonl; identical at 1 and 4 threads). RETIRED: 433.6 (canonical orbitals; rotation inside degenerate pi/delta pairs, not reproducible)"),
     "p62_hf_aug_lambda_fc": dict(
-        value=1169.9, convention="non-identity 1-norm (Ha), HF aug-cc-pVDZ fc Q=62",
-        provenance="MEASURED 2026-10-31 (record HS, docs/predictions/2026-10-31_hf_slater_second_molecule.md)"),
+        value=1134.4, convention="non-identity 1-norm (Ha), HF aug-cc-pVDZ fc Q=62, C2v-symmetry-adapted orbitals",
+        provenance="MEASURED 2026-12-01 in C2v-symmetry-adapted orbitals (record SA, docs/predictions/2026-12-01_hf_symmetry_adapted_counts.md; debug/data/p62_hf_symadapt.jsonl; identical at 1 and 4 threads). RETIRED: 1169.9 (canonical orbitals; rotation inside degenerate pi/delta pairs, not reproducible)"),
 
     # ---- Paper 23 nuclear qubit Hamiltonians (N_shells=2, hw=10 MeV, Minnesota V_S=-91.85) ----
     # Complex JW encoding (+-i/4 on XY/YX); every Pauli sum reproduces its FCI

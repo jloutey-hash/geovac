@@ -77,7 +77,7 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 | 6 | R3 diagnosis: correlation loss transfers one to one; 3d passenger; HF pieces cancel | MEASURED | `::test_r3_correlation_loss_is_a_one_centre_effect_carried_by_the_3d` (slow); the three water substitution runs are record-only |
 | 7 | Pauli count 107,382 on 46 fc qubits for every 24-function basis, in canonical orbitals; 1-norm 405 to 706 Ha | MEASURED | counter vs openfermion (`test_water_ccsd.py`), cc-pVDZ count recomputed (MA guard); **the other kits' counts and the 1-norm range are READ** |
 | 8 | MA, **cc-pV family only** (re-frozen 2026-11-30, PM under the PI's standing rule: the paper now scopes it to the cc-pV family; ~~unscoped~~): aug-cc-pVDZ 8.0 mHa short at 9.2x terms, 2.7x 1-norm, 80 vs 46 qubits; crossing before cc-pVTZ. Presenting 9.2x as THE Gaussian matched-accuracy cost (rather than the cc-pV family's) = LARGE | MEASURED, pre-registered | `test_paper62_matched_accuracy.py` (aug recomputed; DZP target now recomputed by #1) |
-| 9 | HF: Slater DZP 59.5 mHa below cc-pVDZ at 19 functions; aug-cc-pVDZ short at 9.3x terms | MEASURED, pre-registered | `test_paper62_hf_second_molecule.py` (Gaussian rungs recomputed; **Slater DZP READ**, 23 min) |
+| 9 | HF: Slater DZP 59.5 mHa below cc-pVDZ at 19 functions; aug-cc-pVDZ short at ~~9.3x~~ 8.8x terms; Pauli counts and 1-norms in C2v-symmetry-adapted orbitals (re-frozen 2026-12-01, PM under the PI's delegation: record SA; canonical HF counts depend on a degenerate-pair rotation). Stating an HF count or 1-norm without the orbital convention = LARGE | MEASURED, pre-registered | `test_paper62_hf_second_molecule.py` (Gaussian rungs recomputed; **Slater DZP READ**, 23 min) |
 | 10 | External check: E_corr in Stark et al.'s TZ set agrees to 0.3 mHa | MEASURED, reported comparison | **record-only** (2.5 h): `debug/data/stark_zimmerman_hf_tz.jsonl` |
 | 11 | Water-tuned DZP stays 34 mHa below the best atom-set rung; 21.7 with the atom-set 3d (re-frozen 2026-11-30, PM: the paper adds that R5Hd stays 4.7 mHa above ANO-R1) | MEASURED (cap) | derived from #1 and #5 (C21); the 21.7 from #12 |
 | 12 | SL-3d: the 3d set on the atom's fc-CCSD(T) (Dunning's rule); transfer within 15% on four rungs; R5Hd 19.0 mHa below cc-pVDZ | MEASURED, pre-registered | `test_paper62_scale_ladder_3d.py` (ratios, band, SL3d-M, R5Hd position derived; R3 atom optimum and R3d water recomputed, slow; other rungs READ) |
@@ -104,6 +104,18 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 6. **One geometry, one method per molecule.** Every summary keeps this cap.
 
 ## Change log
+
+- 2026-12-01 — **loop run 1 resumed (v6.27.8): off-ramp 1 resolved under the PI's delegation ("use your best
+  judgment"); L3 and prose follow-up CLEAN; checkpointed before L5.** Record SA (registered 55909f27 before the
+  in-house computation; the cc-pVDZ count and aug ratio were already known from the L3 reviewer's PySCF route, now
+  disclosed): HF counts and 1-norms in C2v-symmetry-adapted orbitals; SA1-SA4 held (37,391 for cc-pVDZ, cc-pVDZ*,
+  Slater DZP; aug 328,394 = 8.78x; identical at 1 and 4 threads); Slater DZP 1-norm 0.3% ABOVE cc-pVDZ*'s (the
+  canonical "0.2% lower" retired). Table tab:hf, sec:hf, abstract, conclusion, hring, synthesis, INDEX, matrix,
+  registry (5 keys) and row 9 restated; C16 p62-hf-canonical-counts. HF guards rebuilt on the convention + a
+  rotation-scramble test (fire-tested: canonical plant, retired constants, tol 1e-14 all fire); cc-pVDZ* asserted.
+  L3 code re-check 0 LARGE (sigma_yz route gives the same 37,391). Citation round 2 (Nemec) CORRECT. Prose follow-up
+  rounds 1 (1 fix-introduced LARGE: prior art "canonical orbitals of ... hydrogen fluoride"), 2 (2 LARGE: SA called
+  blind; HS5 'held' unqualified), 3 = 0. Coverage 0/20. Next: L5.
 
 - 2026-11-30 — **/qa loop run 1 (v6.27.7, PI-invoked, unseeded) = OFF-RAMP 1 at L3, no verdict.** L0: rows 8, 11,
   16-18 re-frozen to the paper; gates green. L0a (42 bibitems, one Opus reviewer): 36 CORRECT, 5 OVERSTATED fixed

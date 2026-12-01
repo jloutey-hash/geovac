@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.8] - 2026-12-01
+
+/qa paper_62 loop run 1, resumed: off-ramp 1 resolved under the PI's delegation ("use your best judgment"). L3 and the prose follow-up are clean; checkpointed before L5. Coverage 0/20.
+
+### Record SA: hydrogen fluoride in C2v-symmetry-adapted orbitals
+- **Method.** The convention was registered in 55909f27, which was committed before the in-house computation. Inside each degenerate block of canonical RHF orbitals, the orbitals are rotated to eigenvectors of the sigma_xz reflection. That operator is diagonal in the axis-centred AO basis, because every AO there has a definite y-parity. Driver `debug/p62_hf_symadapt.py`; rows `debug/data/p62_hf_symadapt.jsonl`.
+- **Results.** SA1-SA4 all held.
+  - SA1 (control): water cc-pVDZ is unchanged at 107,382 terms.
+  - SA2 (reproducibility): HF counts are identical at 1 and 4 threads.
+  - SA3 (equal count): cc-pVDZ, cc-pVDZ* and the Slater DZP all give 37,391.
+  - SA4 (cost ratio): aug-cc-pVDZ gives 328,394 terms, 8.78x the 19-function count.
+- **Reported, not predicted:**
+  - cc-pVDZ+TZpol: 158,859 terms; cc-pVTZ: 1,104,686.
+  - Symmetry-adapted 1-norms: 422.1, 425.2, 1056.2, 1134.4, 426.4 and 4060.7.
+  - The Slater DZP's 1-norm is 0.3% ABOVE cc-pVDZ*'s. The canonical "0.2% lower" was rotation noise.
+- **Provenance, disclosed in the paper and the record.** The cc-pVDZ count and the aug-cc-pVDZ ratio were already known from the L3 reviewer's PySCF route when SA was registered. For those two numbers the in-house run is a second-route confirmation, not a prediction.
+- **Restated:** Paper 62's Table tab:hf, sec:hf, the abstract, the conclusion and the H6-ring cross-reference; the group2 synthesis; INDEX; the claim matrix; 5 numeric-registry keys; criterion row 9. The new C16 entry `p62-hf-canonical-counts` fires on the 5 old loci. A first version had its backslashes halved by a heredoc and fired on nothing; the discrimination test caught it before use.
+
+### Guards (separate step)
+- `tests/test_paper62_hf_second_molecule.py` now counts in symmetry-adapted orbitals.
+- New `test_symmetry_adapted_count_ignores_the_degenerate_rotation` scrambles every degenerate block by random rotations, then asserts the adapted values while checking that the canonical value moves.
+- cc-pVDZ*'s count and 1-norm are now asserted.
+- Fire-tested, and each fires: canonical orbitals planted, the retired 63,535 / 591,674, a degeneracy tolerance of 1e-14, and a wrong cc-pVDZ* 1-norm.
+- **L3 code re-check (fresh reviewer):** 0 LARGE. The sigma_yz route gives the same 37,391 to 1e-13.
+- **Citation round 2 (Nemec):** CORRECT.
+
+### Prose follow-up
+- **Round 1:** 1 LARGE, fix-introduced. Prior art said the count reading "fits the canonical orbitals of ... hydrogen fluoride".
+- **Round 2:** 2 LARGE.
+  - SA was described as computed blind.
+  - HS5 was called "held" without saying its canonical counts are irreproducible.
+- **Round 3:** 0. The provenance sentence was then narrowed to the two values actually known beforehand.
+
 ## [v6.27.7] - 2026-11-30
 
 /qa paper_62 loop run 1 (PI-invoked, unseeded) = **OFF-RAMP 1 at L3, no verdict.** Coverage 0/20.
