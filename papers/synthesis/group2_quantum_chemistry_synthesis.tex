@@ -950,20 +950,21 @@ functions, the size of cc-pVDZ on water, one geometry and one method
 (frozen-core CCSD(T) in the project's own validated solver), how much
 does a one-centre Slater-type design recover, and what does it cost in
 qubit terms.  Four measured findings.  A Slater double-zeta basis built
-by cc-pVDZ's own design rule is $41$~mHa lower, $29$ of it at the
+on cc-pVDZ's contraction pattern, with its polarization tuned on water,
+is $41$~mHa lower, $29$ of it at the
 mean-field level, at the same Jordan--Wigner Pauli count in canonical
 orbitals and five percent more $1$-norm;\ against ANO-R1, the strongest of
 three other published Gaussian bases of the same size (pre-registered),
-the margin is $17.1$~mHa.  The framework's own fixed-exponent rules do not
+the margin is $17.1$~mHa.  The framework's own fixed- or shared-exponent rules do not
 buy that:\ the hydrogenic $Z/n$ kit is about $0.2$~Ha above cc-pVDZ, a
 single Coulomb--Sturmian scale per atom more than a hartree, and the
 hydrogenic loss is the fixed radial node structure, which composed-style
 screening makes worse.  A pre-registered ladder that releases the oxygen
 exponents one at a time, each set on the free atom with nothing tuned on
-water, closes the gap:\ five exponents land $3$~mHa below cc-pVDZ, the
+water, closes the gap:\ five exponents land $3$~mHa below cc-pVDZ (reported, not predicted), the
 $2p$/$3p$ split carries nine tenths of the gain on both the atom and
-the molecule, and the gain transfers at about half, both predicted before
-the energies were computed.  The one rung that went the wrong way is
+the molecule, and the gain transfers at about half, both satisfying bounds
+registered before the energies were computed.  The one rung that went the wrong way is
 diagnosed as a $3d$ passenger of an exponent the atomic objective never
 sees, plus two mean-field pieces that cancel on water and not on the
 atom.  At matched accuracy the Gaussian cost depends on the family
@@ -977,8 +978,8 @@ measured matched-accuracy cost is therefore at most $4.7$ times the
 terms;\ frozen natural orbitals cut from cc-pVTZ (pre-registered) reach
 the Slater DZP on $18$ active orbitals against $23$ at $0.37$ times the
 terms and $0.59$ times the $1$-norm, with only the Gaussian side
-compressed, from water's own MP2 amplitudes.  Hydrogen fluoride, built by the same rule and pre-registered,
-repeats both cc-pV findings:\ the Slater DZP is $59.5$~mHa below cc-pVDZ at nineteen
+compressed, from water's own MP2 amplitudes.  Hydrogen fluoride, built the same way and pre-registered,
+repeats both cc-pV findings:\ the Slater DZP is $59.5$~mHa below its re-optimized cc-pVDZ at nineteen
 functions with the same Pauli count in canonical orbitals, and aug-cc-pVDZ is still
 $24$~mHa short at $9.3$ times the terms.  A ring of six hydrogens, with
 no core, does not (pre-registered, STOP):\ the Slater DZP is only $3.5$~mHa
@@ -992,9 +993,7 @@ pre-registered ladder that put water $19.0$~mHa below cc-pVDZ and
 $4.7$~mHa above ANO-R1), and none of it is a
 lattice result; the
 angular sparsity that is the framework's structural asset plays no part
-in any number there.  For the hierarchy, the datum is the one
-Sec.~\ref{sec:positioning} needs:\ the case for exponential functions
-rests on the one-centre structure, not on better bricks.
+in any number there.
 
 \subsection{Fixed-$k$ CI for atoms on the $S^3$ label set}
 
@@ -1494,7 +1493,7 @@ GeoVac Paper~60 (2026).
 
 \bibitem{loutey_paper62}
 J.~Loutey,
-``Water at Twenty-Four Functions:\ Slater-Type Bases Set on the Free Atom Against cc-pVDZ, With the Qubit Cost,''
+``Water at Twenty-Four Functions:\ Slater-Type Bases Against cc-pVDZ, With the Qubit Cost,''
 GeoVac Paper~62 (2026).
 
 \bibitem{loutey_fci_atoms}

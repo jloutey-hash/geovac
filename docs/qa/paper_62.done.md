@@ -1,6 +1,7 @@
 # Paper 62 (Water at Equal Size: Slater versus Gaussian) — `/qa` profile
 
-> **STATUS: NOT CERTIFIED -- never run (profile pre-registered 2026-11-01).**
+> **STATUS: NOT CERTIFIED.** Loop run 1 (2026-11-30, v6.27.7) = OFF-RAMP 1 at L3 (HF Pauli counts not reproducible). No FULL run. One claim-search DELTA (v6.7.15, 2026-11-11) = DEFECTS, remediated.
+> Loop run 1 started 2026-11-30 (v6.27.6+); rows 8, 11 and 16-18 re-frozen at its L0 (PM under the PI's standing rule).
 
 > **Pre-registered 2026-11-01, before any review** (PI-delegated: "you can do the paper 62 dod"). Drafted by the
 > PM; the PI may tighten or relax any line before the first run, but not during it (the /qa protocol, step 1). No
@@ -13,8 +14,8 @@ here in full.
 
 ## Scope
 
-**Paper:** `papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex` (973 lines, 12 sections, 23
-bibitems). Also in the `group2` scope. Deterministic gate: `--gate paper_62` (resolves to the `.tex` and its PDF).
+**Paper:** `papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex` (~~973 lines, 12 sections, 23
+bibitems~~ 1431 lines, 13 sections, 42 bibitems; re-measured 2026-11-30, loop run 1 L0). Also in the `group2` scope. Deterministic gate: `--gate paper_62` (resolves to the `.tex` and its PDF).
 
 **Summary surfaces (C9, GATING; measured non-empty 2026-11-01):**
 - `papers/synthesis/group2_quantum_chemistry_synthesis.tex`, the subsection "Water at equal basis size" (from L974).
@@ -35,7 +36,7 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 1. **No sentence anywhere in scope** (paper, synthesis, INDEX, CLAUDE.md, matrix) presents an equal-size result as
    a matched-accuracy cost result, or the reverse.
 2. **"Same Pauli count" carries "in canonical orbitals"** (or an equivalent scope) wherever it is stated as a
-   finding. Koridon et al. 2021 show orbital rotations change the count; the abstract carries the qualifier, the
+   finding. ~~Koridon et al. 2021 show orbital rotations change the count~~ orbital rotations change the count (the paper's own H6-ring measurement; Koridon et al. 2021 measure the 1-norm only -- re-frozen 2026-11-30, PM, L0a source read); the abstract carries the qualifier, the
    synthesis and INDEX row 62 did not on 2026-11-01. Check each locus.
 3. **"Nothing tuned on water" is true** for every number it is attached to. The Slater DZP's polarization
    exponents WERE tuned on water (fc-CCSD); only the ladder rungs are atom-set. Any sentence that blurs the two is
@@ -75,14 +76,17 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 | 5 | Ladder: R5 3.1 mHa below cc-pVDZ, R5H 7.0; SL1 0.900, SL2 0.516 | MEASURED, pre-registered | `test_paper62_scale_ladder.py` |
 | 6 | R3 diagnosis: correlation loss transfers one to one; 3d passenger; HF pieces cancel | MEASURED | `::test_r3_correlation_loss_is_a_one_centre_effect_carried_by_the_3d` (slow); the three water substitution runs are record-only |
 | 7 | Pauli count 107,382 on 46 fc qubits for every 24-function basis, in canonical orbitals; 1-norm 405 to 706 Ha | MEASURED | counter vs openfermion (`test_water_ccsd.py`), cc-pVDZ count recomputed (MA guard); **the other kits' counts and the 1-norm range are READ** |
-| 8 | MA: aug-cc-pVDZ 8.0 mHa short at 9.2x terms, 2.7x 1-norm, 80 vs 46 qubits; crossing before cc-pVTZ | MEASURED, pre-registered | `test_paper62_matched_accuracy.py` (aug recomputed; DZP target now recomputed by #1) |
+| 8 | MA, **cc-pV family only** (re-frozen 2026-11-30, PM under the PI's standing rule: the paper now scopes it to the cc-pV family; ~~unscoped~~): aug-cc-pVDZ 8.0 mHa short at 9.2x terms, 2.7x 1-norm, 80 vs 46 qubits; crossing before cc-pVTZ. Presenting 9.2x as THE Gaussian matched-accuracy cost (rather than the cc-pV family's) = LARGE | MEASURED, pre-registered | `test_paper62_matched_accuracy.py` (aug recomputed; DZP target now recomputed by #1) |
 | 9 | HF: Slater DZP 59.5 mHa below cc-pVDZ at 19 functions; aug-cc-pVDZ short at 9.3x terms | MEASURED, pre-registered | `test_paper62_hf_second_molecule.py` (Gaussian rungs recomputed; **Slater DZP READ**, 23 min) |
 | 10 | External check: E_corr in Stark et al.'s TZ set agrees to 0.3 mHa | MEASURED, reported comparison | **record-only** (2.5 h): `debug/data/stark_zimmerman_hf_tz.jsonl` |
-| 11 | Water-tuned DZP stays 34 mHa below the best atom-set rung; 21.7 with the atom-set 3d | MEASURED (cap) | derived from #1 and #5 (C21); the 21.7 from #12 |
+| 11 | Water-tuned DZP stays 34 mHa below the best atom-set rung; 21.7 with the atom-set 3d (re-frozen 2026-11-30, PM: the paper adds that R5Hd stays 4.7 mHa above ANO-R1) | MEASURED (cap) | derived from #1 and #5 (C21); the 21.7 from #12 |
 | 12 | SL-3d: the 3d set on the atom's fc-CCSD(T) (Dunning's rule); transfer within 15% on four rungs; R5Hd 19.0 mHa below cc-pVDZ | MEASURED, pre-registered | `test_paper62_scale_ladder_3d.py` (ratios, band, SL3d-M, R5Hd position derived; R3 atom optimum and R3d water recomputed, slow; other rungs READ) |
 | 13 | H6 ring (HR): Slater DZP 3.5 mHa below cc-pVDZ* at 30 functions, short of the 6.2 bar (STOP); cc-pVDZ+TZpol and aug-cc-pVDZ beat it, cheapest at 6.3x terms; canonical counts spread 1.4%, fixed labels equal; ring labels 5 vs 3 Z2, 4.37x fewer terms at 1e-10, site fewer at 1e-2 | MEASURED, pre-registered (STOP) | `test_paper62_hydrogen_ring.py` (all derived fast; cc-pVDZ* recomputed by the original solver and both labellings rebuilt, slow); **Slater DZP row READ** (45 min), 48-84 function rows READ |
 | 14 | Torus (TR): toroidal winding exact; Z2 2/4/5 even N, 2/3/4 odd N; poloidal leak slopes rise toward 1 and 2; full/tor fraction fixed (observation) | MEASURED, pre-registered (GO) | `test_paper62_hydrogen_torus.py` (6x3, 7x3, slow 8x3 at the control geometry; slow: the scored step N = 10 -> 11 at s = 1.4 recomputed against the stored rows and TR3a's band); the other scored values and the full/tor ratio READ |
 | 15 | Squashed ring (SQ): ring momentum dies as eps^p(c), charge-2 counting, wrap-around orders at odd N | MEASURED, pre-registered (GO) | `test_paper62_squashed_ring.py` (N = 7, 8 rebuilt, ten slopes); scored N = 9-13 values READ |
+| 16 | SZ (added 2026-11-30, PM under the PI's standing rule; the paper's abstract lead since v6.7.13): of three published 24-function Gaussian bases ANO-R1 is 23.6 mHa below cc-pVDZ; the Slater DZP's margin over ANO-R1 is 17.1 mHa. Stating the 40.7 margin as over "Gaussian bases of the same size" (rather than cc-pVDZ) = LARGE | MEASURED, pre-registered | `test_paper62_samesize_gaussian.py` |
+| 17 | AM (added 2026-11-30, PM): in the ANO family a 35-function ANO-R2 truncation is 6.2 mHa below the Slater DZP at 4.7x the Pauli terms, 2.3x the 1-norm, 68 vs 46 qubits (AM1 missed); for contracted Gaussian bases the measured matched-accuracy cost is at most 4.7x the terms; the 24-35 crossing not located. Stating "at least 9.2x" or any lower bound on the Gaussian cost = LARGE | MEASURED, pre-registered | `test_paper62_ano_matched_accuracy.py` |
+| 18 | FN (added 2026-11-30, PM): frozen natural orbitals from cc-pVTZ (water's own MP2, semicanonical) reach the Slater DZP with 18 active orbitals (36 vs 46 qubits) at 0.37x its Pauli terms and 0.59x its 1-norm; only the Gaussian side compressed. Stating any matched-accuracy qubit-cost advantage for the Slater DZP without this = LARGE | MEASURED, pre-registered | `test_paper62_fno_baseline.py` |
 
 ## Watch-notes (things the PM already suspects, ranked)
 
@@ -100,6 +104,27 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 6. **One geometry, one method per molecule.** Every summary keeps this cap.
 
 ## Change log
+
+- 2026-11-30 — **/qa loop run 1 (v6.27.7, PI-invoked, unseeded) = OFF-RAMP 1 at L3, no verdict.** L0: rows 8, 11,
+  16-18 re-frozen to the paper; gates green. L0a (42 bibitems, one Opus reviewer): 36 CORRECT, 5 OVERSTATED fixed
+  (stark RI, reinhardt, forster, lesiuk, koridon; criterion 2's Koridon premise corrected), 1 UNREADABLE (avery2006
+  "several scales", deleted). L0b (three Opus chunks): 8 OWNER-LARGE families fixed, each a C16 entry
+  discrimination-tested (own-design-rule, title-free-atom -> RETITLED "Slater-Type Bases Against cc-pVDZ",
+  all-as-predicted, pauli-count-no-canonical, hring-these-two-molecules, exponent-choice-attribution,
+  one-centre-not-bricks, more-than-equal-size); ~45 SMALL to debt. L1: rounds 4, 1, 0, 0 (C16 +3: every-kit,
+  three-centre premise, shape-buys-mean-field; exponent-choice widened twice), all pre-existing or exposed, 0
+  fix-introduced; diff checks + consequence readers after rounds 1-2, near-field fixes applied. L2: count mechanism
+  TIERED to "read, not derived" (test owed); two unbacked asides DELETED. L3 citations: 6 re-worded sentences CORRECT,
+  nemec qualifier fixed. **L3 code: OFF-RAMP 1** -- HF's Pauli counts and 1-norms depend on an arbitrary rotation
+  inside degenerate pi/delta pairs; two slow HF guards fail; the reported convention needs a PI decision. Upgrades
+  found (PySCF external validation of every Gaussian rung; a C2v derivation of the water count). Coverage 0/20.
+  **Decisions made under the standing rule:** criteria rows 8/11/16-18 re-frozen; retitle; abstract/conclusion
+  deflations listed above (each toward the body).
+
+- 2026-11-30: **loop run 1, L0: criteria brought up to the paper (PM under the PI's standing rule).** The paper moved
+  after this profile was frozen: SZ (v6.7.13), AM (v6.7.14), the v6.7.15 claim-search DELTA, and FN (v6.21.4-v6.21.5).
+  Row 8 scoped to the cc-pV family; row 11 gains the ANO-R1 clause; rows 16-18 added for SZ, AM and FN. Scope figures
+  re-measured. Each change narrows what may be claimed or adds a check; none loosens a row.
 
 - 2026-11-02: rows 4 and 13-15 **approved by the PI** ("Ok, go for it", on the PM's recommendation to approve them
   as drafted). Row 14's backing gained the scored-step test the same day.

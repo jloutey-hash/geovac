@@ -11,7 +11,7 @@
 \begin{document}
 
 \title{Water at Twenty-Four Functions:\\
-Slater-Type Bases Set on the Free Atom Against cc-pVDZ,\\
+Slater-Type Bases Against cc-pVDZ,\\
 With the Qubit Cost}
 \thanks{Paper 62 in the Geometric Vacuum series}
 
@@ -23,10 +23,11 @@ With the Qubit Cost}
 \begin{abstract}
 \emph{Central result.}  At a fixed basis size of twenty-four functions,
 the size of cc-pVDZ on water, we ask how much of the Gaussian basis's
-correlated energy a one-centre Slater-type design recovers when its
-exponents are set on the free atoms, and what that costs in qubit
-resources.  \textbf{[MEASURED]} A Slater double-zeta-plus-polarization
-basis built by cc-pVDZ's own design rule sits
+correlated energy a one-centre Slater-type design recovers, first with
+its polarization tuned on water and then with its exponents set on the
+free atoms and H$_2$, and what that costs in qubit resources.  \textbf{[MEASURED]}
+A Slater double-zeta-plus-polarization basis on cc-pVDZ's contraction
+pattern, its polarization tuned on water, sits
 $\gvq{p62_dzp_vs_ccpvdz_mha}{40.7}\mHa$ below cc-pVDZ at frozen-core
 CCSD(T), of which $\gvq{p62_dzp_vs_ccpvdz_scf_mha}{28.8}\mHa$ is
 self-consistent field.  \textbf{[MEASURED, pre-registered]} cc-pVDZ is
@@ -34,30 +35,33 @@ built for systematic convergence, not for the lowest energy at its size;
 of three published Gaussian bases of the same size, ANO-R1 is
 $\gvq{p62_anor1_vs_ccpvdz_mha}{23.6}\mHa$ below cc-pVDZ, and the Slater
 DZP's margin over it is $\gvq{p62_dzp_vs_anor1_mha}{17.1}\mHa$.
-\textbf{[MEASURED, negative]} Every exponential
-kit with fixed or shared exponents loses: the hydrogenic $Z/n$ rule by
-$\gvq{p62_hyd_above_ccpvdz_mha}{196}\mHa$, a single Coulomb--Sturmian
+\textbf{[MEASURED, negative]} Each of four kits built
+from the framework's two radial rules, with fixed or shared exponents, loses: the hydrogenic $Z/n$ rule by
+$\gvq{p62_hyd_above_ccpvdz_mha}{196}\mHa$ (more when screened), a single Coulomb--Sturmian
 scale per atom by more than one hartree, and a two-scale Sturmian kit
 by $\gvq{p62_two_scale_above_ccpvdz_mha}{130}\mHa$; the hydrogenic
 loss is the fixed radial node structure, not the decay rate.
 \textbf{[MEASURED, pre-registered]} Releasing the oxygen exponents one
 at a time, every value set by the free oxygen atom's radial Hartree--Fock
-energy with nothing tuned on water, closes that gap: with five oxygen
+energy with nothing tuned on water, closes that gap (the position
+against cc-pVDZ reported, not predicted): with five oxygen
 exponents the water energy lands $\gvq{p62_r5_below_ccpvdz_mha}{3.1}\mHa$
 below cc-pVDZ, and $\gvq{p62_r5h_below_ccpvdz_mha}{7.0}\mHa$ below with
 hydrogen exponents set on H$_2$.  The split of the $2p$ from the $3p$
 exponent carries $\gvq{p62_sl1_ratio}{0.900}$ of the water gain, as it
 carries $0.902$ of the atom's; the water gain is
-$\gvq{p62_sl2_ratio}{0.516}$ of the atom's.  Both were predicted before
-the water energies were computed.  The one non-monotone rung is
+$\gvq{p62_sl2_ratio}{0.516}$ of the atom's.  Both satisfy bounds
+registered before the water energies were computed.  The one non-monotone rung is
 diagnosed: its correlation loss transfers from the atom one to one and is
 mostly a $3d$ exponent the atomic objective never sees, while its
-Hartree--Fock gain is two opposite pieces that cancel on water.
+Hartree--Fock gain, against a registered clause that failed, is two
+opposite pieces that cancel on water.
 \textbf{[MEASURED]} The Jordan--Wigner Pauli count is the same for every
-twenty-four-function basis, $\gvq{h2o_ccpvdz_pauli}{107\,382}$ terms on
-46 frozen-core qubits, because in canonical orbitals without degenerate
-pairs it is fixed by the orbital count and the $C_{2v}$ pattern; across
-this paper's own kits the 1-norm rises with accuracy, from 405 to 706~Ha
+twenty-four-function basis here, $\gvq{h2o_ccpvdz_pauli}{107\,382}$ terms on
+46 frozen-core qubits, which we read (not derived) as a count fixed, in
+canonical orbitals without degenerate pairs, by the orbital count and the
+$C_{2v}$ pattern; across
+the native kits, cc-pVDZ and the Slater DZP the 1-norm rises with accuracy, from 405 to 706~Ha
 (the one-scale Sturmian aside), but not across Gaussian families:\ ANO-R1
 is more accurate than cc-pVDZ at 625~Ha.  \emph{Caps.}  One geometry and one method per molecule;
 the ladder and the native kits are water only.
@@ -85,17 +89,17 @@ $\gvq{p62_fno_pauli_ratio}{0.37}\times$ its Pauli terms and
 $\gvq{p62_fno_lambda_ratio}{0.59}\times$ its 1-norm.  Only the Gaussian
 side was compressed, the natural orbitals come from water's own MP2
 amplitudes, and the counts are in semicanonical orbitals.
-\textbf{[MEASURED, pre-registered]} The same rule on hydrogen fluoride,
+\textbf{[MEASURED, pre-registered]} The same construction on hydrogen fluoride,
 a second molecule, repeats both cc-pV findings: the Slater DZP is
-$\gvq{p62_hf_dzp_vs_ccpvdz_mha}{59.5}\mHa$ below cc-pVDZ at nineteen
-functions with the same Pauli count, and aug-cc-pVDZ is still short at
+$\gvq{p62_hf_dzp_vs_ccpvdz_mha}{59.5}\mHa$ below its re-optimized cc-pVDZ at nineteen
+functions with the same Pauli count in canonical orbitals, and aug-cc-pVDZ is still short at
 $\gvq{p62_hf_aug_pauli_ratio}{9.3}\times$ the terms; the ANO family was
 not run there.
 \textbf{[MEASURED, pre-registered; STOP]} A ring of six hydrogens, with no
-core, does not:\ the Slater DZP is only $3.5$~mHa below cc-pVDZ at thirty
+core, does not:\ the Slater DZP is only $3.5$~mHa below its re-optimized cc-pVDZ at thirty
 functions, and one more Gaussian polarization shell at 48 functions already
-beats it, so \gvc{p62-hring-contrast}{the cc-pV matched-accuracy margin is a property of these two
-molecules, not of exponential functions}.  Nothing here is a
+beats it, so \gvc{p62-hring-contrast}{the cc-pV matched-accuracy margin of water and hydrogen
+fluoride is not a property of exponential functions in general}.  Nothing here is a
 GeoVac lattice structure: the
 bases are tuned exponential functions evaluated through Gaussian fits,
 and the angular sparsity of the one-centre framework does not enter.
@@ -112,16 +116,12 @@ Coulomb--Sturmians with one shared scale per centre
 \cite{avery2006,avery2017}.  Its molecular work has either kept those
 functions and paid for it in accuracy (the composed architecture,
 Paper~17), or left them for prolate-spheroidal and explicitly correlated
-constructions on two centres (Papers~11, 12, 19).  Water is the first
-molecule in the series where the integrals over exponential functions
-on three centres are evaluated to working precision (Paper~59 and the
-shared-centre channels of CHANGELOG v5.20.10), and so the first where
-the question of this paper can be asked cleanly.
+constructions on two centres (Papers~11, 12, 19).
 
 The question is narrow on purpose.  Fix the basis size at twenty-four
 functions, which is what cc-pVDZ \cite{dunning1989} spends on water.
 Fix the geometry and the correlation method.  Then ask three things.
-First, does a Slater-type basis built by cc-pVDZ's own design rule beat
+First, does a Slater-type basis on cc-pVDZ's contraction pattern beat
 cc-pVDZ at that size, and by how much at the mean-field and the
 correlated level separately?  Second, do the exponential functions the
 one-centre framework actually uses, with their fixed or shared
@@ -142,8 +142,8 @@ bases here are tuned Slater-type functions evaluated through Gaussian
 fits, and the angular (Gaunt) sparsity of the one-centre framework
 \cite{paper22} plays no part in any number below; Sec.~\ref{sec:qubit}
 says what the qubit count does and does not depend on.  And it is not a
-claim about the basis-set limit.  Everything is measured at one size,
-one geometry and one method, and the caps are listed in
+claim about the basis-set limit.  Each molecule is measured at one
+geometry and with one method, and the caps are listed in
 Sec.~\ref{sec:limits}.
 
 \section{Solver and validation}
@@ -190,7 +190,8 @@ for hydrogen fluoride, at their geometry \cite{stark2025}, its
 frozen-core CCSD(T) correlation energy is $-0.25610$~Ha (12 Gaussians
 per function; $-0.25607$ at 8), against their heat-bath configuration
 interaction value of $-0.2558$~Ha from a different code, which
-integrates the Slater functions directly on a numerical grid.  Neither number is full configuration interaction,
+evaluates the Slater-function integrals on a numerical grid under the
+resolution-of-the-identity approximation.  Neither number is full configuration interaction,
 so the $0.3$~mHa difference is agreement, not an error bound.  The
 check covers the correlation energy only, since they report no
 mean-field energies.
@@ -216,11 +217,11 @@ a valence-correlation basis, so the frozen-core energy is the fair
 yardstick, and it is the scored quantity throughout.  All-electron
 values are reported alongside where they were computed.
 
-\section{Equal size, equal design rule: Slater DZP against cc-pVDZ}
+\section{Equal size, cc-pVDZ's contraction pattern: Slater DZP against cc-pVDZ}
 \label{sec:dzp}
 
-The fairness rule is cc-pVDZ's own design, with Slater primitives in
-place of Gaussian ones.  cc-pVDZ on oxygen is a general contraction of
+The fairness rule is cc-pVDZ's contraction pattern, with Slater
+primitives in place of Gaussian ones.  cc-pVDZ on oxygen is a general contraction of
 atom-optimized primitives to $[3s2p1d]$, with the contracted functions
 being the atomic $1s$ and $2s$ orbitals plus the most diffuse $s$
 primitive, the atomic $2p$ plus the most diffuse $p$ primitive, and one
@@ -235,15 +236,17 @@ $p$, with atom energy $-74.768205$~Ha.
 \item H: $1s,1s'$ optimized on H$_2$ RHF at $R=1.4$~bohr: $1.212$,
 $0.627$.
 \item Polarization (O $3d$, H $2p$): one exponent each, optimized on
-frozen-core CCSD of water, for both bases alike.  The cc-pVDZ $d$ and
+frozen-core CCSD of water; the headline compares against the standard
+cc-pVDZ, whose $d$ and
 $p$ exponents re-optimized the same way move from $1.185$ to $1.312$ and
 from $0.727$ to $0.605$; the Slater optima are O $3d$ $2.756$ and H
 $2p$ $1.579$.  (A Slater $3d$ is diffuse at a given $\zeta$, with
 $\langle r\rangle=7/2\zeta$, so these look large next to Gaussian
 values.)
 \end{itemize}
-Polarization is the one place where water enters the design, and it
-enters both bases identically.  A negative result fixed the contraction
+Polarization is the one place where water enters the design; the
+second cc-pVDZ row of Table~\ref{tab:dzp} re-optimizes cc-pVDZ's
+polarization the same way.  A negative result fixed the contraction
 rule: an uncontracted $3s2p$ set optimized on the atom spends its
 second $s$ function on the core ($10.03$, $8.33$, $2.32$), leaving the
 valence $s$ single-zeta.  That is why cc-pVDZ uses general contraction,
@@ -282,17 +285,13 @@ Gaussians per function moves every energy by $0.07$~mHa.
 split readable.  The Slater DZP RHF energy is $1.6$~mHa above
 cc-pVTZ's, so it covers about $94\%$ of the DZ-to-TZ mean-field gap.
 Its frozen-core CCSD(T) energy is $50.5$~mHa above cc-pVTZ's, so it
-covers about $45\%$ of the DZ-to-TZ correlated gap.  The reading is the
-expected one: the exponential shape buys the mean-field part, the cusp
-at the nucleus and the exponential tail, while correlation energy is
-bought by the number of correlating functions, which is the same in
-both bases.  That the mean-field advantage of Slater functions exists
-is textbook; what is measured here is its size at equal count under an
-identical design rule, and the fact that the correlated advantage is
+covers about $45\%$ of the DZ-to-TZ correlated gap.  That the mean-field advantage of Slater functions exists
+is textbook; what is measured here is its size at equal count on the
+same contraction pattern, and the fact that the correlated advantage is
 $0.41$ of it.
 
 \paragraph{Against other Gaussian bases of the same size.}  cc-pVDZ is
-the natural comparison for a basis built by its design rule, but it is
+the natural comparison for a basis built on its contraction pattern, but it is
 built so that the DZ, TZ, QZ sequence converges systematically, not to
 give the lowest energy at its size.  Three other published Gaussian
 bases of twenty-four functions on water were therefore scored, with the
@@ -344,7 +343,7 @@ cc-pVDZ that re-optimization is worth $1.2$~mHa (Table~\ref{tab:dzp}).
 
 The $41$~mHa of Sec.~\ref{sec:dzp} could come from the exponential
 shape or from the exponent tuning.  The one-centre framework's radial
-rules fix the exponents, so they separate the two.  Two rules and two
+rules fix or share the exponents, so they test the shape without per-function tuning.  Two rules and two
 remedies were tested, at the same twenty-four functions (shells
 $n\le3$ on O, $n\le2$ on H), the same geometry and the same solver, with
 no exponent or polarization tuned on water in any of them.
@@ -400,12 +399,11 @@ Slater DZP & 24 & -76.0556 & \gvq{p62_dzp_fc}{-76.2817} & 706.3 \\
 \end{table}
 
 \textbf{[MEASURED, negative]} Table~\ref{tab:native} gives the result.
-No kit with fixed or shared exponents reaches cc-pVDZ at twenty-four
-functions.  The bare-$Z$ hydrogenic kit is
+None of these four kits reaches cc-pVDZ at twenty-four functions.  The bare-$Z$ hydrogenic kit is
 $\gvq{p62_hyd_above_ccpvdz_mha}{196}\mHa$ above it and $236$~mHa above
 the Slater DZP.  The one-scale Sturmian kit, at twenty-four functions,
-is worse than STO-3G at seven.  So the $41$~mHa of Sec.~\ref{sec:dzp}
-came from exponent choice, not from the hydrogen-like shape.
+is worse than STO-3G at seven.  So exponential shape with fixed or
+shared exponents, in these four kits, does not give the $41$~mHa of Sec.~\ref{sec:dzp}.
 
 \paragraph{Mechanism, hydrogenic.}  Bare $Z=8$ puts the oxygen $n=2$
 shell at $\zeta=4$, about twice as compact as the tuned valence
@@ -429,8 +427,7 @@ $\zeta=8$ and a valence near $\zeta=2$ at once.  Sturmians pay no
 contraction penalty, since a shared-$k$ set spans the same space as its
 primitives, and the two-scale kit is accordingly the best of the four,
 at $\gvq{p62_two_scale_above_ccpvdz_mha}{130}\mHa$ above cc-pVDZ.
-The remedy the Sturmian literature names is several scales
-\cite{avery2006}; whether two is the cap or merely the first rung is
+Whether two scales is the cap or merely the first rung is
 what Sec.~\ref{sec:ladder} tests.
 
 \paragraph{An observation, not a claim.}  Across the twenty-four
@@ -562,9 +559,7 @@ water-tuned polarization and two hydrogen $s$ exponents, stays
 $\gvq{p62_dzp_below_r5h_mha}{34}\mHa$ below $R5H$.  With the $3d$ also
 set on the atom, by its correlated energy, the gap is $21.7$~mHa
 (Sec.~\ref{sec:r3});\ that is the price of setting everything on the atom
-by these rules.  The lesson of
-Sec.~\ref{sec:native} stands: the case rests on one-centre structure,
-not on better bricks; what moved is that the two-exponent cap, not the
+by these rules.  The two-exponent cap, not the
 Sturmian family, had been the $130$~mHa.
 
 \subsection{The non-monotone rung, diagnosed}
@@ -670,10 +665,10 @@ cc-pVTZ & 114 & 3\,983\,652 & 7\,653.5 & 116 & 4\,281\,643 & 7\,858.6 & -76.3322
 
 \textbf{[MEASURED]}  Table~\ref{tab:qubit}.  Three facts.
 \begin{enumerate}
-\item The Pauli count is identical in every twenty-four-function basis,
-tuned or not, Gaussian or exponential.  It is fixed by the orbital count
-and the $C_{2v}$ pattern of the canonical orbitals, which every basis
-here shares, and not by the radial shape.  Radial shape can move an
+\item The Pauli count in canonical orbitals is identical in every twenty-four-function basis here,
+tuned or not, Gaussian or exponential.  We read it as fixed by the orbital
+count and the $C_{2v}$ pattern of the canonical orbitals, which every basis
+here shares, and not by the radial shape; that reading is not derived.  Radial shape can move an
 energy by a hartree (Table~\ref{tab:native}) without moving a single
 term.
 \item The 1-norm is $\gvq{p62_lambda_ratio_pct}{4.7}\%$ higher for the
@@ -792,15 +787,14 @@ contracted Gaussian basis measured that reaches the Slater DZP costs
 $\gvq{p62_a35_pauli_ratio}{4.7}\times$ the Pauli terms and
 $\gvq{p62_a35_lambda_ratio}{2.3}\times$ the 1-norm, on 68 qubits against
 46.  ANO-R1 at 24 functions falls short, so the ANO crossing lies
-between 24 and 35 functions and the contracted-basis matched-accuracy
-cost is more than
-the equal-size count and at most $4.7$ times it;\ no rung between 24 and
+between 24 and 35 functions and the measured contracted-basis
+matched-accuracy cost is at most $4.7$ times the equal-size count;\ no rung between 24 and
 35 functions was run.  The equal-size result of Table~\ref{tab:qubit}
-is the lower rung of that bracket.
+is the 24-function rung.
 
 \paragraph*{Frozen natural orbitals.}  \textbf{[MEASURED, pre-registered;
-GO]}  An orbital space derived from a larger Gaussian basis needs less
-than that bracket \cite{fn_record}.  Following Ollitrault
+GO]}  One orbital space derived from a larger Gaussian basis, the frozen
+natural orbitals of cc-pVTZ, needs less than the ANO rung \cite{fn_record}.  Following Ollitrault
 \emph{et al.}\ \cite{ollitrault2025}, the virtual space of cc-pVTZ was
 replaced by frozen-core MP2 natural orbitals, truncated by occupation
 and semicanonicalized; the energy is the cc-pVTZ RHF energy plus the
@@ -823,14 +817,8 @@ semicanonical orbitals, and the Pauli count and 1-norm are not
 invariant under rotations within the kept virtuals.  The classical
 cost of the parent calculation is not priced.
 
-Two things the angular sparsity of the one-centre framework
-\cite{paper22} would have added, and does not here.  Multi-centre
-integrals over these bases are dense; no Gaunt zero appears in any
-Hamiltonian of Table~\ref{tab:qubit}, on either side.  And the 1-norm
-observation of Sec.~\ref{sec:native}, that a low 1-norm at equal size
-tracks a worse energy, is the reason the composed library's 1-norm
-figures (Papers~14, 20) are reported at matched qubits with the
-accuracy stated alongside, never as a cost advantage on their own.
+The angular sparsity of the one-centre framework \cite{paper22} plays
+no part in these Hamiltonians.
 
 \subsection{A second molecule: hydrogen fluoride}
 \label{sec:hf}
@@ -874,7 +862,7 @@ gated or scored predictions held.  At equal size the Slater DZP is
 $\gvq{p62_hf_dzp_vs_ccpvdz_mha}{59.5}\mHa$ below the re-optimized
 cc-pVDZ, between water's gap and neon's as predicted, and
 $\gvq{p62_hf_scf_share}{0.69}$ of that is mean-field, as for water
-($0.71$) and neon ($0.70$).  The Pauli count is identical,
+($0.71$) and neon ($0.70$).  The Pauli count in canonical orbitals is identical,
 $\gvq{p62_hf_pauli_fc}{63\,535}$ terms on 36 qubits for both, and here
 the Slater 1-norm is not higher but $0.2\%$ lower.  At matched accuracy
 the pattern repeats: aug-cc-pVDZ at 32 functions is still
@@ -955,9 +943,9 @@ predictions held in both the Slater and the cc-pVDZ space.  Using
 symmetries to remove qubits is standard \cite{bravyi2017tapering};\ that
 local orbitals suit some methods and delocalized ones others is reported
 for hydrogen chains, rings and lattices \cite{stair2020};\ the counts here are new
-only as measurements.  A comparison of the two families on hydrogen rings
-at the Hartree--Fock level, with one function per atom, is
-Ref.~\cite{reinhardt2011}.
+only as measurements.  Symmetry-adapted and symmetry-broken Hartree--Fock solutions of
+hydrogen rings, in a minimal Slater basis and carried to quantum Monte
+Carlo, are compared in Ref.~\cite{reinhardt2011}.
 
 \textbf{[MEASURED, pre-registered; GO]}  A torus of rings has two
 winding labels instead of one \cite{tr_record}.  The molecule is $N$
@@ -1015,27 +1003,29 @@ generally contracted on the cc-pV$X$Z pattern, has precedent in the
 Madrid group's STO valence sets for H to Ne, a single $d$ for B to Ne,
 with all exponents set by minimizing the sum of the atom's
 Hartree--Fock and frozen-core CISD energies and hydrogen's on H$_2$
-\cite{ema2003}, and in the correlation-consistent-style STO
-sets of F\"orster and Visscher \cite{forster2021}, and earlier in the
+\cite{ema2003}, and in the
 correlation-consistent Slater sets of Lesiuk and co-workers for the
-beryllium dimer, who report at FCI and CCSD(T) that they ``have not
+beryllium dimer, who conclude that they ``have not
 found a situation when STOs perform worse than GTOs basis sets of the
-same size'' \cite{lesiuk2015}; that is the qualitative form of the
-equal-size result here, and it is theirs.  The counterpoint is also on
-record: stock Slater sets tuned for density-functional work need about
+same size, at least among those available to us'' \cite{lesiuk2015};
+that is the qualitative form of the equal-size result here, and it is
+theirs.  F\"orster and Visscher's Slater triple- and quadruple-zeta
+sets add polarization functions to existing sets without optimizing
+their exponents \cite{forster2021}.  The counterpoint is also on
+record: stock general-purpose Slater sets (ADF's TZP) need about
 $45\%$ more functions than 6-311G for the same Hartree--Fock precision
-\cite{nemec2010}, which fits this paper's reading that the gain is in
-how the exponents are designed, not in the function family.  The closest
+\cite{nemec2010}.  The closest
 molecular STO-against-cc-pV$X$Z comparison found compares forces, not
 correlated energies \cite{rico2004}.  No quantitative matched-size or
 matched-accuracy table of correlated energies on a polyatomic molecule
 was found, nor the split of the DZ-to-TZ gap into its mean-field and
 correlated parts, nor any qubit-resource comparison between the two
-families.  The statement that the Pauli count is fixed by orbital count
-and symmetry holds for the delocalized canonical orbitals used here; it
-is not a general law, since localized or diagonal bases change the count
-\cite{koridon2021}, and degenerate orbitals make the canonical count depend
-on an arbitrary rotation (Sec.~\ref{sec:hring}).  A qualitative
+families.  The reading that the Pauli count is fixed by orbital count
+and symmetry fits the canonical orbitals of water and hydrogen fluoride
+here; it is not a general law, since orbital rotations change it
+(Sec.~\ref{sec:hring}:\ degenerate orbitals make the canonical count
+depend on an arbitrary rotation, and two labellings of one space differ
+$4.37$-fold), and rotations also change the 1-norm \cite{koridon2021}.  A qualitative
 reading that orbital shape matters little for correlation energy is
 sometimes attributed to Persson and Taylor; the full text could not be
 read and it is not cited as support.  The water complete-basis anchor of
@@ -1068,8 +1058,8 @@ forced.
 \item The Slater functions are Gaussian fits.  The fit is converged at
 the $0.07$~mHa level for the DZP basis and is exponent-independent by
 construction on the ladder, but every number here is for the fitted
-basis.  Three-centre Slater integrals evaluated to working precision exist in the series
-(Paper~59) and were not used for these energies.
+basis.  Paper~59 treats the three-centre $(XY|XZ)$ core over $1s$ functions at a common exponent;
+it was not used for these energies.
 \item The matched-accuracy comparison (Sec.~\ref{sec:matched}) uses
 standard Gaussian bases as published against the Slater DZP as built,
 with its water-optimized polarization; cc-pVDZ's own re-optimized
@@ -1098,26 +1088,28 @@ on the host.
 \item None of this is a GeoVac lattice result, and none of it uses the
 angular sparsity that is the framework's structural asset.  The paper
 measures what tuned exponential functions buy at equal size, and finds
-that the framework's fixed-exponent rules do not buy it.
+that the framework's fixed- or shared-exponent rules do not buy it.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-At twenty-four functions on water, a Slater-type basis built by
-cc-pVDZ's own rule is $41$~mHa lower at frozen-core CCSD(T), mostly at
+At twenty-four functions on water, one geometry and one method, a
+Slater-type basis on cc-pVDZ's contraction pattern with its polarization
+tuned on water is $41$~mHa below cc-pVDZ at frozen-core CCSD(T), mostly at
 the mean-field level, for the same Pauli count in canonical orbitals and five percent more
 1-norm.  Against ANO-R1, the strongest of three other published Gaussian
-bases of the same size, the margin is $17.1$~mHa.  The gain is exponent choice: the one-centre framework's
-fixed-exponent rules, hydrogenic $Z/n$ and single-scale Sturmian, lose
+bases of the same size, the margin is $17.1$~mHa.  Exponential shape with fixed or shared exponents, in the framework's own kits, does not give the $41$~mHa: the one-centre framework's
+rules, hydrogenic $Z/n$ and single-scale Sturmian, lose
 by $0.2$ to more than $1$~Ha at the same size, and the hydrogenic loss is
-the node structure the fixed exponents impose, which screening makes
-worse.  Releasing the oxygen exponents one at a time, each set on the
-free atom, closes that gap: five exponents put water $3$~mHa below
-cc-pVDZ with nothing tuned on the molecule, the $p$ split carries nine
-tenths of the gain on both the atom and the molecule, and the gain
-transfers at about half, all as predicted before the energies were
-computed.  The one rung that went the wrong way is a $3d$ passenger the
+the fixed radial node structure, which screening makes worse, not the
+decay rate.  Releasing the oxygen exponents of the two-scale kit one at a
+time, each set on the free atom, closes its $130$~mHa gap to cc-pVDZ:
+five exponents put water $3$~mHa below
+cc-pVDZ with nothing tuned on the molecule (reported, not predicted),
+and the $p$ split carries nine tenths of the gain on both the atom and
+the molecule and the gain transfers at about half, both satisfying bounds
+registered before the energies were computed.  The one rung that went the wrong way is mostly a $3d$ passenger the
 atomic objective cannot see, plus two mean-field pieces that cancel on
 water and not on the atom.  At matched accuracy the cost depends on the
 Gaussian family.  In the cc-pV family aug-cc-pVDZ at 41 functions is
@@ -1125,13 +1117,13 @@ still $8$~mHa short of the Slater DZP at nine times the Pauli terms, but
 a 35-function truncation of ANO-R2 passes it by $6.2$~mHa at $4.7$ times
 the terms and $2.3$ times the 1-norm, against a registered prediction
 that it would fall short.  For contracted Gaussian bases the measured
-matched-accuracy cost is therefore more than the equal-size count and
-at most $4.7$ times the terms.  Frozen natural orbitals cut from
+matched-accuracy cost is therefore at most $4.7$ times the terms.  Frozen natural orbitals cut from
 cc-pVTZ reach the Slater DZP on 18 active orbitals against 23, at
 $0.37$ times the terms and $0.59$ times the 1-norm;\ only the Gaussian
-side was compressed, from water's own MP2 amplitudes.  Hydrogen fluoride, built by the same rule and registered in
+side was compressed, from water's own MP2 amplitudes, and those counts
+are in semicanonical orbitals.  Hydrogen fluoride, built the same way and registered in
 advance, repeats both the equal-size gap ($59.5$~mHa, mostly mean-field,
-same Pauli count) and the cc-pV matched-accuracy bracket.  A ring of six hydrogens, with no
+same Pauli count in canonical orbitals) and the cc-pV matched-accuracy bracket.  A ring of six hydrogens, with no
 core, does not:\ there the Slater DZP is $3.5$~mHa ahead at equal size and
 one extra Gaussian shell overtakes it, so \gvc{p62-hring-contrast}{the cc-pV matched-accuracy margin is
 not general to exponential functions}.  Setting the $3d$ on the atom's

@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.7] - 2026-11-30
+
+/qa paper_62 loop run 1 (PI-invoked, unseeded) = **OFF-RAMP 1 at L3, no verdict.** Coverage 0/20.
+
+### Run line
+- **L0.** Criteria were brought up to the paper as it now stands, under the PI's standing rule:
+  - Row 8 is scoped to the cc-pV family.
+  - Row 11 gains the ANO-R1 clause.
+  - Rows 16-18 are added for the same-size Gaussian control, the ANO matched-accuracy result and the FNO baseline.
+  - Row 2's Koridon premise is corrected.
+  - All 15 deterministic gates were green.
+- **L0a (one Opus citation reviewer, all 42 bibitems):** 36 CORRECT, 5 OVERSTATED and fixed, 1 UNREADABLE (its attribution deleted). Source notes are in `docs/qa/paper_62.inventory.md`. The highest-risk numbers match their sources: Trenev Table 5 gives 107,382; Stark Table 3 gives -0.2558 Ha.
+- **L0b (three Opus inventory chunks):** 8 OWNER-LARGE families fixed. Each is gate-first, with a C16 entry that fires on the old text and stays silent on the new.
+  - **Design rule.** "cc-pVDZ's own design rule" and "enters both bases identically" now read "on cc-pVDZ's contraction pattern, its polarization tuned on water". The 40.7 is measured against published cc-pVDZ polarization; on an equal footing it is 39.5.
+  - **Retitled** to "Water at Twenty-Four Functions: Slater-Type Bases Against cc-pVDZ, With the Qubit Cost". The water-tuned DZP is not set on the free atom (criterion 3). The bibitems in the group2 and group4 syntheses, the period ladder and the claim matrix are updated, and C11 passes corpus-wide.
+  - "All as predicted" in the conclusion swept in R5's result, which the body reports but did not predict.
+  - "Same/identical Pauli count" lacked "in canonical orbitals" (criterion 2).
+  - "A property of these two molecules" (the H6 contrast) was stronger than the body.
+  - "The 41 mHa came from exponent choice" outran what the native kits show.
+  - "One-centre structure, not better bricks" was removed from the paper and synthesis.
+  - "More than the equal-size count" was an unmeasured lower bound (row 17).
+  - About 45 SMALLs went to debt.
+- **L1:** rounds 4, 1, 0, 0, all pre-existing or exposed, none fix-introduced. C16 gained three entries: "every kit with fixed or shared exponents", the three-centre premise, and "shape buys the mean-field". The exponent-choice entry was widened twice. Diff checks and consequence readers ran after rounds 1-2, and their near-field findings were fixed.
+- **L2:**
+  - The Pauli-count mechanism is TIERED as a reading, not derived; a test is owed.
+  - The unbacked Gaunt-zero census and the "is the reason Papers 14/20 report ... never" sentence are DELETED.
+- **L3 citations:** the six re-worded sentences are CORRECT. The Nemec qualifier is fixed to "general-purpose (ADF's TZP)". A round-2 re-check of that sentence is owed.
+- **L3 code (Opus):** fast suite 35/35. Slow suite 46/48 in about 43 min. Every headline number was re-derived, and 13 of 15 plants fire.
+- **OFF-RAMP 1.** Hydrogen fluoride's Pauli counts and 1-norms are not reproducible, because degenerate π/δ pairs leave the canonical rotation arbitrary and dependent on the BLAS environment. Two slow HF guards fail: aug-cc-pVDZ gives 591,658 terms, registered 591,674. Symmetry-adapted orbitals give 37,391 terms and an aug ratio of 8.78x, against 9.31x.
+- **Upgrades found, not applied:**
+  - PySCF reproduces every published Gaussian rung's fc-CCSD(T) to within 5e-7 Ha, so "no external total energy in these bases exists" is stale.
+  - The water count equality derives from C2v symmetry plus the irrep make-up.
+
+### For the PI
+- **HF orbital convention.** Recommendation: report HF counts and 1-norms in C2v-symmetry-adapted orbitals, which are reproducible, and re-measure. The "same Pauli count" then becomes a measured statement about symmetry-adapted orbitals. The aug ratio moves from 9.3x to about 8.8x; the "about nine times" reading survives.
+- **The two upgrades.** Each needs a backing test before the paper can say it.
+
 ## [v6.27.6] - 2026-11-30
 
 /qa paper_60 loop run 4, second L5: claim-search DELTA #2 = DEFECTS (SMALL only), **RESEARCH-GRADE earned**. FULL not fired. Coverage 2/12.

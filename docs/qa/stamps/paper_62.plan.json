@@ -1,0 +1,27 @@
+{
+ "target": "paper_62",
+ "date": "2026-11-30",
+ "seed": "2026-11-30",
+ "units": [
+  "cite:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex",
+  "code:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Backing",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Conclusion",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Equal size, equal design rule: Slater DZP against cc-pVDZ",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Introduction",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Limitations",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Prior art",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::Solver and validation",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The framework's own exponential kits, negative",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The qubit cost",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The qubit cost / A second molecule: hydrogen fluoride",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The qubit cost / A third system: a ring of six hydrogens",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The qubit cost / Matched accuracy",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The scale ladder: how many oxygen exponents, set on the atom",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The scale ladder: how many oxygen exponents, set on the atom / Design, fixed before any water rung was run",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The scale ladder: how many oxygen exponents, set on the atom / Predictions, as registered",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The scale ladder: how many oxygen exponents, set on the atom / Result",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::The scale ladder: how many oxygen exponents, set on the atom / The non-monotone rung, diagnosed",
+  "prose:papers/group2_quantum_chemistry/paper_62_water_equal_size_slater.tex::front"
+ ]
+}
