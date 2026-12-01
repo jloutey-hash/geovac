@@ -56,11 +56,13 @@ diagnosed: its correlation loss transfers from the atom one to one and is
 mostly a $3d$ exponent the atomic objective never sees, while its
 Hartree--Fock gain, against a registered clause that failed, is two
 opposite pieces that cancel on water.
-\textbf{[MEASURED]} The Jordan--Wigner Pauli count is the same for every
-twenty-four-function basis here, $\gvq{h2o_ccpvdz_pauli}{107\,382}$ terms on
-46 frozen-core qubits, which we read (not derived) as a count fixed, in
-canonical orbitals without degenerate pairs, by the orbital count and the
-$C_{2v}$ pattern; across
+\textbf{[MEASURED]} In canonical orbitals the Jordan--Wigner Pauli count is
+the same for every twenty-four-function basis counted here,
+$\gvq{h2o_ccpvdz_pauli}{107\,382}$ terms on 46 frozen-core qubits (water's
+canonical orbitals have no degenerate pairs).  The $C_{2v}$ selection rule
+explains it for the Gaussian bases:\ the count is set by how many orbitals
+each irreducible representation holds, as a generic model with the same
+labels reproduces exactly, and the four Gaussian bases share that make-up; across
 the native kits, cc-pVDZ and the Slater DZP the 1-norm rises with accuracy, from 405 to 706~Ha
 (the one-scale Sturmian aside), but not across Gaussian families:\ ANO-R1
 is more accurate than cc-pVDZ at 625~Ha.  \emph{Caps.}  One geometry and one method per molecule;
@@ -172,9 +174,7 @@ in Sec.~\ref{sec:dzp}.
 restricted Hartree--Fock, spin-orbital coupled-cluster singles and
 doubles, and the perturbative triples correction
 \cite{purvis1982,raghavachari1989}, with an optional frozen oxygen $1s$.
-It is in \texttt{tests/test\_water\_ccsd.py}.  (An external package was
-not used because none builds on the host; the solver's independence is
-also what makes the checks below meaningful.)  It is validated where
+It is in \texttt{tests/test\_water\_ccsd.py}.  It is validated where
 its answer is known:
 \begin{itemize}
 \item it reproduces the published STO-3G water reference of the
@@ -187,6 +187,15 @@ $10^{-9}$~Ha;
 are computable;
 \item nine planted wrong answers (sign flips, dropped diagrams, a wrong
 denominator) were each caught by the tests;
+\item PySCF \cite{pyscf2020}, an independent integral, SCF and
+coupled-cluster code, reproduces its frozen-core CCSD(T) total energies
+from the same basis files on eight Gaussian bases (cc-pVDZ,
+aug-cc-pVDZ, ANO-R1, pcseg-1, def2-SVP and the 35-function ANO-R2
+truncation on water;\ cc-pVDZ and aug-cc-pVDZ on hydrogen fluoride)
+within $5\times10^{-7}$~Ha; the test allows $2\times10^{-6}$
+(\texttt{tests/test\_paper62\_external\_pyscf.py}).  The cc-pVTZ and
+cc-pVDZ+TZpol rungs are not covered, nor are the Slater bases, which
+this solver's own Gaussian-fit builder makes;
 \item in the 34-function Slater triple-zeta set of Stark \emph{et al.}\
 for hydrogen fluoride, at their geometry \cite{stark2025}, its
 frozen-core CCSD(T) correlation energy is $-0.25610$~Ha (12 Gaussians
@@ -668,9 +677,18 @@ cc-pVTZ & 114 & 3\,983\,652 & 7\,653.5 & 116 & 4\,281\,643 & 7\,858.6 & -76.3322
 \textbf{[MEASURED]}  Table~\ref{tab:qubit}.  Three facts.
 \begin{enumerate}
 \item The Pauli count in canonical orbitals is identical in every twenty-four-function basis here,
-tuned or not, Gaussian or exponential.  We read it as fixed by the orbital
-count and the $C_{2v}$ pattern of the canonical orbitals, which every basis
-here shares, and not by the radial shape; that reading is not derived.  Radial shape can move an
+tuned or not, Gaussian or exponential.  The $C_{2v}$ selection rule sets
+it:\ $h_{pq}$ vanishes unless orbitals $p$ and $q$ share an irreducible
+representation, and $(pq|rs)$ unless the product of the four is totally
+symmetric.  Random integrals placed by that rule, with the actual
+orbitals' labels, give exactly $107\,382$, so no further term vanishes,
+and the count depends only on how many orbitals each representation
+holds.  The four Gaussian bases (cc-pVDZ, ANO-R1, pcseg-1, def2-SVP)
+hold the same number in each;\ the Slater kits share their
+$[3s2p1d/2s1p]$ shell pattern but were not labelled.  A rotation within
+each representation leaves the count;\ one that mixes two changes it
+(\texttt{tests/test\_paper62\_count\_symmetry.py}:\ generic model on
+cc-pVDZ and ANO-R1, rotations on cc-pVDZ).  Radial shape can move an
 energy by a hartree (Table~\ref{tab:native}) without moving a single
 term.
 \item The 1-norm is $\gvq{p62_lambda_ratio_pct}{4.7}\%$ higher for the
@@ -1032,9 +1050,10 @@ correlated energies \cite{rico2004}.  No quantitative matched-size or
 matched-accuracy table of correlated energies on a polyatomic molecule
 was found, nor the split of the DZ-to-TZ gap into its mean-field and
 correlated parts, nor any qubit-resource comparison between the two
-families.  The reading that the Pauli count is fixed by orbital count
-and symmetry fits water's canonical orbitals and hydrogen fluoride's
-symmetry-adapted ones here; it is not a general law, since orbital rotations change it
+families.  That the Pauli count is fixed by the symmetry make-up is
+shown for water's canonical orbitals and fits hydrogen fluoride's
+symmetry-adapted ones; it is not a general law for other orbitals,
+since orbital rotations change it
 (Sec.~\ref{sec:hring}:\ degenerate orbitals make the canonical count
 depend on an arbitrary rotation, and two labellings of one space differ
 $4.37$-fold), and rotations also change the 1-norm \cite{koridon2021}.  A qualitative
@@ -1091,12 +1110,11 @@ correlated calculations'' while the $s,p$ functions ``can be taken from
 atomic Hartree--Fock calculations'' \cite{dunning1989}; a ladder built that
 way is a different ladder;\ it was registered separately and run
 (Sec.~\ref{sec:r3}).
-\item The solver is the project's own.  It is validated against an
-external reference on STO-3G water and against exact limits.  The one
-larger-basis external check is of the correlation energy alone, on
-hydrogen fluoride in another group's Slater basis
-(Sec.~\ref{sec:solver}); no external total energy in these bases exists
-on the host.
+\item The solver is the project's own.  An independent code reproduces
+its total energies on eight Gaussian bases, not on the cc-pVTZ or
+cc-pVDZ+TZpol rungs, and not on the Slater bases, whose one external
+check is of the correlation energy alone, on hydrogen fluoride in
+another group's Slater basis (Sec.~\ref{sec:solver}).
 \item None of this is a GeoVac lattice result, and none of it uses the
 angular sparsity that is the framework's structural asset.  The paper
 measures what tuned exponential functions buy at equal size, and finds
@@ -1148,7 +1166,10 @@ ANO-R1, and nothing here is a property of the lattice.
 \section*{Backing}
 
 Solver, validation tests, the radial atom, the kit builders and the
-Pauli counter: \texttt{tests/test\_water\_ccsd.py}.  The ladder's guard,
+Pauli counter: \texttt{tests/test\_water\_ccsd.py}.  The external
+PySCF check: \texttt{tests/test\_paper62\_external\_pyscf.py}.  The
+symmetry account of the Pauli count:
+\texttt{tests/test\_paper62\_count\_symmetry.py}.  The ladder's guard,
 \texttt{tests/test\_paper62\_scale\_ladder.py}, recomputes the
 free-atom objective at the stored exponents and checks that each rung's
 exponents are a stationary minimum of it, derives the SL1 and SL2
@@ -1215,6 +1236,10 @@ Cartesian Gaussian functions,'' J.\ Comput.\ Phys.\ \textbf{26}, 218 (1978).
 \bibitem{stewart1970}
 R.~F.~Stewart, ``Small Gaussian expansions of Slater-type orbitals,''
 J.\ Chem.\ Phys.\ \textbf{52}, 431 (1970).
+
+\bibitem{pyscf2020}
+Q.~Sun \emph{et al.}, ``Recent developments in the PySCF program package,''
+J.\ Chem.\ Phys.\ \textbf{153}, 024109 (2020).
 
 \bibitem{purvis1982}
 G.~D.~Purvis III and R.~J.~Bartlett, ``A full coupled-cluster singles and

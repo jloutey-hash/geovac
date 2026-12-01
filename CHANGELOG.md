@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.10] - 2026-12-01
+
+Paper 62 owed items worked (PI-directed, after /qa paper_62 run 1). Two backing tests built first, each fire-tested, then the paper statements they back were strengthened and scoped to what the tests cover. A diff check of the edits found four overreaches, all fixed before commit.
+
+### Added
+- `tests/test_paper62_external_pyscf.py` (8 cases, about 7 s, default suite). PySCF 2.15.1 runs frozen-core CCSD(T) from the same stored basis files at the paper's geometries. It reproduces the registered totals on water cc-pVDZ, aug-cc-pVDZ, ANO-R1, pcseg-1, def2-SVP and ANO-R2[35], and on HF cc-pVDZ and aug-cc-pVDZ, with max |difference| 4.7e-7 Ha (tolerance 2e-6). Fire-tested 5/5: a literal moved 5e-6, all-electron, cartesian d, a different ANO truncation, an HF literal.
+- `tests/test_paper62_count_symmetry.py` (4 cases, slow, about 2 min).
+  - Water irreps are read from the sigma_xz and sigma_yz characters; sigma_yz is built as a permutation of the hydrogen centres.
+  - cc-pVDZ, ANO-R1, pcseg-1 and def2-SVP have the same number of orbitals in each irrep.
+  - Random integrals placed by the abelian C2v selection rule, with the actual labels, give exactly 107,382 on cc-pVDZ and ANO-R1 (two seeds). Allowing every integral does not.
+  - A within-irrep rotation keeps the count; a rotation mixing two irreps raises it.
+  - Fire-tested 3/3: selection rule dropped, wrong product, one reflection only.
+- Paper 62 bibitem `pyscf2020` (Sun et al., JCP 153, 024109; citation check CORRECT).
+
+### Changed
+- Paper 62 sec:solver now has a PySCF bullet, scoped to the eight bases, with cc-pVTZ, cc-pVDZ+TZpol and the Slater bases not covered. The stale "none builds on the host" is removed.
+- Paper 62 limitations: "no external total energy in these bases exists on the host" is replaced by the scoped statement.
+- Paper 62 abstract, sec:qubit item 1 and prior art: the Pauli-count mechanism is upgraded from "read (not derived)" to the C2v selection-rule account. It is scoped to the Gaussian bases. The Slater kits share the [3s2p1d/2s1p] shell pattern but were not labelled. For HF the account "fits"; it is shown only for water.
+- Paper 62 Backing section names both new tests.
+- Paper 14's restatement follows the owner ("traces, for its Gaussian bases, to the C2v selection rule").
+- `docs/claim_test_matrix.md`: two new rows. `docs/qa/paper_62.debt.md`: the upgrade candidates are marked applied.
+- Avery outreach draft (uncommitted, PI-only to send): the LiH/H2 cost sentences are reworded to Paper 60 as of v6.27.6.
+  - LiH: about 2.2x, flat, depends on the cost model.
+  - H2: Avery's form is cheaper per estimate at every n_orb (21-28x at ten orbitals), the outer energy search is unpriced, and the CI is up to 8 mHa lower from seven orbitals.
+  - The retired "50 to 64 times" and the configuration-count reason are removed.
+
 ## [v6.27.9] - 2026-12-01
 
 /qa paper_62 loop run 1, L5: claim-search DELTA #1 = DEFECTS (surface only), **RESEARCH-GRADE earned**. FULL not fired, because the SMALL debt rules out PASS. Coverage 0/20.

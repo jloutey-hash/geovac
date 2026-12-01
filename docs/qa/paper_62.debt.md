@@ -141,7 +141,7 @@ orbitals 37,391 terms, lambda 422.1 (aug 328,394, ratio 8.78x vs 9.31x generic).
 Pauli count" and "0.2% lower", the abstract and conclusion HF clauses, synthesis, INDEX, criterion row 9. Needs a PI
 choice of orbital convention (symmetry-adapted vs a pinned rotation) and a re-measurement.
 
-**Upgrade candidates (not applied; strengthenings need a backing test first):** (1) PySCF 2.15.1 fc-CCSD(T) reproduces
+**Upgrade candidates -- APPLIED v6.27.10 (2026-12-01), each with its backing test built first and fire-tested: (1) `tests/test_paper62_external_pyscf.py` (8 rungs, 5/5 plants fired), sec:solver + limitations restated, scoped to eight Gaussian bases (not cc-pVTZ, TZpol, Slater); (2) `tests/test_paper62_count_symmetry.py` (3/3 plants fired), the count 'read (not derived)' replaced by the C2v selection-rule account, scoped to the four labelled Gaussian bases (Slater kits share the shell pattern, not labelled). Original note:** (1) PySCF 2.15.1 fc-CCSD(T) reproduces
 the registered energies on every published Gaussian basis (water cc-pVDZ, aug, ANO-R1, pcseg-1, def2-SVP, ANO-R2[35];
 HF cc-pVDZ, aug) to <= 5e-7 Ha, so sec:solver's "none builds on the host" and sec:limits' "validated against an
 external reference on STO-3G water ... no external total energy in these bases exists on the host" are stale; (2) the
