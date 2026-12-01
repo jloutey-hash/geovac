@@ -1561,7 +1561,7 @@ MEASURED = {
         value=-76.241025, convention="total energy, Ha, water fc-CCSD(T), cc-pVDZ (24 fns)",
         provenance="MEASURED 2026-10-11 (CHANGELOG v5.20.11), own solver, Basis Set Exchange cc-pVDZ"),
     "p62_dzp_fc": dict(
-        value=-76.281739, convention="total energy, Ha, water fc-CCSD(T), Slater DZP by cc-pVDZ's design rule, 12 Gaussians/fn",
+        value=-76.281739, convention="total energy, Ha, water fc-CCSD(T), Slater DZP on cc-pVDZ's contraction pattern, polarization tuned on water, 12 Gaussians/fn",
         provenance="MEASURED 2026-10-11 (CHANGELOG v5.20.11); 16-Gaussian check -76.281811"),
     "p62_dzp_rhf": dict(
         value=-76.055573, convention="total energy, Ha, water RHF, Slater DZP",

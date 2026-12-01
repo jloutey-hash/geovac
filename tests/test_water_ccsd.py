@@ -426,7 +426,7 @@ def atom_average_energy(S, h, g, blocks, open_blocks, q_open, tol=1e-10, maxit=5
     return E_frac - 0.5 * (f * f - fp) * (4 * J.sum() - 2 * K.sum())
 
 
-# --- general-contraction Slater DZP (cc-pVDZ's design rule, Slater primitives) ---
+# --- general-contraction Slater DZP (cc-pVDZ's contraction pattern, Slater primitives) ---
 # O primitives: s = two n=1 + two n=2 STOs, p = three n=2 STOs, exponents from the
 # O-atom average-of-configuration energy.  Contracted to [3s2p] exactly as cc-pVDZ
 # is: s = {atomic 1s, atomic 2s, most diffuse s primitive}, p = {atomic 2p, most

@@ -170,3 +170,23 @@ the citation round-2 re-check of that sentence is owed; lesiuk2015 bibitem title
   (3.6e-3) on cc-pVDZ. Fixed as a guard step: cc-pVDZ* count and 1-norm now asserted (fire-tested).
 - Prose follow-up NIT: the abstract's 8.8x sits under the block tag [MEASURED, pre-registered] although HS6 reported
   it and SA4's band was set around a known value (the body says so).
+
+### Loop run 1, L5 claim-search DELTA #1 (2026-12-01): 0 OWNER-LARGE; SMALL / NIT
+- Owner SMALL: l.941-942 "Water has no degenerate orbitals, which is why its canonical counts matched" (a cause stated
+  for a reading; "reproducible" is what follows; two reviewers flagged, graded SMALL); abstract l.59-63 "every
+  twenty-four-function basis here" (no count was measured for the ladder rungs; "counted here") and the convention
+  sits on the reading clause, not the finding (the water matched-accuracy ratios carry no convention); SL-3d paragraph
+  l.630-632 does not say the reported clause SL3d-H MISSED on R5d and R5Hd; abstract HF clause lacks "frozen natural
+  orbitals were not run there"; abstract l.44-46 "closes that gap" (the conclusion now says the two-scale kit's 130);
+  Backing section l.1148-1193 stale (HF guard recomputes cc-pVDZ* too and has the scramble test; DZP target recomputed
+  by test_paper62_dzp_headline; several guards and records SA / SL-3d unlisted; chronicle stops at v5.22.2); l.732
+  "The lower bound needs no interpolation" (cc-pV scope only from context); tab:samesize and tab:native captions lack
+  "in canonical orbitals". NITs: l.25-26 framing "how much ... the Slater design recovers"; l.583 "a wash of -0.12"
+  sign.
+- Surface NIT: claim_test_matrix.md l.414, l.962 (no orbital convention), l.958 "rests on: Paper 62's design rule",
+  l.959 crossing without "in the cc-pV family"; INDEX "matched-accuracy margin is not general" without cc-pV; synthesis
+  l.987 the same and l.978/period_ladder l.700 FNO without "semicanonical"; period_ladder l.689 "The one
+  matched-accuracy comparison" (Paper 60 now has one, not against Gaussians); test_paper62_ano_matched_accuracy.py
+  l.164-168 "the cheapest Gaussian basis" without "contracted" and "ceiling" for the retired 9.2x;
+  docs/qa/stamps/paper_62.plan.json key still names the old sec:dzp title (stamp hygiene). Coverage gap: no matrix
+  row backs the hydrogenic-loss mechanism (atom energies -74.557 / -74.420 / -74.757).

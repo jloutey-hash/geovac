@@ -1,6 +1,7 @@
 # Paper 62 (Water at Equal Size: Slater versus Gaussian) — `/qa` profile
 
-> **STATUS: NOT CERTIFIED.** Loop run 1 (2026-11-30, v6.27.7) = OFF-RAMP 1 at L3 (HF Pauli counts not reproducible). No FULL run. One claim-search DELTA (v6.7.15, 2026-11-11) = DEFECTS, remediated.
+> **STATUS (2026-12-01, v6.27.9): RESEARCH-GRADE earned** -- loop run 1 = claim-search DELTA #1 DEFECTS (surface
+> only): 0 OWNER-LARGE; 4 SURFACE-LARGE fixed and converted (C16). Not PASS (no FULL run; SMALL debt). Coverage 0/20. One claim-search DELTA (v6.7.15, 2026-11-11) = DEFECTS, remediated.
 > Loop run 1 started 2026-11-30 (v6.27.6+); rows 8, 11 and 16-18 re-frozen at its L0 (PM under the PI's standing rule).
 
 > **Pre-registered 2026-11-01, before any review** (PI-delegated: "you can do the paper 62 dod"). Drafted by the
@@ -104,6 +105,19 @@ claim holds in canonical orbitals. A run PASSes this criterion only if all four 
 6. **One geometry, one method per molecule.** Every summary keeps this cap.
 
 ## Change log
+
+- 2026-12-01 — **loop run 1, L5 (v6.27.9) = claim-search DELTA #1 DEFECTS (surface only), RESEARCH-GRADE earned.**
+  Four fresh reviewers: owner full read (0 OWNER-LARGE; every number recomputed; SMALLs to debt), claim searches on
+  the DZP description, the Pauli-count convention, and the matched-accuracy / native-kit families. SURFACE-LARGE (4),
+  each fixed and converted: Paper 14 l.1280 restated the count reading as fact ("does not depend on the radial shape
+  at all") -> owner wording, C16 p62-count-shape-independent-p14; the website Paper 62 page and paper index were stale
+  (old title, "own design rule", 9.3x, uncanonical HF count, "these two molecules") -> re-rendered from the current
+  tex with the site generator's own functions (manifest read-only), and every p62 C16 entry now scans
+  viz/public/papers/*.html; the numeric-registry convention for p62_dzp_fc and a test_water_ccsd.py comment said
+  "cc-pVDZ's design rule" -> fixed, p62-own-design-rule widened (no "own" needed) and scans the test file; the C25
+  p62-matched-accuracy-ceiling statement still said "more than the equal-size count" -> fixed. README l.9 now says
+  "the cheapest contracted Gaussian basis measured". Gates green: C16 group2 and group4, C25 + selftest, C21 group2
+  and group4, C11, C14, C19; Paper 14 compiles. FULL not fired (SMALL debt rules out PASS).
 
 - 2026-12-01 — **loop run 1 resumed (v6.27.8): off-ramp 1 resolved under the PI's delegation ("use your best
   judgment"); L3 and prose follow-up CLEAN; checkpointed before L5.** Record SA (registered 55909f27 before the

@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.9] - 2026-12-01
+
+/qa paper_62 loop run 1, L5: claim-search DELTA #1 = DEFECTS (surface only), **RESEARCH-GRADE earned**. FULL not fired, because the SMALL debt rules out PASS. Coverage 0/20.
+
+### Run line
+- **Reviewers.** Four fresh: one owner full read and three claim-family searches (the DZP description and title; the Pauli-count convention; matched-accuracy cost and the native kits).
+- **Owner: 0 LARGE.** Every quantitative clause was recomputed from the tables and records. The SMALLs went to `docs/qa/paper_62.debt.md`.
+- **SURFACE-LARGE (4), each fixed and converted to C16:**
+  - **Paper 14 l.1280** stated Paper 62's count reading as fact: "the Pauli count ... does not depend on the radial shape at all, so the counts below are a property of the composed block structure". Now copies the owner: a reading, not derived, in canonical orbitals. New C16 entry `p62-count-shape-independent-p14`.
+  - **The website Paper 62 page and paper index were stale.** They carried the old title, "own design rule", 9.3x, an HF count with no convention, and "these two molecules". Both were re-rendered from the current tex with `debug/build_paper_pages.py`'s own functions; the Zenodo manifest was read, not written. Every p62 C16 entry now scans `viz/public/papers/*.html`.
+  - **"cc-pVDZ's design rule"** survived in the `p62_dzp_fc` registry convention and in a `test_water_ccsd.py` comment. Both are fixed. `p62-own-design-rule` is widened (no "own" needed) and now scans the test file.
+  - **The C25 `p62-matched-accuracy-ceiling` statement** still said "more than the equal-size count". Fixed.
+- **README l.9** now reads "the cheapest contracted Gaussian basis measured ... at most 4.7 times".
+- **Discrimination.** All seven touched entries fire on the HEAD text and are silent on the fixed text.
+- **Gates green:** C16 for group2 and group4 (548 entries), C25 with its selftest, C21 for group2 and group4, C11, C14, C19. Paper 14 compiles.
+
+### Run 1 totals (v6.27.7-v6.27.9)
+- **L0b:** 8 owner families fixed; the paper retitled.
+- **L1:** rounds 4, 1, 0, 0.
+- **Record SA:** HF restated in symmetry-adapted orbitals.
+- **Gate entries:** 13 new C16 entries, plus widenings.
+- **Cost:** about 5M subagent tokens (summed from the agent reports).
+
 ## [v6.27.8] - 2026-12-01
 
 /qa paper_62 loop run 1, resumed: off-ramp 1 resolved under the PI's delegation ("use your best judgment"). L3 and the prose follow-up are clean; checkpointed before L5. Coverage 0/20.
