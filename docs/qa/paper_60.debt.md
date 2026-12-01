@@ -632,3 +632,19 @@ wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
   l.1822 "standard CI lower from seven orbitals" drop the 0.2 mHa exception; conclusion l.1864-1870 "Established" /
   "bounds it flat" for water's A_1 against the abstract's [MEASURED on water], bounded at 44 to N = 192 (run 3 debt
   family).
+
+### Loop run 4, second L5 (2026-11-30) SMALL / NIT
+- Owner: the H2 step counts (three steps at n_orb = 2-4; 22-28 at ten; abstract and Caps) are zero-padding figures;
+  under mean padding n_orb = 4 needs four and ten needs 22-29 (milder on Avery's form; say "with zero padding").
+- LiH cost paragraph does not disclose the missed pre-registered range (record P3: r_P at n_orb = 6 in [3, 15],
+  actual 2.19) or P4, while the H2 paragraph discloses its own miss.
+- Avery map l.264-267 and l.342, INDEX row: H2 restatements drop "complete basis open" (NIT; map l.341 LiH drops one
+  geometry/one basis/sigma, SMALL since that sentence names no owner).
+- Paper 60 l.1670 "(below) costs less at matched accuracy" without caps (NIT, names its owner; not seen by the C25
+  mention regex); conclusion LiH lacks "stated, not compiled" (criterion 30 lists the cost-model scope).
+- docs/one_norm_conventions.md does not list the zero-padded Pauli 1-norm of the secular matrix (kind 2) or the
+  retirement of the entrywise-|T|-vs-lambda_H comparison.
+- geovac/avery_lih_cost.score() applies the L3 rule ("all r > 1 and not falls"), which on the Pauli r sequence
+  would return MIXED; the live verdict is the 2026-11-30 record's rule. One docstring line owed.
+- Code: H2 stored scores for most (setup, n_orb) points are sha-pinned, not rebuilt (live: P at n_orb = 2, and 10
+  under --slow); the n_orb = 5 boundary check is a minimum over setups (tight at 1/3, as the paper needs).

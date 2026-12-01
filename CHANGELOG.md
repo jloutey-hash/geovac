@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.6] - 2026-11-30
+
+/qa paper_60 loop run 4, second L5: claim-search DELTA #2 = DEFECTS (SMALL only), **RESEARCH-GRADE earned**. FULL not fired. Coverage 2/12.
+
+### Run line
+- **Second L5** (fresh reviewers):
+  - **Owner read in full:** 0 OWNER-LARGE. One new SMALL: the H2 step counts are zero-padding figures; mean padding is milder on Avery's form.
+  - **H2 claim search:** 14 FAITHFUL. 1 STALE in the done file's dated run-3 status block, marked superseded. 3 NIT drops of the complete-basis cap.
+  - **LiH claim search:** 13 FAITHFUL; 4 UNSCOPED SMALL/NIT. Also: the paper does not disclose the missed pre-registered LiH range P3.
+  - **Code re-check after the guard fix:** 0 LARGE, 6 SMALL; every planted wrong answer fires. One SMALL was a reviewer error (the paper does cite `test_avery_lih_l3.py`; LaTeX underscores defeated its grep).
+- **Gates:** green. C16 535 entries; C25 51 claims plus selftest; C19; C21; Paper 60 and the Avery map compile.
+- **RESEARCH-GRADE basis.** Every dispatched dimension was exercised. 0 OWNER-LARGE. Every SURFACE-LARGE of the run was fixed and converted (C16 `p60-h2-gap-larger-counts`, widened `p60-avery-lih-entrywise-50-64` and `p60-h2-crossing-entrywise`; C25 `p60-avery-h2-cheaper-per-estimate` and the tightened `p60-avery-lih-standard-cheaper`).
+- **FULL not fired.** The logged SMALL debt rules out PASS (precedent v6.17.0, v6.27.1).
+- **Run 4 cost.** About 3.6M subagent tokens (summed from the agent reports) across L0b, L1 x3, L3, prose follow-up, two L5 passes and the diff checks; under the 20M prediction of v6.27.0.
+- **SMALL debt** added to `docs/qa/paper_60.debt.md`. Notable items:
+  - "at matched accuracy" never states its 20 mHa tolerance in the summaries;
+  - n_orb = 2 is an unmatched-accuracy point;
+  - the LiH P3 miss is undisclosed;
+  - `avery_lih_cost.score()` applies the retired L3 rule.
+
 ## [v6.27.5] - 2026-11-30
 
 /qa paper_60 loop run 4, continued: L5 claim-search DELTA #1 = DEFECTS (1 OWNER-LARGE, fix-introduced), fixed; return to L1 0, 0 = CLEAN. Second L5 next. Coverage 2/12.

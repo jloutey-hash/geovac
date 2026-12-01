@@ -13,6 +13,11 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
+> **STATUS (2026-11-30, v6.27.6): /qa loop run 4 = claim-search DELTA #2 DEFECTS (SMALL only), RESEARCH-GRADE
+> earned.** 0 OWNER-LARGE and 0 SURFACE-LARGE at the second L5; every gate green incl. C25; the first L5's 1
+> OWNER-LARGE + 3 SURFACE-LARGE fixed and converted (C16 x3, C25 x2). FULL certifying run not fired (known SMALL debt
+> rules out PASS). Coverage 2/12 (no units stamped this run). SMALL debt: `docs/qa/paper_60.debt.md`.
+
 > **UPDATE (2026-11-30, after run 3): the off-ramp-1 item is settled.** PI approved the symmetric re-measurement;
 > record `docs/predictions/2026-11-30_avery_symmetric_cost.md` (registered 609412bc before computing) scored LiH
 > STANDARD-CHEAPER at r = 2.19-2.28 (flat; not encoding-independent) and H2 AVERY-CHEAPER at every n_orb (per
@@ -24,7 +29,8 @@
 > RESEARCH-GRADE below does not cover the Avery molecular-Sturmian H2/LiH material added since (v6.19.1-v6.21.3),
 > and the L3 code review found its cost comparison asymmetric: lambda_T is the entrywise sum |T_ij| (sparse-access
 > model) while lambda_H is the Pauli LCU 1-norm. On H2 a Pauli normalization of T moves the crossing from
-> n_orb 7-9 to about 3-4 (PM-verified, setup P); on LiH any block-encoding normalization is >= ||T|| = p, so
+> n_orb 7-9 to about 3-4 (PM-verified, setup P; [superseded by record 2026-11-30_avery_symmetric_cost: with the
+> zero-padded Pauli 1-norm there is no crossing, r < 1 at every n_orb]); on LiH any block-encoding normalization is >= ||T|| = p, so
 > r >= p^2/lambda_H = 0.75 at n_orb = 6, and "50-64x" (items 30-31) is not established. Settling it needs the LiH
 > T rebuilt (~2 h) and a symmetric cost model: PI decision. Coverage of the run: L0 15/15; L0a 0 WRONG;
 > L0b 1 OWNER-LARGE fixed (C16 p60-h2-crossing-no-energy-gap); L1 round 1 = 0 (clean under one-zero).
@@ -825,6 +831,13 @@ n_orb^2.2) that must NOT be flagged. Tiered agents (code + citation = Sonnet) ge
 each. Answer key → `debug/qa/paper_60_seed_key.json`.
 
 ## Change log
+- 2026-11-30 — **/qa loop run 4, second L5 (v6.27.6) = claim-search DELTA #2 DEFECTS (SMALL only), RESEARCH-GRADE
+  earned.** Fresh reviewers: owner read in full (0 OWNER-LARGE; 1 new SMALL: step counts are zero-padding figures),
+  H2 claim search (14 FAITHFUL; 1 STALE in this file's dated run-3 status block, marked superseded; 3 NIT drops of the
+  complete-basis cap), LiH claim search (13 FAITHFUL; 4 UNSCOPED SMALL/NIT; the paper does not disclose the missed
+  pre-registered LiH range P3), code re-check after the guard fix (0 LARGE; 6 SMALL; every plant fires). Gates green
+  (C16 535 entries, C25 51 claims + selftest, C19, C21; Paper 60 and the Avery map compile). FULL not fired: SMALL
+  debt rules out PASS (precedent v6.17.0, v6.27.1). Coverage 2/12.
 - 2026-11-30 — **/qa loop run 4, continued (v6.27.5) = L5 DELTA #1 DEFECTS, fixed; return to L1 0, 0 = CLEAN.** L5:
   owner full read + two claim-family searches + code. 1 OWNER-LARGE fix-introduced (conclusion H2 gap "at the larger
   orbital counts" dropped R = 2.0 from three; C16 p60-h2-gap-larger-counts); 3 SURFACE-LARGE (claim matrix "r = 50-64"
