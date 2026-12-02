@@ -5,7 +5,11 @@
 > Paper-8 scope, deltas and watch-notes. The group2 branch-defining criterion is inherited from
 > [`group2.done.md`](group2.done.md) and restated below for this paper.
 
-> **STATUS (2026-12-01, v6.27.11): loop run 1 = OFF-RAMP 1 after L1 round 1, no verdict.** Eq. sw_exact's prefactor
+> **RETIRED 2026-12-02 (v6.27.12, PI-approved): Paper 8 archived and merged into Paper 60; this target is closed.**
+> The off-ramp-1 item (Eq. sw_exact / thm:failure) is moot: neither is carried. Surviving claims are certified with
+> Paper 60 (`docs/qa/paper_60.done.md`).
+>
+> *(superseded)* **STATUS (2026-12-01, v6.27.11): loop run 1 = OFF-RAMP 1 after L1 round 1, no verdict.** Eq. sw_exact's prefactor
 > -Z_B/p0 has the dimension of a length, and thm:failure's LiH number rests on it; held for the PI (see the change
 > log and `docs/qa/paper_8.debt.md`). L0a + L0b + round-1 owner fixes applied and diff-checked. Coverage 0/46.
 >
@@ -200,3 +204,5 @@ M ~ 5 controls from the headlines above. Answer key -> `debug/qa/paper_8_seed_ke
   diagonal-vs-binding, Eq. sw_exact units), all fixed except the last two (held). Diff check + consequence reader:
   1 OVERSTATES + 4 BREAKS-NEIGHBOUR + 14 consequence candidates, fixed; capped re-check 0 (1 NIT fixed). Off-ramp 1:
   Eq. sw_exact / thm:failure is mathematics; recommendation to the PI in CHANGELOG v6.27.11.
+- 2026-12-02 -- **RETIRED (v6.27.12, PI-approved).** Archived to `papers/archive/`; guardrail theorem (scoped), He
+  Sturmian CI table + 1-norm inflation, LiH weights + H2+ check carried to Paper 60; citers repointed.

@@ -13,6 +13,11 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
+> **Changed since the RESEARCH-GRADE stamp (2026-12-02, v6.27.12): material merged from the archived Paper 8**
+> -- `sec:dmatrix_model` (the single-n D-matrix guardrail), `sec:he_ci` (He Sturmian CI table, ERI counts, 1-norm
+> inflation) and the LiH weights / H2+ check in the many-electron LiH paragraph. Backing: tests/test_paper8_*.py.
+> Not yet reviewed by /qa; the next paper_60 run reads these units.
+>
 > **STATUS (2026-11-30, v6.27.6): /qa loop run 4 = claim-search DELTA #2 DEFECTS (SMALL only), RESEARCH-GRADE
 > earned.** 0 OWNER-LARGE and 0 SURFACE-LARGE at the second L5; every gate green incl. C25; the first L5's 1
 > OWNER-LARGE + 3 SURFACE-LARGE fixed and converted (C16 x3, C25 x2). FULL certifying run not fired (known SMALL debt

@@ -30,9 +30,8 @@ The Abelian Residue of Multi-Center Bonding}
 The \textsc{GeoVac} program builds molecular Hamiltonians from
 atom-centered hydrogenic blocks (screened $Z_{\mathrm{eff}}$ per block,
 \emph{not} shared-$p_{0}$ Coulomb--Sturmian --- a design choice, \emph{not} a
-theorem:\ Papers~8--9 establish $R$-independence only under the imposed
-single-$n$ $D$-matrix premise (Paper~8, Remark ``Scope:\ the overlap premise is
-imposed, not generic''), and the
+theorem:\ the $D$-matrix guardrail of Paper~60 establishes $R$-independence
+only under the imposed single-$n$ $D$-matrix premise, and the
 genuine cross-$n$ Coulomb--Sturmian overlap escapes it;\ a validated
 two-centre Coulomb--Sturmian H$_2$ CI binds, Paper~60) whose angular
 matrix elements are
@@ -1101,8 +1100,8 @@ predicts exponent $\tfrac12$ and is rejected by the same data.  Backing:\
 \texttt{tests/test\_paper58\_decompactification\_front.py}, which
 recomputes every entry by an independent prolate-spheroidal quadrature
 route and also rejects the mean-radius scaling explicitly.  The
-companion curves---the bond-sphere angle $\gamma(R)$ of
-Paper~8~\cite{loutey_paper8}, the principal
+companion curves---the bond-sphere angle $\gamma(R)$
+(Paper~60~\cite{loutey_paper60}), the principal
 angles~\cite{amos_hall1961,king1967,west_ruedenberg2013} between the two
 center projectors (which reproduce the LiH values
 $7.6^\circ/44.7^\circ/67.3^\circ$ of Paper~32's composition remark at
@@ -1830,10 +1829,6 @@ rule).
 J.~Loutey, ``The Generalized-Sturmian Secular Equation Block-Encodes
 Without a Metric:\ A Quantum-Algorithm Analysis, Metric-Free for Atoms
 and a Conditioning Frontier for Molecules,'' GeoVac Paper~60 (2026).
-
-\bibitem{loutey_paper8}
-J.~Loutey, ``Bond Sphere:\ Diatomic Molecules as $S^3$ and their Natural
-Sturmian Basis,'' GeoVac Paper~8--9 (2026).
 
 \bibitem{amos_hall1961}
 A.~T.~Amos and G.~G.~Hall, ``Single determinant wave functions,''

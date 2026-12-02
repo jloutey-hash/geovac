@@ -106,9 +106,7 @@ electrons permit exact FCI treatment without truncation of the many-body
 expansion, while the $Z_A=3$, $Z_B=1$ asymmetry breaks the inversion
 symmetry exploited by homonuclear codes and exposes every heteronuclear
 coupling pathway.  The experimental targets are well-established:
-$D_e = 0.092$~Ha and $R_{\mathrm{eq}}=3.015$~bohr~\cite{huber}.  This
-paper formally extends the companion computational framework described
-in Paper~8~\cite{paper8}.
+$D_e = 0.092$~Ha and $R_{\mathrm{eq}}=3.015$~bohr~\cite{huber}.
 
 The paper is organized as follows.  Section~\ref{sec:architecture}
 develops the bipartite graph construction and the $O(V)$ Direct CI
@@ -485,10 +483,10 @@ overbinding), prolate spheroidal MO projections
 (v0.9.31--v0.9.33, 12--25\% error), and dual-$p_0$ extensions (v0.9.34,
 25\% error with $p_0$ values collapsing to a single geometric mean).
 
-The definitive negative result is the structural theorem proven in
-companion Paper~8~\cite{paper8} (Theorem~4): in a Sturmian basis
-sharing a single momentum parameter $p_0$, treated with Paper~8's
-single-$n$ rotation approximation, the one-electron Hamiltonian
+The definitive negative result is the $D$-matrix guardrail of
+Paper~60~\cite{paper60}:\ in a Sturmian basis sharing a single
+momentum parameter $p_0$, treated with the single-$n$ rotation
+approximation, the one-electron Hamiltonian
 and overlap obey the two-term identity
 $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$ and share a single
 orthogonal $SO(4)$ Wigner-$D$ congruence $D^{(n)}(\gamma(R))$ (so $H$ is
@@ -502,16 +500,16 @@ graph framework is designed to eliminate.  The Bond Sphere Sturmian
 alternative is therefore falsified \emph{in this single-$n$, shared-$p_0$
 form}.  The scope matters:\ the genuine cross-$n$ Coulomb--Sturmian overlap
 couples $n$ and escapes the theorem, so binding is not excluded for it
-(Paper~8, Remark).  What is
+(Paper~60).  What is
 ruled out is this approximation, not the discrete framework.
 
 \paragraph{Cross-$n$ hybridization (v0.9.37).}
 A further hypothesis attributed the geometric error to the $D$-matrix's
-block-diagonality in $n$: the single-$n$ $D$-matrix approximation of
-Paper~8 connects only same-$n$ orbitals (Li~$1s \leftrightarrow$ H~$1s$,
+block-diagonality in $n$: the single-$n$ $D$-matrix approximation
+connects only same-$n$ orbitals (Li~$1s \leftrightarrow$ H~$1s$,
 Li~$2s \leftrightarrow$ H~$2s$), giving zero off-diagonal coupling for
 the chemically relevant Li~$2s \leftrightarrow$ H~$1s$ pair, which the
-full cross-$n$ Shibuya--Wulfman matrix does couple~\cite{paper8}.  Overlap-based bridges using the
+full cross-$n$ Shibuya--Wulfman matrix does couple~\cite{paper60}.  Overlap-based bridges using the
 Shibuya--Wulfman energy scale $-(Z_{\mathrm{eff}}/p_0)\sin\gamma$ were
 implemented, producing Li~$2s$--H~$1s$ coupling of 0.052~Ha (40\% of
 the same-$n$ $D$-matrix coupling).  However, the PES worsened:\ the
@@ -537,8 +535,8 @@ $R \approx 3$~bohr.
 
 Having falsified BSSE as a geometric driver, eliminated integral
 incompleteness, ruled out orbital exponent relaxation, shown that the
-single-$n$, shared-$p_0$ Sturmian approximation cannot bind (Paper~8's
-theorem, which does not exclude the genuine cross-$n$ basis), and
+single-$n$, shared-$p_0$ Sturmian approximation cannot bind (the
+guardrail of Paper~60, which does not exclude the genuine cross-$n$ basis), and
 excluded cross-$n$ hybridization and locked-core hyperspherical
 approaches, we trace the absence of an equilibrium geometry in the
 balanced Hamiltonian to the $R$-independence of the intra-atom
@@ -831,9 +829,10 @@ GeoVac Paper~1 (2026).
 J.~Loutey, ``The Dimensionless Vacuum: Recovering the Schr\"odinger
 Equation on a Scale-Invariant Label Lattice,'' GeoVac Paper~7 (2026).
 
-\bibitem{paper8}
-J.~Loutey, ``Bond Sphere: Diatomic Molecules as $S^3$ and their Natural
-Sturmian Basis,'' GeoVac Papers~8--9 (2026).
+\bibitem{paper60}
+J.~Loutey, ``The Generalized-Sturmian Secular Equation Block-Encodes
+Without a Metric:\ A Quantum-Algorithm Analysis, Metric-Free for Atoms
+and a Conditioning Frontier for Molecules,'' GeoVac Paper~60 (2026).
 
 \bibitem{fock1935}
 V.~Fock, ``Zur Theorie des Wasserstoffatoms,''

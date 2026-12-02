@@ -217,7 +217,7 @@ The "C-arc closure" sprints of June 2026 placed the Forced-Count dimension count
 | **23** | **Nuclear Shell Hamiltonians** | **Deuteron/He-4 qubit encoding, Fock rigidity theorem** |
 | 21 | Synthesis (archived) | S³ proof chain, exchange constants, research program |
 | **2** | **Fine Structure Constant** | **K = π(B + F − Δ) matches 1/α to 4.8×10⁻⁷ (its cubic's root to 8.8×10⁻⁸); ingredients are spectral data of S³; in a 1.92×10⁹-formula look-elsewhere search ten formulas match more closely; the combination rule is an Observation, not derived** |
-| 8-9 | Bond Sphere + Sturmian | Structural theorem (guardrail), SO(4) selection rules |
+| 8-9 | Bond Sphere + Sturmian | Archived 2026-12-02; its guardrail theorem, He Sturmian CI and LiH weights are in Paper 60 |
 | 28, 30 | Periods of Dirac spectral sums on S³ / Wilson lattice gauge theory | Wilson theory on the label graphs: exactly solvable on the scalar graph, compact U(1) on the Dirac Rule-B graph (Papers 25 and 41 archived into Paper 30) |
 | 29 | Ramanujan Hopf | Graph-RH for GeoVac Hopf graphs; Ihara zeta closed forms |
 | **32** | **Spectral Triple** | **Explicit construction; §VIII non-selection results and Observations (tally in the paper)** |

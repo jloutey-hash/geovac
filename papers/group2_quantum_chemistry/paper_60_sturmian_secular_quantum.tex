@@ -335,6 +335,50 @@ eleven printed values, from $R=0.1$ to $8$~bohr, to within one unit in their
 fourth decimal, while the fixed-$S$ posing of the same chapter misses them by
 $4\times10^{-3}$ to $0.15$~Ha (guard \texttt{tests/test\_paper60\_avery\_h2p\_table.py}).
 
+\textbf{[MEASURED]} \emph{Helium CI in the two Sturmian families.}\label{sec:he_ci}
+Two Sturmian variants were compared with standard hydrogenic full CI (with an
+optimized $Z_{\mathrm{eff}}$) for the He ground state (exact $-2.9037$~Ha):
+Coulomb--Sturmian CI, each orbital $(n,l,m)$ at $Z_{\mathrm{eff}}=nk$ with $k$
+optimized variationally and the basis L\"owdin-orthogonalized before
+Slater--Condon CI;\ and generalized-Sturmian CI, in which each determinant~$\nu$
+takes its own weight $\beta_\nu$ from the isoenergetic condition, solved
+self-consistently (Table~\ref{tab:sturmian_he}).  The Coulomb Sturmian is lower
+than standard full CI at both sizes, by $0.64$ and $1.35$ percentage points;\
+the generalized variant is lowest at $n_{\max}=2$ and $8.9$~mHa above the
+Coulomb Sturmian at $n_{\max}=3$, where its six configuration weights span
+$0.85$ to $2.55$.  The electron-repulsion tables have the nonzero counts of the
+standard basis in both variants ($107$ at $n_{\max}=2$, $3800$ at
+$n_{\max}=3$).  In the L\"owdin-orthogonalized Jordan--Wigner encoding the
+Pauli counts are equal ($\gvq{he_n2_pauli}{280}$ and $\gvq{he_n3_pauli}{14{,}047}$,
+identity included), but the Sturmian $1$-norm is
+$\gvq{p8_sturmian_inflation_n2}{2.3}\times$ and
+$\gvq{p8_sturmian_inflation_n3}{3.2}\times$ the standard one
+($\gvq{p8_sturmian_lambda_n2}{25.3}$ against $\gvq{he_n2_lambda}{10.8}$~Ha and
+$\gvq{p8_sturmian_lambda_n3}{235}$ against $\gvq{he_n3_lambda}{72.6}$~Ha, both at
+$k=1.812$, identity excluded on both sides;\
+$\gvq{p8_sturmian_inflation_n3_kopt}{3.7}\times$ at the energy-optimal $k$ at
+$n_{\max}=3$):\ at equal qubit count the inflation above appears in a full CI.
+(Backing:\ \texttt{tests/test\_paper8\_sturmian\_he\_table.py}.)
+
+\begin{table}[h]
+\caption{He ground-state energy (exact $-2.9037$~Ha).  $\Delta E$ is the
+difference from standard full CI at the same $n_{\max}$.}
+\label{tab:sturmian_he}
+\begin{ruledtabular}
+\begin{tabular}{llccr}
+$n_{\max}$ & Method & $E$ (Ha) & Error (\%) & $\Delta E$ (mHa) \\
+\hline
+2 & Standard full CI   & $-2.8569$ & 1.61 & --- \\
+2 & Coulomb Sturmian   & $-2.8754$ & 0.97 & $-18.6$ \\
+2 & Generalized        & $-2.8831$ & 0.71 & $-26.2$ \\
+\hline
+3 & Standard full CI   & $-2.8598$ & 1.51 & --- \\
+3 & Coulomb Sturmian   & $-2.8992$ & 0.16 & $-39.4$ \\
+3 & Generalized        & $-2.8903$ & 0.46 & $-30.4$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \section{The isoenergetic reformulation is metric-free for atoms}
 \label{sec:iso}
 
@@ -781,6 +825,28 @@ resource analysis, not a hardware demonstration.
 
 \section{The molecular frontier: Shibuya--Wulfman conditioning}
 \label{sec:molecular}
+
+\textbf{[THEOREM, model-scoped;\ guardrail]} \emph{What a shared scale alone
+cannot do.}\label{sec:dmatrix_model}  Take a diatomic in a shared-$p_0$ Sturmian
+basis and impose the single-$n$ $D$-matrix model:\ the between-center overlap
+and potential blocks are proportional to the $SO(4)$ Wigner matrix
+$D^{(n)}(\gamma)$ of a bond angle with $\cos\gamma=(p_0^2-p_R^2)/(p_0^2+p_R^2)$,
+$p_R=1/R$, and the same-center blocks are held constant.  Then the one-electron
+$(H,S)$ at any two distances are related by the orthogonal congruence
+$\mathrm{blockdiag}(\mathbb{1},D^{(n)}(\gamma))$, so the generalized eigenvalues
+do not depend on $R$ and the total energy is a constant plus $Z_AZ_B/R$, with no
+minimum (\texttt{tests/test\_paper8\_sturmian\_structural.py}, which imposes the
+model).  The genuine basis is not of this form.  Its cross-center overlap
+couples different $n$:\ at $R=3.015$ with shared $p_0$,
+$\langle\chi^A_{1s}|\chi^B_{2s}\rangle=-0.47$ and
+$\langle\chi^A_{1s}|\chi^B_{2p_0}\rangle=-0.52$, against $+0.35$ for $1s$ with
+$1s$ (\texttt{tests/test\_paper8\_overlap\_cross\_n.py}).  And at
+$p_0=Z_A=Z_B=1$ the model gives $\langle1s^A|1/r_B|1s^A\rangle=1$ at every $R$,
+where the direct integral is $0.896$, $0.610$, $0.328$ and $0.125$ at $R=0.5$,
+$1.4$, $3.015$ and $8$~bohr (\texttt{tests/test\_paper8\_sw\_model\_vs\_genuine.py}).
+A cross-$n$ overlap breaks the shared congruence, and the two-center
+Coulomb--Sturmian H$_2$ CI below binds.  What the theorem rules out is the
+$D$-matrix approximation, not Sturmian molecular binding.
 
 \textbf{[ESTABLISHED, from Avery]} \emph{The general-$V_0$ form, and what the
 metric is.}  The generalized-Sturmian secular equations hold for any weighting
@@ -1637,8 +1703,8 @@ $\mathrm{H}_2$ on $\sigma$ orbitals and measured its secular matrix.  At a fixed
 (energy $-k^2/2$) the one-electron problem is linear in the weight, so the fixed-$R$ posing
 Eq.~\eqref{eq:sw} at unit charge gives $\beta_j(k)=k/\mu_j(k)$, $\mu_j$ its generalized eigenvalues;\ a
 configuration of orbitals $i,j$ at total energy $E$ takes the weight at which $\epsilon_i+\epsilon_j=E$
-(a one-dimensional root;\ the exact two-center weights, by prolate spheroidal separation, are those of
-Paper~8~\cite{loutey_paper8}, which are not used here), its symmetrized product is normalized to
+(a one-dimensional root;\ the exact two-center weights, by prolate spheroidal separation, are not used
+here), its symmetrized product is normalized to
 $\langle\Phi_\nu|V_0|\Phi_\nu\rangle=2E/\beta_\nu$, and $T=-p_\kappa^{-1}\langle\Phi|V_0+V'|\Phi\rangle$ is
 assembled in full, $T^0$ included~\cite{avery2017}.  The integrals are evaluated on a prolate-spheroidal grid,
 $1/r_{12}$ by the Neumann expansion, which reproduces the one-center $(aa|aa)=5/8$ and the two-center
@@ -1674,8 +1740,12 @@ LiH one below.
 \textbf{[MEASURED]} \emph{LiH in Avery and Avery's molecular-Sturmian form, measured.}  We extended the
 construction to LiH ($R=3.015$~bohr, charges $3$ and $1$;\ $\sigma$ functions $n\le4$, $\ell<n$, on each
 center) and four electrons.  The finite-basis one-electron weights $\beta_j(k)$ agree with the exact prolate
-separation (Paper~8~\cite{loutey_paper8}) to $4\times10^{-5}$ for the core orbital and, at five shells per
-center, to $10^{-5}$ for the bonding orbital.  Orbitals of one configuration share its weight and differ in
+spheroidal separation (\texttt{geovac/molecular\_sturmian.py}, grid-converged by Richardson extrapolation) to
+$4\times10^{-5}$ for the core orbital and, at five shells per center, to $10^{-5}$ for the bonding orbital.
+At $k=3.168$ the weights are $1.020$ ($1\sigma$), $1.941$ ($2\sigma$), $1.990$ ($3\sigma$) and $1.972$
+($1\pi$), and the lowest $n=3$ $\sigma$ weight exceeds $2.3$;\ on H$_2^+$ at $R=2$~bohr the condition
+$\beta_{1\sigma}=1$ gives $E=-1.1026$~Ha (exact $-1.10263$)
+(\texttt{tests/test\_paper8\_lih\_beta.py}).  Orbitals of one configuration share its weight and differ in
 $k$, so matrix elements use non-orthogonal determinant rules (L\"owdin cofactors);\ the configurations are
 all four-electron singlets in the lowest $n_{\rm orb}$ $\sigma$ orbitals, $K=6$, $20$, $50$, $105$ for
 $n_{\rm orb}=3$--$6$.  The entrywise $1$-norm of $T$ grows as $K^{\gvq{p60_avery_lih_onenorm_exponent}{0.970}}$ over that ladder (local
@@ -2029,10 +2099,6 @@ proceedings text is the 12-page abridgement.)
 A.~M.~Childs, R.~Kothari, and R.~D.~Somma,
 ``Quantum algorithm for systems of linear equations with exponentially improved dependence on
 precision,'' SIAM J.\ Comput.\ \textbf{46}, 1920 (2017); arXiv:1511.02306.
-
-\bibitem{loutey_paper8}
-J.~Loutey, ``Bond Sphere: Diatomic Molecules as $S^3$ and their Natural Sturmian Basis'' (Papers 8--9,
-Geometric Vacuum series).
 
 \bibitem{loutey_paper58}
 J.~Loutey, ``$l$-Selection Sparsity Is an Atomic-Sector Property: The Abelian

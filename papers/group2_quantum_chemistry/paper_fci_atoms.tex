@@ -746,7 +746,7 @@ heavier atom, the lighter center's $1s$ orbital is pushed into positive
 energy by $p_0^2/2 - Z_B p_0 > 0$.  None of the atom-centered
 cross-nuclear corrections tried in those versions compensated; for the
 genuine cross-$n$ Sturmian overlap, outside this construction, binding
-is not excluded (Paper~8, Remark).
+is not excluded (Paper~60~\cite{loutey_paper60}).
 
 \item \textbf{Molecular Sturmians via prolate spheroidal separation
 (v0.9.29) compute the correct $\beta_k$ eigenvalues} (H$_2^+$: 0.6\%
@@ -755,8 +755,8 @@ bases (v0.9.30) introduces catastrophic scale mismatches.  Using the
 molecular Sturmian functions directly as the FCI basis
 (v0.9.31--v0.9.33, Sec.~\ref{sec:mo_fci_spec}) gave 12--25\% errors in
 the companion molecular paper; in its shared-$p_0$, single-$n$ form it
-falls under Paper~8's structural theorem, whose eigenvalues are
-$R$-independent~\cite{loutey_bond_sphere_sturmian}.
+falls under the single-$n$ $D$-matrix guardrail, whose eigenvalues are
+$R$-independent (Paper~60~\cite{loutey_paper60}).
 \end{enumerate}
 
 
@@ -774,7 +774,7 @@ $(\xi, \eta, \varphi)$ with foci at the two nuclei.
 The angular separation constant $A_{m,n_{\text{sph}}}(c, b)$ is computed
 via matrix diagonalization of the Legendre expansion of the spheroidal
 equation, where $c = p_0 R/2$ is the spheroidal parameter and
-$b = (Z_A - Z_B)R/2$ encodes charge asymmetry.  Results match
+$b = \beta_k (Z_B - Z_A)R$ encodes charge asymmetry.  Results match
 \texttt{scipy.special.obl\_cv} to $\sim 10^{-14}$ for the homonuclear
 case ($b = 0$).
 
@@ -782,7 +782,7 @@ case ($b = 0$).
 The top radial eigenvalue $L_{\text{rad}}(c, a)$ is computed via
 self-adjoint finite-difference discretization with Neumann boundary
 conditions at $\xi = 1$ for $m = 0$ (critical for the ground state).
-The parameter $a = \beta_k (Z_A + Z_B) R / 2$ encodes the molecular
+The parameter $a = \beta_k (Z_A + Z_B) R$ encodes the molecular
 Sturmian eigenvalue.
 
 \paragraph{Root-finding.}
@@ -793,17 +793,15 @@ $A_{\text{ang}}(c, b) + L_{\text{rad}}(c, a(\beta_k)) = 0$.
 \paragraph{H$_2^+$ validation.}
 At $R = 2.0$~bohr, the prolate spheroidal solver gives the $1\sigma_g$
 electronic energy $E = -1.1026$~Ha (exact: $-1.10263$~Ha), validating
-the numerical implementation (grid-converged; Paper~8, Theorem
-``Molecular Sturmian $\beta_k$ for LiH'', correction of 2026-11-27: the
-earlier $-1.096$~Ha was an under-resolved radial grid).
+the numerical implementation (grid-converged by Richardson
+extrapolation; Paper~60~\cite{loutey_paper60}).
 
 \paragraph{LiH results.}
 At $R = 3.015$~bohr with $p_0 = 3.168$: 10 molecular orbitals
 found.  $1\sigma$: $\beta = 1.020$ (Li $1s$ core);
 $2\sigma$: $\beta = 1.941$ (Li-H bonding);
-$1\pi$: $\beta = 1.972$.  All $n=3$ orbitals have $\beta > 2.3$
-(grid-converged values, as corrected in Paper~8 on 2026-11-27; the
-earlier $1.033$, $1.950$, $1.976$ were under-resolved).
+$1\pi$: $\beta = 1.972$.  The lowest $n=3$ $\sigma$ orbital has
+$\beta > 2.3$ (grid-converged values; Paper~60~\cite{loutey_paper60}).
 
 
 % ----------------------------------------------------------------------
@@ -814,8 +812,7 @@ earlier $1.033$, $1.950$, $1.976$ were under-resolved).
 The v0.9.31 solver uses the molecular Sturmian functions directly as
 the FCI basis, bypassing all atom-centered approximations; it gave
 12--25\% errors, and its shared-$p_0$ $D$-matrix off-diagonal places it
-within Paper~8's single-$n$ theorem.  The theoretical foundation is given in the companion theory
-paper~\cite{loutey_bond_sphere_sturmian}, Sec.~X.
+within the single-$n$ $D$-matrix guardrail (Paper~60~\cite{loutey_paper60}).
 
 \paragraph{Data structures.}
 \begin{itemize}
@@ -979,11 +976,10 @@ S.~F. Boys and F.~Bernardi,
 of separate total energies,''
 Mol. Phys. \textbf{19}, 553--566 (1970).
 
-\bibitem{loutey_bond_sphere_sturmian}
-J.~Loutey,
-``Bond Sphere: Diatomic Molecules as $S^3$ and their Natural
-Sturmian Basis,''
-GeoVac Paper~8--9 (2026).
+\bibitem{loutey_paper60}
+J.~Loutey, ``The Generalized-Sturmian Secular Equation Block-Encodes
+Without a Metric:\ A Quantum-Algorithm Analysis, Metric-Free for Atoms
+and a Conditioning Frontier for Molecules,'' GeoVac Paper~60 (2026).
 
 \bibitem{loutey_paper11}
 J.~Loutey,

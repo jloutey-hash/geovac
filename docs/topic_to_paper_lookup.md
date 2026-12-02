@@ -76,9 +76,9 @@
 | Rho-collapse cache | 17 | Sec V | Core |
 | l_max divergence root cause | 17 | Sec VI.A | Core |
 | LiH/BeH+ benchmarks | 17 | Sec VI | Core |
-| Bond sphere theory | 8-9 | All | Core |
-| Sturmian structural theorem | 8-9 | Sec IV | Core |
-| SO(4) selection rules | 8-9 | Sec III | Core |
+| Bond sphere theory | 8-9 (archived 2026-12-02) | All | Historical |
+| Sturmian structural theorem (D-matrix guardrail) | 60 | sec:dmatrix_model | Core |
+| SO(4) selection rules (bond sphere) | 8-9 (archived 2026-12-02) | Sec III | Historical |
 | Fine structure α observation K = π(B+F−Δ) on S³ | 2 | sec:ingredients, sec:formula, sec:statistical | Observation |
 | Scope of a Hopf-fibration reading (rotation vs chiral-factor grouping; one-centre fibre) | 2 | sec:scope | Observation |
 | Cubic self-consistency (alpha) | 2 | sec:formula | Observation |
@@ -97,7 +97,7 @@
 | N-electron quantum encoding comparison | 14 | Sec IV | Core |
 | Two-center integrals | 19 | Sec III-IV | Supporting |
 | Shibuya-Wulfman integrals | 19 | Sec IV | Supporting |
-| Coulomb Sturmian (molecular) | 19, 8-9 | Sec IV | Supporting |
+| Coulomb Sturmian (molecular) | 19, 60 | sec:molecular | Supporting |
 | PK elimination | 19 | Sec I, VI | Supporting |
 | Coupled composition | 19 | All | Supporting |
 | Balanced coupled composition | 19 | Sec V–VI | Supporting |
@@ -170,12 +170,12 @@
 | TC gamma optimal scan | 13 | — | Core |
 | PsH exotic atom | 13 | — | Core |
 | H⁻ negative ion (graph-native CI) | 13 | — | Core |
-| Single-center molecular encoding | 8-9 (GUARDRAIL), FCI-M (GUARDRAIL), Track DF | — | Methods |
-| Shared exponent molecular | 8-9 (GUARDRAIL — Sturmian theorem) | Sec IV | Methods |
+| Single-center molecular encoding | 60 sec:dmatrix_model (GUARDRAIL), FCI-M (GUARDRAIL), Track DF | — | Methods |
+| Shared exponent molecular | 60 (GUARDRAIL — D-matrix guardrail) | sec:dmatrix_model | Methods |
 | Graph concatenation molecular | FCI-M (GUARDRAIL — R-independent h1) | All | Methods |
-| Nested hyperspherical molecular | Track DF record, 8-9, 17 §F.2 | — | Methods |
-| Unified basis molecular | 8-9 (GUARDRAIL), Track DF Sprint 5 (Löwdin) | — | Methods |
-| Sturmian basis (molecular) | 8-9 (negative theorem), Track BU (1-norm inflation) | — | Methods |
+| Nested hyperspherical molecular | Track DF record, 60 sec:dmatrix_model, 17 §F.2 | — | Methods |
+| Unified basis molecular | 60 sec:dmatrix_model (GUARDRAIL), Track DF Sprint 5 (Löwdin) | — | Methods |
+| Sturmian basis (molecular) | 60 (D-matrix guardrail; He CI and 1-norm inflation, sec:he_ci) | — | Methods |
 | Hypergeometric Slater integrals | 7 | Sec VI.B | Core |
 | DUCC downfolding (core potential) | 17, 18 | — | Core |
 | PK l_max divergence root cause | 17, 18 | — | Core |

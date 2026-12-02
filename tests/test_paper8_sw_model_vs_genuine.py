@@ -1,6 +1,6 @@
 """Guard: Paper 8, sec. "The Single-n D-Matrix Model of the SW Integrals".
 
-Paper: papers/group2_quantum_chemistry/Paper_8_Bond_Sphere_Sturmian.tex,
+Paper: papers/archive/Paper_8_Bond_Sphere_Sturmian.tex (archived 2026-12-02; claim carried in Paper 60 sec:dmatrix_model),
 Eq. (eq:sw_exact) and the paragraph after it.  The paper states that the
 single-n D-matrix expression is a MODEL, not an identity:
 

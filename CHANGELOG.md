@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.12] - 2026-12-02
+
+Paper 8 (Bond Sphere / Sturmian) **archived and merged into Paper 60** (PI-approved, after /qa paper_8 loop run 1 stopped at off-ramp 1).
+
+PI question: "Do you see a purpose?" Answer: the bond-sphere geometry was qualitative or unverified and nothing in the corpus built on it. The only load-bearing content was:
+- the guardrail theorem, a negative about one imposed approximation;
+- three Sturmian measurements.
+
+The off-ramp item (Eq. sw_exact's dimensionally inconsistent prefactor and the failure theorem resting on it) is moot, because neither is carried.
+
+### Changed
+- **Paper 60 gains three units.** None was reviewed by /qa yet; this is noted in `docs/qa/paper_60.done.md`.
+  - `sec:dmatrix_model`: the single-n D-matrix guardrail, scoped to the imposed model, with the genuine cross-n overlap and model-vs-direct numbers.
+  - `sec:he_ci`: the He Sturmian CI table, the ERI counts 107/3800 and the 1-norm inflation 2.3x/3.2x at equal qubits.
+  - The LiH paragraph: the molecular-Sturmian weights 1.020/1.941/1.990/1.972 and the H2+ check -1.1026 Ha.
+  - Backing stays in `tests/test_paper8_*.py`.
+- **Not carried:** the egg metric, the Runge-Lenz alignment, the kinetic membrane, the sigma-bond D-matrix identities, the atom-centred failure theorem and the Sturmian diagonal theorem.
+- **Citers repointed to Paper 60:**
+  - Papers 11 (5 loci), 58 (2), FCI-A (5; also its prolate parameters a, b corrected to the code's beta Z_tot R and beta Z_diff R, and "all n=3 > 2.3" scoped to the lowest sigma), FCI-M (5; a dangling sentence removed).
+  - Paper 15 (the "of Papers 8-9" attribution dropped), Paper 31 (the Coulomb-Sturmian cite), the group2 synthesis (the bond-sphere subsection condensed; the guardrail section repointed), the field guide.
+- **Paper 8 moved to `papers/archive/`.**
+  - Register row in `docs/retired_papers.md` (SUCCESSOR-COVERED).
+  - INDEX tombstone and QA row; README row; `docs/topic_to_paper_lookup.md` rows.
+  - CLAUDE.md section 6 load lists and folder counts; `docs/qa/paper_8.done.md` closed.
+  - The Zenodo deposit keeps the PDF.
+- **Not changed (PI-owned):** CLAUDE.md section 3.5 still names "Paper 8-9" as the guardrail paper and lists Herbst-Avery-Dreuw as cited for the cross-n overlap structure. Both should now point at Paper 60 `sec:dmatrix_model`.
+
 ## [v6.27.11] - 2026-12-01
 
 /qa paper_8 loop run 1 (PI-invoked) = **OFF-RAMP 1 after L1 round 1, no verdict.** Eq. sw_exact's prefactor is dimensionally inconsistent, and thm:failure's LiH conclusion rests on it. That is mathematics and goes to the PI. Every other finding through round 1 was fixed and diff-checked. Coverage 0/46.

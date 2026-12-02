@@ -42,7 +42,7 @@ matches the hydrogen ground state only by construction through the
 scale $\kappa = -1/16$ (Paper~7).  For molecules, however, $S^3$ is not the natural
 geometry: the single-$p_0$ momentum scale cannot encode the
 $R$-dependent bonding physics in that single-$n$ shared-$p_0$ approximation
-(Paper~8--9, negative theorem;\ the genuine cross-$n$ Coulomb--Sturmian basis
+(the $D$-matrix guardrail of Paper~60~\cite{loutey_paper60};\ the genuine cross-$n$ Coulomb--Sturmian basis
 escapes it, and a validated two-centre Coulomb--Sturmian H$_2$ CI binds,
 Paper~60).
 
@@ -122,13 +122,13 @@ graph Laplacian built on the labels is not a discretization of
 $\Delta_{S^3}$, does not converge to it, and does not carry the
 Rydberg ladder, Paper~7).
 
-The extension to molecules has proven more subtle.  Paper~8--9
-established the \emph{bond sphere} picture---a diatomic molecule
-as a single $S^3$ with two weighted poles---and derived the $SO(4)$
-Wigner $D$-matrix elements that rotate atomic orbitals from one
-center to another~\cite{loutey_paper8}.  However, that same paper
-proved a negative structural theorem: in the molecular Sturmian basis
-with a shared momentum scale $p_0$, the one-electron Hamiltonian and
+The extension to molecules has proven more subtle.  A \emph{bond
+sphere} picture, in which a diatomic molecule is a single $S^3$ with two
+weighted poles and $SO(4)$ Wigner $D$-matrix elements rotate atomic
+orbitals from one center to the other, was examined and archived (Paper~8);\
+its negative theorem survives in Paper~60~\cite{loutey_paper60}:\ in the
+molecular Sturmian basis with a shared momentum scale $p_0$, in that
+single-$n$ $D$-matrix model, the one-electron Hamiltonian and
 overlap obey the two-term identity
 $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$ and share a single
 orthogonal $SO(4)$ Wigner-$D$ congruence (so $H$ is block-, not scalar-,
@@ -137,11 +137,11 @@ of $R$.  Binding in this
 single-$n$ shared-$p_0$ framework would require the full $R$-dependent
 eigenvalue spectrum $\beta_k(R)$;\ the continuous prolate spheroidal PDE below is
 one route to it, while the genuine cross-$n$ Coulomb--Sturmian overlap supplies
-it algebraically (Paper~8, Remark), so the obstruction is to this approximation,
+it algebraically (Paper~60), so the obstruction is to this approximation,
 not to Sturmian molecular binding.
 
 For heteronuclear systems, the situation is worse: in that framework
-the dual-$p_0$ extension failed for LiH (Paper~8).
+the dual-$p_0$ extension failed for LiH~\cite{loutey_lcao_fci}.
 The LCAO approach (atom-centered lattices with bridges) keeps both
 length scales~\cite{loutey_lcao_fci}, but carries intrinsic BSSE and
 an $R$-independent one-electron block, producing a monotonically attractive
@@ -1137,7 +1137,7 @@ orbital exponents to optimize.
 
 \subsection{Resolution of the bond sphere impasse}
 
-Paper~8--9 proved that the molecular Sturmian basis on a single
+The $D$-matrix guardrail (Paper~60~\cite{loutey_paper60}) shows that the molecular Sturmian basis on a single
 $S^3$ with shared momentum scale $p_0$ cannot produce
 $R$-dependent binding \emph{in the single-$n$, block-diagonal approximation}: the one-electron $(H,S)$ obey the two-term
 identity $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$ and
@@ -1265,9 +1265,9 @@ integration of the spectral radial solver into the composed-geometry
 pipelines remains future work.
 
 The prolate spheroidal lattice also resolves the impasse identified
-in Paper~8--9: the single-$p_0$ Sturmian basis on $S^3$ cannot
+by the $D$-matrix guardrail (Paper~60): the single-$p_0$ Sturmian basis on $S^3$ cannot
 produce $R$-dependent binding \emph{in its single-$n$ form} (the genuine
-cross-$n$ basis escapes this;\ Paper~8, Remark), while the prolate spheroidal coordinate
+cross-$n$ basis escapes this;\ Paper~60), while the prolate spheroidal coordinate
 system encodes $R$ directly in its metric, producing the correct
 equilibrium geometry without any fitted parameters.
 
@@ -1387,11 +1387,10 @@ J.~Loutey,
 on a Scale-Invariant Label Lattice,''
 GeoVac Paper~7 (2026).
 
-\bibitem{loutey_paper8}
-J.~Loutey,
-``Bond Sphere: Diatomic Molecules as $S^3$ and their Natural
-Sturmian Basis,''
-GeoVac Paper~8--9 (2026).
+\bibitem{loutey_paper60}
+J.~Loutey, ``The Generalized-Sturmian Secular Equation Block-Encodes
+Without a Metric:\ A Quantum-Algorithm Analysis, Metric-Free for Atoms
+and a Conditioning Frontier for Molecules,'' GeoVac Paper~60 (2026).
 
 \bibitem{loutey_lcao_fci}
 J.~Loutey,

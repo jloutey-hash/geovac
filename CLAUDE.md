@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.27.11 (December 1, 2026)
+**Version:** v6.27.12 (December 2, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **Paper 8 archived, merged into Paper 60 (2026-12-02, v6.27.12, PI-approved):** guardrail theorem, He Sturmian CI, LiH weights carried; bond-sphere geometry and failure theorem dropped; 9 citers repointed. CHANGELOG v6.27.12.
 - **/qa paper_8 loop run 1 = OFF-RAMP 1 after round 1, no verdict (2026-12-01, v6.27.11, PI-invoked):** Eq. sw_exact units wrong, thm:failure rests on it (PI); 10 owner LARGE fixed; coverage 0/46. CHANGELOG v6.27.11.
 - **Paper 62 owed items (2026-12-01, v6.27.10, PI-directed):** PySCF reproduces eight Gaussian rungs to 5e-7; Pauli count traced to the C2v selection rule (Gaussian bases); Avery draft reworded. CHANGELOG v6.27.10.
 - **/qa paper_62 loop run 1 = claim-search DELTA #1 DEFECTS (surface only), RESEARCH-GRADE earned (2026-12-01, v6.27.9, PI-invoked):** 0 OWNER-LARGE; 4 SURFACE-LARGE fixed + C16; FULL not fired; coverage 0/20. CHANGELOG v6.27.9.
@@ -603,22 +604,22 @@ The composed geometry (Level 5) is a fiber bundle: G_total = G_nuc semi-direct G
 
 **Always load** (framework identity): Paper 0 (packing axiom, K = −1/16) · 1 (spectral graph methods) · 7 (S³ proof, 18 symbolic proofs) · 14 (qubit encoding headline) · 16 (S_N periodicity) · 22 (angular sparsity theorem) · 23 (nuclear hub, Fock rigidity) · 24 (Bargmann-Segal S⁵, Coulomb/HO asymmetry) · 27 (entropy as projection) · 31 (universal/Coulomb partition) · 32 (the spectral triple; §VIII theorems).
 
-**Load on topic** (full list and statuses in `papers/INDEX.md`): chemistry solvers → 8–9, 11, 12, 13, 15, 17, 19, FCI-A/M; QC resources → 20; QED/gauge/gravity → 2, 28, 30, 33, 51; math.OA arc → 29, 38, 39, 40, 42, 44, 45, 50, 53 (43, 46–49 and 52 archived; 43's surviving content is Paper 42 §11, 52's a remark in Paper 50); foundations/periods → 18, 54, 55, 56, 57, 61; precision → 26, 34, 35, 36.
+**Load on topic** (full list and statuses in `papers/INDEX.md`): chemistry solvers → 11, 12, 13, 15, 17, 19, FCI-A/M; QC resources → 20; QED/gauge/gravity → 2, 28, 30, 33, 51; math.OA arc → 29, 38, 39, 40, 42, 44, 45, 50, 53 (43, 46–49 and 52 archived; 43's surviving content is Paper 42 §11, 52's a remark in Paper 50); foundations/periods → 18, 54, 55, 56, 57, 61; precision → 26, 34, 35, 36.
 
-**GUARDRAIL papers** — MUST load before any investigation in their domain (trigger words and protocol in §3.5): Papers 8–9 (single-center / unified-basis / shared-exponent molecular — Sturmian structural theorem), FCI-M (graph-concatenation molecular), Track DF record (nested hyperspherical).
+**GUARDRAIL papers** — MUST load before any investigation in their domain (trigger words and protocol in §3.5): Paper 60 `sec:dmatrix_model` (single-center / unified-basis / shared-exponent molecular — the Sturmian structural theorem, carried from Paper 8, archived 2026-12-02), FCI-M (graph-concatenation molecular), Track DF record (nested hyperspherical).
 
 ### Folder organization (audience groups, reorganized 2026-05-22)
 
 | Folder | Audience | Papers (.tex) |
 |:-------|:---------|:-------------:|
 | `papers/group1_operator_algebras/` | math.OA / NCG | 10 |
-| `papers/group2_quantum_chemistry/` | quantum chemists | 13 |
+| `papers/group2_quantum_chemistry/` | quantum chemists | 12 |
 | `papers/group3_foundations/` | mathematical physicists | 13 |
 | `papers/group4_quantum_computing/` | QC / NISQ / VQE | 4 |
 | `papers/group5_qed_gauge/` | HEP / gauge theory | 5 |
 | `papers/group6_precision_observations/` | precision AMO | 5 |
 | `papers/synthesis/` | cross-group narratives + field guide + period ladder | 8 |
-| `papers/archive/` | historical (3, 4, 5, 6, 10, 18v1, 21) + retired (25, 41, 43, 46–49, 52; `docs/retired_papers.md`) | 15 |
+| `papers/archive/` | historical (3, 4, 5, 6, 10, 18v1, 21) + retired (8, 25, 41, 43, 46–49, 52; `docs/retired_papers.md`) | 16 |
 
 ### Live status flags every agent must know
 
