@@ -1142,10 +1142,9 @@ no product theorem. This is the 70-year-old reason Gaussians won quantum
 chemistry, not a GeoVac-specific wall.
 
 - **A. One-centre re-expansion** (Loewdin / Barnett-Coulson) — **GUARDRAIL**
-  (CLAUDE.md §3.5, Papers 8-9). Truncation is in `l`, destroying the exact angular
+  (CLAUDE.md §3.5 trigger; the cost is the Loewdin-retrofit dead end below, not the Paper 60 sec:dmatrix_model theorem). Truncation is in `l`, destroying the exact angular
   sparsity the framework is built on: the polyatomic replay of the Loewdin-retrofit
-  dead end. Also re-enters Cor. `dual_p0` (no shared p0 for heteronuclear; water is
-  O + H). Works numerically, costs the framework its identity.
+  dead end. Works numerically, costs the framework its identity.
 - **B. Gaussian transform** (Shavitt-Karplus) — exact, no `l`-truncation, keeps
   the basis, but leaves a numerical integral per ERI: forfeits closed form,
   Lindemann decidability, and compiled-evaluation speed.

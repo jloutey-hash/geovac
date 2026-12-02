@@ -7,6 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.15] - 2026-12-02
+
+/qa paper_60 loop run 5, L5 = claim-search DELTA #2 DEFECTS (surface only), **RESEARCH-GRADE earned**. This re-certifies Paper 60 after the Paper 8 merge. FULL not fired, because the SMALL debt rules out PASS. Coverage 2/12.
+
+### First L5 (fresh owner read in full + two claim-family searches)
+- **OWNER-LARGE (verified algebraically):** the guardrail premise "same-center blocks held constant" is too weak.
+  - Under blockdiag(1, D^T) the B block becomes D B D^T, R-independent only if B commutes with D.
+  - Fixed to "constant multiples of the identity on each shell", which is what the test imposes, at every restatement: Paper 60, the synthesis, criterion 32 (re-frozen), the C25 entry and CLAUDE.md 3.5.
+- **SURFACE-LARGE (fixed):**
+  - FCI-A's header "Single-p0 Sturmian bases cannot bind heteronuclear molecules" becomes the v0.9.20-28 LiH record.
+  - FCI-A's two clauses and the test_mo_fci xfail reason placed the prolate-MO solver under the guardrail. The structural test's own NOTE says that route has R-dependent eigenvalues. Deleted.
+  - "H proportional to S" removed.
+  - Field-guide, walls-register, Paper 58 criteria, Neumann-plan and claim-matrix pointers repointed.
+  - C16: p60-guardrail-cannot-bind-heteronuclear, -covers-prolate-mo, -h-proportional-s.
+- **C25:** p60-dmatrix-guardrail and p60-he-sturmian-inflation registered gate-first. The INDEX tombstone gained "at equal qubit count".
+- **Code:** the qubit test's energy check guarded an inline copy of the builder. It now shares one builder (`jw_operator`) with the cost pins; fire-tested in the shared route.
+
+### Return to L1 (once)
+- **Round 1:** 1 OWNER-LARGE, fix-introduced. "the costlier, not the cheaper, choice" had dropped the equal-qubit condition; it now reads "at equal qubit count (not at matched accuracy), the Sturmian basis has the larger 1-norm".
+- **Round 2:** 0 OWNER-LARGE.
+- **SMALLs fixed:**
+  - The missing transpose in the congruence map: blockdiag(1, D^T), as in the test.
+  - "one-electron diatomic".
+  - k = 1.812 now stated as a common scale, with the energy-optimal k = 1.775 / 1.999. The 1.775 is new and guarded.
+  - 4sigma label; L2 metric of the overlaps; bonding agreement 2e-5; single orbital scale; "quantum-encoding target".
+
+### Second L5 (fresh owner read + guardrail family search)
+- **0 OWNER-LARGE.**
+- **SURFACE-LARGE (fixed):**
+  - Live Paper 8 owner pointers in the claims register, the Avery reading map (five loci) and a test comment.
+  - "held constant" without the identity condition in a test docstring and a matrix row.
+  - The two-term identity H = -p0^2/2 S + (1-beta)V was credited to Paper 60, which does not state it. Deleted at Papers 11 (two loci), FCI-M and the synthesis, including eq:sturmian_structural; credit to Avery unread.
+  - The consequence reader's synthesis items: "supplied algebraically", "single-center", and a beta_k(R) escape the owner does not state.
+  - FCI-M "within that approximation, one route" becomes "outside that approximation".
+  - C16: p60-guardrail-papers-8-9-pointer, -held-constant-no-identity, p60-two-term-identity-attributed. Each was discrimination-tested: it fires on HEAD and is silent now.
+- **Final capped re-check:** 15/15 MATCHES.
+
+### Added
+- `test_paper60_he_sturmian_qubit.py::test_energy_optimal_k_n_max_2_is_not_the_common_scale` (fire-tested 2/2).
+- `jw_operator` shared builder.
+- A note atop `docs/paper_notes_archive.md` on the archived guardrail.
+
+### Also
+- CLAUDE.md sections 3.5 and 4 (PI-authorized): the guardrail lead clause is model-scoped and one-electron; the Track DF row no longer claims to extend the theorem.
+
 ## [v6.27.14] - 2026-12-02
 
 /qa paper_60 loop run 5 (PI-invoked; re-certification after the Paper 8 merge): **L1-L3 clean, pre-L5 checkpoint.** No verdict yet; L5 claim-search DELTA next. Coverage 2/12 (no units stamped).

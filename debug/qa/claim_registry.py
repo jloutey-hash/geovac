@@ -780,6 +780,37 @@ CLAIMS = {
                   r"standard[^.;|]{0,60}(always|for\s+(all|every)\s+molecules?|in\s+general)[^.;|]{0,40}"
                   r"(cheaper|costs?\s+less)",
         load_bearing=True, changed="2026-11-30"),
+    # Registered 2026-12-02 (/qa paper_60 loop run 5 L5, gate-first): the guardrail theorem carried from the archived
+    # Paper 8 into Paper 60 sec:dmatrix_model. CLAUDE.md section 3.5 points agents here.
+    "p60-dmatrix-guardrail": dict(
+        statement="In a shared-p0 Sturmian basis under the IMPOSED single-n D-matrix model (between-centre overlap and "
+                  "potential blocks proportional, with R-independent constants, to the SO(4) Wigner matrix "
+                  "D^(n)(gamma); same-centre blocks held at constant multiples of the identity on each shell), the one-electron (H,S) at any distance are congruent by one "
+                  "orthogonal map to an R-independent pair, so the generalized eigenvalues do not depend on R and "
+                  "the total energy is a constant plus Z_A Z_B / R. The genuine cross-n Coulomb-Sturmian basis is "
+                  "not of this form (cross-n overlaps -0.47 / -0.52 at R = 3.015, p0 = 1) and a two-centre Sturmian "
+                  "H2 CI binds. What is ruled out is the D-matrix approximation, not Sturmian molecular binding.",
+        owner=P60, owner_anchor=r"D\$-matrix model cannot do",
+        owner_tier=r"\[THEOREM, model-scoped", tier="THEOREM (model-scoped; guardrail)", owner_window=2,
+        mention=r"(structural\s+theorem|D-matrix\s+guardrail|\$D\$-matrix\s+guardrail|Sturmian\s+structural)",
+        qualifier=r"single-\$?n\$?|D-matrix|\$D\$-matrix|model|approximation|imposed",
+        overclaim=r"Sturmian\s+(bases?|approach|basis)\s+(cannot|fails?\s+to|never)\s+bind|"
+                  r"no\s+shared\s+\$?p_?0\$?\s+(exists|can)",
+        load_bearing=True, changed="2026-12-02"),
+    # Registered 2026-12-02 (/qa paper_60 loop run 5 L5, gate-first): He Sturmian CI qubit cost, carried from Paper 8.
+    "p60-he-sturmian-inflation": dict(
+        statement="He ground state, Loewdin-orthogonalized Coulomb-Sturmian CI (common k = 1.812) in the JW "
+                  "encoding: Pauli counts equal to the hydrogenic encoding at fixed Z = 2 (280 / 14,047, identity "
+                  "included) and 1-norm 2.3x / 3.2x it (25.3 vs 10.8, 235 vs 72.6 Ha, identity excluded); 3.7x at "
+                  "the energy-optimal k = 1.999 (n_max = 3). At EQUAL QUBIT COUNT; full shells, not the anchored "
+                  "s-sector ladder of Eq. blowup; one atom, two sizes.",
+        owner=P60, owner_anchor=r"Helium CI in the two Sturmian families",
+        owner_tier=r"\[MEASURED", tier="MEASURED", owner_window=2,
+        mention=r"Sturmian[^.;|]{0,80}1-norm[^.;|]{0,60}(2\.3|3\.2|inflat)|"
+                r"(2\.3|2\.75)\s*(x|\\times|--)[^.;|]{0,20}(3\.2|4\.35)",
+        qualifier=r"equal\s+qubit|same\s+qubit|matched\s+qubit|Q\s*=\s*(10|28)|at\s+equal|identity",
+        overclaim=r"non-?orthogonal\s+bases\s+(are\s+)?structurally\s+disadvantaged",
+        load_bearing=False, changed="2026-12-02"),
     "p60-avery-h2-cheaper-per-estimate": dict(
         statement="On H2 (sigma orbitals; R = 1.4 and 2.0 bohr; six, ten, fifteen functions per centre), with the "
                   "identity-excluded Pauli 1-norm on both sides, Avery's molecular-Sturmian form is the cheaper "

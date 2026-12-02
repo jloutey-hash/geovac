@@ -658,3 +658,10 @@ wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
   CI is the shared-p0 cross-n basis; the two-distance congruence is literally blockdiag(1, D(g2) D(g1)^T).
 - Two generalized-Sturmian He ladders are printed (tab:sturmian_he -2.8831 / -2.8903; sec:atomic -2.8745 / -2.8964)
   without a bridging sentence beyond the new implementation note.
+- (run 5 L5) Abstract 'first three rungs' vs the body's four roots (three ratios); l.1969 Conclusion 'the systems where
+  the encoding is demonstrably cheap are small' (no matched-accuracy cheapness shown); 1.999 asserted as the table's
+  optimum only as a local minimum (E(1.999) vs -2.8992 not asserted); the guardrail's binding pointer goes to
+  Sec. resource (H2+ one R) rather than the interior-minimum H2 in Sec. manyelectron; Eq. blowup's 'larger 1-norm'
+  holds for Q > 2 only; synthesis drops the examples list of encodings built on the D-matrix approximation (CLAUDE.md
+  3.5 still carries the trigger terms).
+

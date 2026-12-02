@@ -29,8 +29,9 @@ HE_STANDARD_LAMBDA = {2: 10.800, 3: 72.582}          # registry he_n2_lambda / h
 EXPECTED = {2: (280, 25.331), 3: (14047, 234.79)}
 
 
-def jw_from_tensors(h, g):
-    """Spin-orbital tensors (index 2p + spin) -> JW qubit operator; returns (n_terms incl. identity, lambda excl.)."""
+def jw_operator(h, g):
+    """Spin-orbital tensors (index 2p + spin) -> compressed JW qubit operator. The ONE builder both the cost pins
+    and the CI-energy check use, so the energy check guards the route that produces the pinned numbers."""
     n = h.shape[0]
     N = 2 * n
     ob = np.zeros((N, N))
@@ -45,6 +46,12 @@ def jw_from_tensors(h, g):
                     tb[2 * a + s, 2 * b + t, 2 * d + t, 2 * c + s] += v
     op = jordan_wigner(get_fermion_operator(InteractionOperator(0.0, ob, tb)))
     op.compress(1e-12)
+    return op
+
+
+def jw_from_tensors(h, g):
+    """(n_terms incl. identity, lambda excl. identity) of jw_operator(h, g)."""
+    op = jw_operator(h, g)
     lam = sum(abs(complex(c)) for t, c in op.terms.items() if t)
     return len(op.terms), lam
 
@@ -69,7 +76,7 @@ def test_sturmian_pauli_count_and_one_norm(n_max):
 def test_qubit_hamiltonian_reproduces_the_ci_energy():
     """Closes the convention gap: the tensor route above uses the same index map as the registry's builder, so a
     shared convention error would pass the counts. Diagonalizing the JW operator in the two-electron sector at
-    n_max = 2 must give SturmianCI's own CI energy (measured agreement 3e-15). Fire-tested: a mis-weighted
+    n_max = 2 must give SturmianCI's own CI energy (measured agreement 3e-15). Fire-tested (in jw_operator, the shared builder): a mis-weighted
     interaction (1.0 for 0.5) FIRES; a c<->d spin-pairing swap leaves this singlet energy unchanged and is caught
     instead by test_sturmian_pauli_count_and_one_norm."""
     from openfermion import get_sparse_operator
@@ -80,16 +87,7 @@ def test_qubit_hamiltonian_reproduces_the_ci_energy():
         r = ss.SturmianCI(2, 2, 2).solve(k=1.812)
     h, g = np.asarray(r["h1_ortho"]), np.asarray(r["eri_4d_ortho"])
     n = h.shape[0]
-    ob = np.zeros((2 * n, 2 * n))
-    tb = np.zeros((2 * n,) * 4)
-    for s in range(2):
-        ob[s::2, s::2] = h
-    for a, b, c, d in zip(*np.nonzero(g)):
-        for s in range(2):
-            for t in range(2):
-                if 2 * a + s != 2 * b + t:
-                    tb[2 * a + s, 2 * b + t, 2 * d + t, 2 * c + s] += 0.5 * g[a, b, c, d]
-    op = jordan_wigner(get_fermion_operator(InteractionOperator(0.0, ob, tb)))
+    op = jw_operator(h, g)
     m = jw_number_restrict_operator(get_sparse_operator(op, n_qubits=2 * n), 2, n_qubits=2 * n)
     e0 = float(sla.eigsh(m, k=1, which="SA")[0][0])
     assert abs(e0 - float(r["energy"])) < 1e-8, (e0, r["energy"])
@@ -104,3 +102,17 @@ def test_energy_optimal_k_ratio_n_max_3():
     for k in (1.9, 2.1):                              # 1.999 is a local minimum of the CI energy in k
         _, e = sturmian(3, k)
         assert e > e_opt, (k, e, e_opt)
+
+
+def test_energy_optimal_k_n_max_2_is_not_the_common_scale():
+    """sec:he_ci: the 1-norms use a common k = 1.812, which is NOT the table's energy-optimal k; at n_max = 2 that is
+    1.775 (E = -2.87544, the table's -2.8754). Checks 1.775 is a local minimum and lies below E(1.812). Rejects
+    1.812 being the optimum and an optimum moved by 0.03."""
+    def e(k):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return ss.SturmianCI(2, 2, 2).solve(k=k)["energy"]
+    e0 = e(1.775)
+    assert e0 < e(1.745) and e0 < e(1.805), e0
+    assert e0 < e(1.812) - 1e-4
+    assert abs(e0 - (-2.8754)) < 1e-4, e0

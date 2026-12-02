@@ -251,8 +251,8 @@ spread it induces in the coefficient distribution, not by numerical
 instability:\ a condition number of $32$ is not ill-conditioned.  This is a currency-change of the
 familiar cost-conservation phenomenon in non-orthogonal quantum chemistry (in
 Paper~58's two-center Observation, moving the overlap metric densifies operators, states, or
-coefficients~\cite{loutey_paper58}).  Encoded this way, the Sturmian basis is the
-\emph{worst}, not the best, choice.
+coefficients~\cite{loutey_paper58}).  Encoded this way, at equal qubit count (not at matched accuracy), the
+Sturmian basis has the larger $1$-norm.
 
 \textbf{[MEASURED]} The obstruction is measured for the $L^{2}$ L\"owdin
 encoding, which inflates
@@ -357,8 +357,9 @@ $\gvq{he_n3_pauli}{14{,}047}$, identity included), but its $1$-norm is
 $\gvq{p8_sturmian_inflation_n2}{2.3}\times$ and
 $\gvq{p8_sturmian_inflation_n3}{3.2}\times$ that encoding's
 ($\gvq{p8_sturmian_lambda_n2}{25.3}$ against $\gvq{he_n2_lambda}{10.8}$~Ha and
-$\gvq{p8_sturmian_lambda_n3}{235}$ against $\gvq{he_n3_lambda}{72.6}$~Ha, both at a
-common scale $k=1.812$, not the table's optimized $k$, identity excluded on both sides;\
+$\gvq{p8_sturmian_lambda_n3}{235}$ against $\gvq{he_n3_lambda}{72.6}$~Ha, the Sturmian values both at a
+common scale $k=1.812$ (the table's energy-optimal $k$ is $1.775$ at $n_{\max}=2$ and
+$1.999$ at $n_{\max}=3$), identity excluded on both sides;\
 $\gvq{p8_sturmian_inflation_n3_kopt}{3.7}\times$ at the energy-optimal $k=1.999$ at
 $n_{\max}=3$):\ at equal qubit count the Sturmian $1$-norm is the larger and its ratio
 grows from $n_{\max}=2$ to $3$.  These are full $n_{\max}$ shells against the fixed-$Z$
@@ -833,16 +834,16 @@ resource analysis, not a hardware demonstration.
 \label{sec:molecular}
 
 \textbf{[THEOREM, model-scoped;\ guardrail]} \emph{What the single-$n$
-$D$-matrix model cannot do.}\label{sec:dmatrix_model}  Take a diatomic in a shared-$p_0$ Sturmian
+$D$-matrix model cannot do.}\label{sec:dmatrix_model}  Take a one-electron diatomic in a shared-$p_0$ Sturmian
 basis and impose the single-$n$ $D$-matrix model:\ the between-center overlap
 and potential blocks are proportional, with $R$-independent constants, to the $SO(4)$ Wigner matrix
 $D^{(n)}(\gamma)$ of a bond angle with $\cos\gamma=(p_0^2-p_R^2)/(p_0^2+p_R^2)$,
-$p_R=1/R$, and the same-center blocks are held constant.  Then the one-electron
-$(H,S)$ at any two distances are related by the orthogonal congruence
-$\mathrm{blockdiag}(\mathbb{1},D^{(n)}(\gamma))$, so the generalized eigenvalues
+$p_R=1/R$, and the same-center blocks are held at constant multiples of the identity on each
+shell.  Then the one-electron $(H,S)$ at each distance is congruent, by the orthogonal map
+$\mathrm{blockdiag}(\mathbb{1},D^{(n)}(\gamma)^{\mathsf T})$, to one $R$-independent pair, so the generalized eigenvalues
 do not depend on $R$ and the total energy is a constant plus $Z_AZ_B/R$, with no
 minimum (\texttt{tests/test\_paper8\_sturmian\_structural.py}, which imposes the
-model).  The genuine basis is not of this form.  Its cross-center overlap
+model).  The genuine basis is not of this form.  Its cross-center overlap (in $L^2$)
 couples different $n$:\ at $R=3.015$ with shared $p_0=1$,
 $\langle\chi^A_{1s}|\chi^B_{2s}\rangle=-0.47$ and
 $\langle\chi^A_{1s}|\chi^B_{2p_0}\rangle=-0.52$, against $+0.35$ for $1s$ with
@@ -850,8 +851,8 @@ $1s$ (\texttt{tests/test\_paper8\_overlap\_cross\_n.py}).  And at
 $p_0=Z_A=Z_B=1$ the model holds $\langle1s^A|1/r_B|1s^A\rangle$ fixed in $R$,
 where the direct integral is $0.896$, $0.610$, $0.328$ and $0.125$ at $R=0.5$,
 $1.4$, $3.015$ and $8$~bohr (\texttt{tests/test\_paper8\_sw\_model\_vs\_genuine.py}).
-A cross-$n$ overlap breaks the shared congruence, and the two-center
-Coulomb--Sturmian H$_2$ CI below binds.  What the theorem rules out is the
+A cross-$n$ overlap breaks the shared congruence, so the theorem does not
+apply to the genuine basis, and two-center Sturmian calculations below bind (Sec.~\ref{sec:resource}).  What the theorem rules out is the
 $D$-matrix approximation, not Sturmian molecular binding.
 
 \textbf{[ESTABLISHED, from Avery]} \emph{The general-$V_0$ form, and what the
@@ -1747,12 +1748,12 @@ LiH one below.
 construction to LiH ($R=3.015$~bohr, charges $3$ and $1$;\ $\sigma$ functions $n\le4$, $\ell<n$, on each
 center) and four electrons.  In the L1 record (cited below) the finite-basis one-electron weights $\beta_j(k)$ agree with the exact prolate
 spheroidal separation (\texttt{geovac/molecular\_sturmian.py}, grid-converged by Richardson extrapolation) to
-within the Richardson reference's own spread across the outer wall ($7\times10^{-5}$ for $1\sigma$),
-for the core orbital (four shells per center) and the bonding orbital (five).
-At $k=3.168$ the weights are $1.020$ ($1\sigma$), $1.941$ ($2\sigma$), $1.990$ ($3\sigma$) and $1.972$
+within the Richardson reference's own spread across the outer wall ($7\times10^{-5}$ for $1\sigma$)
+for the core orbital (four shells per center), and to $2\times10^{-5}$ for the bonding orbital (five shells per center).
+At the single orbital scale $k=3.168$ the weights are $1.020$ ($1\sigma$), $1.941$ ($2\sigma$), $1.990$ ($3\sigma$) and $1.972$
 ($1\pi$;\ the $\sigma$ weights by the finite basis at five shells per center, the $1\pi$ weight
 by the prolate solver), and the
-lowest $n=3$ $\sigma$ weight exceeds $2.3$;\ on H$_2^+$ at $R=2$~bohr the condition
+$4\sigma$ weight exceeds $2.3$;\ on H$_2^+$ at $R=2$~bohr the condition
 $\beta_{1\sigma}=1$ gives $E=-1.1026$~Ha (exact $-1.10263$)
 (\texttt{tests/test\_paper8\_lih\_beta.py}).  Orbitals of one configuration share its weight and differ in
 $k$, so matrix elements use non-orthogonal determinant rules (L\"owdin cofactors);\ the configurations are
@@ -1969,8 +1970,8 @@ advantage over production quantum chemistry: the systems where the encoding is
 demonstrably cheap are small.  What we claim is structural and measured---that the
 generalized-Sturmian method's classical elegance in the metric-free posing of
 Eq.~\eqref{eq:secular} (no self-consistency, energies direct, pure-number matrices) is
-also, for atoms, a quantum
-encoding---and that this reframes the on-device-generation intuition from a hope
+also, for atoms, a quantum-encoding
+target---and that this reframes the on-device-generation intuition from a hope
 into a characterized boundary, clean on one side and open on the other.
 
 \begin{acknowledgments}

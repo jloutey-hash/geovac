@@ -190,7 +190,6 @@ class TestS3xS3Hybrid:
 
         # A single Fock center can only be at one point
         # Verify: centering at R_A makes 1/|r-R_B| non-smooth
-        # This is the structural content of Papers 8-9
         center_at_A = True  # 1/|r-R_A| smooth, 1/|r-R_B| singular
         center_at_B = True  # 1/|r-R_B| smooth, 1/|r-R_A| singular
         both_smooth = False  # Cannot have both smooth

@@ -4,7 +4,7 @@ Paper 8 was archived 2026-12-02 (merged into Paper 60). The structural theorem i
 
 This backs the headline NEGATIVE result of Paper 8 and a GUARDRAIL (CLAUDE.md
 §3.5): in the IMPOSED single-n D-matrix model of a shared-p0 Sturmian basis (cross blocks
-proportional to D^(n), same-centre blocks held constant), the one-electron (H, S) carry their ENTIRE R-dependence in a single
+proportional to D^(n), same-centre blocks held at constant multiples of the identity on each shell), the one-electron (H, S) carry their ENTIRE R-dependence in a single
 orthogonal SO(4) congruence, so the generalized eigenvalue problem (H, S) has
 eigenvalues that are independent of the internuclear distance R.  The only
 R-dependent piece of the total energy is then the nuclear repulsion, giving
@@ -49,7 +49,7 @@ D^(n)(gamma(R)) of the n-shell:
 while the within-block parts are R-independent (orthonormal Sturmians,
 S_within = I; uniform self-attraction V_within = -(p0^2/beta) I, Eq.
 uniform_diag).  Because D^(n)(gamma) is ORTHOGONAL, the congruence
-U(gamma) = blockdiag(I, D^(n)(gamma)) pulls BOTH H and S back to R-independent
+U(gamma) = blockdiag(I, D^(n)(gamma)^T) pulls BOTH H and S back to R-independent
 matrices, and det(H - E S) = det(U)^2 det(H_0 - E S_0): the generalized
 eigenvalues are gamma- (hence R-) independent.  The D-matrices D^(n)(gamma(R))
 themselves vary strongly with R; the R-independence of the eigenvalues is the

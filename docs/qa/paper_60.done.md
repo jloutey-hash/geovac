@@ -13,7 +13,14 @@
 
 # Paper 60 (Generalized-Sturmian Secular Equation) — `/qa` profile
 
-> **Changed since the RESEARCH-GRADE stamp (2026-12-02, v6.27.12): material merged from the archived Paper 8**
+> **STATUS (2026-12-02, v6.27.15): /qa loop run 5 = claim-search DELTA #2 DEFECTS (surface only), RESEARCH-GRADE
+> earned.** Re-certification after the Paper 8 merge (criteria 32-34). Second L5: 0 OWNER-LARGE (owner read in full);
+> SURFACE-LARGE restatements (live Paper 8 owner pointers, 'held constant' without the identity condition, the
+> two-term identity credited to Paper 60) fixed and converted to C16. FULL certifying run not fired (SMALL debt rules
+> out PASS). Coverage 2/12. SMALL debt: `docs/qa/paper_60.debt.md`.
+> **RESEARCH-GRADE:** 2026-12-02 @ v6.27.15 (claim-search DELTA #2, loop run 5)
+>
+> *(superseded)* **Changed since the RESEARCH-GRADE stamp (2026-12-02, v6.27.12): material merged from the archived Paper 8**
 > -- `sec:dmatrix_model` (the single-n D-matrix guardrail), `sec:he_ci` (He Sturmian CI table, ERI counts, 1-norm
 > inflation) and the LiH weights / H2+ check in the many-electron LiH paragraph. Backing: tests/test_paper8_*.py.
 > Not yet reviewed by /qa; the next paper_60 run reads these units.
@@ -22,7 +29,7 @@
 > earned.** 0 OWNER-LARGE and 0 SURFACE-LARGE at the second L5; every gate green incl. C25; the first L5's 1
 > OWNER-LARGE + 3 SURFACE-LARGE fixed and converted (C16 x3, C25 x2). FULL certifying run not fired (known SMALL debt
 > rules out PASS). Coverage 2/12 (no units stamped this run). SMALL debt: `docs/qa/paper_60.debt.md`.
-> **RESEARCH-GRADE:** 2026-11-30 @ v6.27.6 (claim-search DELTA #2, loop run 4)
+> *(superseded stamp)* RESEARCH-GRADE 2026-11-30 @ v6.27.6 (claim-search DELTA #2, loop run 4)
 
 > **UPDATE (2026-11-30, after run 3): the off-ramp-1 item is settled.** PI approved the symmetric re-measurement;
 > record `docs/predictions/2026-11-30_avery_symmetric_cost.md` (registered 609412bc before computing) scored LiH
@@ -816,7 +823,7 @@ registered rather than guessed.
     `tests/test_avery_h2_l3.py`.
 32. **The single-n D-matrix guardrail (`sec:dmatrix_model`) [THEOREM, model-scoped] (added 2026-12-02,
     loop run 5, PM under the PI's standing rule: content merged from the archived Paper 8).** In a shared-p0
-    Sturmian basis with between-center blocks proportional to D^(n)(gamma) and same-center blocks held constant,
+    Sturmian basis with between-center blocks proportional to D^(n)(gamma) and same-center blocks held at constant multiples of the identity on each shell (re-frozen 2026-12-02, PM under the PI's standing rule, run 5 L5: ~~held constant~~ is too weak, a constant non-scalar block gives R-dependent eigenvalues),
     (H,S) at two distances are related by one orthogonal congruence, so the eigenvalues are R-independent.
     Stating it without the imposed-model premise, as ruling out Sturmian molecular binding, or as a statement
     about the genuine cross-n basis = MATERIAL. Cross-n overlap -0.47 / -0.52 vs +0.35 (R = 3.015) and the
@@ -1125,3 +1132,15 @@ each. Answer key → `debug/qa/paper_60_seed_key.json`.
   stop), 5 SMALL fixed + diff check (1 UNBACKED, 1 BREAKS-NEIGHBOUR, 8 consequence candidates, all fixed; re-check 0);
   L3 0 OWNER-LARGE, 5 SMALL fixed, guards built (qubit costs + CI-energy check; overlap values), fire-tested; prose
   follow-up 0 OWNER-LARGE, 4 SMALL fixed + diff-checked. Coverage 2/12. L5 next.
+- 2026-12-02 -- **loop run 5, L5 (v6.27.15) = claim-search DELTA #2 DEFECTS (surface only), RESEARCH-GRADE earned.**
+  First L5 (owner read + 2 family searches): 1 OWNER-LARGE -- the guardrail premise 'same-center blocks held constant'
+  is too weak (a constant non-scalar block gives D B D^T, R-dependent); fixed to 'constant multiples of the identity on
+  each shell' (criterion 32 re-frozen) at every restatement; ~10 SURFACE-LARGE (FCI-A header 'Single-p0 Sturmian bases
+  cannot bind heteronuclear molecules', FCI-A and test_mo_fci placing the prolate-MO solver under the guardrail, 'H
+  proportional to S', stale Papers 8-9 pointers) fixed; C16 x3. Return to L1 once: rounds 1 (fix-introduced 'costlier,
+  not the cheaper' dropped the equal-qubit scope), then 0; SMALLs fixed (missing transpose in the congruence map,
+  one-electron scope, k = 1.775 optimum guarded). Second L5 (fresh owner read + guardrail family search): 0 OWNER-LARGE;
+  SURFACE-LARGE (claims register, Avery map, test docstrings, matrix row, two-term identity at five citer loci) fixed,
+  C16 x3. Diff checks + consequence readers after every fix pass; final capped re-check 15/15 MATCHES. Guards built:
+  qubit costs via a shared builder + CI-energy check (fire-tested 5/5), overlap values (2/2), n_max = 2 optimum (2/2).
+  Coverage 2/12.

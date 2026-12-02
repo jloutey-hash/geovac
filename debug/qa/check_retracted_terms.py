@@ -14055,6 +14055,138 @@ REGISTRY = [
         ],
         "cited_by": {},
     },
+    {
+        "id": "p60-guardrail-cannot-bind-heteronuclear",
+        # /qa paper_60 loop run 5, L5 claim search (2026-12-02), SURFACE-LARGE converted. FCI-A l.743 header 'Single-p0 Sturmian bases cannot bind heteronuclear molecules' restated the retired atom-centred
+        # failure theorem (not carried into Paper 60) as a universal. Restated as the v0.9.20-28 LiH record.
+        "pattern": r"Sturmian\s+bases\s+cannot\s+bind\s+heteronuclear|fails\s+for\s+heteronuclear\s+molecules",
+        "exempt_if_nearby": withdrawal_marker("p60-guardrail-cannot-bind-heteronuclear"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "tests/test_mo_fci.py",
+        ],
+        "cited_by": {"papers/group2_quantum_chemistry/paper_fci_atoms.tex": "remediated 2026-12-02 (/qa paper_60 run 5 L5; header restated)", "tests/test_mo_fci.py": "remediated 2026-12-02 (xfail reason restated)"},
+    },
+    {
+        "id": "p60-guardrail-covers-prolate-mo",
+        # /qa paper_60 loop run 5, L5 claim search (2026-12-02), SURFACE-LARGE converted. FCI-A said the v0.9.31-34 molecular-Sturmian MO solver 'falls under' / is 'within' the D-matrix guardrail; that solver
+        # (geovac/mo_fci.py, prolate MOs on an R-dependent grid) has R-dependent eigenvalues and is NOT the imposed model
+        # (tests/test_paper8_sturmian_structural.py NOTE). Clauses deleted.
+        "pattern": r"(falls|places?\s+it)\s+(under|within)\s+the\s+single-\$?n\$?\s+\$?D\$?-matrix\s+guardrail",
+        "exempt_if_nearby": withdrawal_marker("p60-guardrail-covers-prolate-mo"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "tests/test_mo_fci.py",
+        ],
+        "cited_by": {"papers/group2_quantum_chemistry/paper_fci_atoms.tex": "remediated 2026-12-02 (/qa paper_60 run 5 L5; both clauses deleted)"},
+    },
+    {
+        "id": "p60-guardrail-h-proportional-s",
+        # /qa paper_60 loop run 5, L5 claim search (2026-12-02), SURFACE-LARGE converted. The retired form 'H proportional to S' (H is block-, not scalar-, proportional; the theorem is a shared congruence
+        # in the imposed model) survived in the test_mo_fci xfail reason and a claim-matrix row.
+        "pattern": r"H(_\{?ij\}?)?\s*(\\propto|∝)\s*S|H\s+proportional\s+to\s+S",
+        "exempt_if_nearby": withdrawal_marker("p60-guardrail-h-proportional-s"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "tests/test_mo_fci.py",
+        ],
+        "cited_by": {"tests/test_mo_fci.py": "remediated 2026-12-02 (/qa paper_60 run 5 L5)", "docs/claim_test_matrix.md": "remediated 2026-12-02 (row restated)"},
+    },
+    {
+        "id": "p60-guardrail-papers-8-9-pointer",
+        # /qa paper_60 loop run 5, second L5 claim search (2026-12-02), SURFACE-LARGE converted. Live pointers to Paper 8 / Papers 8-9 as the guardrail's owner after the merge (claims register 'guardrail papers
+        # (8-9, FCI-M)', a test comment, the Avery map's 'Paper~8 structural theorem / no-binding theorem').
+        "pattern": r"guardrail\s+papers\s*\(\s*8[–-]9|structural\s+content\s+of\s+Papers\s+8-9|Paper~8[^\n]{0,40}(structural\s+theorem|no-binding\s+theorem)",
+        "exempt_if_nearby": withdrawal_marker("p60-guardrail-papers-8-9-pointer"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 second L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "docs/outreach/avery_hyperspherical_map.tex",
+            "tests/test_paper8_sturmian_structural.py",
+            "tests/test_geometric_elevation.py",
+        ],
+        "cited_by": {"docs/claims_register.md": "remediated 2026-12-02 (/qa paper_60 run 5 second L5)", "docs/outreach/avery_hyperspherical_map.tex": "remediated 2026-12-02 (five Paper~8 pointers repointed)"},
+    },
+    {
+        "id": "p60-guardrail-held-constant-no-identity",
+        # /qa paper_60 loop run 5, second L5 claim search (2026-12-02), SURFACE-LARGE converted. The guardrail premise 'same-centre blocks held constant' without 'multiples of the identity' (a constant non-scalar block
+        # gives R-dependent eigenvalues; /qa paper_60 run 5 first L5 OWNER-LARGE).
+        "pattern": r"same-cent(?:re|er)\s+blocks\s+(?:held\s+)?constant(?!\s*multiples)(?!\s*$)",
+        "exempt_if_nearby": withdrawal_marker("p60-guardrail-held-constant-no-identity"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 second L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "docs/outreach/avery_hyperspherical_map.tex",
+            "tests/test_paper8_sturmian_structural.py",
+            "tests/test_geometric_elevation.py",
+        ],
+        "cited_by": {"tests/test_paper8_sturmian_structural.py": "remediated 2026-12-02", "docs/claim_test_matrix.md": "remediated 2026-12-02"},
+    },
+    {
+        "id": "p60-two-term-identity-attributed",
+        # /qa paper_60 loop run 5, second L5 claim search (2026-12-02), SURFACE-LARGE converted. The two-term identity H_ij = -p0^2/2 S_ij + (1-beta_j) V_ij was carried by Paper 8, not into Paper 60; Papers 11, FCI-M and
+        # the group2 synthesis attributed it to Paper 60's guardrail. Deleted at the citers (credit to Avery unresolved).
+        "pattern": r"two-term\s+(?:Sturmian\s+)?identity|\(1-\\beta_j\)\s*\\?,?\s*V_\{?ij",
+        "exempt_if_nearby": withdrawal_marker("p60-two-term-identity-attributed"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_60 run 5 second L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "docs/walls/register.md",
+            "docs/outreach/avery_hyperspherical_map.tex",
+            "tests/test_geometric_elevation.py",
+        ],
+        "cited_by": {"papers/group2_quantum_chemistry/paper_11_prolate_spheroidal.tex": "remediated 2026-12-02", "papers/group2_quantum_chemistry/paper_fci_molecules.tex": "remediated 2026-12-02", "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-12-02 (incl. eq:sturmian_structural removed)"},
+    },
 ]
 
 

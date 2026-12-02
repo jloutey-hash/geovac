@@ -62,7 +62,7 @@ def test_table_n_max_3():
 @pytest.mark.slow
 @pytest.mark.parametrize("n_max, count", [(2, 107), (3, 3800)])
 def test_eri_nonzero_count_equal_in_both_bases(n_max, count):
-    """Paper 8 'Gaunt sparsity preservation': the Coulomb-Sturmian ERI table (sturmian_solver.SturmianCI, its own
+    """Paper 60 sec:he_ci (from archived Paper 8), Gaunt sparsity: the Coulomb-Sturmian ERI table (sturmian_solver.SturmianCI, its own
     Gaunt + R^k builder) and the standard hydrogenic table (LatticeIndex, slater_full) have the same nonzero count,
     107 at n_max = 2 and 3800 at n_max = 3. SturmianCI and LatticeIndex are two independent builders; the generalized
     variant's eri_count is its Gaunt-allowed (angular) count, equal by construction. Rejects a count off by any amount."""
@@ -81,7 +81,7 @@ def test_eri_nonzero_count_equal_in_both_bases(n_max, count):
 
 @pytest.mark.slow
 def test_generalized_beta_spread_n_max_3():
-    """Paper 8: at n_max = 3 the generalized Sturmian CI uses six distinct configuration betas, 0.85 to 2.55 (a 3x
+    """Paper 60 sec:he_ci (from archived Paper 8): at n_max = 3 the generalized Sturmian CI uses six distinct configuration betas, 0.85 to 2.55 (a 3x
     spread). Measured 0.85, 1.08, 1.14, 1.70, 2.00, 2.55 at the converged E = -2.8903. Rejects a different count or
     either end moved by 0.01."""
     import numpy as np

@@ -107,7 +107,7 @@ h = k^2\bigl(1-\tfrac{m}{2}\bigr) - Zk\,\mathrm{diag}(1/n),
 with $m$ the overlap. GeoVac's production qubit Hamiltonians use hydrogenic
 orbitals with scale $Z/n$;\ those are not a Sturmian basis, and Paper~19
 says so.\\
-\emph{GeoVac:} Paper~8 \S Sturmian basis;\ Paper~34 \S Sturmian
+\emph{GeoVac:} Paper~34 \S Sturmian
 projection;\ Paper~60 eq.~(pw);\ \tst{test_paper60_sturmian.py}.\\
 \emph{Book} (\rel{builds on}):\ Ch.~6, \bk{Potential-weighted
 orthonormality}, eqs.~(6.32), (6.39);\ Ch.~9, \bk{Matrices representing
@@ -290,7 +290,7 @@ Ch.~5, Fock's original treatment, eqs.~(5.10)--(5.18) & Paper~7, stereographic m
 Ch.~5, kernel eigenvalue and $Z/(kn)=1$, eqs.~(5.21)--(5.29) & Paper~7, kernel eigenvalue $2\pi^2/n$ forces $p_0=Z/n$ & independent & \tst{test_paper7_fock_kernel}\\
 Ch.~5, Coulomb Sturmians, eqs.~(5.32), (5.33) & Paper~34, Sturmian reading of the labels at $\lambda=Z/n$ & builds on & \tst{test_paper34_projection_spot_checks_batch1}\\
 Ch.~8 and Ch.~9, the four-dimensional three-harmonic coefficient & Papers~32, 38, 44, 45, the Wen--Avery 3-$Y$ integral on $S^3$ & builds on & \tst{test_so4_three_y_integral}\\
-Ch.~6, potential-weighted orthonormality, eqs.~(6.32), (6.39) & Paper~60 eq.~(pw);\ Paper~8 Sturmian orthogonality & builds on & \tst{test_paper60_sturmian}\\
+Ch.~6, potential-weighted orthonormality, eqs.~(6.32), (6.39) & Paper~60 eq.~(pw) & builds on & \tst{test_paper60_sturmian}\\
 Ch.~9, kinetic-energy and nuclear-attraction matrices, eqs.~(9.40), (9.44) & Paper~34, $h=k^2(1-m/2)-Zk\,\mathrm{diag}(1/n)$;\ Paper~60, kinetic matrix $\mathbb{1}-(\text{overlap})/2$ & builds on & \tst{test_paper60_scale_lock} (Paper~60 form)\\
 Ch.~7, Goscinski's weighted equation and orthogonality, eqs.~(7.1), (7.5)--(7.8) & Paper~60 \S Isoenergetic reformulation & builds on & \tst{test_paper60_general_v0}\\
 Ch.~7, many-particle Schr\"odinger equation, eq.~(7.13) & Paper~60, secular equation for a general weight $V_0$ (now credited to you and Goscinski) & yours, credited & \tst{test_paper60_general_v0}\\
@@ -308,8 +308,8 @@ Ch.~8 and Ch.~9, one-centre coefficients large but very sparse & Paper~14 Gaunt 
 Ch.~9, two-centre density coefficients not sparse & Papers~14 and 58:\ $l$ selection lost at two centres, axial $m$ survives & independent & Paper~14 suite\\
 Ch.~9, interelectron repulsion between one-centre densities, momentum space, eqs.~(9.52)--(9.60) & Paper~59:\ in the $(XY|XZ)$ three-centre integral over $1s$ at a common exponent, the radial core is an elliptic Bessel moment, genus one (cites your 2013 review) & independent & \tst{test_paper59_*}\\
 App.~B, Coulomb-Sturmian expansion of functions of $s=kr$, eq.~(B.5);\ STO integrals & Paper~58:\ these integrals are standard Coulomb--Sturmian practice, which GeoVac does not add to & builds on & ---\\
-Ch.~8 and Ch.~9, cross-centre overlap couples $n$ & Paper~8:\ our no-binding theorem holds only for a single-$n$ rotation approximation;\ the genuine Sturmian overlap escapes it and binds & scope of our claim & \tst{test_paper8_overlap_cross_n}\\
-Ch.~7, generalized Sturmians, eq.~(7.1) & Paper~8 structural theorem, scoped to the approximation, not to your basis & scope of our claim & \tst{test_paper8_sturmian_structural}\\
+Ch.~8 and Ch.~9, cross-centre overlap couples $n$ & Paper~60 \S D-matrix guardrail:\ our no-binding theorem holds only for an imposed single-$n$ rotation approximation of a one-electron diatomic;\ the genuine Sturmian overlap is not of that form & scope of our claim & \tst{test_paper8_overlap_cross_n}\\
+Ch.~7, generalized Sturmians, eq.~(7.1) & Paper~60 \S D-matrix guardrail, scoped to the approximation, not to your basis & scope of our claim & \tst{test_paper8_sturmian_structural}\\
 Ch.~2, hyperradial separation, eq.~(2.1) & Paper~16, kinetic operator in hyperspherical form & builds on & ---\\
 Ch.~3, \bk{Normalization}, $d=6$ tables & Paper~13, SO(6) Casimir for helium & independent & \tst{test_algebraic_angular}\\
 Ch.~9, Shibuya--Wulfman integrals, own-nucleus form, eq.~(9.43) & Paper~19 \S Shibuya--Wulfman integrals & builds on & ---\\
@@ -336,8 +336,8 @@ orthonormality relation holds on the diagonal only, so the faithful equation is
 $TB=p_\kappa NB$ with a $V_0$-weighted metric $N$;\ we find $N$ close to the identity,
 and closer with more functions per centre (condition number at the top $1.26$ at six
 functions per centre, $1.07$ at ten), and $N^{-1}T$ has the same slow growth. Our
-Paper~8 solves your one-electron molecular Sturmian problem exactly, by prolate
-separation;\ here the weights come from the finite basis instead. On LiH the norm grows as about
+prolate-separation solver gives your one-electron molecular Sturmian weights, grid-converged by
+Richardson extrapolation (Paper~60 \S LiH);\ here the weights come from the finite basis instead. On LiH the norm grows as about
 $K^{0.970}$ up to $K=105$, and on the same orbitals at matched accuracy the standard Hamiltonian costs about
 half as much under the stated cost model (not encoding-independently), while on $\mathrm{H}_2$ your form is the cheaper one per estimate, the outer energy search unpriced and the standard CI up to $8$~mHa lower (above). Still open:\ whether the norm stays below linear beyond $K=31$ on
 $\mathrm{H}_2$ or $K=105$ on LiH, with $\pi$ orbitals, or for more than two centres.

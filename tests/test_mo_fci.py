@@ -98,10 +98,9 @@ class TestDissociationLimit:
     """Test 4: Dissociation limit at large R."""
 
     @pytest.mark.slow
-    @pytest.mark.xfail(reason="Sturmian structural theorem (Paper 60 sec:dmatrix_model; Paper 8 archived): "
-                       "shared-p0 MO Sturmian FCI fails for heteronuclear "
-                       "molecules — H proportional to S, eigenvalues "
-                       "geometry-independent. See v0.9.34 diagnostic.")
+    @pytest.mark.xfail(reason="v0.9.34 MO Sturmian FCI dissociation error (12-25%); not an instance of "
+                       "the D-matrix guardrail (Paper 60 sec:dmatrix_model): the prolate MO route has "
+                       "R-dependent eigenvalues (test_paper8_sturmian_structural.py NOTE).")
     def test_lih_dissociation(self) -> None:
         """At R=20, E_mol should be within 30% of E_atoms=-7.892 Ha."""
         fci = MOSturmianFCI(

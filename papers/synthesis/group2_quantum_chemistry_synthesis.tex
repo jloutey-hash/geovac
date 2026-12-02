@@ -68,18 +68,16 @@ inequality~\cite{loutey_paper15}; what currently survives as quadrature
 hyperradial coupling) is named explicitly, and finding algebraic
 replacements is an ongoing goal rather than a deficiency.
 \emph{Second}, two structural negative results delimit the
-design space:\ in the single-$n$ $D$-matrix \emph{approximation} to a
-single-center molecular Sturmian basis with a shared momentum scale, the
-one-electron Hamiltonian and overlap obey the
-two-term identity $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$
-and share a single orthogonal $SO(4)$ Wigner-$D$ congruence, so the
+design space:\ for a one-electron diatomic in a shared-$p_0$ Sturmian basis,
+in the single-$n$ $D$-matrix \emph{approximation} (same-centre blocks constant
+multiples of the identity on each shell), the one-electron Hamiltonian and overlap
+share a single orthogonal $SO(4)$ Wigner-$D$ congruence, so the
 generalized eigenvalues are independent of the internuclear distance and
-cannot bind, within that model, unless the Sturmian scale $\beta_k(R)$ itself becomes
-$R$-dependent~\cite{loutey_paper60}.  (The guardrail is
+cannot bind within that model~\cite{loutey_paper60}.  (The guardrail is
 explicit that this delimits that approximation and is \emph{not} a no-go
 for Sturmian molecular binding:\ the genuine cross-$n$ Coulomb--Sturmian
-overlap breaks the shared congruence and supplies the $R$-dependence
-algebraically---see the Paper~60 entry below, where the method binds.)
+overlap breaks the shared congruence, and two-center Sturmian calculations
+bind---see the Paper~60 entry below.)
 And a graph
 built by concatenating atom-centered lattices has an $R$-independent
 intra-atomic kinetic energy, producing a monotonically attractive
@@ -241,15 +239,7 @@ is kept as the $D$-matrix guardrail of Paper~60~\cite{loutey_paper60}.
 
 The bond-sphere construction left the arc's first proven
 \emph{negative} theorem, now Paper~60's $D$-matrix guardrail, and it is load-bearing for everything that
-follows.  In a single-center molecular Sturmian basis with a shared momentum scale
-$p_0$, with both the overlap and the cross-nuclear potential taken in the single-$n$ $D$-matrix model (proportional to $D^{(n)}$ with $R$-independent constants) and the same-centre blocks held constant, the one-electron Hamiltonian matrix is
-\begin{equation}
-H_{ij} = -\frac{p_0^2}{2}\,S_{ij} + (1-\beta_j)\,V_{ij},
-\label{eq:sturmian_structural}
-\end{equation}
-where $S_{ij}$ is the overlap matrix, $V_{ij}$ the nuclear-attraction
-matrix, and $\beta_j$ is the Sturmian eigenvalue of orbital~$j$.  The
-Hamiltonian is \emph{not} a scalar multiple of $S$:\ both $(H,S)$ carry
+follows.  For a one-electron diatomic in a shared-$p_0$ Sturmian basis, with both the overlap and the cross-nuclear potential taken in the single-$n$ $D$-matrix model (proportional to $D^{(n)}$ with $R$-independent constants) and the same-centre blocks held at constant multiples of the identity on each shell, the one-electron $(H,S)$ carry
 their entire $R$-dependence through the same $SO(4)$ Wigner-$D$
 congruence $D^{(n)}(\gamma(R))$, so the generalized eigenvalues are
 independent of the bond angle $\gamma$, hence independent of the internuclear
@@ -258,10 +248,9 @@ $R$-independent eigenvalues cannot describe binding, which is by
 definition an $R$-dependent lowering of the energy---so \emph{within this
 approximation} binding is excluded.
 
-This theorem is a guardrail in the project's sense:\ it rules out an
-entire class of single-center, shared-exponent molecular encodings
-\emph{built on the single-$n$ $D$-matrix approximation} (nested
-hyperspherical, unified-basis, single-$p_0$ Sturmian CI), and one
+This theorem is a guardrail in the project's sense:\ it rules out
+shared-exponent molecular encodings
+\emph{built on the single-$n$ $D$-matrix approximation}, and one
 resolution---reintroduce the $R$-dependent spectrum by
 moving to the prolate spheroidal coordinates where the diatomic
 actually separates---is the natural-geometry principle in action.
@@ -273,9 +262,7 @@ $D$-matrix model, not of the genuine cross-$n$ Coulomb--Sturmian basis
 (where, e.g., $\langle\chi^A_{1s}|\chi^B_{2s}\rangle=-0.47$ exceeds the
 within-$n$ diagonal $+0.35$ at $R=3.015$, $p_0=1$).  A cross-$n$ overlap breaks the
 shared congruence, so binding is \emph{not} excluded for the genuine
-basis:\ the $R$-dependence is then supplied \emph{algebraically} by the
-Shibuya--Wulfman overlap (a function of $s=p_0R$), and Paper~60 exhibits
-the binding directly.  Prolate spheroidal geometry
+basis, and Paper~60's two-center Sturmian calculations bind.  Prolate spheroidal geometry
 remains the route this arc took; it is not the only one the theorem
 permits.
 
@@ -1268,8 +1255,8 @@ algebraic Neumann $V_{ee}$~\cite{loutey_paper12}, Laguerre recurrences,
 and $3j$-terminating Legendre expansions~\cite{loutey_paper15}---and is
 bounded by two structural negative results:\ a single-center
 shared-$p_0$ Sturmian basis cannot bind a molecule \emph{in the single-$n$
-$D$-matrix approximation}~\cite{loutey_paper60} (the genuine cross-$n$
-basis does bind, algebraically, at the cost of the
+$D$-matrix approximation}~\cite{loutey_paper60} (the theorem does not apply to the genuine cross-$n$
+basis, and two-center Sturmian calculations bind, at the cost of the
 sparsity---\cite{loutey_paper60}), and a
 concatenated atom-centered graph has no equilibrium~\cite{loutey_fci_mol}.
 Those results are why the hierarchy is the route this arc took;\ the

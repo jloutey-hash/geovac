@@ -99,8 +99,9 @@
 The reviewers must verify ALL of: (1) **Benchmarking rule** — every accuracy headline
 names its baseline and uses the strongest relevant one; a favorable number vs a weak
 baseline without strong-baseline context is MATERIAL. (2) **Guardrail negatives stay
-negative** — the Papers 8–9 Sturmian Structural Theorem (no shared-p₀ Sturmian binds a
-heteronuclear pair) and the FCI-M graph-concatenation negative are presented as
+negative** — the Paper 60 D-matrix guardrail (R-independence in the imposed single-n D-matrix model; not a no-go
+for Sturmian binding) (re-frozen 2026-12-02, PM under the PI's standing rule: ~~the Papers 8–9 Sturmian Structural
+Theorem (no shared-p₀ Sturmian binds a heteronuclear pair)~~, a stale description after the Paper 8 merge) and the FCI-M graph-concatenation negative are presented as
 negatives, never re-asserted as method. (3) **PK / l_max ceilings honest.**
 (4) **Positioning** — research instrument, not production-chemistry replacement;
 zero-parameter asserted as exactly that.

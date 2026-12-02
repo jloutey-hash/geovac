@@ -1,5 +1,8 @@
 # Paper Series detailed notes (CLAUDE.md S6, frozen at v3.110.0)
 
+> **Note (2026-12-02):** Paper 8 is archived; its guardrail lives in Paper 60 `sec:dmatrix_model`, scoped to an imposed
+> one-electron single-n D-matrix model and NOT a no-go for Sturmian binding; "H ∝ S" below is a retired form.
+>
 > Extracted verbatim from CLAUDE.md on 2026-06-10 (v3.110.0 state) during compaction round 2. This file is the canonical archive; the CLAUDE.md section now holds only the compact working form.
 
 ## S6 verbatim
