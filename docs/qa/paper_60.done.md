@@ -17,6 +17,7 @@
 > earned.** 0 OWNER-LARGE and 0 SURFACE-LARGE at the second L5; every gate green incl. C25; the first L5's 1
 > OWNER-LARGE + 3 SURFACE-LARGE fixed and converted (C16 x3, C25 x2). FULL certifying run not fired (known SMALL debt
 > rules out PASS). Coverage 2/12 (no units stamped this run). SMALL debt: `docs/qa/paper_60.debt.md`.
+> **RESEARCH-GRADE:** 2026-11-30 @ v6.27.6 (claim-search DELTA #2, loop run 4)
 
 > **UPDATE (2026-11-30, after run 3): the off-ramp-1 item is settled.** PI approved the symmetric re-measurement;
 > record `docs/predictions/2026-11-30_avery_symmetric_cost.md` (registered 609412bc before computing) scored LiH

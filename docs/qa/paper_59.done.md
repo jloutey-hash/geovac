@@ -18,6 +18,7 @@
 > restatements in other documents fixed and converted to C16; every deterministic gate green incl. C25; coverage
 > 19/22 (the code unit and two prose units changed in remediation and roll to the next run). PASS not earned.
 > Calibration: unseeded; standing record (trunk FULL #2 2026-09-02, 19/21 seeds, 0/8 FP; DELTA #1 9/9; DELTA #2 8/9).
+> **RESEARCH-GRADE:** 2026-11-24 @ v6.14.2 (FULL run 5, loop run 5)
 >
 > *(superseded)* **STATUS 2026-11-22: FULL #5 (unseeded, PI-invoked) = FAIL, remediated; RESEARCH-GRADE not earned.** 8 OWNER-LARGE
 > (6 panel, 1 per self-check round), 3 SURFACE-LARGE, all fixed and converted to 10 C16 families; self-check closed

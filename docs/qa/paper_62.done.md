@@ -2,6 +2,8 @@
 
 > **STATUS (2026-12-01, v6.27.9): RESEARCH-GRADE earned** -- loop run 1 = claim-search DELTA #1 DEFECTS (surface
 > only): 0 OWNER-LARGE; 4 SURFACE-LARGE fixed and converted (C16). Not PASS (no FULL run; SMALL debt). Coverage 0/20. One claim-search DELTA (v6.7.15, 2026-11-11) = DEFECTS, remediated.
+> **RESEARCH-GRADE:** 2026-12-01 @ v6.27.9 (claim-search DELTA #1, loop run 1)
+>
 > Loop run 1 started 2026-11-30 (v6.27.6+); rows 8, 11 and 16-18 re-frozen at its L0 (PM under the PI's standing rule).
 
 > **Pre-registered 2026-11-01, before any review** (PI-delegated: "you can do the paper 62 dod"). Drafted by the

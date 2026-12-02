@@ -13893,6 +13893,168 @@ REGISTRY = [
         ],
         "cited_by": {},
     },
+    {
+        "id": "p8-herbst-cross-n-overlap",
+        # /qa paper_8 loop run 1, L0a (2026-12-01). Paper 8 rem:overlap_imposed credited "the cross-n overlap structure"
+        # (of the TWO-centre Coulomb-Sturmian overlap) to Herbst-Avery-Dreuw 2019, which is single-centre atomic HF with
+        # no two-centre overlap content. Clause deleted. CLAUDE.md section 3.5 repeats it (PI-owned section; raised).
+        "pattern": r"overlap\s+structure\s+is\s+that\s+of\s+published",
+        "exempt_if_nearby": withdrawal_marker("p8-herbst-cross-n-overlap"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0a).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p8-aquilanti-same-structure",
+        # /qa paper_8 loop run 1, L0a (2026-12-01). Paper 8 said GeoVac and the Aquilanti group "independently arrived at
+        # the same mathematical structure" incl. sparse discrete Hamiltonians on S^3, and credited Aquilanti 1986 with
+        # SO(4) D-matrices and the R <-> pole-separation relation. The 1986 paper is tree hyperspherical coordinates for
+        # triatomic nuclear dynamics; the hyperquantization Hamiltonians are on hyperspheres for reactive scattering.
+        "pattern": r"arrived\s+at\s+the\s+same\s+mathematical\s+structure|Aquilanti1986,Aquilanti1990\}:\s*Hyperspherical",
+        "exempt_if_nearby": withdrawal_marker("p8-aquilanti-same-structure"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0a).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p8-failure-unscoped",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 thm:failure stated for every Z_A/Z_B > 1 ('no atom-centered Sturmian basis ... binds both centers'); its proof
+        # sketch needs p0^2/2 > Z_B p0 + Z_A/p0 (counterexample Z_A=2, Z_B=1, p0=2 binds). Restated conditionally (LiH).
+        "pattern": r"Sturmian approach fails for heteronuclear|atom-centered Sturmian bases fail for\s+heteronuclear|there is no\s+atom-centered shared-\$p_0\$|no\s+atom-centered approximation reaches",
+        "exempt_if_nearby": withdrawal_marker("p8-failure-unscoped"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {"papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-12-01 (/qa paper_8 run 1; footprint l.244-270 reread, failure sentence restated)"},
+    },
+    {
+        "id": "p8-failure-threshold-1581",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 corollary 'binding threshold beta > p0/(2Z_B) = 1.581' mixed two beta conventions, used the old p0 = sqrt(10)
+        # and is contradicted by test_molecular_sturmian (projected H 1s beta exceeds it). Corollary deleted.
+        "pattern": r"p_0/\(2Z_B\)\s*=\s*1\.581|precise\s+threshold\s+\$\\beta\s*>\s*p_0/\(2Z_B\)\$",
+        "exempt_if_nearby": withdrawal_marker("p8-failure-threshold-1581"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p8-no-shared-p0-universal",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 cor:dual_p0 ('For heteronuclear diatomics, no shared p0 exists that simultaneously represents both atomic
+        # length scales') rests on one v0.9.34 LiH run. Restated as that record.
+        "pattern": r"no\s+shared\s+\$p_0\$\s+(?:exists\s+that\s+)?simultaneously",
+        "exempt_if_nearby": withdrawal_marker("p8-no-shared-p0-universal"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {"papers/group2_quantum_chemistry/paper_11_prolate_spheroidal.tex": "remediated 2026-12-01 (/qa paper_8 run 1; l.143 restated as the v0.9.34 record)"},
+    },
+    {
+        "id": "p8-uniform-diagonal-molecular",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 thm:uniform stated for the two-center molecular Sturmian; its proof applies the one-center virial theorem, and
+        # for a two-center potential <V> = -p0^2/(beta + R beta'), so eps = p0^2/2 - p0^2/beta needs beta independent of R.
+        # Scoped to one-center Coulomb Sturmians (what the test backs).
+        "pattern": r"In the molecular Sturmian basis with shared \$p_0\$, the diagonal|virial theorem for the homogeneous Coulomb potential|generalized eigenvalues\s+\$\\varepsilon_k\s*=",
+        "exempt_if_nearby": withdrawal_marker("p8-uniform-diagonal-molecular"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {"papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-12-01 (/qa paper_8 run 1; generalized-eigenvalue formula removed)"},
+    },
+    {
+        "id": "p8-structural-orthonormal-premise",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 thm:structural said same-centre blocks are R-independent because the Sturmians are orthonormal (S=1); same-centre
+        # Coulomb Sturmians with shared p0 are not L2-orthogonal. The model HOLDS them constant (abstract/conclusion wording).
+        "pattern": r"orthonormal\s+Sturmians,\s+\$S\s*=",
+        "exempt_if_nearby": withdrawal_marker("p8-structural-orthonormal-premise"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {},
+    },
+    {
+        "id": "p8-multi-electron-extends",
+        # /qa paper_8 loop run 1, L0b (2026-12-01). Paper 8 said the structural theorem 'extends (qualitatively) to multi-electron systems ... regardless of V_ee'; the body
+        # calls the He finding a multi-electron analog, and V_ee independence is untested.
+        "pattern": r"extends\s+qualitatively\s+to\s+multi-electron|extends\s+the\s+structural\s+theorem\s+to\s+multi-electron",
+        "exempt_if_nearby": withdrawal_marker("p8-multi-electron-extends"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-01 (/qa paper_8 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "README.md",
+            "papers/INDEX.md",
+            "docs/claims_register.md",
+            "docs/claim_test_matrix.md",
+            "viz/public/papers/*.html",
+        ],
+        "cited_by": {},
+    },
 ]
 
 

@@ -26,16 +26,16 @@ their Natural Sturmian Basis}
 \date{March 8, 2026}
 
 \begin{abstract}
-A diatomic molecule is geometrically a single three-sphere $S^3$ with two
-weighted poles---the \emph{bond sphere}---in which the internuclear distance
+We examine a description of a diatomic molecule as a single three-sphere
+$S^3$ with two weighted poles---the \emph{bond sphere}---in which the internuclear distance
 $R$ encodes as a polar angle $\gamma$ via
 $\cos\gamma = (p_0^2 - p_R^2)/(p_0^2 + p_R^2)$ and, in a single-$n$ model,
 the cross-atom matrix elements are taken to be $SO(4)$ Wigner $D$-matrix
 elements evaluated at the bond rotation $e^{i\gamma A_y}$.
 \emph{Positive results:}
-The bond sphere geometry is consistent, with the $\gamma(R)$ encoding,
-heteronuclear egg metric, and Runge--Lenz alignment following from $SO(4)$
-representation theory.  (A graph-partition ``kinetic membrane'' is also
+The bond sphere geometry is consistent:\ the $\gamma(R)$ encoding is
+the Fock projection's fourth component at the posited $p_R = 1/R$, and the heteronuclear egg and the
+Runge--Lenz alignment are qualitative physical arguments.  (A graph-partition ``kinetic membrane'' is also
 described;\ it is built on the graph Laplacian, which is not
 $SO(4)$-covariant, and its Fiedler-shift and Bader-analog claims are
 unverified.)
@@ -88,10 +88,10 @@ manifolds---one per atom---using approximate cross terms: Mulliken overlap
 for cross-nuclear attraction, Fourier convolution for direct Coulomb
 integrals, and STO-overlap bridges for inter-center
 hopping~\cite{loutey_fci}.  The result is basis set superposition error
-(BSSE), approximate integrals, and no natural coordinate system for the
+(BSSE)~\cite{Boys1970}, approximate integrals, and no natural coordinate system for the
 bonding region.
 
-This paper proposes the resolution: the \emph{bond sphere}.  A diatomic
+This paper examines one candidate: the \emph{bond sphere}.  A diatomic
 molecule is described by a single $S^3$ with two weighted poles, one per
 nucleus.  The atomic $S^3$ manifolds are the $R \to \infty$ limit.
 Cross-atom matrix elements that are currently approximated become
@@ -100,8 +100,8 @@ $SO(4)$ Wigner $D$-matrix elements in a single-$n$ model
 is the Sturmian basis, in which all functions share a single momentum
 parameter $p_0$ and therefore live on the same $S^3$ by construction.
 The $\beta_k$ eigenvalues that encode nuclear attraction are determined
-by the two-center prolate spheroidal eigenvalue problem---whose coordinate
-surfaces are precisely the confocal ellipsoids of the bond sphere metric.
+by the two-center prolate spheroidal eigenvalue problem, whose foci are
+the two poles.
 
 The paper is organized as follows.  Sections~\ref{sec:single_atom}
 and~\ref{sec:bond_sphere} establish the single-atom and diatomic bond
@@ -112,16 +112,18 @@ egg.  Section~\ref{sec:membrane} identifies the kinetic membrane as
 the Fiedler vector zero-crossing.  Section~\ref{sec:sturmian} introduces
 the Sturmian basis.  Section~\ref{sec:beta} develops the $\beta_k$
 eigenvalue problem via prolate spheroidal separation.
-Section~\ref{sec:failure} proves why atom-centered approximations fail.
+Section~\ref{sec:failure} shows why atom-centered Sturmians fail in
+the single-$n$ model.
 Section~\ref{sec:uniform} states the Sturmian diagonal theorem.
 Section~\ref{sec:structural_theorem} proves the Sturmian structural
-theorem: in the single-$n$ $D$-matrix approximation, the whole
+theorem: in the single-$n$ $D$-matrix approximation with the
+same-centre blocks held constant, the whole
 $R$-dependence of $(H,S)$ is a single $SO(4)$ congruence that cancels in
 the generalized eigenvalue problem, making the eigenvalues
 geometry-independent (the genuine cross-$n$ overlap escapes it,
 Corollary~\ref{cor:binding}).
-Section~\ref{sec:multi_electron} extends the structural theorem to
-multi-electron systems via Coulomb and generalized Sturmian CI.
+Section~\ref{sec:multi_electron} tests a multi-electron analog of the
+structural theorem via Coulomb and generalized Sturmian CI.
 Section~\ref{sec:selection_rules} derives the $SO(4)$ selection rules
 for $\sigma$-bond formation.
 Section~\ref{sec:conclusion} concludes.
@@ -137,24 +139,23 @@ Section~\ref{sec:conclusion} concludes.
 \begin{itemize}
 
 \item \textit{Shibuya and Wulfman (1965)}~\cite{Shibuya1965}: The
-two-center Coulomb problem in momentum space maps to a single $S^3$
-with two poles.  Each center's Sturmian functions on this sphere provide a
+two-center Coulomb problem is expanded in Fock's projected momentum
+space, on one $S^3$, in the hydrogenic functions of both centers.  Each center's Sturmian functions on this sphere provide a
 complete expansion, orthonormal in the potential-weighted metric; the
 two-center set is not mutually orthogonal.
 
-\item \textit{Aquilanti and Cavalli
-(1980s--1990s)}~\cite{Aquilanti1986,Aquilanti1990}: Hyperspherical
-harmonic approach to molecular problems, including systematic use of
-$SO(4)$ Wigner $D$-matrices and the relationship between internuclear
-distance and angular pole separation on $S^3$.
+\item \textit{Aquilanti and co-workers}~\cite{Aquilanti1990}:
+alternative (parabolic) Sturmian bases for the two-center problem in
+momentum space, with the multicenter integrals evaluated by angular
+momentum algebra.
 
 \item \textit{Avery (2000s)}~\cite{Avery2006}: Extended the Sturmian
 basis to general molecular systems with practical computational methods.
 De~Fazio, Cavalli, and Aquilanti~\cite{DeFazio2003} developed the
-\emph{hyperquantization algorithm}, discretizing scattering problems
-on $S^3$ via hyperspherical harmonics---arriving at sparse discrete
-Hamiltonians from the continuous side, converging with GeoVac's
-label-first construction (see Sec.~\ref{sec:multi_electron}).
+\emph{hyperquantization algorithm}, discretizing reactive scattering
+problems on hyperspheres via hyperspherical harmonics---arriving at sparse
+discrete Hamiltonians from the continuous side (compare GeoVac's
+label-first construction, Sec.~\ref{sec:multi_electron}).
 Avery and Avery~\cite{Avery2004} applied the generalized Sturmian secular
 equation to multi-electron atoms using configuration-dependent
 scaling parameters.
@@ -164,9 +165,9 @@ Biedenharn1981}: The Wigner $D$-matrix elements of $SO(4)$ in the
 $(n, l, m)$ basis, generated by angular momentum $\mathbf{L}$ and the
 Runge--Lenz vector $\mathbf{A}$.
 
-\item \textit{Sturmian basis functions}: Established by Shull and
-L\"owdin~\cite{shull_lowdin}, Rotenberg~\cite{rotenberg}, and
-Aquilanti--Avery~\cite{aquilanti_avery,avery_book}.  Orthogonality
+\item \textit{Sturmian basis functions}: Introduced by Shull and
+L\"owdin~\cite{shull_lowdin} and Rotenberg~\cite{rotenberg}; generalized
+by Avery and by Aquilanti and Avery~\cite{Avery2006,aquilanti_avery}.  Orthogonality
 under $1/r$ weight and completeness for the Coulomb problem.
 
 \end{itemize}
@@ -176,19 +177,20 @@ under $1/r$ weight and completeness for the Coulomb problem.
 \begin{enumerate}
 
 \item \textbf{Bond sphere as a GeoVac lattice object.}  The bond
-sphere is the natural molecular generalization of the single-atom
+sphere is a molecular generalization of the single-atom
 $S^3$ lattice (Papers~0, 1, 7), with within-block edges generated by
 $T_\pm, L_\pm$ and cross-block edges weighted by $D$-matrix elements
 at $g(\gamma(R))$.
 
 \item \textbf{Runge--Lenz alignment argument}
-(Sec.~\ref{sec:runge_lenz}).  The poles are forced onto the bond axis
-by dynamics: the Runge--Lenz vector of each atom orients toward the
-other nucleus.
+(Sec.~\ref{sec:runge_lenz}).  A physical argument that the poles lie on
+the bond axis:\ the Runge--Lenz vector of each atom orients toward the
+other nucleus.  (The parabolic Sturmian basis of
+Ref.~\cite{Aquilanti1990} already takes this orientation.)
 
 \item \textbf{Heteronuclear egg geometry}
 (Sec.~\ref{sec:heteronuclear}).  For $Z_A \neq Z_B$, the bond sphere
-metric is a prolate spheroid with the heavier nucleus at the fat end.
+metric is egg-shaped, with the heavier nucleus at the fat end.
 
 \item \textbf{Kinetic membrane} (Sec.~\ref{sec:membrane};\
 \textbf{[UNVERIFIED]}, no backing test).  The Fiedler vector
@@ -199,19 +201,21 @@ is proposed as a combinatorial analog of Bader's bond critical point.
 Sturmian basis} (Sec.~\ref{sec:sturmian}).  The single-$S^3$ geometry
 is only consistent when all basis functions share one $p_0$.
 
-\item \textbf{Proof that atom-centered Sturmian bases fail for
-heteronuclear molecules} (Sec.~\ref{sec:failure}), with the precise
-threshold $\beta > p_0/(2Z_B)$ for binding.
+\item \textbf{Why atom-centered Sturmians fail in the single-$n$
+model} (Sec.~\ref{sec:failure}):\ when the shared $p_0$ is large
+against the lighter charge (LiH at $p_0 = 3.168$), the lighter centre's
+$1s$ diagonal is positive.
 
 \item \textbf{Sturmian diagonal theorem}
-(Sec.~\ref{sec:uniform}).  In the molecular Sturmian basis, the diagonal
+(Sec.~\ref{sec:uniform}).  For one-center Coulomb Sturmians, the diagonal
 $\varepsilon_k = \tfrac{1}{2}p_0^2 - p_0^2/\beta_k$ is fixed by the Sturmian
-eigenvalue $\beta_k$ alone, independent of $(l,m)$ and $\gamma$.
+eigenvalue $\beta_k$ alone, independent of $(l,m)$.
 
 \item \textbf{Sturmian structural theorem}
 (Sec.~\ref{sec:structural_theorem}).  In the molecular Sturmian basis
-with shared $p_0$, in the single-$n$ $D$-matrix approximation, the
-one-electron $(H,S)$ obey the two-term identity
+with shared $p_0$, in the single-$n$ $D$-matrix approximation with the
+same-centre blocks held constant, the one-electron $(H,S)$ obey the
+two-term identity
 $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$ and share a single
 $SO(4)$ congruence $D^{(n)}(\gamma(R))$, so the eigenvalues are independent
 of the bond angle $\gamma$ and hence of $R$.  The genuine cross-$n$
@@ -227,7 +231,7 @@ destroys the Gaunt $l$-sparsity).
 (Sec.~\ref{sec:selection_rules}).
 $D^2_{10,10}(\gamma) = 1$ and $D^2_{00,10}(\gamma) = 0$ for all
 $\gamma$: the bond rotation preserves $m = 0$ within $l = 1$ and does
-not mix $s$ and $p$ states.
+not mix $2s$ with $2p_0$.
 
 \end{enumerate}
 
@@ -237,8 +241,8 @@ not mix $s$ and $p$ states.
 \label{sec:single_atom}
 %% ========================================================================
 
-The existing GeoVac single-atom lattice is the $\gamma = 0$ limit of
-the bond sphere, so all results of Papers~0--7 are preserved.
+At $\gamma = 0$ the rotated copy of the bond sphere coincides with the
+existing GeoVac single-atom label set, which is not modified.
 
 \subsection{The $T_\pm, L_\pm$ Operators as $SO(4)$ Generators}
 
@@ -298,8 +302,9 @@ the rotation angle determined by $R$.  Cross-atom matrix elements are then $SO(4
 Wigner $D$-matrix elements.
 
 At $\gamma = 0$ (coincident poles): $g(0) = e$, the $D$-matrix reduces
-to Kronecker deltas, cross-block edges vanish, and the single-center
-lattice of Papers~0--7 is recovered.  The 18 symbolic checks, the
+to Kronecker deltas, so the rotated copy coincides label for label with
+the single-center lattice of Papers~0--7, each cross-block edge joining
+a label to its own copy with unit weight.  The 18 symbolic checks, the
 dimensionless vacuum principle, and the kinetic scale factor $-1/16$
 are unchanged.
 
@@ -368,9 +373,9 @@ The $D$-matrix $D^{(n)}_{(l'm'),(lm)}(\gamma)$ is block-diagonal in the
 principal quantum number $n$ by the representation theory of $SO(4)$,
 not by approximation.  Each $n$-shell corresponds to a distinct irreducible
 representation of $SO(4)$ with $j = (n-1)/2$; different irreps are
-orthogonal under any group element.  The molecular field (second nucleus at
-bond angle $\gamma$) acts as an $SO(4)$ rotation, which cannot mix
-inequivalent representations.
+orthogonal under any group element.  The bond-sphere model takes the
+molecular field (second nucleus at bond angle $\gamma$) to act as an
+$SO(4)$ rotation, which cannot mix inequivalent representations.
 
 Cross-$n$ coupling---for example, Li~$2s$ $\leftrightarrow$ H~$1s$ in
 heteronuclear molecules---is generated by placing the second Coulomb
@@ -384,7 +389,7 @@ for which explicit, programmable formulae exist in the
 literature~\cite{Avery2004IJQC,RedWeatherford2004}.  The block-diagonal
 $D^{(n)}(\gamma)$ used in the bond-sphere lattice below is thus a
 \emph{single-$n$ approximation} of that exact cross-$n$ object, adopted
-here for the discrete-graph construction; its known cost is exactly the
+here for the discrete-graph construction; one known cost is the
 missing cross-$n$ $\sigma$ hybridization noted next.  (Earlier drafts
 asserted that no closed-form cross-nuclear coupling existed and that the
 Shibuya--Wulfman formula was single-$n$ only; both statements were
@@ -393,8 +398,8 @@ retracted here.)
 
 This block-diagonality is the fundamental reason why LCAO approaches
 using $D$-matrix coupling fail to capture $\sigma$ hybridization between
-orbitals of different principal quantum number.  The symmetry breaking
-$SO(4) \to SO(2)$ caused by the second nucleus
+orbitals of different principal quantum number.  In this model the
+symmetry breaking $SO(4) \to SO(2)$ caused by the second nucleus
 (Sec.~\ref{sec:heteronuclear}) breaks $l$-degeneracy \emph{within} each
 $n$-shell but does \emph{not} couple different $n$-shells.
 
@@ -423,8 +428,7 @@ opposite directions: $+\gamma$ and $-\gamma$.  A pure spatial rotation
 $e^{i\alpha L_y}$ gives same-sign rotation $d^j(+\alpha) \otimes
 d^j(+\alpha)$, preserving radial structure.  The bond rotation gives
 $d^j(+\gamma) \otimes d^j(-\gamma)$, mixing $s, p, d, \ldots$
-orbitals within each $n$-shell.  This $s$--$p$ hybridization is
-precisely what chemical bonding requires.
+orbitals within each $n$-shell.
 
 The $D$-matrix in the $(n, l, m)$ basis is
 \begin{multline}
@@ -458,8 +462,8 @@ Runge--Lenz parity, not spatial parity $(-1)^l$.
 %% ========================================================================
 
 The bond rotation $e^{i\gamma A_y}$ is generated by $A_y$, a component
-of the Runge--Lenz vector perpendicular to the bond axis.  This choice
-is not a convention but a dynamical consequence.
+of the Runge--Lenz vector perpendicular to the bond axis.  The choice
+is motivated by the following physical argument.
 
 For a hydrogen atom, the Runge--Lenz vector $\mathbf{A}$ points from
 the nucleus toward the perihelion of the classical orbit.  In a
@@ -471,12 +475,10 @@ the internuclear axis.  With $\mathbf{A}$ aligned along $\hat{z}$ (the
 bond axis), the rotation that maps one pole to the other is generated
 by $A_y$ (or $A_x$), which is perpendicular to the bond.
 
-This is the physical origin of $s$--$p$ hybridization in the bond sphere
-picture: the Runge--Lenz vector aligns with the bond, and rotation about
-a perpendicular axis mixes orbital angular momentum states.  The
-hybridization is not an ansatz imposed on the basis---it is a consequence
-of the two-center electrostatic potential acting on the dynamical
-symmetry generators of each atom.
+In the bond-sphere picture the Runge--Lenz vector aligns with the
+bond, and rotation about a perpendicular axis mixes orbital angular
+momentum states within each shell; it does not mix $2s$ with the
+$\sigma$ orbital $2p_0$ (Theorem~\ref{thm:selection}).
 
 
 %% ========================================================================
@@ -485,7 +487,7 @@ symmetry generators of each atom.
 %% ========================================================================
 
 For a homonuclear diatomic ($Z_A = Z_B$), the bond sphere has uniform
-metric and full $SO(4)$ symmetry.  For a heteronuclear diatomic
+metric.  For a heteronuclear diatomic
 ($Z_A \neq Z_B$), the geometry changes qualitatively.
 
 \subsection{Metric Distortion}
@@ -501,9 +503,7 @@ asymmetrically about the two poles.
 The result is a bond sphere whose intrinsic metric is not uniform.
 The heavier nucleus ($Z_A > Z_B$) occupies a larger solid angle on the
 sphere---a ``fat end''---while the lighter nucleus occupies a smaller
-solid angle---a ``narrow end.''  The overall shape is a prolate
-spheroid, with the heavier nucleus at the fat end and the lighter
-nucleus at the narrow end.  We call this the \emph{egg}.
+solid angle---a ``narrow end.''  We call this shape the \emph{egg}.
 
 \subsection{Bond Polarity as Egg Asymmetry}
 
@@ -540,11 +540,9 @@ while the off-axis generators $L_\pm$ are no longer symmetries:
 The natural coordinate system for the egg is prolate spheroidal
 coordinates $(\xi, \eta, \varphi)$ with foci at the two nuclear poles.
 The coordinate surfaces are confocal ellipsoids ($\xi = \text{const}$)
-and hyperboloids ($\eta = \text{const}$).  These are precisely the
-level sets of the distorted bond sphere metric: the ellipsoids trace
-curves of constant ``distance from both poles simultaneously,'' while
-the hyperboloids trace curves of constant ``distance ratio between
-the two poles.''  This coordinate system appears again in
+and hyperboloids ($\eta = \text{const}$):\ the ellipsoids are surfaces
+of constant summed distance from the two poles, the hyperboloids of
+constant difference.  This coordinate system appears again in
 Sec.~\ref{sec:beta} as the natural domain for the $\beta_k$ eigenvalue
 problem.
 
@@ -744,7 +742,8 @@ of the Sturmian construction.
 For a single-center Sturmian, $\beta_n = p_0 n/Z$ is determined by
 the nuclear charge alone.  For a two-center molecular Sturmian, $\beta_k$
 is the eigenvalue of the prolate spheroidal equation with foci at the
-two nuclei.
+two nuclei (elliptic Sturmians of this kind were built in momentum space
+by Aquilanti and co-workers~\cite{Aquilanti2001}).
 
 \subsection{Prolate Spheroidal Separation}
 
@@ -759,22 +758,22 @@ The angular equation at fixed magnetic quantum number $m$ and spheroidal
 parameter $c = p_0 R/2$ is
 \begin{equation}
 \frac{d}{d\eta}\!\left[(1-\eta^2)\frac{dS}{d\eta}\right]
-+ \left(A_{m,n_{\text{sph}}} - c^2\eta^2
-- \frac{m^2}{1-\eta^2}\right)S = 0,
++ \left(c^2\eta^2 + b\,\eta
+- \frac{m^2}{1-\eta^2}\right)S = A_{m,n_{\text{sph}}}\,S,
 \label{eq:angular_eq}
 \end{equation}
 whose eigenvalues $A_{m,n_{\text{sph}}}(c, b)$ depend on $c$ and the
-charge asymmetry parameter $b = (Z_A - Z_B)R/2$.
+charge asymmetry parameter $b = \beta_k(Z_B - Z_A)R$.
 
 The radial equation is
 \begin{equation}
 \frac{d}{d\xi}\!\left[(\xi^2-1)\frac{dR}{d\xi}\right]
-+ \left(-A + c^2\xi^2 + 2a\xi
-- \frac{m^2}{\xi^2-1}\right)R = 0,
++ \left(-c^2\xi^2 + a\,\xi
+- \frac{m^2}{\xi^2-1}\right)R = L\,R,
 \label{eq:radial_eq}
 \end{equation}
-where $a = \beta_k(Z_A + Z_B)R/2$ encodes the molecular Sturmian
-eigenvalue $\beta_k$.
+where $a = \beta_k(Z_A + Z_B)R$ encodes the molecular Sturmian
+eigenvalue $\beta_k$; separation requires $A + L = 0$.
 
 \subsection{The Matching Condition}
 
@@ -805,45 +804,41 @@ $2\sigma$ & 1.941 & Li-H bonding \\
 $1\pi$ & 1.972 & Li-H $\pi$ \\
 \end{tabular}
 \end{center}
-The remaining $n = 2$ orbital, $3\sigma$, has $\beta_k = 1.990$, and all
-$n = 3$ orbitals have $\beta_k > 2.3$.  The H$_2^+$ ground-state
+The remaining $n = 2$ orbital, $3\sigma$, has $\beta_k = 1.990$, and the
+lowest $n = 3$ $\sigma$ orbital has $\beta_k > 2.3$.  The H$_2^+$ ground-state
 electronic energy computed by this method (the isoenergetic condition
 $\beta_{1\sigma} = 1$ at $R = 2$~bohr) is $E = -1.1026$~Ha (exact:
 $-1.10263$~Ha).
 \end{theorem}
 
-\noindent\emph{Correction (2026-11-27).}  The table first printed
-$1.033$, $1.950$ and $1.976$, and an H$_2^+$ energy of $-1.096$~Ha
-($0.6\%$ low).  Those values came from the prolate solver on too coarse a
-radial grid: its grid error is first order, and the printed $1\sigma$
-value equals its 4800-point result.  The values above are grid-converged
-(Richardson over two grids) and agree with an independent route, a finite
-two-centre Coulomb-Sturmian basis, to $10^{-4}$ for the $\sigma$
-weights and $3\times10^{-5}$ for the H$_2^+$ energy
-(\texttt{tests/test\_paper8\_lih\_beta.py}).
+\noindent The prolate solver's radial-grid error is first order, so the
+values above are grid-converged (Richardson over two grids).  They agree
+with an independent route, a finite two-centre Coulomb-Sturmian basis,
+to $10^{-4}$ for the $\sigma$ weights and $3\times10^{-5}$ for the
+H$_2^+$ energy (\texttt{tests/test\_paper8\_lih\_beta.py} checks the
+$\sigma$ weights by that route to $5\times10^{-4}$, the H$_2^+$ energy
+to $3\times10^{-5}$, and the $1\pi$ weight by Richardson to
+$1.5\times10^{-3}$).
 
 \subsection{Why Prolate Spheroidal Coordinates Are Natural}
 
-The separability of the Sturmian equation in prolate spheroidal
-coordinates is not a mathematical accident.  The coordinate foci are
-the two nuclear poles, and the coordinate surfaces are the confocal
-ellipsoids that are the level sets of the distorted bond sphere metric
-(Sec.~\ref{sec:heteronuclear}).  The coordinates respect both poles
-simultaneously---which is precisely the requirement for a basis that
-lives on the bond sphere rather than on a single-center sphere.
+The Sturmian equation separates in prolate spheroidal coordinates
+because their foci are the two nuclear poles:\ the coordinates treat
+both poles alike, as a basis on the bond sphere must.
 
 
 %% ========================================================================
-\section{Why Atom-Centered Bases Fail for Heteronuclear Molecules}
+\section{Why Atom-Centered Sturmians Fail in the Single-$n$ Model}
 \label{sec:failure}
 %% ========================================================================
 
 \begin{theorem}[Atom-centered Sturmian failure]
 \label{thm:failure}
 In the single-$n$ $D$-matrix model (Eq.~\eqref{eq:sw_exact}), for a
-heteronuclear diatomic with $Z_A/Z_B = k > 1$, there is no
-atom-centered Sturmian basis with shared $p_0$ that simultaneously
-binds both centers.
+heteronuclear diatomic whose shared $p_0$ satisfies
+$p_0^2/2 > Z_B p_0 + Z_A/p_0$ (LiH at $p_0 = 3.168$), the $1s$ diagonal
+of the atom-centered Sturmian on the lighter center~$B$ is positive:\
+the basis does not bind that center.
 \end{theorem}
 
 \begin{proof}[Proof sketch.]
@@ -868,10 +863,8 @@ becomes
 \varepsilon_1^{\text{tot}} = \frac{p_0^2}{2} - Z_B p_0 - \frac{Z_A}{p_0}.
 \label{eq:h1s_total}
 \end{equation}
-For binding: $\varepsilon_1^{\text{tot}} < 0$, i.e.,
-$\beta_{\text{eff}} > p_0/(2Z_B)$.  But the atom-centered $\beta_1 = p_0/Z_B$
-gives $\varepsilon_1 = p_0^2/2 - Z_B p_0$ plus the cross-nuclear
-$-Z_A/p_0$.  At $p_0 = 3.168$ (LiH): $\varepsilon_1^{\text{tot}} =
+This is positive exactly when $p_0^2/2 > Z_B p_0 + Z_A/p_0$.  At
+$p_0 = 3.168$ (LiH): $\varepsilon_1^{\text{tot}} =
 5.02 - 3.17 - 0.95 = +0.90$~Ha---still positive.
 
 The cross-nuclear correction is insufficient because the atom-centered
@@ -882,19 +875,6 @@ $A$-$B$ cross-nuclear attraction.  The correct integral requires the
 eigenfunction---which has the correct spatial extent near both centers.
 \end{proof}
 
-\begin{corollary}
-For LiH ($Z_A/Z_B = 3$): the binding threshold is
-$\beta > p_0/(2Z_B) = 1.581$.  The $2\sigma$ molecular Sturmian
-achieves $\beta = 1.941$ (Theorem~\ref{thm:lih_beta}), but no
-atom-centered approximation reaches this threshold.
-\end{corollary}
-
-This argument is independent of the number of electrons and applies to
-any heteronuclear diatomic with $Z_A/Z_B$ sufficiently different from~1.
-The diagnostic arc v0.9.20--v0.9.30 (documented in the companion
-paper~\cite{loutey_fci}) exhaustively verifies this theorem
-computationally: every atom-centered variant fails for LiH by the
-mechanism described above.
 
 
 %% ========================================================================
@@ -904,25 +884,29 @@ mechanism described above.
 
 \begin{theorem}[Sturmian diagonal]
 \label{thm:uniform}
-In the molecular Sturmian basis with shared $p_0$, the diagonal of the
-one-electron Hamiltonian is fixed by the Sturmian eigenvalue $\beta_k$
-alone:
+For Coulomb Sturmians of one center ($V = -Z/r$) with shared $p_0$,
+the diagonal of the one-electron Hamiltonian is fixed by the Sturmian
+eigenvalue $\beta_k$ alone:
 \begin{equation}
 \varepsilon_k = -\frac{p_0^2}{2}
 + (1-\beta_k)\,\langle S_k | V_{\mathrm{mol}} | S_k \rangle
 = \frac{p_0^2}{2} - \frac{p_0^2}{\beta_k},
 \label{eq:uniform_diag}
 \end{equation}
-independent of the angular quantum numbers $(l,m)$ and of the bond geometry
-$\gamma$.  For atomic Coulomb Sturmians, where $\beta$ depends only on the
-shell ($\beta_n = p_0 n/Z$), $\varepsilon_k$ is uniform within each
-$n$-shell.  (It equals $-p_0^2/2$ only in the degenerate case $\beta_k=1$,
+independent of the angular quantum numbers $(l,m)$.  Since $\beta$
+depends only on the shell ($\beta_n = p_0 n/Z$), $\varepsilon_k$ is
+uniform within each $n$-shell.  For a two-center molecular Sturmian
+the first equality still holds, but the virial step below does not
+(the two-center potential is homogeneous only jointly in $r$ and $R$),
+so the second needs $\beta_k$ independent of~$R$.  (It equals $-p_0^2/2$ only in the degenerate case $\beta_k=1$,
 where the Sturmian coincides with a physical eigenstate.)
 \end{theorem}
 
 \begin{proof}
-The molecular Sturmian $S_k$ satisfies
-$(-\frac{1}{2}\nabla^2 + \beta_k V_{\mathrm{mol}}) S_k = E_0 S_k$
+The Sturmian $S_k$ satisfies
+$(-\frac{1}{2}\nabla^2 + \beta_k V_{\mathrm{mol}}) S_k = E_0 S_k$ (the
+first equality below holds for any $V_{\mathrm{mol}}$;\ the virial step
+needs $V_{\mathrm{mol}} = -Z/r$)
 with $E_0 = -p_0^2/2$.  Writing the full one-electron Hamiltonian as
 $\hat{h}_1 = (-\frac{1}{2}\nabla^2 + \beta_k V_{\mathrm{mol}})
 + (1-\beta_k)V_{\mathrm{mol}}$ and taking the (normalized) diagonal
@@ -931,8 +915,8 @@ expectation value gives the first equality,
 \varepsilon_k = E_0 + (1 - \beta_k)\,
 \langle S_k | V_{\mathrm{mol}} | S_k \rangle.
 \end{equation}
-The virial theorem for the homogeneous Coulomb potential
-$\beta_k V_{\mathrm{mol}} \propto 1/r$ gives
+For the one-center potential $\beta_k V \propto 1/r$ the virial
+theorem gives
 $2\langle T\rangle = -\beta_k\langle V_{\mathrm{mol}}\rangle$; combined with
 $\langle T\rangle + \beta_k\langle V_{\mathrm{mol}}\rangle = E_0 = -p_0^2/2$
 this fixes
@@ -945,29 +929,12 @@ second equality
 \end{proof}
 
 \paragraph{Physical interpretation.}
-The diagonal energy is fixed entirely by the Sturmian eigenvalue
-$\beta_k$; it is blind to the angular quantum numbers $(l,m)$ and to the
-bond angle $\gamma$.  All geometric and angular differentiation between
-orbitals is therefore carried by the \emph{off-diagonal} structure---the
-$D$-matrix coupling weighted by $\beta_k$-dependent factors---rather than
-by the orbital energies.  The asymmetry between the two centers enters only
-through the $\beta_k$ eigenvalues (which differ for $\sigma$ vs.\ $\pi$ MOs
-and depend on $Z_A, Z_B, R$) and through the $D$-matrix rotation
-angle $\gamma$.
-
-\paragraph{Consistency with the $\beta_k$ discussion.}
-The $\beta_k$ eigenvalues (Sec.~\ref{sec:beta}) parametrize the
-nuclear attraction: orbital $k$ has effective charge $\beta_k Z$
-in the Sturmian equation.  They set the diagonal energies through
-$\varepsilon_k = \tfrac{p_0^2}{2} - p_0^2/\beta_k$
-(Eq.~\eqref{eq:uniform_diag}) and weight the off-diagonal $D$-matrix
-coupling.  What is \emph{absent} from the diagonal is the angular and
-geometric content: $\varepsilon_k$ records only the radial Sturmian scale
-$\beta_k$ and is independent of $(l,m)$ and of $\gamma(R)$, so all
-bond-geometry dependence lives off-diagonal.  This is the correct
-architecture for a bond sphere FCI: the basis is adapted to the molecular
-potential, the diagonal records only the radial Sturmian scale, and the
-bond geometry appears in the coupling structure.
+For one-center Coulomb Sturmians the diagonal energy is fixed entirely
+by the Sturmian eigenvalue $\beta_k$; it is blind to the angular quantum
+numbers $(l,m)$.  The bond-sphere model holds its same-centre blocks at
+these values (Theorem~\ref{thm:structural}), so in the model all
+bond-geometry dependence is carried by the \emph{off-diagonal}
+$D$-matrix coupling.
 
 
 %% ========================================================================
@@ -975,10 +942,9 @@ bond geometry appears in the coupling structure.
 \label{sec:structural_theorem}
 %% ========================================================================
 
-The computational diagnostic arc v0.9.20--v0.9.34 (15~versions) exhaustively
-tested the Sturmian bond sphere for LiH.  Every variant failed.  This section
-distills the failure into a single structural theorem that explains why the
-Sturmian basis, despite its geometric elegance, cannot produce
+The computational diagnostic arc v0.9.20--v0.9.34 (15~versions) tested
+the Sturmian bond sphere for LiH, and every variant failed.  This section
+proves a structural theorem showing that the Sturmian basis, despite its geometric elegance, cannot produce
 geometry-dependent binding in this single-$n$ approximation without solving a
 continuous PDE at every~$R$---while the genuine cross-$n$ Coulomb--Sturmian
 overlap escapes the theorem (Remark~\ref{rem:overlap_imposed}) and a
@@ -998,12 +964,12 @@ H_{ij} = -\frac{p_0^2}{2}\,S_{ij} + (1-\beta_j)\,V_{ij},
 where $S_{ij}=\langle S_i|S_j\rangle$ is the overlap matrix,
 $V_{ij}=\langle S_i|V_{\mathrm{mol}}|S_j\rangle$ is the nuclear-attraction
 matrix, and $\beta_j$ is the Sturmian eigenvalue (effective-charge
-multiplier, $\beta_n = p_0 n/Z$) of orbital~$j$.  The Hamiltonian is
+multiplier) of orbital~$j$.  The Hamiltonian is
 \emph{not} a scalar multiple of $S$; rather, in the single-$n$ bond-sphere
 model both $S$ and $V$ (hence $H$) carry their \emph{entire}
 $R$-dependence through the same $SO(4)$ Wigner $D$-matrix
 $D^{(n)}(\gamma(R))$: within-center blocks are $R$-independent
-(orthonormal Sturmians, $S=\mathbb{1}$; uniform self-attraction,
+(held constant in the model:\ $S=\mathbb{1}$ and
 $V=-\tfrac{p_0^2}{\beta}\mathbb{1}$, Theorem~\ref{thm:uniform}), while
 cross-center blocks are proportional to $D^{(n)}(\gamma)$.  Consequently
 $(H,S)$ at any two distances are related by the orthogonal congruence
@@ -1062,7 +1028,7 @@ model, and for $n \ge 2$ that model's $\gamma$-dependence lies outside the
 theorem's constant same-centre blocks).  The
 cross-center \emph{overlap} $\langle S^A_{nlm}|S^B_{n'l'm'}\rangle$
 does not collapse either:\ as a translation on the Fock
-sphere it couples different~$n$ (Sec.~\ref{sec:heteronuclear} above and
+sphere it couples different~$n$ (Sec.~\ref{sec:bond_sphere} and
 the SW literature~\cite{Avery2004IJQC,RedWeatherford2004}).  A direct
 evaluation confirms it---for shared $p_0$, e.g.\
 $\langle\chi^A_{1s}|\chi^B_{2s}\rangle = -0.47$ and
@@ -1076,10 +1042,8 @@ $D$-matrix \emph{model}, not of the genuine cross-$n$ Coulomb--Sturmian
 basis.  Because a cross-$n$ overlap breaks the shared congruence
 ($S$ and $H$ no longer pull back to the same $R$-independent forms),
 binding is \emph{not} excluded for the genuine basis, and a validated
-two-centre Coulomb--Sturmian H$_2$ CI binds (Paper~60~\cite{loutey_paper60});
-the cross-$n$ overlap structure is that of published Coulomb--Sturmian
-Hartree--Fock calculations~\cite{HerbstAveryDreuw2019}, which are for
-atoms.  The theorem thus
+two-centre Coulomb--Sturmian H$_2$ CI binds (Paper~60~\cite{loutey_paper60}).
+The theorem thus
 delimits a specific approximation; it is not a no-go for Sturmian molecular
 binding.  (Backing: \texttt{tests/test\_paper8\_overlap\_cross\_n.py}.)
 \end{remark}
@@ -1099,13 +1063,12 @@ approximation and is superseded by the cross-$n$ evaluation.
 
 \begin{corollary}[Heteronuclear dual-$p_0$ failure]
 \label{cor:dual_p0}
-For heteronuclear diatomics, no shared $p_0$ exists that simultaneously
-represents both atomic length scales.  The dual-$p_0$ extension
-(v0.9.34) fails because molecular Sturmian functions are inherently
+The dual-$p_0$ extension (v0.9.34), meant to represent both atomic
+length scales, fails for LiH because molecular Sturmian functions are inherently
 delocalized over both centers: at $p_{0,H} = 1.0$, the H-scale
 $1\sigma'$ orbital ``sees'' the Li nucleus ($Z_A = 3$) and acquires
 $H_1 = -2.6$~Ha.  The self-consistent loop drives both $p_0$ values
-toward a single geometric mean ($p_0 \approx 2.0$), eliminating the
+toward a single value ($p_0 \approx 2.0$), eliminating the
 scale separation that was the motivation for the extension.
 \end{corollary}
 
@@ -1116,21 +1079,15 @@ The single-$n$ model takes the cross-nuclear potential $-Z_B/r_B$ to be
 a single $D$-matrix element (Eq.~\eqref{eq:sw_exact}), while in the
 genuine basis different Sturmian $n$-shells couple through the
 cross-nuclear potential and the Shibuya--Wulfman cross-center
-\emph{overlap} (Remark~\ref{rem:overlap_imposed})---in
-contrast to the hydrogenic basis, where the block-diagonality constraint
-forbids cross-$n$ coupling.
+\emph{overlap} (Remark~\ref{rem:overlap_imposed}).
 
-However, the Sturmian approach fails for heteronuclear molecules (e.g.,
-LiH) because no single $p_0$ simultaneously satisfies the
-self-consistency condition $p_0 = \sqrt{-2E}$ for both atoms
-(Corollary~\ref{cor:dual_p0}).  Fifteen diagnostic versions
-(v0.9.20--34) explored Sturmian-based molecular Hamiltonians; all
-exhibited pathological behavior for LiH due to this $p_0$
-incompatibility.  The heteronuclear problem thus remains open.
+For LiH the shared-$p_0$ construction and its dual-$p_0$ extension
+(Corollary~\ref{cor:dual_p0}) both failed.  The heteronuclear problem thus
+remains open.
 
 
 %% ========================================================================
-\section{Multi-Electron Sturmian CI: Computational Verification}
+\section{Multi-Electron Sturmian CI}
 \label{sec:multi_electron}
 %% ========================================================================
 
@@ -1145,13 +1102,12 @@ produce basis sets that outperform standard hydrogenic FCI for atoms
 and molecules.  Tracks~BU-1 and BU-1b (v2.0.33) tested this for
 helium (two electrons) using both Coulomb and generalized Sturmian CI.
 
-\paragraph{Convergent discovery: Aquilanti and Avery.}
-The GeoVac framework and the Aquilanti group
-(Perugia)~\cite{Aquilanti1986,Aquilanti1990,Aquilanti2001} independently
-arrived at the same mathematical structure---Fock projection onto~$S^3$,
-hyperspherical harmonic expansions, angular momentum algebra via
-Wigner~$3j$ and Gaunt coefficients, and sparse discrete
-Hamiltonians---from opposite directions.  GeoVac proceeds labels $\to$
+\paragraph{Related work: Aquilanti and Avery.}
+The Aquilanti group (Perugia) works with closely related tools from
+the other direction:\ Fock-projected Sturmian bases for the two-center
+problem~\cite{Aquilanti1990,Aquilanti2001}, hyperspherical coordinates
+for nuclear dynamics~\cite{Aquilanti1986}, and angular momentum
+algebra.  GeoVac proceeds labels $\to$
 continuous (Paper~7~\cite{loutey_paper7}): the discrete label lattice
 is its starting object (a choice of direction, not a claim of priority),
 and the Schr\"odinger equation is reached via stereographic projection of
@@ -1160,14 +1116,13 @@ the $S^3$ operator acting on those labels
 converge to it).  Aquilanti and collaborators proceed continuous
 $\to$ discrete: the hyperquantization
 algorithm~\cite{DeFazio2003,AquilantiCapecchi2000} discretizes continuous
-scattering problems on~$S^3$ via harmonic analysis and discrete
-polynomials.  Avery and Avery~\cite{Avery2004} applied the generalized
+scattering problems on hyperspheres via harmonic analysis and discrete
+polynomials, giving sparse discrete Hamiltonians.  Avery and Avery~\cite{Avery2004} applied the generalized
 Sturmian secular equation to multi-electron systems, using
-configuration-dependent scaling parameters that are closely related to
-the $\beta_k$ eigenvalues of Sec.~\ref{sec:beta}.  Neither group
-previously combined these bases with qubit encoding for quantum
-simulation---the application explored in
-Paper~14~\cite{loutey_paper14}.
+configuration-dependent scaling parameters.  To our knowledge
+neither group has encoded these bases for quantum simulation, the
+application Paper~14~\cite{loutey_paper14} explores with hydrogenic
+bases.
 
 \paragraph{Methods.}
 Two Sturmian variants were tested against standard hydrogenic FCI for
@@ -1251,12 +1206,14 @@ The Gaunt selection rule sparsity is exactly preserved in both
 Sturmian variants: the electron repulsion integral (ERI) nonzero
 counts are identical to the standard hydrogenic basis at each
 $n_{\max}$ (107~at $n_{\max} = 2$; 3800~at $n_{\max} = 3$;
-both bases measured, not inherited).
+both bases measured, not inherited;
+\texttt{tests/test\_paper8\_sturmian\_he\_table.py}).
 This is expected: Gaunt coefficients depend only on
 $(l, m)$ quantum numbers, not on radial functions or scaling
 parameters.  The result confirms that the angular selection rule
-structure identified in Paper~7~\cite{loutey_paper7} is
-\emph{basis-independent}---a property of the angular labels, not of
+structure of Paper~22~\cite{loutey_paper22} is
+independent of the radial functions of a one-center basis---a
+property of the angular labels, not of
 the specific radial representation.
 
 \paragraph{Qubit encoding comparison.}
@@ -1282,29 +1239,27 @@ The 1-norm inflation is structural: the L\"owdin $S^{-1/2}$
 transformation spreads overlap matrix structure into coefficient
 magnitudes, inflating operator weights throughout the qubit
 Hamiltonian.  Since the Pauli 1-norm controls Trotter error bounds
-and measurement shot budgets, the Sturmian basis is
-\emph{disadvantaged} for quantum simulation in this L\"owdin-orthogonalized
-encoding despite its modest energetic advantages in classical FCI.
+and measurement shot budgets, at equal qubit count the Sturmian basis
+is \emph{disadvantaged} for quantum simulation in this
+L\"owdin-orthogonalized encoding despite its modest energetic advantages
+in classical FCI.
 In Avery's isoenergetic (potential-weighted) posing, by contrast, the
 atomic Coulomb--Sturmian secular equation is a standard, metric-free
 eigenproblem that needs no orthogonalization
 (Paper~60~\cite{loutey_paper60}).
 
 \paragraph{Negative conclusion.}
-The multi-electron Sturmian direction does not bypass the accuracy
-ceilings established by the natural geometry hierarchy
-(Papers~11--17).  The investigation yields four structural findings:
-(a)~the single-electron structural theorem extends qualitatively to
-multi-electron systems---structural constraints on scaling parameters
-limit radial flexibility regardless of $V_{ee}$ coupling;
-(b)~the convergent discovery with Aquilanti and Avery confirms that
-$S^3$ harmonic analysis and Gaunt-based angular algebra are
-canonical structures, arrived at independently from both directions;
-(c)~Gaunt selection rule sparsity is basis-independent, depending only
-on the angular quantum numbers, not on radial functions;
-(d)~L\"owdin orthogonalization inflates the Pauli 1-norm by
-$\gvq{p8_sturmian_inflation_n2}{2.3}$--$\gvq{p8_sturmian_inflation_n3}{3.2}\times$ at $k = 1.812$, making nonorthogonal bases structurally disadvantaged
-for qubit Hamiltonians encoded through L\"owdin orthogonalization (the
+The investigation yields three structural findings:
+(a)~a multi-electron analog of the single-electron structural
+theorem---structural constraints on scaling parameters limit radial
+flexibility;
+(b)~Gaunt selection rule sparsity is independent of the radial
+functions of a one-center basis, depending only on the angular quantum
+numbers;
+(c)~L\"owdin orthogonalization inflates the Pauli 1-norm by
+$\gvq{p8_sturmian_inflation_n2}{2.3}$--$\gvq{p8_sturmian_inflation_n3}{3.2}\times$ at $k = 1.812$, leaving the Coulomb Sturmian basis disadvantaged at
+equal qubit count for qubit Hamiltonians encoded through L\"owdin
+orthogonalization (the
 isoenergetic posing is metric-free for atoms; Paper~60~\cite{loutey_paper60}).
 
 
@@ -1314,8 +1269,8 @@ isoenergetic posing is metric-free for atoms; Paper~60~\cite{loutey_paper60}).
 %% ========================================================================
 
 The $SO(4)$ Wigner $D$-matrix encodes the full angular coupling between
-atomic orbitals under the bond rotation $e^{i\gamma A_y}$.  Two diagonal
-elements exhibit remarkable constancy.
+atomic orbitals under the bond rotation $e^{i\gamma A_y}$ in the
+single-$n$ model.  Two of its elements are constant in $\gamma$.
 
 \begin{theorem}[$\sigma$-bond selection rules]
 \label{thm:selection}
@@ -1357,12 +1312,8 @@ The first identity states that a $2p_0$ ($\sigma$) orbital is perfectly
 transmitted through the bond rotation at any internuclear distance---it is
 a \emph{transparent mode} of the $SO(4)$ bond channel.  The second states
 that the $2s$ orbital cannot scatter into $2p_0$ via the bond rotation
-alone.  Together, these enforce the quantum mechanical selection rule that
-$\sigma$-bonds are formed by $p_z$ orbitals aligned along the bond axis,
-not by $s$--$p$ mixing through the Runge--Lenz rotation.  The $s$--$p$
-hybridization that creates $\sigma$-bonds in the conventional picture
-arises from the \emph{energy optimization} (variational principle), not
-from the geometric coupling.
+alone.  So the bond rotation neither moves $2p_0$ nor feeds it from
+$2s$.
 
 \paragraph{Numerical verification.}
 These identities are verified numerically across $10{,}000$ values of
@@ -1390,20 +1341,20 @@ $\cos\gamma = (p_0^2 - p_R^2)/(p_0^2 + p_R^2)$, and in the single-$n$
 model the cross-atom matrix elements are taken to be $SO(4)$ Wigner
 $D$-matrix elements evaluated at the bond rotation $e^{i\gamma A_y}$
 (Eqs.~\eqref{eq:D_matrix} and~\eqref{eq:sw_exact}).  The
-Runge--Lenz alignment argument (Sec.~\ref{sec:runge_lenz}) shows that
-the bond rotation is generated by the Runge--Lenz component $A_y$
+Runge--Lenz alignment argument (Sec.~\ref{sec:runge_lenz}) motivates
+generating the bond rotation by the Runge--Lenz component $A_y$
 perpendicular to the bond.  For heteronuclear molecules, the bond sphere becomes an
-egg---a prolate spheroid whose asymmetry encodes bond polarity
+egg whose asymmetry encodes bond polarity
 (Sec.~\ref{sec:heteronuclear}).  The kinetic membrane
 (Sec.~\ref{sec:membrane}) is proposed as a combinatorial analog of Bader's
 bond critical point (unverified;\ and for LiH its shift runs opposite to
 Bader's).  The $SO(4)$ selection rules
 (Theorem~\ref{thm:selection}) show that $D^2_{10,10}(\gamma) = 1$ and
 $D^2_{00,10}(\gamma) = 0$ for all $\gamma$: the $2p_0$ orbital is a
-transparent mode of the bond channel, and $s$--$p$ mixing requires the
-variational principle, not the geometric coupling.  The single-atom
-lattice of Papers~0--7 is the $\gamma = 0$ limit; the 18~symbolic
-proofs and the kinetic scale factor $-1/16$ are unchanged.
+transparent mode of the bond channel, and the bond rotation does not
+mix $2s$ with $2p_0$.  At $\gamma = 0$ the rotated copy coincides with the
+single-atom label set of Papers~0--7;\ the 18~symbolic checks and the
+kinetic scale factor $-1/16$ are unchanged.
 
 \paragraph{Negative theorem: Sturmian basis limits.}
 The Sturmian structural theorem (Theorem~\ref{thm:structural}) proves
@@ -1419,11 +1370,6 @@ $R$-dependent prolate spheroidal eigenvalue spectrum $\beta_k(R)$;\ the genuine
 cross-$n$ Coulomb--Sturmian overlap escapes the theorem and supplies it
 algebraically (Corollary~\ref{cor:binding}), so what is ruled out is this
 approximation, not Sturmian molecular binding.
-For heteronuclear diatomics, no shared $p_0$ simultaneously represents
-both atomic length scales (Corollary~\ref{cor:dual_p0}).  This theorem
-was verified computationally across 15~diagnostic versions
-(v0.9.20--v0.9.34), all of which failed for LiH by the predicted
-mechanism.
 
 \paragraph{Computational path forward.}
 The bond sphere is geometrically consistent but its computational
@@ -1439,8 +1385,9 @@ architecture moved to natural geometries);\ the bond sphere geometry
 remains a theoretical frame for reading those results.
 
 \paragraph{Resolution: the prolate spheroidal lattice.}
-The failure of the single-$p_0$ Bond Sphere approach points toward the
-correct solution: rather than forcing both centers onto a shared $S^3$
+The failure of the single-$n$, single-$p_0$ bond-sphere model points
+toward one route (the genuine cross-$n$ Coulomb--Sturmian basis is
+another, Paper~60~\cite{loutey_paper60}):\ rather than forcing both centers onto a shared $S^3$
 with one momentum parameter, each center retains its identity while
 being embedded in the natural two-center geometry---the prolate
 spheroid.  In prolate spheroidal coordinates $(\xi, \eta, \varphi)$,
@@ -1476,6 +1423,12 @@ J.~Loutey,
 ``The Dimensionless Vacuum: Recovering the Schr\"odinger Equation
 on a Scale-Invariant Label Lattice,''
 GeoVac Paper~7 (2026).
+
+\bibitem{loutey_paper22}
+J.~Loutey,
+``Potential-Independent Angular Sparsity for Qubit Hamiltonians in
+Spherical Fermion Systems,''
+GeoVac Paper~22 (2026).
 
 \bibitem{loutey_fci}
 J.~Loutey,
@@ -1544,11 +1497,6 @@ V.~Aquilanti and J.~Avery,
 ``Generalized potential harmonics and contracted Sturmians,''
 Chem. Phys. Lett. \textbf{267}, 1--8 (1997).
 
-\bibitem{avery_book}
-J.~Avery,
-\textit{Hyperspherical Harmonics and Generalized Sturmians}
-(Kluwer, Dordrecht, 2000).
-
 \bibitem{Bader1990}
 R.~F.~W.~Bader,
 \textit{Atoms in Molecules: A Quantum Theory}
@@ -1587,7 +1535,7 @@ Int. J. Quantum Chem. \textbf{93}, 91--111 (2003).
 \bibitem{AquilantiCapecchi2000}
 V.~Aquilanti and G.~Capecchi,
 ``Harmonic analysis and discrete polynomials. From semiclassical
-information to time-frequency analysis,''
+angular momentum theory to the hyperquantization algorithm,''
 Theor. Chem. Acc. \textbf{104}, 183--188 (2000).
 
 \bibitem{Avery2004}
@@ -1605,12 +1553,6 @@ Int. J. Quantum Chem. \textbf{100}, 121--130 (2004).
 E.~Red and C.~A.~Weatherford,
 ``Derivation of a general formula for the Shibuya--Wulfman matrix,''
 Int. J. Quantum Chem. \textbf{100}, 208--213 (2004).
-
-\bibitem{HerbstAveryDreuw2019}
-M.~F.~Herbst, J.~E.~Avery, and A.~Dreuw,
-``Quantum chemistry with Coulomb Sturmians: Construction and convergence
-of Coulomb Sturmian basis sets at Hartree--Fock level,''
-Phys. Rev. A \textbf{99}, 012512 (2019).
 
 \end{thebibliography}
 

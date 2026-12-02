@@ -5,7 +5,12 @@
 > Paper-8 scope, deltas and watch-notes. The group2 branch-defining criterion is inherited from
 > [`group2.done.md`](group2.done.md) and restated below for this paper.
 
-> **STATUS: DRAFT (2026-11-28, PM). Not frozen; no run against it yet.** Paper 8 was last certified
+> **STATUS (2026-12-01, v6.27.11): loop run 1 = OFF-RAMP 1 after L1 round 1, no verdict.** Eq. sw_exact's prefactor
+> -Z_B/p0 has the dimension of a length, and thm:failure's LiH number rests on it; held for the PI (see the change
+> log and `docs/qa/paper_8.debt.md`). L0a + L0b + round-1 owner fixes applied and diff-checked. Coverage 0/46.
+>
+> *(superseded)* **STATUS: DRAFT (2026-11-28, PM). Not frozen; no run against it yet.** ~~Not frozen~~ (frozen
+> 2026-11-28, see the change log; re-frozen wording 2026-12-01, PM under the PI's standing rule). Paper 8 was last certified
 > inside the 2026-06-28 group2 cert (now stale: banner on `group2.done.md`), last reviewed in the
 > 2026-11-04 `/qa group2` FULL incremental, and changed since by v6.20.0 (He table) and v6.21.1
 > (LiH beta table).
@@ -175,3 +180,23 @@ M ~ 5 controls from the headlines above. Answer key -> `debug/qa/paper_8_seed_ke
   benchmarking/guardrail criterion. Needs a `paper_8` gate scope in `qa_scopes.py` before the run.
 - 2026-11-28 -- **FROZEN (PI: "the Paper 8 criteria draft looks good").** `paper_8` scope added to
   `debug/qa/qa_scopes.py` (Paper 8 + the group2 synthesis; aliases paper 8 / paper8 / p8). Not yet run.
+- 2026-12-01 -- **loop run 1 (v6.27.11, PI-invoked) = OFF-RAMP 1 after L1 round 1, no verdict.** L0 gates 14/14
+  PASS (C16 scope paper_8, 460/548 entries). Plan frozen, coverage 0/46. L0a (Opus, web): no fabricated works;
+  Herbst-Avery-Dreuw "cross-n overlap structure" misattributed (atoms-only, no two-centre overlap; deleted),
+  Aquilanti 1986 credited for D-matrices/R<->pole it does not contain, "same mathematical structure" split into two
+  programmes, Shibuya-Wulfman "two poles", De Fazio "on S^3", Capecchi subtitle, duplicate Avery book key, orphan
+  Boys, Runge-Lenz and prolate-Sturmian credit added. L0b (161 sentences: 85 M / 25 O / 23 C / 17 U / 11 P):
+  thm:failure quantifier (counterexample Z_A=2, Z_B=1, p0=2), corollary threshold 1.581 (mixed beta conventions,
+  contradicted by test_molecular_sturmian), "exhaustively verifies"/"verified across 15 versions by the predicted
+  mechanism" (deleted), cor:dual_p0 universal -> v0.9.34 LiH record, thm:uniform proof used the one-centre virial on
+  a two-centre potential (PM re-derived <V> = -p0^2/(beta + R beta'); scoped to one-centre Coulomb Sturmians),
+  thm:structural "orthonormal Sturmians, S = 1" -> held constant in the model, multi-electron "extends" -> analog,
+  s-p cluster scoped to 2s-2p0, prolate equations restated with the bound-state signs the code uses. BUILD: H2+
+  energy (independent Coulomb-Sturmian route), ERI counts 107/3800 in three builders, beta spread 0.85-2.55; all
+  fire-tested. C16 gate-first: 8 p8-* entries, discrimination-tested two ways; restatements fixed in the group2
+  synthesis and Paper 11. Round 1 (three lenses, whole paper): 10 OWNER-LARGE verified (abstract provenance,
+  Runge-Lenz tier, gamma = 0 "edges vanish", diagonal interpretation paragraphs, matched-qubit cost verdict,
+  unbacked ceilings sentence, "convergent discovery confirms canonical", conclusion "correct solution", thm:failure
+  diagonal-vs-binding, Eq. sw_exact units), all fixed except the last two (held). Diff check + consequence reader:
+  1 OVERSTATES + 4 BREAKS-NEIGHBOUR + 14 consequence candidates, fixed; capped re-check 0 (1 NIT fixed). Off-ramp 1:
+  Eq. sw_exact / thm:failure is mathematics; recommendation to the PI in CHANGELOG v6.27.11.

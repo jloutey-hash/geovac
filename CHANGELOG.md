@@ -7,6 +7,82 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.11] - 2026-12-01
+
+/qa paper_8 loop run 1 (PI-invoked) = **OFF-RAMP 1 after L1 round 1, no verdict.** Eq. sw_exact's prefactor is dimensionally inconsistent, and thm:failure's LiH conclusion rests on it. That is mathematics and goes to the PI. Every other finding through round 1 was fixed and diff-checked. Coverage 0/46.
+
+### Decision for the PI (off-ramp 1)
+- **What.** Paper 8 Eq. sw_exact prints the single-n model element as <S^A|-Z_B/r_B|S^A> = -(Z_B/p0) D^(n)(gamma).
+  - Z_B/p0 has the dimension of a length.
+  - The derivation the text gives (the same-centre potential carried by the rotation, then Eq. sturmian_orthog <1/r> = p0/n) yields -Z_B (p0/n) D.
+  - The two agree only at p0 = 1, which is the only case the paper checks.
+- **Effect.**
+  - thm:structural is unaffected: any constant times D gives the same congruence.
+  - thm:failure's LiH diagonal is +0.90 Ha with the printed element and -7.65 Ha with the consistent one, so the model conclusion flips.
+  - With the genuine two-centre integral, <1/r_A> = 1/R - (p0 + 1/R) e^{-2 p0 R} = 0.33167, the diagonal is +0.855 Ha.
+  - Since <1/r_A> < 1/R exactly, p0^2/2 - Z_B p0 - Z_A/R > 0 is a sufficient condition.
+- **Recommendation.**
+  - Correct Eq. sw_exact to -Z_B (p0/n) D^(n).
+  - Restate thm:failure on the genuine cross-centre integral: in a shared-p0 atom-centred Sturmian basis, the lighter centre's 1s diagonal is positive when p0^2/2 - Z_B p0 - Z_A/R > 0 (LiH: +0.855 Ha). The diagonal is a statement about one element, not about binding.
+  - Add a guard computing that number. thm:failure would then rest on the actual basis rather than on the model.
+  - The single-n model with consistent units over-binds the lighter centre, which is one more defect of the model.
+  - The alternative is to withdraw thm:failure. That loses a correct statement about the actual basis.
+
+### Added
+- `tests/test_paper8_lih_beta.py::test_h2plus_energy_by_the_coulomb_sturmian_route`: H2+ -1.1026 Ha by the independent finite two-centre Coulomb-Sturmian route; fire-tested 2/2.
+- `tests/test_paper8_sturmian_he_table.py::test_eri_nonzero_count_equal_in_both_bases` (slow): 107 / 3800 in three builders; fire-tested 3/3.
+- `tests/test_paper8_sturmian_he_table.py::test_generalized_beta_spread_n_max_3` (slow): six betas, 0.85-2.55; fire-tested 2/2.
+- `docs/qa/paper_8.inventory.md` (L0a source notes + L0b non-MATCHES rows and dispositions), `docs/qa/paper_8.debt.md`.
+- C16: eight `p8-*` entries, each discrimination-tested (fires on HEAD, silent now): herbst-cross-n-overlap, aquilanti-same-structure, failure-unscoped, failure-threshold-1581, no-shared-p0-universal, uniform-diagonal-molecular, structural-orthonormal-premise, multi-electron-extends.
+- Paper 8 bibitem `loutey_paper22` (Gaunt sparsity credited to its owner).
+
+### Changed (Paper 8, owner)
+- **Credits (L0a, read against the sources).**
+  - Removed the Herbst-Avery-Dreuw "cross-n overlap structure" clause; the bibitem is deleted as an orphan.
+  - Aquilanti credited for the parabolic Sturmian bases (1996) and the elliptic Sturmians (2003), not for D-matrices or R <-> pole separation (1986 is triatomic nuclear dynamics).
+  - "Convergent discovery ... the same mathematical structure" becomes "Related work", with the two Aquilanti programmes separated.
+  - Shibuya-Wulfman described as their momentum-space expansion.
+  - De Fazio: "on hyperspheres", no convergence claim.
+  - Capecchi subtitle corrected; duplicate Avery book key merged; Boys-Bernardi cited at BSSE.
+  - "Neither group ... qubit" becomes "to our knowledge", noting that Paper 14 uses hydrogenic bases.
+  - Runge-Lenz orientation credited to the parabolic basis.
+- **Atom-centred failure family (L0b).**
+  - thm:failure restated conditionally on its proof's inequality (LiH); see the held item.
+  - Mixed-convention corollary (1.581) deleted.
+  - "exhaustively verifies" and "verified across 15 versions by the predicted mechanism" deleted.
+  - "the Sturmian approach fails for heteronuclear molecules" scoped.
+  - cor:dual_p0 restated as the v0.9.34 LiH record; "geometric mean" dropped (sqrt(3.168 x 1) = 1.78, not 2.0).
+  - Contribution 6, the intro and the section title scoped.
+- **thm:uniform.** The proof applied the one-centre virial theorem to the two-centre V_mol. For a two-centre potential <V> = -p0^2/(beta + R beta'). The theorem is scoped to one-centre Coulomb Sturmians, which is what its test backs, and the interpretation paragraphs are cut to that scope.
+- **thm:structural.**
+  - The premise "orthonormal Sturmians, S = 1" (false for same-centre Sturmians sharing p0) becomes "held constant in the model", as in the abstract and conclusion.
+  - The atomic beta_n formula is dropped from the molecular statement.
+  - The premise is copied into Contribution 8 and the intro.
+- **Multi-electron.** "extends the structural theorem" becomes "a multi-electron analog". The unbacked "does not bypass the ceilings (Papers 11-17)" and "(b) convergent discovery confirms canonical" are removed. "basis-independent" becomes "independent of the radial functions of a one-centre basis". The Sturmian cost verdict is scoped to equal qubit count.
+- **Model scoping in Sec. bond_sphere.** "molecular field acts as an SO(4) rotation" and "does not couple different n-shells" are now stated as model assumptions. "hydrogenic block-diagonality forbids cross-n coupling" and the homonuclear "full SO(4) symmetry" are deleted.
+- **s-p cluster.** Scoped to thm:selection (2s with 2p0); the unbacked "variational principle" attribution is removed.
+- **gamma = 0.** "cross-block edges vanish" corrected: the D-matrix is the identity, so the rotated copy coincides with the single-atom label set.
+- **Abstract.**
+  - "We examine a description ..."; gamma(R) is the Fock projection's fourth component at the posited p_R = 1/R.
+  - The egg and the Runge-Lenz alignment are qualitative physical arguments.
+  - The egg is no longer called "a prolate spheroid with a fat end"; the prolate coordinates are no longer called "precisely the level sets of the bond-sphere metric".
+- **Prolate separation equations** restated with the bound-state signs and the b eta term that `geovac/molecular_sturmian.py` uses (the printed ones were the scattering-state form, missing b eta).
+- **thm:lih_beta backing note** now states what each test checks; "all n = 3 orbitals > 2.3" becomes "lowest n = 3 sigma > 2.3".
+- **Conclusion.** "the correct solution" becomes "one route (the genuine cross-n basis is another, Paper 60)".
+
+### Changed (other documents)
+- group2 synthesis Paper 8 footprint: premise, "generalized eigenvalues eps_k = ...", the unscoped failure sentence, "shows ... is geometrically", and "does not mix s and p".
+- Paper 11 l.143: "no shared p0 exists" becomes the v0.9.34 LiH record.
+- Paper 8 site page re-rendered (abstract).
+- `debug/qa/check_cert_staleness.py`:
+  - RESEARCH-GRADE stamps anchored on a release tag (vX.Y.Z) now parse. The sha-only pattern had made every stamped target read "(no target stamped yet)".
+  - Selftest case added; fire-tested by reverting the pattern.
+  - Stamp lines added to paper_59/60/62.done.md.
+  - The tool now reports paper_59's research grade as LAPSED, because three later C16 entries name documents in its scope (to review).
+
+### Not changed (PI-owned)
+- CLAUDE.md section 3.5 still says Herbst-Avery-Dreuw 2019 is cited for the cross-n overlap structure; the source has no two-centre content.
+
 ## [v6.27.10] - 2026-12-01
 
 Paper 62 owed items worked (PI-directed, after /qa paper_62 run 1). Two backing tests built first, each fire-tested, then the paper statements they back were strengthened and scoped to what the tests cover. A diff check of the edits found four overreaches, all fixed before commit.

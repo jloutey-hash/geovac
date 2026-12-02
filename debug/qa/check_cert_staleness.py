@@ -203,7 +203,9 @@ def changed_since(paths: list[str], since: str) -> tuple[list[str], list[str]]:
 # findings.  It lapses when a claim the target owns or rests on changes status, and
 # the operational trigger is a C16 registry entry naming a target document (in
 # `files` or `cited_by`) whose note is dated after the stamp.
-RG_STAMP = re.compile(r"\*\*RESEARCH-GRADE:\*\*\s*(20\d{2}-\d{2}-\d{2})\s*@\s*([0-9a-f]{6,40})", re.I)
+# The anchor after "@" is a commit sha or a release tag (vX.Y.Z); stamps since 2026-11-25 use the tag, which
+# the sha-only pattern silently skipped, so every stamped target read "(no target stamped yet)" (fixed 2026-12-01).
+RG_STAMP = re.compile(r"\*\*RESEARCH-GRADE:\*\*\s*(20\d{2}-\d{2}-\d{2})\s*@\s*(v\d+\.\d+\.\d+|[0-9a-f]{6,40})\b", re.I)
 
 
 def research_grade(record: Path) -> "tuple[str, str] | None":
@@ -307,6 +309,13 @@ def _selftest() -> int:
             print(f"[FAIL] research_grade stamp parse: {got!r}")
         else:
             print("[ok]   research_grade stamp parses")
+        f.write_text("**RESEARCH-GRADE:** 2026-11-30 @ v6.27.1 (claim-search DELTA)\n", encoding="utf-8")
+        got = research_grade(f)
+        if got != ("2026-11-30", "v6.27.1"):
+            ok = False
+            print(f"[FAIL] research_grade tag-anchored stamp parse: {got!r}")
+        else:
+            print("[ok]   research_grade tag-anchored stamp parses")
     reg = [
         {"id": "later-in-scope", "note": "Withdrawn 2026-09-30.", "files": ["papers/g/p1.tex"]},
         {"id": "earlier-in-scope", "note": "Withdrawn 2026-09-01.", "files": ["papers/g/p1.tex"]},

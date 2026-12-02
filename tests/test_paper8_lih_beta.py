@@ -19,6 +19,19 @@ TABLE = {"1sigma": 1.020, "2sigma": 1.941, "1pi": 1.972}
 OLD = {"1sigma": 1.033, "2sigma": 1.950, "1pi": 1.976}
 
 
+def test_h2plus_energy_by_the_coulomb_sturmian_route():
+    """thm:lih_beta's H2+ check (E = -1.1026 Ha at R = 2 bohr; exact -1.10263): the isoenergetic condition
+    beta_1sigma(k) = 1 solved in the finite two-centre Coulomb-Sturmian basis (N_b = 5), not the prolate solver that
+    produced the printed value. Measured -1.1026288 (N_b 4/5/6: -1.1026136/-1.1026288/-1.1026327). Rejects the old
+    printed -1.096 and any value off the exact one by more than 3e-5."""
+    from scipy.optimize import brentq
+    m = MolecularSturmianH2(2.0, 5, ZA=1.0, ZB=1.0)
+    k = brentq(lambda k: m.beta_of(0, k) - 1.0, 1.0, 2.0, xtol=1e-12)
+    e = -k * k / 2
+    assert abs(e - (-1.1026342)) < 3e-5, e
+    assert abs(e - (-1.1026)) < 5e-5, e
+
+
 @pytest.fixture(scope="module")
 def sigma_weights():
     m = MolecularSturmianH2(R, 5, ZA=3.0, ZB=1.0)

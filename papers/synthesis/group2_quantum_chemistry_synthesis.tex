@@ -230,14 +230,14 @@ the ground state only by construction through
 $\kappa$}~\cite{loutey_paper1, loutey_paper7}.  The natural first
 question for chemistry is whether the same $S^3$ object handles a
 \emph{molecule}.  Paper~8~\cite{loutey_paper8} pursues this directly:\
-it shows that a diatomic molecule is geometrically a single $S^3$ with
+it examines a description of a diatomic molecule as a single $S^3$ with
 two weighted poles---the \emph{bond sphere}---in which the internuclear
 distance $R$ encodes as a polar angle $\gamma$ through
 $\cos\gamma = (p_0^2 - p_R^2)/(p_0^2 + p_R^2)$, and, in a single-$n$ model, the cross-atom
 matrix elements are taken to be $SO(4)$ Wigner $D$-matrix elements evaluated at the
 bond rotation $e^{i\gamma A_y}$.  The geometry is consistent, and it
 yields exact selection rules for $\sigma$-bonds:\ the bond rotation
-preserves $m=0$ within $l=1$ and does not mix $s$ and $p$ states,
+preserves $m=0$ within $l=1$ and does not mix $2s$ with $2p_0$,
 $D^2_{10,10}(\gamma) = 1$ and $D^2_{00,10}(\gamma) = 0$ for all
 $\gamma$~\cite{loutey_paper8}.
 
@@ -246,7 +246,7 @@ $\gamma$~\cite{loutey_paper8}.
 The bond sphere construction also produces the arc's first proven
 \emph{negative} theorem, and it is load-bearing for everything that
 follows.  In a single-center molecular Sturmian basis with a shared momentum scale
-$p_0$, with both the overlap and the cross-nuclear potential taken in Paper~8's single-$n$ $D$-matrix model, the one-electron Hamiltonian matrix is
+$p_0$, with both the overlap and the cross-nuclear potential taken in Paper~8's single-$n$ $D$-matrix model and the same-centre blocks held constant, the one-electron Hamiltonian matrix is
 \begin{equation}
 H_{ij} = -\frac{p_0^2}{2}\,S_{ij} + (1-\beta_j)\,V_{ij},
 \label{eq:sturmian_structural}
@@ -255,18 +255,16 @@ where $S_{ij}$ is the overlap matrix, $V_{ij}$ the nuclear-attraction
 matrix, and $\beta_j$ is the Sturmian eigenvalue of orbital~$j$.  The
 Hamiltonian is \emph{not} a scalar multiple of $S$:\ both $(H,S)$ carry
 their entire $R$-dependence through the same $SO(4)$ Wigner-$D$
-congruence $D^{(n)}(\gamma(R))$, so the generalized eigenvalues
-$\varepsilon_k = \tfrac{1}{2}p_0^2 - p_0^2/\beta_k$ (which equals
-$-p_0^2/2$ only in the degenerate case $\beta_k=1$) are independent of
-the bond angle $\gamma$, hence independent of the internuclear
+congruence $D^{(n)}(\gamma(R))$, so the generalized eigenvalues are
+independent of the bond angle $\gamma$, hence independent of the internuclear
 distance~$R$~\cite{loutey_paper8}.  A basis that produces
 $R$-independent eigenvalues cannot describe binding, which is by
 definition an $R$-dependent lowering of the energy---so \emph{within this
 approximation} binding is excluded.  Paper~8 sharpens
-this further:\ for a heteronuclear diatomic with charge ratio
-$Z_A/Z_B > 1$ there is no atom-centered shared-$p_0$ Sturmian basis
-that binds both centers simultaneously, and the dual-scale repair drives
-the two $p_0$ values toward a geometric mean that eliminates the scale
+this further:\ in the same model an atom-centered shared-$p_0$
+Sturmian basis leaves the lighter center unbound when $p_0$ is large
+against its charge (LiH), and the dual-$p_0$ repair (v0.9.34) drives the
+two $p_0$ values toward one value, eliminating the scale
 separation~\cite{loutey_paper8}.
 
 This theorem is a guardrail in the project's sense:\ it rules out an

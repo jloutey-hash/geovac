@@ -56,3 +56,36 @@ def test_table_n_max_3():
     for k, v in TABLE[3].items():
         assert abs(got[k] - v) < 2e-4, (k, got[k], v)
     assert got["coulomb_sturmian"] < got["generalized"] < got["standard"]
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("n_max, count", [(2, 107), (3, 3800)])
+def test_eri_nonzero_count_equal_in_both_bases(n_max, count):
+    """Paper 8 'Gaunt sparsity preservation': the Coulomb-Sturmian ERI table (sturmian_solver.SturmianCI, its own
+    Gaunt + R^k builder) and the standard hydrogenic table (LatticeIndex, slater_full) have the same nonzero count,
+    107 at n_max = 2 and 3800 at n_max = 3. Two independent builders; rejects a count off by any amount in either."""
+    from geovac.lattice_index import LatticeIndex
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        eri = ss.SturmianCI(2, 2, n_max)._build_eri(1.812)
+        li = LatticeIndex(n_electrons=2, max_n=n_max, nuclear_charge=2, vee_method="slater_full", h1_method="exact")
+        gen = ss.GeneralizedSturmianCI(Z=2, n_electrons=2, max_n=n_max).solve(E_trial=-2.85)
+    n_sturm = sum(1 for v in eri.values() if abs(v) > 1e-12)
+    n_std = sum(1 for v in li._eri.values() if abs(v) > 1e-12)
+    assert n_sturm == count, n_sturm
+    assert n_std == count, n_std
+    assert gen["eri_count"] == count, gen["eri_count"]
+
+
+@pytest.mark.slow
+def test_generalized_beta_spread_n_max_3():
+    """Paper 8: at n_max = 3 the generalized Sturmian CI uses six distinct configuration betas, 0.85 to 2.55 (a 3x
+    spread). Measured 0.85, 1.08, 1.14, 1.70, 2.00, 2.55 at the converged E = -2.8903. Rejects a different count or
+    either end moved by 0.01."""
+    import numpy as np
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        r = ss.GeneralizedSturmianCI(Z=2, n_electrons=2, max_n=3).solve(E_trial=-2.85)
+    b = np.unique(np.round(np.asarray(r["betas"], dtype=float), 2))
+    assert len(b) == 6, b
+    assert abs(b[0] - 0.85) < 0.006 and abs(b[-1] - 2.55) < 0.006, b
