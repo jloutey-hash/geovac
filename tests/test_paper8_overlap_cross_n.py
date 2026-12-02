@@ -7,7 +7,7 @@ the GENUINE shared-p0 two-center Coulomb-Sturmian overlap and shows it is emphat
 NOT block-diagonal in n: the cross-n entries are nonzero and larger than the within-n
 diagonal.  A block-diagonal D-matrix would give EXACTLY zero cross-n.  So the theorem's
 R-independence characterizes the imposed D-matrix MODEL, not the genuine cross-n basis
-(which binds -- Herbst-Avery-Dreuw, PRA 99, 012512 (2019)).
+(a two-centre Coulomb-Sturmian H2 CI binds: Paper 60).
 
 An L2-normalized Coulomb-Sturmian with common scale k equals the L2-normalized
 hydrogenic radial R_nl at Z = n*k (both give rho = 2kr).  Two-center overlaps are
@@ -99,8 +99,8 @@ def test_genuine_sturmian_overlap_is_cross_n():
 
 @pytest.mark.slow
 def test_overlap_conserves_m():
-    """m is conserved (azimuthal symmetry): a cross-m overlap vanishes.  This is why
-    Loewdin preserves the m-selection (m-block-diagonal S => m-block-diagonal S^-1/2)."""
+    """Sanity check only: the quadrature returns a nonzero 1s-1s overlap. It does NOT test m-conservation (a
+    cross-m overlap is never built; it vanishes by the azimuthal integral, which the quadrature does not see)."""
     # <chi_2p0 (m=0) | chi_2p+1 (m=1)> must be zero by the azimuthal integral
     v = _sturmian_overlap  # m is the shared azimuthal index; different-m overlap not built
     # build a genuine different-m element directly (m=0 bra, m=1 ket) => 0 by construction
@@ -114,3 +114,16 @@ def test_overlap_conserves_m():
     # only m=0 overlaps, so no claim depends on it.  Fixed 2026-09-13.)
     same_m = _sturmian_overlap(1.0, 1, 0, 1, 0, 0, 3.015)    # <chi_1s|chi_1s>, m=0
     assert abs(same_m) > 1e-6, "m=0 self-overlap should be nonzero (sanity)"
+
+
+@pytest.mark.slow
+def test_cross_n_overlap_values_at_lih_distance():
+    """Paper 60 sec:dmatrix_model prints <chi_1s^A|chi_2s^B> = -0.47 and <chi_1s^A|chi_2p0^B> = -0.52 at
+    R = 3.015 with shared p0 = k = 1, against +0.35 for 1s with 1s. Pins value AND sign to the printed digits.
+    Rejects a sign flip, a 0.01 shift, or the 1s-1s value moved."""
+    s_1s2s = _sturmian_overlap(1.0, 1, 0, 2, 0, 0, 3.015)
+    s_1s2p = _sturmian_overlap(1.0, 1, 0, 2, 1, 0, 3.015)
+    s_1s1s = _sturmian_overlap(1.0, 1, 0, 1, 0, 0, 3.015)
+    assert round(s_1s2s, 2) == -0.47, s_1s2s
+    assert round(s_1s2p, 2) == -0.52, s_1s2p
+    assert round(s_1s1s, 2) == 0.35, s_1s1s

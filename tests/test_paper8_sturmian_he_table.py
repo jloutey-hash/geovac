@@ -64,7 +64,8 @@ def test_table_n_max_3():
 def test_eri_nonzero_count_equal_in_both_bases(n_max, count):
     """Paper 8 'Gaunt sparsity preservation': the Coulomb-Sturmian ERI table (sturmian_solver.SturmianCI, its own
     Gaunt + R^k builder) and the standard hydrogenic table (LatticeIndex, slater_full) have the same nonzero count,
-    107 at n_max = 2 and 3800 at n_max = 3. Two independent builders; rejects a count off by any amount in either."""
+    107 at n_max = 2 and 3800 at n_max = 3. SturmianCI and LatticeIndex are two independent builders; the generalized
+    variant's eri_count is its Gaunt-allowed (angular) count, equal by construction. Rejects a count off by any amount."""
     from geovac.lattice_index import LatticeIndex
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

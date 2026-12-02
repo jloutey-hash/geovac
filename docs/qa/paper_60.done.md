@@ -814,6 +814,22 @@ registered rather than guessed.
     surviving a complete basis, beyond sigma / H2, or restating the retired entrywise crossing at 7-9
     orbitals (C16 `p60-h2-crossing-entrywise`) = MATERIAL. Backing `tests/test_avery_symmetric_cost.py`,
     `tests/test_avery_h2_l3.py`.
+32. **The single-n D-matrix guardrail (`sec:dmatrix_model`) [THEOREM, model-scoped] (added 2026-12-02,
+    loop run 5, PM under the PI's standing rule: content merged from the archived Paper 8).** In a shared-p0
+    Sturmian basis with between-center blocks proportional to D^(n)(gamma) and same-center blocks held constant,
+    (H,S) at two distances are related by one orthogonal congruence, so the eigenvalues are R-independent.
+    Stating it without the imposed-model premise, as ruling out Sturmian molecular binding, or as a statement
+    about the genuine cross-n basis = MATERIAL. Cross-n overlap -0.47 / -0.52 vs +0.35 (R = 3.015) and the
+    model-vs-direct <1s|1/r_B|1s> numbers. Backing `tests/test_paper8_sturmian_structural.py` (imposes the
+    model), `test_paper8_overlap_cross_n.py`, `test_paper8_sw_model_vs_genuine.py`.
+33. **He Sturmian CI (`sec:he_ci`, `tab:sturmian_he`) [MEASURED] (added 2026-12-02, same).** Table values; Coulomb
+    Sturmian below standard FCI at both sizes; generalized lowest at n_max = 2, 8.9 mHa above Coulomb at 3; six
+    betas 0.85-2.55; ERI counts 107 / 3800 in both variants; equal Pauli counts, 1-norm 2.3x / 3.2x at k = 1.812
+    identity excluded (3.7x at optimal k). The inflation stated without "equal qubit count", or the Coulomb
+    Sturmian energies' k conflated with the 1-norm k = MATERIAL. Backing `tests/test_paper8_sturmian_he_table.py`.
+34. **LiH prolate weights and H2+ check (many-electron LiH paragraph) [MEASURED] (added 2026-12-02, same).**
+    1.020 / 1.941 / 1.990 / 1.972 at k = 3.168; lowest n = 3 sigma > 2.3; H2+ -1.1026 Ha. Backing
+    `tests/test_paper8_lih_beta.py` (sigma by the Coulomb-Sturmian route to 5e-4; 1pi Richardson; H2+ 3e-5).
 
 > **Pre-registration completed 2026-09-12 (PI-confirmed) for v5.11.0–v5.11.4.** Headlines
 > 15–27 cover the preconditioner lever, the water `A_1` transfer, the M-centre rate scoping,
@@ -1104,3 +1120,8 @@ each. Answer key → `debug/qa/paper_60_seed_key.json`.
   freeze vs let-the-run-catch):** W1 (K^0.78 abstract vs K^0.84 labelled body/`eq:sublinear`)
   and W2 (gerade-vs-Gaussian 10^2–10^3× abstract vs 10^3–10^4× body/`tab:resource`). C17
   registry has NO Paper-60 families yet — must be added on freeze.
+- 2026-12-02 -- **loop run 5 (v6.27.14, PI-invoked): L1-L3 clean, pre-L5 checkpoint.** Re-certification of the units
+  merged from the archived Paper 8 (criteria 32-34 added). L0 14/14; L0b 0 OWNER-LARGE; L1 round 1 = 0 (single-zero
+  stop), 5 SMALL fixed + diff check (1 UNBACKED, 1 BREAKS-NEIGHBOUR, 8 consequence candidates, all fixed; re-check 0);
+  L3 0 OWNER-LARGE, 5 SMALL fixed, guards built (qubit costs + CI-energy check; overlap values), fire-tested; prose
+  follow-up 0 OWNER-LARGE, 4 SMALL fixed + diff-checked. Coverage 2/12. L5 next.

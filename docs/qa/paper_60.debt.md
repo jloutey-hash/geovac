@@ -648,3 +648,13 @@ wording question, PI); l.~1256 "register halved"; l.~902 "and nothing else".
   would return MIXED; the live verdict is the 2026-11-30 record's rule. One docstring line owed.
 - Code: H2 stored scores for most (setup, n_orb) points are sha-pinned, not rebuilt (live: P at n_orb = 2, and 10
   under --slow); the n_orb = 5 boundary check is a minimum over setups (tight at 1/3, as the paper needs).
+
+## Loop run 5 (2026-12-02) SMALL / NIT
+- Abstract, introduction roadmap, conclusion's molecular paragraph and the acknowledgments' list of results do not
+  mention the merged D-matrix guardrail (sec:dmatrix_model) or the He Sturmian CI (sec:he_ci). CLAUDE.md 3.5 now
+  points agents at sec:dmatrix_model directly.
+- sec:dmatrix_model: "A cross-n overlap breaks the shared congruence" is an inference (the structural test's control
+  breaks it with a within-block term); "the two-center Coulomb-Sturmian H2 CI below binds" does not say whether that
+  CI is the shared-p0 cross-n basis; the two-distance congruence is literally blockdiag(1, D(g2) D(g1)^T).
+- Two generalized-Sturmian He ladders are printed (tab:sturmian_he -2.8831 / -2.8903; sec:atomic -2.8745 / -2.8964)
+  without a bridging sentence beyond the new implementation note.

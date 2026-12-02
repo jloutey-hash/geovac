@@ -342,23 +342,29 @@ Coulomb--Sturmian CI, each orbital $(n,l,m)$ at $Z_{\mathrm{eff}}=nk$ with $k$
 optimized variationally and the basis L\"owdin-orthogonalized before
 Slater--Condon CI;\ and generalized-Sturmian CI, in which each determinant~$\nu$
 takes its own weight $\beta_\nu$ from the isoenergetic condition, solved
-self-consistently (Table~\ref{tab:sturmian_he}).  The Coulomb Sturmian is lower
+self-consistently from a trial energy (\texttt{geovac/sturmian\_solver.py};\ an
+implementation distinct from the metric-free Eq.~\eqref{eq:secular})
+(Table~\ref{tab:sturmian_he}).  The Coulomb Sturmian is lower
 than standard full CI at both sizes, by $0.64$ and $1.35$ percentage points;\
 the generalized variant is lowest at $n_{\max}=2$ and $8.9$~mHa above the
-Coulomb Sturmian at $n_{\max}=3$, where its six configuration weights span
-$0.85$ to $2.55$.  The electron-repulsion tables have the nonzero counts of the
-standard basis in both variants ($107$ at $n_{\max}=2$, $3800$ at
-$n_{\max}=3$).  In the L\"owdin-orthogonalized Jordan--Wigner encoding the
-Pauli counts are equal ($\gvq{he_n2_pauli}{280}$ and $\gvq{he_n3_pauli}{14{,}047}$,
-identity included), but the Sturmian $1$-norm is
+Coulomb Sturmian at $n_{\max}=3$, where its six distinct configuration weights span
+$0.85$ to $2.55$.  The Coulomb-Sturmian electron-repulsion table has the nonzero counts of the
+standard basis ($107$ at $n_{\max}=2$, $3800$ at $n_{\max}=3$), and the generalized
+variant the same Gaunt-allowed count.  In the L\"owdin-orthogonalized Jordan--Wigner encoding the
+Coulomb-Sturmian Pauli counts equal those of the hydrogenic encoding at fixed $Z=2$
+with the physical one-body operator ($\gvq{he_n2_pauli}{280}$ and
+$\gvq{he_n3_pauli}{14{,}047}$, identity included), but its $1$-norm is
 $\gvq{p8_sturmian_inflation_n2}{2.3}\times$ and
-$\gvq{p8_sturmian_inflation_n3}{3.2}\times$ the standard one
+$\gvq{p8_sturmian_inflation_n3}{3.2}\times$ that encoding's
 ($\gvq{p8_sturmian_lambda_n2}{25.3}$ against $\gvq{he_n2_lambda}{10.8}$~Ha and
-$\gvq{p8_sturmian_lambda_n3}{235}$ against $\gvq{he_n3_lambda}{72.6}$~Ha, both at
-$k=1.812$, identity excluded on both sides;\
-$\gvq{p8_sturmian_inflation_n3_kopt}{3.7}\times$ at the energy-optimal $k$ at
-$n_{\max}=3$):\ at equal qubit count the inflation above appears in a full CI.
-(Backing:\ \texttt{tests/test\_paper8\_sturmian\_he\_table.py}.)
+$\gvq{p8_sturmian_lambda_n3}{235}$ against $\gvq{he_n3_lambda}{72.6}$~Ha, both at a
+common scale $k=1.812$, not the table's optimized $k$, identity excluded on both sides;\
+$\gvq{p8_sturmian_inflation_n3_kopt}{3.7}\times$ at the energy-optimal $k=1.999$ at
+$n_{\max}=3$):\ at equal qubit count the Sturmian $1$-norm is the larger and its ratio
+grows from $n_{\max}=2$ to $3$.  These are full $n_{\max}$ shells against the fixed-$Z$
+hydrogenic encoding, not the anchored $s$-sector ladder of Eq.~\eqref{eq:blowup}, so the two
+factors are not comparable.  (Backing:\ \texttt{tests/test\_paper8\_sturmian\_he\_table.py},
+\texttt{tests/test\_paper60\_he\_sturmian\_qubit.py}.)
 
 \begin{table}[h]
 \caption{He ground-state energy (exact $-2.9037$~Ha).  $\Delta E$ is the
@@ -826,10 +832,10 @@ resource analysis, not a hardware demonstration.
 \section{The molecular frontier: Shibuya--Wulfman conditioning}
 \label{sec:molecular}
 
-\textbf{[THEOREM, model-scoped;\ guardrail]} \emph{What a shared scale alone
-cannot do.}\label{sec:dmatrix_model}  Take a diatomic in a shared-$p_0$ Sturmian
+\textbf{[THEOREM, model-scoped;\ guardrail]} \emph{What the single-$n$
+$D$-matrix model cannot do.}\label{sec:dmatrix_model}  Take a diatomic in a shared-$p_0$ Sturmian
 basis and impose the single-$n$ $D$-matrix model:\ the between-center overlap
-and potential blocks are proportional to the $SO(4)$ Wigner matrix
+and potential blocks are proportional, with $R$-independent constants, to the $SO(4)$ Wigner matrix
 $D^{(n)}(\gamma)$ of a bond angle with $\cos\gamma=(p_0^2-p_R^2)/(p_0^2+p_R^2)$,
 $p_R=1/R$, and the same-center blocks are held constant.  Then the one-electron
 $(H,S)$ at any two distances are related by the orthogonal congruence
@@ -837,11 +843,11 @@ $\mathrm{blockdiag}(\mathbb{1},D^{(n)}(\gamma))$, so the generalized eigenvalues
 do not depend on $R$ and the total energy is a constant plus $Z_AZ_B/R$, with no
 minimum (\texttt{tests/test\_paper8\_sturmian\_structural.py}, which imposes the
 model).  The genuine basis is not of this form.  Its cross-center overlap
-couples different $n$:\ at $R=3.015$ with shared $p_0$,
+couples different $n$:\ at $R=3.015$ with shared $p_0=1$,
 $\langle\chi^A_{1s}|\chi^B_{2s}\rangle=-0.47$ and
 $\langle\chi^A_{1s}|\chi^B_{2p_0}\rangle=-0.52$, against $+0.35$ for $1s$ with
 $1s$ (\texttt{tests/test\_paper8\_overlap\_cross\_n.py}).  And at
-$p_0=Z_A=Z_B=1$ the model gives $\langle1s^A|1/r_B|1s^A\rangle=1$ at every $R$,
+$p_0=Z_A=Z_B=1$ the model holds $\langle1s^A|1/r_B|1s^A\rangle$ fixed in $R$,
 where the direct integral is $0.896$, $0.610$, $0.328$ and $0.125$ at $R=0.5$,
 $1.4$, $3.015$ and $8$~bohr (\texttt{tests/test\_paper8\_sw\_model\_vs\_genuine.py}).
 A cross-$n$ overlap breaks the shared congruence, and the two-center
@@ -1739,11 +1745,14 @@ LiH one below.
 
 \textbf{[MEASURED]} \emph{LiH in Avery and Avery's molecular-Sturmian form, measured.}  We extended the
 construction to LiH ($R=3.015$~bohr, charges $3$ and $1$;\ $\sigma$ functions $n\le4$, $\ell<n$, on each
-center) and four electrons.  The finite-basis one-electron weights $\beta_j(k)$ agree with the exact prolate
+center) and four electrons.  In the L1 record (cited below) the finite-basis one-electron weights $\beta_j(k)$ agree with the exact prolate
 spheroidal separation (\texttt{geovac/molecular\_sturmian.py}, grid-converged by Richardson extrapolation) to
-$4\times10^{-5}$ for the core orbital and, at five shells per center, to $10^{-5}$ for the bonding orbital.
+within the Richardson reference's own spread across the outer wall ($7\times10^{-5}$ for $1\sigma$),
+for the core orbital (four shells per center) and the bonding orbital (five).
 At $k=3.168$ the weights are $1.020$ ($1\sigma$), $1.941$ ($2\sigma$), $1.990$ ($3\sigma$) and $1.972$
-($1\pi$), and the lowest $n=3$ $\sigma$ weight exceeds $2.3$;\ on H$_2^+$ at $R=2$~bohr the condition
+($1\pi$;\ the $\sigma$ weights by the finite basis at five shells per center, the $1\pi$ weight
+by the prolate solver), and the
+lowest $n=3$ $\sigma$ weight exceeds $2.3$;\ on H$_2^+$ at $R=2$~bohr the condition
 $\beta_{1\sigma}=1$ gives $E=-1.1026$~Ha (exact $-1.10263$)
 (\texttt{tests/test\_paper8\_lih\_beta.py}).  Orbitals of one configuration share its weight and differ in
 $k$, so matrix elements use non-orthogonal determinant rules (L\"owdin cofactors);\ the configurations are
@@ -1958,8 +1967,9 @@ the outer search over the energy is unpriced (at one estimate per step, three of
 We have not run the algorithm on hardware, and we do not claim a resource
 advantage over production quantum chemistry: the systems where the encoding is
 demonstrably cheap are small.  What we claim is structural and measured---that the
-generalized-Sturmian method's classical elegance (no self-consistency, energies
-direct, pure-number matrices) is also, for atoms, a quantum
+generalized-Sturmian method's classical elegance in the metric-free posing of
+Eq.~\eqref{eq:secular} (no self-consistency, energies direct, pure-number matrices) is
+also, for atoms, a quantum
 encoding---and that this reframes the on-device-generation intuition from a hope
 into a characterized boundary, clean on one side and open on the other.
 

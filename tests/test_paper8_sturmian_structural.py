@@ -1,19 +1,18 @@
 """
 Paper 8 (Bond Sphere / Sturmian) -- Sturmian structural + diagonal theorems.
-Paper 8 was archived 2026-12-02 (merged into Paper 60). The structural theorem is carried in Paper 60 sec:dmatrix_model; the diagonal theorem is not carried.
+Paper 8 was archived 2026-12-02 (merged into Paper 60). The structural theorem is carried, model-scoped, in Paper 60 sec:dmatrix_model; the diagonal theorem is not carried.
 
 This backs the headline NEGATIVE result of Paper 8 and a GUARDRAIL (CLAUDE.md
-§3.5, Papers 8-9 row): in the molecular Sturmian basis with shared momentum
-scale p0, the one-electron (H, S) carry their ENTIRE R-dependence in a single
+§3.5): in the IMPOSED single-n D-matrix model of a shared-p0 Sturmian basis (cross blocks
+proportional to D^(n), same-centre blocks held constant), the one-electron (H, S) carry their ENTIRE R-dependence in a single
 orthogonal SO(4) congruence, so the generalized eigenvalue problem (H, S) has
 eigenvalues that are independent of the internuclear distance R.  The only
 R-dependent piece of the total energy is then the nuclear repulsion, giving
 
     E_total(R) = E_elec(const) + Z_A Z_B / R   (a pure 1/R curve, no minimum)
 
-i.e. NO BOUND STATE forms in the shared-p0 Sturmian framework (Corollary
-cor:binding).  Binding requires the R-dependent prolate-spheroidal spectrum
-beta_k(R), which reintroduces continuous geometry.
+i.e. no bound state forms IN THAT MODEL. The genuine cross-n Coulomb-Sturmian basis is not of this form
+(test_paper8_overlap_cross_n.py) and a two-centre Sturmian H2 CI binds (Paper 60).
 
 ----------------------------------------------------------------------------------
 The two corrected displayed identities (Paper 8, in-place fix)

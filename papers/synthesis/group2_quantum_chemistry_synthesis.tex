@@ -74,7 +74,7 @@ one-electron Hamiltonian and overlap obey the
 two-term identity $H_{ij} = -\tfrac12 p_0^2 S_{ij} + (1-\beta_j)V_{ij}$
 and share a single orthogonal $SO(4)$ Wigner-$D$ congruence, so the
 generalized eigenvalues are independent of the internuclear distance and
-cannot bind unless the Sturmian scale $\beta_k(R)$ itself becomes
+cannot bind, within that model, unless the Sturmian scale $\beta_k(R)$ itself becomes
 $R$-dependent~\cite{loutey_paper60}.  (The guardrail is
 explicit that this delimits that approximation and is \emph{not} a no-go
 for Sturmian molecular binding:\ the genuine cross-$n$ Coulomb--Sturmian
@@ -242,7 +242,7 @@ is kept as the $D$-matrix guardrail of Paper~60~\cite{loutey_paper60}.
 The bond-sphere construction left the arc's first proven
 \emph{negative} theorem, now Paper~60's $D$-matrix guardrail, and it is load-bearing for everything that
 follows.  In a single-center molecular Sturmian basis with a shared momentum scale
-$p_0$, with both the overlap and the cross-nuclear potential taken in the single-$n$ $D$-matrix model and the same-centre blocks held constant, the one-electron Hamiltonian matrix is
+$p_0$, with both the overlap and the cross-nuclear potential taken in the single-$n$ $D$-matrix model (proportional to $D^{(n)}$ with $R$-independent constants) and the same-centre blocks held constant, the one-electron Hamiltonian matrix is
 \begin{equation}
 H_{ij} = -\frac{p_0^2}{2}\,S_{ij} + (1-\beta_j)\,V_{ij},
 \label{eq:sturmian_structural}
@@ -271,7 +271,7 @@ The theorem's backing test \emph{imposes} $S_{AB}=f\,D^{(n)}$ by
 construction, so what it verifies is a property of the bond-sphere
 $D$-matrix model, not of the genuine cross-$n$ Coulomb--Sturmian basis
 (where, e.g., $\langle\chi^A_{1s}|\chi^B_{2s}\rangle=-0.47$ exceeds the
-within-$n$ diagonal $+0.35$ at $R=3.015$).  A cross-$n$ overlap breaks the
+within-$n$ diagonal $+0.35$ at $R=3.015$, $p_0=1$).  A cross-$n$ overlap breaks the
 shared congruence, so binding is \emph{not} excluded for the genuine
 basis:\ the $R$-dependence is then supplied \emph{algebraically} by the
 Shibuya--Wulfman overlap (a function of $s=p_0R$), and Paper~60 exhibits
@@ -1038,9 +1038,9 @@ Fock-weighted kinetic correction with one fitted scale $\lambda$ partially resto
 equilibrium ($R_{\mathrm{eq}} \approx 3.7$~bohr at $\lambda = 0.1$,
 $n_{\max}=2$) without repairing the large-$R$ limit~\cite{loutey_fci_mol}.
 
-Together the two negative results---Sturmian structural (shared
-$SO(4)$ Wigner-$D$ congruence $\Rightarrow$ $R$-independent eigenvalues,
-Paper~60) and graph
+Together the two negative results---Sturmian structural (in the single-$n$
+$D$-matrix model, a shared $SO(4)$ Wigner-$D$ congruence $\Rightarrow$ $R$-independent
+eigenvalues, Paper~60) and graph
 concatenation ($R$-independent kinetic energy $\Rightarrow$ no
 equilibrium, the molecular FCI paper)---are guardrails:\ they explain
 \emph{why} this arc took the natural-geometry route.  Coordinates where

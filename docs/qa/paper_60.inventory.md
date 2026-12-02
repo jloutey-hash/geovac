@@ -100,3 +100,18 @@ All MATCHES except:
 Absences: credit, tier tags and hypotheses of the Avery results reach abstract and Conclusion; acknowledgments
 claim only the measurements. Later records: H2 MH -> robust -> faithful -> L3 -> span; LiH L1 -> L2 -> plateau ->
 L3; the paper reflects the latest of each.
+
+## Loop run 5 (2026-12-02): units merged from the archived Paper 8
+
+L0a: no new citations (none added by the merge). L0b (fresh Opus, changed units + summary-surface absences): 29 rows,
+15 MATCHES, 2 OVERSTATES, 6 UNBACKED, 1 CONTRADICTS, 5 absences; 0 OWNER-LARGE. Dispositions:
+- sec:he_ci "six configuration weights" -> "six distinct" (test counts distinct values).
+- sec:he_ci Sturmian Pauli counts 280 / 14,047 and 1-norms 25.3 / 235 / 265.8 (k = 1.812; 1.999): UNBACKED -> BUILD
+  `tests/test_paper60_he_sturmian_qubit.py` (OpenFermion tensor route, independent of the registry's debug builder;
+  280 / 25.3312, 14047 / 234.7945 reproduced); comparator named (hydrogenic encoding, fixed Z = 2, physical h1); k = 1.999 printed.
+- sec:he_ci generalized variant vs the Conclusion's "no self-consistency": named as the self-consistent trial-energy
+  implementation of geovac/sturmian_solver.py, distinct from Eq. secular.
+- sec:dmatrix_model overlaps -0.47 / -0.52 / +0.35: UNBACKED values -> BUILD
+  `test_paper8_overlap_cross_n.py::test_cross_n_overlap_values_at_lih_distance`; p0 = 1 stated.
+- LiH paragraph: "4e-5" -> "relative, four shells per center" (record L1b); 1pi route stated (prolate solver).
+- Absences (abstract / roadmap / conclusion / acknowledgments omit the guardrail and He CI): SMALL / NIT -> debt.

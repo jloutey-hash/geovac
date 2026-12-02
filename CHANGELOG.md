@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.14] - 2026-12-02
+
+/qa paper_60 loop run 5 (PI-invoked; re-certification after the Paper 8 merge): **L1-L3 clean, pre-L5 checkpoint.** No verdict yet; L5 claim-search DELTA next. Coverage 2/12 (no units stamped).
+
+### Run record
+- **L0.** Gates 14/14 PASS (C16 scope paper_60, 468/556 entries). Plan frozen 2026-11-24. Criteria items 32-34 added for the merged units (the D-matrix guardrail, the He Sturmian CI, the LiH weights / H2+ check), each at the paper's own tier, PM under the standing rule; nothing relaxed.
+- **L0a.** No new citations.
+- **L0b** on the merged units: 29 rows, 0 OWNER-LARGE. Fixed:
+  - "six distinct" weights; the comparator named; k = 1.999 printed; p0 = 1 stated; the 1pi route stated.
+  - The generalized-Sturmian CI named as the self-consistent trial-energy implementation, distinct from Eq. secular.
+- **L1 round 1** (three lenses, scoped to the summary surfaces and the merged units): **0 OWNER-LARGE**, clean under the single-zero rule. Five SMALLs; those in opened units were fixed:
+  - "the inflation of Eq. blowup carries over" becomes "the Sturmian 1-norm is the larger and its ratio grows".
+  - The heading becomes "What the single-n D-matrix model cannot do", with "R-independent constants".
+  - The Conclusion's "no self-consistency" is scoped to the metric-free posing.
+  - The diff check and consequence reader found 1 UNBACKED, 1 BREAKS-NEIGHBOUR and 8 consequence candidates: an unbacked "more accurate" clause (deleted), comparator placement, backing cite, five shells, "for atoms" restored, and four synthesis restatements carrying the narrowed hypotheses. All fixed; the capped re-check came back clean.
+- **L2/L3** (fresh Opus code review; 18 tests pass with --slow; numbers re-derived by independent routes): 0 OWNER-LARGE, 5 SMALLs, all fixed.
+  - The structural-test docstring is now model-scoped.
+  - The generalized variant's ERI count is its Gaunt-allowed count.
+  - The prolate-agreement sentence rests on the L1 record.
+  - An m-conservation docstring that tested nothing is corrected.
+  - The qubit test's route shared the debug builder's index convention, so a check that the JW Hamiltonian reproduces SturmianCI's CI energy (3e-15) was added; fire-tested.
+- **Prose follow-up:** 0 OWNER-LARGE, 4 SMALLs fixed and diff-checked:
+  - k = 1.812 described as a common scale, not the table's optimized k.
+  - The He CI factors separated from Eq. blowup's anchored s-sector ladder.
+  - The model "holds <1s|1/r_B|1s> fixed in R".
+  - The LiH prolate agreement "within the Richardson reference's own spread across the outer wall (7e-5 for 1sigma; L1 record)". A second diff check flagged "about 1e-4" as uncited; the record's number replaced it.
+
+### Added
+- `tests/test_paper60_he_sturmian_qubit.py`: Sturmian Pauli counts 280 / 14,047, 1-norms 25.3 / 235 / 265.8, ratios 2.3 / 3.2 / 3.7, and the CI-energy check, by an OpenFermion InteractionOperator route. Fire-tested 4/4.
+- `test_paper8_overlap_cross_n.py::test_cross_n_overlap_values_at_lih_distance`: -0.47 / -0.52 / +0.35 pinned with sign. Fire-tested 2/2.
+- Claim-matrix rows; `docs/qa/paper_60.inventory.md` run-5 section; debt items (summary surfaces omit the guardrail and the He CI).
+
+### Also in this version
+- CLAUDE.md section 4 (PI-approved): "Papers 8-9, negative theorem" becomes "Paper 60 `sec:dmatrix_model`, negative theorem; formerly Papers 8-9".
+
 ## [v6.27.13] - 2026-12-02
 
 Paper 8 retirement, pointers outside the papers (PI: "Did you clean up all the pointers outside of the papers as well?"). The CLAUDE.md section 3.5 guardrail table was updated under PI approval.
