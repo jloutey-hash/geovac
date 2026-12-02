@@ -1,4 +1,5 @@
 """Paper 8 thm:lih_beta: molecular Sturmian weights for LiH (R = 3.015 bohr, k = p0 = 3.168).
+Paper 8 was archived 2026-12-02 (merged into Paper 60). This claim is carried in Paper 60's many-electron LiH paragraph (sec:manyelectron).
 
 The table had no backing test until 2026-11-27, when record docs/predictions/2026-11-26_avery_lih_L1.md found
 it computed on an unconverged grid (printed 1sigma 1.033 = the prolate solver's 4800-point, xi_max = 30 value)

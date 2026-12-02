@@ -5,7 +5,7 @@ description: The /weave pass -- a corpus-tightening sweep. Listens for the same 
 # /weave -- tie the corpus together
 
 PI-invoked. Created 2026-11-26 after record MH: Avery's molecular secular matrix was rebuilt from scratch while
-`geovac/molecular_sturmian.py` (v0.9.34, Paper 8) already solved its one-electron problem exactly and Paper 60's own
+`geovac/molecular_sturmian.py` (v0.9.34, Paper 8, since archived) already solved its one-electron problem exactly and Paper 60's own
 module called the question open. QA asks whether a claim is right; /weave asks whether the corpus is whole.
 The always-on companion is the memory rule `feedback_internal_prior_art.md`; /weave is the periodic sweep.
 

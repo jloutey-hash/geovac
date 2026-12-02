@@ -1,4 +1,5 @@
 """Paper 8 tab:sturmian_he (Multi-Electron Sturmian CI): He ground-state energies by standard FCI (optimised Z_eff),
+Paper 8 was archived 2026-12-02 (merged into Paper 60). The He table, ERI counts and beta spread are carried in Paper 60 sec:he_ci.
 Coulomb Sturmian CI (optimised common k) and generalized Sturmian CI (self-consistent), n_max = 2 and 3.
 
 Corrected 2026-11-26: the Slater R^k behind the earlier values (geovac/sturmian_solver.py) counted the diagonal grid

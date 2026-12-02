@@ -15,7 +15,7 @@ element is exact: angular part a polynomial in s with rational (times
 square-root normalisation) coefficients, radial part a closed form in
 Q(R)[e^{-alpha R}], alpha = Z_c (1/n + 1/n').  No quadrature.
 
-Guardrail (CLAUDE.md S3.5, Papers 8-9), acknowledged by the PI 2026-10-10:
+Guardrail (CLAUDE.md S3.5, Paper 60 sec:dmatrix_model, formerly Papers 8-9), acknowledged by the PI 2026-10-10:
 this is a single-centre basis for a molecule.  It is outside the Sturmian
 structural theorem, which concerns the shared-p0 single-n D-matrix form
 (R-independent spectrum); here the cross-centre attraction is explicitly

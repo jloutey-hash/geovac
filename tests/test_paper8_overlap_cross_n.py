@@ -1,4 +1,5 @@
 """Backing test for Paper 8, Remark (Scope: the overlap premise is imposed).
+Paper 8 was archived 2026-12-02 (merged into Paper 60). This claim is carried in Paper 60 sec:dmatrix_model.
 
 The Sturmian Structural Theorem's cross-center OVERLAP block is asserted to be the
 orthogonal, block-diagonal-in-n SO(4) D-matrix f*D^(n)(gamma).  This test computes

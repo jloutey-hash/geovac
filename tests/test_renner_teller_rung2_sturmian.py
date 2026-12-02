@@ -19,7 +19,7 @@ expansion terminates by Gaunt; the radial products are poly(rho) e^{-2 rho},
 so every matrix element is a closed form in Q(S) + Q(S) e^{-2S}: ONE
 exponential, against the several e^{-Z(1/n+1/n')R} of the hydrogenic basis.
 
-Guardrail (CLAUDE.md S3.5, Papers 8-9), acknowledged by the PI 2026-10-10:
+Guardrail (CLAUDE.md S3.5, Paper 60 sec:dmatrix_model, formerly Papers 8-9), acknowledged by the PI 2026-10-10:
 this IS a shared-p0 single-centre Sturmian basis for a molecule.  The
 structural theorem's R-independence is for the single-n D-matrix form; here
 the cross-centre term is the exact multipole W(S) with cross-n couplings, so
@@ -155,7 +155,7 @@ def test_single_exponential_price(model3) -> None:
 
 def test_guardrail_escape_spectrum_depends_on_S(model3) -> None:
     """The exact multipole W(S) makes the linear-geometry p0 spectrum move
-    with S (Paper 8's R-independence is for the single-n D-matrix form).
+    with S (the D-matrix guardrail's R-independence, Paper 60 sec:dmatrix_model, is for the single-n D-matrix form).
     Rejects: an S-independent spectrum, i.e. the theorem's setting."""
     B, T = model3
     e1, _ = rt2.pair_state(B, neg_numeric(T, 1), IN, ('x',))

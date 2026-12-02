@@ -1141,7 +1141,7 @@ MEASURED = {
         provenance="MEASURED 2026-11-26, same driver and json (-7.1507)",
         aliases={7.15: "magnitude"}),
 
-    # ---- Paper 8 Sturmian CI He 1-norms after the v6.20.0 R^k fix ----
+    # ---- Sturmian CI He 1-norms after the v6.20.0 R^k fix (Paper 60 sec:he_ci; from Paper 8, archived 2026-12-02) ----
     # Paper 8 protocol: SturmianCI at k = 1.812 (both n_max), Loewdin, JW,
     # identity EXCLUDED.  Pauli counts (280 / 14047 with identity) unchanged.
     "p8_sturmian_lambda_n2": dict(
@@ -1813,11 +1813,11 @@ DERIVED = {
     "he_n5_lambda_per_q":   ("he_n5_lambda / 110", 0.005, "lambda/Q at Q=110"),
 
     "p8_sturmian_inflation_n2": ("p8_sturmian_lambda_n2 / he_n2_lambda", 0.05,
-                                 "Paper 8: Loewdin Sturmian 1-norm over standard, Q=10 (k=1.812)"),
+                                 "Paper 60 sec:he_ci (from Paper 8): Loewdin Sturmian 1-norm over standard, Q=10 (k=1.812)"),
     "p8_sturmian_inflation_n3": ("p8_sturmian_lambda_n3 / he_n3_lambda", 0.05,
-                                 "Paper 8: same, Q=28 (k=1.812)"),
+                                 "Paper 60 sec:he_ci (from Paper 8): same, Q=28 (k=1.812)"),
     "p8_sturmian_inflation_n3_kopt": ("p8_sturmian_lambda_n3_kopt / he_n3_lambda", 0.05,
-                                      "Paper 8: same, Q=28, energy-optimal k"),
+                                      "Paper 60 sec:he_ci (from Paper 8): same, Q=28, energy-optimal k"),
     "ratio_lambda_q10":     ("he_ccpvdz_lambda / he_n2_lambda", 0.05,
                              "equal-qubit 1-norm advantage at Q=10"),
     "ratio_lambda_q28":     ("he_ccpvtz_lambda / he_n3_lambda", 0.05,
@@ -2200,6 +2200,11 @@ _KINDS = (
     # genuinely residuals, and relabelling them "% of d_e" to satisfy the
     # parser would register a false convention to quiet a gate.
     ("residual", ("in ha, against", "mha above exact", "residual")),
+    # Active-space sizes (Paper 62 FNO point, registered 2026-11-28; kind
+    # added 2026-12-02 after test_every_convention_string_parses had been
+    # failing on p62_fno_nact since v6.21.4).  An orbital count carries no
+    # identity convention; the string must name the space it counts.
+    ("size", ("active orbitals",)),
     # Spectroscopic constants of a PES fit (Paper 17 composed LiH / BeH+,
     # registered 2026-11-04): R_eq and its % error, omega_e.  No identity
     # convention applies; the convention string must carry the solver

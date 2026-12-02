@@ -1,5 +1,6 @@
 """
 Symbolic verification for Paper 8: Bond Sphere Geometry.
+Paper 8 was archived 2026-12-02 (merged into Paper 60). This claim is not carried; the test is kept as a record of the archived paper and of geovac/wigner_so4.py.
 
 Five tests verifying:
 1. SO(4) Lie algebra relations for generators built from L and A operators

@@ -3,7 +3,7 @@ SO(4) Wigner D-matrix elements for the hydrogen atom.
 
 This module implements the SO(4) rotation matrices that describe how hydrogen
 eigenstates |n,l,m⟩ transform under SO(4) rotations of the momentum-space
-three-sphere S³. In the bond-sphere picture (Paper 8), cross-atom matrix
+three-sphere S³. In the bond-sphere picture (Paper 8, archived 2026-12-02), cross-atom matrix
 elements are D-matrix elements evaluated at the bond angle γ.
 
 Theory (Paper 8, Sec. III):

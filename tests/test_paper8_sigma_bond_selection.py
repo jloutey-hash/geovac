@@ -1,5 +1,6 @@
 """
 Paper 8 (Bond Sphere / Sturmian) — Theorem 1 (sigma-bond selection rules) backing.
+Paper 8 was archived 2026-12-02 (merged into Paper 60). This claim is not carried; the test is kept as a record of the archived paper and of geovac/wigner_so4.py.
 
 Paper 8 Theorem 1 (`thm:selection`) states two SO(4) Wigner-D identities for the
 n=2 representation, under the bond rotation e^{i gamma A_y}:

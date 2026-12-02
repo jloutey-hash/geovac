@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.13] - 2026-12-02
+
+Paper 8 retirement, pointers outside the papers (PI: "Did you clean up all the pointers outside of the papers as well?"). The CLAUDE.md section 3.5 guardrail table was updated under PI approval.
+
+### Changed
+- **CLAUDE.md section 3.5 (PI-approved).**
+  - The guardrail row now names Paper 60 `sec:dmatrix_model` (from Paper 8, archived), carries the "same-centre blocks held constant" premise, and drops the Herbst-Avery-Dreuw "cross-n overlap structure" attribution.
+  - All five trigger lines now load Paper 60 `sec:dmatrix_model`.
+  - The Track DF row and the protocol paragraph are repointed.
+- **docs/walls/register.md:** the two guardrail mentions are repointed.
+- **docs/claim_test_matrix.md:** the ten Paper 8 rows are tagged "[Paper 8 archived 2026-12-02; carried in Paper 60 sec:...]" (6) or "[...; not carried]" (4).
+- **Tests.** The six `test_paper8_*` docstrings say where their claim now lives or that it is not carried. The guardrail citations in `test_renner_teller_rung2{,_sturmian}.py` and the `test_mo_fci.py` xfail reason are repointed.
+- **geovac docstrings:** `avery_molecular_sturmian.py`, `wigner_so4.py`, `prolate_recondition.py`.
+- **debug/qa/numeric_registry.py:**
+  - The He Sturmian 1-norm labels now cite Paper 60 sec:he_ci.
+  - New convention kind `size` for active-space counts. `test_every_convention_string_parses` had been failing on `p62_fno_nact` since v6.21.4. Fire-tested: a broken needle fails, the fix passes.
+- **Site.**
+  - Paper 8 removed from `viz/public/papers/index.html`, as for earlier retirements; its page stays.
+  - Pages for Paper 11, Paper 58 and the group2 synthesis re-rendered from the current abstracts. The Paper 58 page also picks up its v6.26.2 title.
+- **`/weave` skill:** its Paper 8 example is marked as archived.
+- **Auto-memory (outside the repo):** `polyatomic_state_of_play.md` and `composition_wall_non_commuting_projections.md` repointed. The withdrawn "no shared p0 represents both scales" and the Herbst attribution are corrected there.
+
+### Not changed
+- **Dated records** stay as written: prediction files, sprint memos, track logs, weave reports, archived docs, the frontier archive, the failed-approaches ledger, earlier QA run logs and CHANGELOG.
+- **CLAUDE.md section 4** (PI-only) still mentions "Papers 8-9" once.
+- **`debug/qa/qa_scopes.py`** keeps the closed `paper_8` scope.
+
 ## [v6.27.12] - 2026-12-02
 
 Paper 8 (Bond Sphere / Sturmian) **archived and merged into Paper 60** (PI-approved, after /qa paper_8 loop run 1 stopped at off-ramp 1).

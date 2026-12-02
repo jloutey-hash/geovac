@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.27.12 (December 2, 2026)
+**Version:** v6.27.13 (December 2, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **Paper 8 pointers outside the papers (2026-12-02, v6.27.13, PI-approved):** section 3.5 guardrail -> Paper 60 sec:dmatrix_model; walls, matrix, tests, docstrings, site, memory repointed. CHANGELOG v6.27.13.
 - **Paper 8 archived, merged into Paper 60 (2026-12-02, v6.27.12, PI-approved):** guardrail theorem, He Sturmian CI, LiH weights carried; bond-sphere geometry and failure theorem dropped; 9 citers repointed. CHANGELOG v6.27.12.
 - **/qa paper_8 loop run 1 = OFF-RAMP 1 after round 1, no verdict (2026-12-01, v6.27.11, PI-invoked):** Eq. sw_exact units wrong, thm:failure rests on it (PI); 10 owner LARGE fixed; coverage 0/46. CHANGELOG v6.27.11.
 - **Paper 62 owed items (2026-12-01, v6.27.10, PI-directed):** PySCF reproduces eight Gaussian rungs to 5e-7; Pauli count traced to the C2v selection rule (Gaussian bases); Avery draft reworded. CHANGELOG v6.27.10.
@@ -516,27 +517,27 @@ Certain papers contain proven theorems or exhaustive diagnostic arcs that constr
 3. WARN THE USER: "Paper [X] documents a proven negative result for this class of approach: [theorem statement]. The proposed investigation [specific proposal] appears to fall within scope. Do you want to proceed anyway, or modify the approach?"
 4. If the user proceeds: document in the investigation prompt that the guardrail was acknowledged and state why the new attempt differs from the documented negative result
 
-This protocol exists because Track DF (6 sprints, April 2026) re-derived at significant cost two negative results that were already proven in Papers 8-9 and FCI-M. The re-derivation produced genuine new findings (6j sparsity theorem, compact encoding, three-layer structure), but Sprints 4 and 4B could have been avoided entirely if the guardrail papers had been loaded at the investigation design stage.
+This protocol exists because Track DF (6 sprints, April 2026) re-derived at significant cost two negative results that were already proven in Papers 8-9 (now Paper 60 `sec:dmatrix_model`) and FCI-M. The re-derivation produced genuine new findings (6j sparsity theorem, compact encoding, three-layer structure), but Sprints 4 and 4B could have been avoided entirely if the guardrail papers had been loaded at the investigation design stage.
 
 ### Current Guardrail Papers
 
 | Paper | Domain | Theorem/Result | Scope |
 |:------|:-------|:---------------|:------|
-| Paper 8-9 | Single-center molecular encoding | Sturmian Structural Theorem: in a shared-p₀ basis (H,S) share one SO(4) congruence → eigenvalues R-independent (no binding without R-dependent β_k(R)). **Scoped (v4.72.x, PI-reviewed):** the R-independence holds for the single-n D-matrix *approximation* (cross-block *imposed* = orthogonal D^(n); the backing test hard-codes it). The genuine cross-n Coulomb-Sturmian *overlap* couples n (computed: ⟨χ_1s\|χ_2s⟩=−0.47) and escapes the theorem — it binds (Paper 60's validated two-centre Sturmian H₂ CI; Avery SW closed forms; Herbst-Avery-Dreuw 2019 is atoms-only HF, cited for the cross-n overlap structure, not for molecular binding — corrected 2026-09-13) — but hits the qubit-encoding l-mixing wall (see §3 non-orthogonal-encoding row). Paper 8 §Remark + `test_paper8_overlap_cross_n.py`. | ANY investigation proposing to encode a heteronuclear molecule in a single-center (single-Z, single-k, single-p₀) basis, including nested hyperspherical, bond sphere, Sturmian CI, or unified orbital approaches |
+| Paper 60 `sec:dmatrix_model` (from Paper 8, archived 2026-12-02) | Single-center molecular encoding | Sturmian Structural Theorem: in a shared-p₀ basis (H,S) share one SO(4) congruence → eigenvalues R-independent (no binding without R-dependent β_k(R)). **Scoped (v4.72.x, PI-reviewed):** the R-independence holds for the single-n D-matrix *approximation* (cross-block *imposed* = orthogonal D^(n), same-centre blocks held constant; the backing test hard-codes it). The genuine cross-n Coulomb-Sturmian *overlap* couples n (computed: ⟨χ_1s\|χ_2s⟩=−0.47) and escapes the theorem — it binds (Paper 60's validated two-centre Sturmian H₂ CI; Avery SW closed forms) — but hits the qubit-encoding l-mixing wall (see §3 non-orthogonal-encoding row). Paper 60 `sec:dmatrix_model` + `test_paper8_overlap_cross_n.py`. | ANY investigation proposing to encode a heteronuclear molecule in a single-center (single-Z, single-k, single-p₀) basis, including nested hyperspherical, bond sphere, Sturmian CI, or unified orbital approaches |
 | FCI-M | Graph-concatenation molecular encoding | Graph Laplacian kinetic energy is R-independent in LCAO basis → monotonically attractive PES, no equilibrium | ANY investigation proposing to concatenate atom-centered graphs into a molecular graph without natural geometry coordinates |
-| Track DF record | Nested hyperspherical molecular encoding | Three molecular variants tested (single-center, charge-center, heterogeneous Löwdin) — all NEGATIVE | ANY investigation proposing to place all molecular electrons in a single S^(3N-1) Hilbert space. Extends Paper 8-9's theorem to the hyperspherical setting with additional finding: Löwdin orthogonalization of mixed-exponent bases destroys Gaunt sparsity |
+| Track DF record | Nested hyperspherical molecular encoding | Three molecular variants tested (single-center, charge-center, heterogeneous Löwdin) — all NEGATIVE | ANY investigation proposing to place all molecular electrons in a single S^(3N-1) Hilbert space. Extends the Papers 8-9 theorem (now Paper 60 `sec:dmatrix_model`) to the hyperspherical setting with additional finding: Löwdin orthogonalization of mixed-exponent bases destroys Gaunt sparsity |
 
 ### Guardrail Triggers
 
 When a user or investigation prompt proposes work in any of the following categories, the sub-agent MUST load the indicated guardrail paper BEFORE writing any implementation plan:
 
-- **"single center" + "molecule"** → Load Papers 8-9
-- **"unified basis" + "molecule"** → Load Papers 8-9
-- **"shared exponent" OR "single k" OR "single p₀" + "molecule"** → Load Papers 8-9
-- **"nested" + "molecule"** → Load Papers 8-9 + Track DF record
+- **"single center" + "molecule"** → Load Paper 60 `sec:dmatrix_model`
+- **"unified basis" + "molecule"** → Load Paper 60 `sec:dmatrix_model`
+- **"shared exponent" OR "single k" OR "single p₀" + "molecule"** → Load Paper 60 `sec:dmatrix_model`
+- **"nested" + "molecule"** → Load Paper 60 `sec:dmatrix_model` + Track DF record
 - **"graph" + "concatenat"** → Load FCI-M
 - **"LCAO" + "graph"** → Load FCI-M
-- **"Sturmian" + "molecule"** → Load Papers 8-9
+- **"Sturmian" + "molecule"** → Load Paper 60 `sec:dmatrix_model`
 
 After loading, the sub-agent must check whether the proposed approach falls within the guardrail's scope and warn the user if it does. The warning should be constructive, not blocking — it documents what DOESN'T work, which helps refine toward what MIGHT work.
 

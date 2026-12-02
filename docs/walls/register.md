@@ -251,7 +251,7 @@ PROLATE-NATIVE.
 | C8 — l_max via 2D solver | COMPOSED / PK | — | Prolate angular convergence is structured (split-region Legendre, 3j-terminating; Paper 12 azimuthal 92.4→99.1%), not divergent. |
 | C10 — TC Jastrow in adiabatic solver (disagreement #2: OPEN-LEANING → MIS-SCOPED) | ADIABATIC-HYPERSPHERICAL + TWO-BODY-CUSP | — | Row's own lesson: "needs a direct variational/FCI framework, not adiabatic." Prolate Neumann-CI *is* direct-CI. Test = P37/P38 (partially run; caps at basis size, needs the Neumann A_n/B_l/X_l moments extended for r₁₂). |
 | C15 — coupled composition (cross-block ERIs) | COMPOSED / PK | — | Its Pauli/1-norm/29%-error came from a composed basis lacking two-center h1; prolate builds two-center integrals natively. Test: prolate ≥4e CI. |
-| C16, C17 — single-center / charge-center nested LiH | NESTED | **8-9 + Track DF** | Single-center-basis limitations; prolate uses the two-foci coordinate natively. Papers 8-9's scoped theorem UNAFFECTED (still governs single-center Sturmian). Test: prolate 4e LiH CI. |
+| C16, C17 — single-center / charge-center nested LiH | NESTED | **60 `sec:dmatrix_model` (from 8-9, archived 2026-12-02) + Track DF** | Single-center-basis limitations; prolate uses the two-foci coordinate natively. The scoped D-matrix theorem UNAFFECTED (still governs single-center Sturmian). Test: prolate 4e LiH CI. |
 | C23 — balanced+frozen-core **NaH only** (MgH₂ excluded, triatomic; disagreement #4: row split) | COMPOSED / frozen-core | — | "Frozen [Ne] hides core screening" is a composed frozen-core artifact. Test: prolate explicit-core NaH CI (~12e — enormous, unbuilt). Strong caveat: nothing suggests tractable. |
 
 ### SUPERSEDED (1)
@@ -292,7 +292,7 @@ CHANGELOG detail.
 The 5 core + 3 adjacent guardrail rows (C1 FCI-M; C9, C16, C17 Papers 8-9 / Track DF;
 C18 Track DF; adjacent P15, P24, P25) are recorded as **"does not constrain
 prolate-native diatomics" — NOT retired.** Each guardrail still governs its own domain:
-Papers 8-9's scoped Sturmian theorem still owns single-center encodings; FCI-M still owns
+the scoped Sturmian theorem (Paper 60 `sec:dmatrix_model`, from Papers 8-9) still owns single-center encodings; FCI-M still owns
 graph concatenation; Track DF still owns nested single-Hilbert-space. Re-scoping-for-
 prolate ≠ weakening the guardrail.
 

@@ -1,5 +1,6 @@
 """
 Paper 8 (Bond Sphere / Sturmian) -- Sturmian structural + diagonal theorems.
+Paper 8 was archived 2026-12-02 (merged into Paper 60). The structural theorem is carried in Paper 60 sec:dmatrix_model; the diagonal theorem is not carried.
 
 This backs the headline NEGATIVE result of Paper 8 and a GUARDRAIL (CLAUDE.md
 §3.5, Papers 8-9 row): in the molecular Sturmian basis with shared momentum

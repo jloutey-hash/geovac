@@ -968,7 +968,7 @@ def recondition_energy(j_max: int, l_max: int, mu_max: int, alpha: float = 1.40,
 
     ON THE ``alpha`` DEFAULT (changed 1.0 -> 1.40 on 2026-09-18, PI-approved).
     ``alpha`` is a genuine variational parameter here, not the Fock energy shell
-    (that is Paper 11 / Papers 8-9's shared p_0; nothing in this module ties
+    (that is Paper 11 / the D-matrix guardrail's shared p_0, Paper 60; nothing in this module ties
     alpha to it).  The default is the measured optimum **at the (5,5)+delta
     headline truncation**: scanning that basis gives 0.406 / 0.346 / 0.324 /
     0.334 mHa at alpha = 1.00 / 1.20 / 1.40 / 1.50, so alpha = 1.40 is the

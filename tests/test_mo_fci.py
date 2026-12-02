@@ -98,7 +98,7 @@ class TestDissociationLimit:
     """Test 4: Dissociation limit at large R."""
 
     @pytest.mark.slow
-    @pytest.mark.xfail(reason="Sturmian structural theorem (Paper 8 Sec XII): "
+    @pytest.mark.xfail(reason="Sturmian structural theorem (Paper 60 sec:dmatrix_model; Paper 8 archived): "
                        "shared-p0 MO Sturmian FCI fails for heteronuclear "
                        "molecules — H proportional to S, eigenvalues "
                        "geometry-independent. See v0.9.34 diagnostic.")
