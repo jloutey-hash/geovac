@@ -14187,6 +14187,38 @@ REGISTRY = [
         ],
         "cited_by": {"papers/group2_quantum_chemistry/paper_11_prolate_spheroidal.tex": "remediated 2026-12-02", "papers/group2_quantum_chemistry/paper_fci_molecules.tex": "remediated 2026-12-02", "papers/synthesis/group2_quantum_chemistry_synthesis.tex": "remediated 2026-12-02 (incl. eq:sturmian_structural removed)"},
     },
+    {
+        "id": "p7-zero-energy-flat-space",
+        # /qa paper_7 loop run 1, L0a (2026-12-02). Bander and Itzykson II (RMP 38, 346, p. 356) project the E = 0
+        # momentum space onto a PARABOLOID; "flat space" misdescribed their third shape. Owner fixed (Paper 7 sec:continuum).
+        "pattern": r"flat\s+space\s+at\s+\$E\s*=\s*0\$|zero\s+energy,\s+is\s+flat\s+space",
+        "exempt_if_nearby": withdrawal_marker("p7-zero-energy-flat-space"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_7 run 1 L0a).",
+        "files": [
+            "papers/group3_foundations/Paper_7_Dimensionless_Vacuum.tex",
+            "papers/group3_foundations/paper_57_forced_free_seam.tex",
+            "docs/forced_free_seam.md",
+            "docs/atlas.md",
+        ],
+        "cited_by": {"papers/group3_foundations/paper_57_forced_free_seam.tex": "remediated 2026-12-02 (J13 zero-energy shape)"},
+    },
+    {
+        "id": "p7-equivalence-established-by-paper7",
+        # /qa paper_7 loop run 1, round-1 consequence reader (2026-12-02). The conformal equivalence is Fock's
+        # (prior art); Paper 7 audits the chain. "established in Paper 7" credited it to Paper 7 (group3 synthesis).
+        "pattern": r"(?:conformal\s+)?equivalence,?\s+established\s+(?:in|by)\s+Paper",
+        "exempt_if_nearby": withdrawal_marker("p7-equivalence-established-by-paper7"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_7 run 1 R1).",
+        "files": [
+            "papers/synthesis/group3_foundations_synthesis.tex",
+            "papers/group3_foundations/Paper_7_Dimensionless_Vacuum.tex",
+        ],
+        "cited_by": {"papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-12-02 (S^3 section lead)"},
+    },
 ]
 
 

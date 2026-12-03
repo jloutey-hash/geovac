@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.17] - 2026-12-02
+
+/qa paper_7 loop run 1 (PI-invoked; new single-paper target, criteria drafted and frozen this run): L1-L3 clean, pre-L5 checkpoint. Coverage 0/48.
+
+### Target
+- `docs/qa/paper_7.done.md` frozen (PI-approved): trunk graph->S^3 rule restated, watch-notes W1-W11, 13 headlines. `paper_7` scope + aliases in `debug/qa/qa_scopes.py`; the archived Paper 8 removed from `group2` and its closed `paper_8` scope (the scope self-test had been failing since v6.27.12).
+
+### L0a sources (Opus citation-reviewer; PM-verified against Bander-Itzykson II, RMP 38, 346)
+- **OWNER-LARGE (credit):** New Contributions item 5 and the abstract presented the continuation n -> iN onto the hyperboloid, the normalization factor 1/(1-e^{-2 pi eta}) and the E = 0 contraction to E(3) as new. They are B-I II Eq. (38), App. Eq. (A5) and p. 356. Credit added at the abstract, item 5, sec:continuum, the Summary, Paper 57 J13 and the claim matrix. What stays new: the check that every density tested carries the single factor, and the released-label reading.
+- B-I's E = 0 shape is a paraboloid, not flat space: fixed in Paper 7 and Paper 57 J13; C16 `p7-zero-energy-flat-space` (fires on both old forms, silent on the new).
+- Stobbe bibitem completed. 15 CORRECT, 6 UNREADABLE logged (not upgraded).
+
+### L0b inventory (two Opus readers)
+- **OWNER-LARGE:** Summary "We have established a mathematical chain connecting the discrete GeoVac lattice to the continuous Schrodinger equation" -> "audited, step by step, a chain connecting the label set"; "established" -> "audited" in Concluding Remarks.
+- Record-vs-guard: the 4e-30 four-transition agreement, the 1e-33 zero-energy residual and the n <= 1000 / k >= 1/800 ranges now cite the pre-registered records and state what the guards check.
+- The factor tends to 1 at threshold; "whose departure from 1 vanishes faster than any power of E".
+- Limitations: Paper 38 restatement copied from the owner (matrix factor at the same rate; gauge-sector metric and Dirac seminorm OPEN; tapered d_GH <= pi^2/(n+1); 4/pi a kernel constant). Relativistic corrections "lie outside this projection".
+- Helium k* = 27/16 derivation added ([PRIOR ART], textbook).
+
+### L1 prose loop
+- Round 1 (three lenses, whole paper): **0 OWNER-LARGE**, 14 SMALL, 3 UNBACKED. Two unbacked mechanism readings deleted (chordal-ansatz node explanation; "modulations ... responsible for 17/81 < 5/8"); N-electron opener credited to Avery.
+- Consequence reader: item 5 double-tagged (restructured: [PRIOR ART] then [SYMBOLIC PROOF + MEASURED] for what is added); synthesis "conformal equivalence, established in Paper 7" -> "due to Fock and audited in Paper 7" (C16 `p7-equivalence-established-by-paper7`, discrimination-tested); Paper 57 J13 credit line.
+- Round 2 (scoped: summary surfaces + edited units): **0 OWNER-LARGE**. SMALLs in opened units fixed (abstract paraboloid antecedent and [MEASURED] threshold; "single-channel squared quantities tested"; reduced radial function rR; Phi_2s not a power of Omega). Synthesis Paper 38 restatement updated to pi^2/(n+1).
+- Diff checks and capped re-checks: final 25/25 MATCHES.
+
+### L3 code (Opus, trunk-root exception)
+- 0 LARGE. 356 + 85 tests passed (exit 0). Independent re-derivations: kernel eigenvalue (3,1) and n = 4; C_sat = 42.7396543166; dim ker L = 5 at n_max = 5 under both weightings; F^0 = 5Z/8, 17Z/81, 77Z/512; continuum factor (7e-41); helium closed forms. 27/28 plants rejected; the 28th (one-sided 591-cutoff guard) is covered two-sided by test_paper1_block_spectrum.
+- 5 SMALL to `docs/qa/paper_7.debt.md` (items 14/16 the same identity, so seven independent discriminating checks; He float guards under a SYMBOLIC tag; stale H2+ parenthetical, an upgrade).
+
+### Also
+- Avery reading map: last "Papers 8, 34 and 60" pointer -> "Papers 34 and 60".
+
 ## [v6.27.16] - 2026-12-02
 
 RESEARCH-GRADE lapse rule narrowed to owner documents (PI-approved). `debug/qa/check_cert_staleness.py` gains `owner_paths()`. A C16 entry now lapses a target only when its `files` or `cited_by` names one of the target's OWNER papers, not its group synthesis.

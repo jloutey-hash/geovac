@@ -97,7 +97,8 @@ SCOPES: Dict[str, Dict[str, Sequence]] = {
         # 62 added 2026-10-31: written that day in group2_quantum_chemistry/ and in
         # no scope, so --gate group2 skipped it (the selftest orphan check caught it;
         # nothing runs the selftest automatically).
-        "papers": [8, 11, 12, 13, 15, 17, 19, 58, 59, 60, 62],
+        # 8 removed 2026-12-02: archived, merged into Paper 60 (v6.27.12).
+        "papers": [11, 12, 13, 15, 17, 19, 58, 59, 60, 62],
         "extra": [
             "group2_quantum_chemistry/paper_fci_atoms.tex",
             "group2_quantum_chemistry/paper_fci_molecules.tex",
@@ -182,15 +183,15 @@ SCOPES: Dict[str, Dict[str, Sequence]] = {
     "paper_61": {"papers": [59, 61],
                  "extra": ["synthesis/group3_foundations_synthesis.tex",
                            "synthesis/group2_quantum_chemistry_synthesis.tex"]},
-    # Paper 8 (2026-11-28, PI-frozen DoD docs/qa/paper_8.done.md): a single-paper target that
-    # stays in group2; the group2 synthesis carries its footprint (C9 target).
-    "paper_8": {"papers": [8],
-                "extra": ["synthesis/group2_quantum_chemistry_synthesis.tex"]},
+    # paper_8 removed 2026-12-02: Paper 8 archived (v6.27.12), target closed.
+    # Paper 7 alone (2026-12-02): a trunk root certified ahead of the full trunk run.
+    "paper_7": {"papers": [7],
+                "extra": ["synthesis/group3_foundations_synthesis.tex"]},
 }
 
 # Convenience aliases matching how the PI types the target.
 ALIASES = {
-    "paper 8": "paper_8", "paper8": "paper_8", "p8": "paper_8",
+    "paper 7": "paper_7", "paper7": "paper_7", "p7": "paper_7",
     "paper 58": "paper_58", "paper58": "paper_58", "p58": "paper_58",
     "paper 59": "paper_59", "paper59": "paper_59", "p59": "paper_59",
     "paper 60": "paper_60", "paper60": "paper_60", "p60": "paper_60",
