@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.18] - 2026-12-02
+
+/qa paper_7 loop run 1, L5 = claim-search DELTA #2 DEFECTS (surface only), **RESEARCH-GRADE earned**. FULL not fired (SMALL debt rules out PASS). Coverage 0/48.
+
+### First L5 (fresh Opus: owner read in full + two claim-family searches)
+- **OWNER-LARGE:** the Introduction's "These claims are supported by a suite of 18 symbolic checks" covered item 1 (the lambda_max theorem and the wall), which rests on Paper 0 sec. VI and test_graph_s3_nonconvergence (watch-note W2). Now each item names its backing.
+- Owner SMALLs in opened units: abstract "l = 0 eigenvalues for n <= 3"; 16/(3Z^2) at eta = 1; Pauli's unnormalized Runge-Lenz vector named; item 5 "[MEASURED] check"; Paper 38 restatement adds "best constant measured, a lower bound open".
+- **SURFACE-LARGE, family "what Paper 7 does" (fixed; C16 `p7-role-restatements`, discrimination-tested 8/8 fire, silent on HEAD):**
+  - group3 synthesis conclusion "a coherent discretization of non-relativistic quantum mechanics";
+  - Paper 18 "the conformal equivalence (Paper 7) ensures all three descriptions ... are equivalent" (Paper 7 is one-electron hydrogen);
+  - Paper 17 "the exact one-electron operator is the diagonal Casimir" (the Hamiltonian is the function of it that Fock's kernel fixes);
+  - Paper 32 abstract, field guide headline and physicist route, Paper 12 "Paper 7 showed", Paper 34 "S^3 proof": Fock's equivalence credited to Paper 7;
+  - Avery reading map concordance: two rows of Fock's own results marked "independent" -> "both Fock's";
+  - README, INDEX, positioning: "Fock's S^3 conformal equivalence, audited";
+  - geovac/graph_qed_photon.py ("which GeoVac Paper 7 identifies with the Fock eigenvalues") and geovac/cusp_graph.py ("the nuclear Coulomb potential IS the graph Laplacian propagator"; the S^3 kernel is not the Delta_{S^3} Green's function) docstrings.
+- Continuum-credit family: owner faithful; atlas row 23, seam J13 and Paper 23 now credit Bander-Itzykson II and Seaton. C25 `p7-continuum-release-credit` registered gate-first.
+- Consequence reader on these fixes: synthesis "auditing", "integer eigenvalues for l = 0, n <= 3", "on S^3 the two are linked" (was: consistency guaranteed for every natural manifold); field guide "audited symbolically".
+
+### Return to L1 (once)
+- Round 3 (scoped to summary surfaces + edited units): **0 OWNER-LARGE**. SMALLs fixed: item 2 "checked symbolically for n <= 4"; Stage 2 "kernel eigenvalue for n <= 4"; Fock cited for the hyperboloid.
+
+### Second L5 (fresh owner read in full + combined family search)
+- **0 OWNER-LARGE.** Owner SMALLs fixed: the 18 checks verify the single-electron Fock (S^3) chain, not the N = 1 member (S^2) of the S^{3N-1} hierarchy; load-bearing list 1, 6, 7, 8, 10, 14, 16, 17 (was 11 for 14; 14 and 16 the same identity); a leftover "not constant" contrast deleted.
+- **SURFACE-LARGE (fixed; C16 `p7-hydrogen-is-the-operator`, fire 7/7, silent on HEAD):** field guide sec:fock "Discrete and Continuous Are the Same Thing", "What hydrogen really is ... is the Laplace-Beltrami operator", "the same object in two coordinates" (owner: the Hamiltonian is a function of Delta_{S^3}, a mathematical equivalence, no priority); front-door story "the lattice has the right labels and the right energies" (energies come from Fock's projection); Paper 32 L4972 "maps -Z/r to the Laplace-Beltrami operator" (to the chordal kernel 2 pi^2 (1-Delta)^{-1/2}); graph_qed_photon gap formula with lambda_graph = n^2 - 1 and the runtime note "the graph L1 MATCHES the scalar spectrum".
+- Final capped re-check: 21 rows, one neighbour break (the runtime note) fixed. Consumer tests: graph_qed_photon 356 passed, cusp_graph 52 passed.
+
+### Gates
+- 62/62 PASS over paper_7, group1-4, group6, synthesis; C16 566/566 entries clean.
+- C25 self-test had been failing since v6.27.15 (two Paper 60 claims registered without probes); probes added for them and the new claim; `tests/test_claim_registry.py` 16 passed.
+
+### Decision under the standing rule
+- The title ("Recovering the Schrodinger Equation on a Scale-Invariant Label Lattice") was kept: it places the recovery on the label set, as the body does, and does not credit the graph. One family reviewer graded it STRONGER. Reversible by the PI.
+
+### SMALL debt
+- `docs/qa/paper_7.debt.md`: ~25 items (appendix items 14/16, one-sided 591-cutoff guard, He float guards, measured-range wording, owner-naming restatement NITs across Papers 0, 11, 15, 18, 19, 22-24, 29, 32, 34, 35, 50, 55, 57, FCI-M; Slater-integral and node-as-point docstrings).
+
 ## [v6.27.17] - 2026-12-02
 
 /qa paper_7 loop run 1 (PI-invoked; new single-paper target, criteria drafted and frozen this run): L1-L3 clean, pre-L5 checkpoint. Coverage 0/48.

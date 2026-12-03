@@ -2,20 +2,19 @@
 Track W: Cusp-Graph Theory Investigation
 
 Can the 1/r_12 electron-electron singularity be absorbed into a conformally
-weighted graph Laplacian on the Level 4 angular space, analogous to how the
-1/r nuclear singularity IS the graph Laplacian at Level 1 (Paper 7)?
+weighted graph Laplacian on the Level 4 angular space, by analogy with the
+Level 1 S^3 picture (Paper 7)?
 
 Answer: NO — structural dimensionality obstruction.
 
 The mathematical argument:
 
-1. AT LEVEL 1: On S^3 (dim=3), the Green's function G(x,y) of the
-   Laplace-Beltrami operator has singularity ~ 1/d(x,y)^{n-2} = 1/d^1
-   near the pole. Under stereographic projection, d_chord ~ |p-p'| * Omega * Omega',
-   so G ~ 1/|p-p'|^2 in momentum space. Fourier transforming to position space
-   gives 1/r. The singularity ORDER matches: Green's function on S^3 ~ 1/d^1,
-   Coulomb potential ~ 1/r ~ 1/d^1. This is WHY the nuclear Coulomb potential
-   IS the graph Laplacian propagator.
+1. AT LEVEL 1: Fock's projection carries the momentum-space Coulomb kernel
+   1/|p-p'|^2 to the chordal kernel 1/d^2 on S^3, the restriction of the R^4
+   Laplacian's Green's function (Paper 7). It is not the Green's function of
+   the S^3 Laplace-Beltrami operator, and not a graph Laplacian propagator.
+   The Level 4 argument below compares Green's-function singularity orders on
+   S^5 directly and does not rest on a Level 1 analogy.
 
 2. AT LEVEL 4: The angular space is 5-dimensional (alpha, theta_1, theta_2, Phi
    plus constraints), topologically related to S^5 (or a quotient).

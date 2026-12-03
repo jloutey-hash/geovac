@@ -70,8 +70,9 @@ In exact rational arithmetic at small n_max this is computed by sympy.
 Spectrum and Ricci shift
 ------------------------
 The eigenvalues of L₁ are the nonzero eigenvalues of L₀ = D − A
-(the scalar graph Laplacian), which GeoVac Paper 7 identifies with the
-Fock eigenvalues:
+(the scalar graph Laplacian). This graph spectrum is closed form and algebraic
+(Paper 0 sec. VI) and bounded in [0, 8]; Paper 7 shows it does NOT converge to
+the Fock eigenvalues k^2 - 1 (n_max disconnected l-blocks):
 
     λ_k  (graph) ∈ {eigenvalues of D - A}
 
@@ -79,16 +80,16 @@ For the SCALAR Laplace-Beltrami on S³ the spectrum is k²-1, k=1,...,n_max.
 The continuum Hodge-1 (photon) spectrum is n(n+2) (hodge1_s3.py).
 
 The gap:
-    Δ_n = mu_n^{Hodge-1} − lambda_{graph} = n(n+2) − (n²−1) = 2n+1
+    Δ_n = mu_n^{Hodge-1} − lambda_n^{scalar} = n(n+2) − (n²−1) = 2n+1
 
-This is the Ricci shift: the combinatorial edge Laplacian L₁ lacks the
-+2 curvature correction from Bochner-Weitzenbäck on S³.  The Ricci
+between the continuum Hodge-1 and continuum scalar spectra on S³ (the Ricci
+shift, Bochner-Weitzenböck); the graph eigenvalues are not n²−1.  The Ricci
 shift is documented in ``geovac/hodge1_s3.py``.
 
 Note: the nonzero eigenvalues of L₁ match those of L₀ (by SVD), and
 L₀ = D − A for the Fock graph. The Fock graph eigenvalues are NOT the
-pure k²−1 integers from theory; they are numerically close but the
-graph at finite n_max does not reproduce the exact continuum spectrum.
+pure k²−1 integers from theory, and the graph does not reproduce the
+continuum spectrum at any n_max (Paper 7, the graph-to-S³ wall).
 The comparison uses the continuum formulas for reference.
 
 π-free certificate
@@ -112,7 +113,7 @@ unambiguous unit testing.
 References
 ----------
 - GeoVac Paper 30 Sec. 2.2, 4.2 (L₀ / L₁ / Hodge decomposition, Wilson/graph-Hodge dictionary)
-- GeoVac Paper 7  (Fock scalar graph, S³ equivalence)
+- GeoVac Paper 7  (Fock's S³ equivalence, audited; graph-to-S³ wall)
 - GeoVac hodge1_s3.py (continuum Hodge-1 spectrum, Ricci shift)
 - D. A. Spielman, "Spectral Graph Theory" (2015) — pseudoinverse / Laplacian
 - N. Lim, "Hodge Laplacians on Graphs", SIAM Review 2020
@@ -988,9 +989,10 @@ def _physics_notes(graph: FockGraphData,
             f"Ricci shift: graph L₁ eigenvalues are {[f'{g:.1f}' for g in gaps_vs_scalar]} "
             f"above nearest scalar continuum values (k²-1), and "
             f"{[f'{g:.1f}' for g in gaps_vs_hodge1]} relative to Hodge-1 continuum n(n+2). "
-            f"The graph L₁ MATCHES the scalar spectrum (not Hodge-1), confirming "
-            f"the absence of the Ricci +2 curvature correction in the combinatorial "
-            f"edge Laplacian (Paper 30 / hodge1_s3.py)."
+            f"The graph spectrum is a grid band structure that reproduces neither "
+            f"continuum spectrum (Paper 7, the graph-to-S³ wall), so these gaps do not "
+            f"measure the Ricci shift; the continuum shift is n(n+2) − (n²−1) = 2n+1 "
+            f"(Paper 30 / hodge1_s3.py)."
         )
 
     notes.append(

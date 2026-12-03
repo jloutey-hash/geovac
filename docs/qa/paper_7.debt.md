@@ -35,6 +35,31 @@
   test_casimir_ci; an exact-Fraction assertion would match the tag (guard owed; PM may build).
 - (run 1 L3, upgrade) ~L860 H2+ parenthetical "asserts only ... error below 0.01% and R_eq within 1%" is stale and
   understates: test_paper11_spectral_radial asserts 1e-13 Ha; test_paper11_h2plus_pins pins R_eq to 1e-5 of 1.99719.
+- (run 1 L5 #2, NITs naming the owner) "energies follow from n^2-1 through the energy shell" without the kernel step:
+  Paper 11 L36-38, L119-120, L1039; Paper 34 L453-455; Paper 55 L148-149; Paper 18 L194-195, L3024-3026. Credit/qualifier
+  drops: Paper 0 L837 "developed in Paper 7" (audited); Paper 22 L658-660 (add fock1935); Paper 15 L95-97 "18/18 symbolic
+  checks"; Paper 29 L1022 bibitem note; Paper 24 L90-91; Paper 19 L471; Paper 32 L4972 and Paper 57 L624 "Paper 7's
+  chordal-distance identity" (Fock's); FCI-M L78-81; claims_register row 1 (ten-of-18, fock_kernel test);
+  topic_to_paper_lookup L12. Field guide L201, L544; group3 synthesis L183-190, L1345, L463.
+- (run 1 L5 #2, NIT code) geovac/nuclear/harmonic_shell.py L10, spin_orbit.py L11 "Paper 7 (S^3 proof)";
+  lattice_index.py L26 and benchmark.py L698 "Paper 7, Eq. 14" (graph-native kinetic term).
+- (run 1 L5 #2, off-family, for the PM) Paper 32 L2011 "Paper 7's g_3^Dirac" (Paper 2's?); Paper 24 L92-94 Paper 18
+  "calibration exchange constant" pi (layer withdrawn 2026-10-19); bibitem titles of Paper 7 at Paper 55 L3275, field
+  guide L1150, Paper 57 L716 (C11 outside the paper_7 gate scope).
+- (run 1 L5 #1) group3 synthesis L641-668 lists Paper 7's contributions (a)-(d) without item 5 (continuum release).
+- (run 1 R3) Measured range of the lambda_max saturation stated three ways: abstract "through n_max = 30", intro item 1
+  "30 and 70", New Contributions item 1 "through n_max = 30" then 591 cutoffs to 600 (test_lattice_spectrum also pins
+  1000); the "[MEASURED] ... through 30" lead-in also introduces the [INTERNAL THEOREM] item (i).
+- (run 1 second L5, SMALL code/docstring) Slater-integral credit to Paper 7 (owner has only Parseval F^0, s-pairs):
+  Paper 34 L1368 "F^k and G^k ... (Paper 7 sec. VI.B, Paper 12)"; geovac/hypergeometric_slater.py L32, L299;
+  geovac/composed_qubit.py L244. Lattice nodes placed as points on S^3 (owner: no node-to-point identification):
+  geovac/hopf_bundle.py L8, L11; geovac/lattice_index.py L210.
+- (run 1 second L5, off-family) tests/test_trunk_qa_kappa.py L230 "the 'derivation' asserted in Paper 7" (now an
+  Observation); group3 synthesis L526-528 calibration-pi wording vs the 2026-10-19 withdrawal (check against Paper 18).
+- (run 1 second L5, NITs naming the owner) Paper 50 L277-279, Paper 35 L178-180 and L654, Paper 23 L268-270, Paper 18
+  L2946, FCI-M L570/L694, field guide L412, Avery map L84-85, claims_register row 2, group2 synthesis L224-225;
+  geovac_story.md L18-19 "two descriptions of the same thing" (true at the label level only).
+- (run 1 second L5) Appendix module II: describe items 14 and 16 as the same identity (Summary list now says so).
 
 ## Open (blocked)
 

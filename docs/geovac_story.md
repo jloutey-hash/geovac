@@ -18,8 +18,8 @@ physicists give to electron states (n, l, m) are the labels of those wrappings.
 
 The counting above gives exactly that list of labels. So the project's starting picture, a lattice of labelled
 points, and the ordinary equation of quantum mechanics are two descriptions of the same thing. One limit is known and
-recorded: the lattice has the right labels and the right energies, but the links between its points do not turn into
-the sphere as the lattice grows.
+recorded: the lattice has the right labels; the energies come from Fock's projection, not from the lattice, and the links
+between its points do not turn into the sphere as the lattice grows.
 
 ## Leaving the sphere has a price
 

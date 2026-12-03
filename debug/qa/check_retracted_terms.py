@@ -14219,6 +14219,75 @@ REGISTRY = [
         ],
         "cited_by": {"papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-12-02 (S^3 section lead)"},
     },
+    {
+        "id": "p7-role-restatements",
+        # /qa paper_7 loop run 1, L5 claim-family search #2 (2026-12-02), SURFACE-LARGE converted. Restatements that
+        # credited Fock's equivalence to Paper 7 or the graph/lattice, or claimed more than the label-set audit:
+        # "coherent discretization of non-relativistic QM", "conformal equivalence (Paper 7) ensures all three
+        # descriptions", "Paper 7 is the Fock-projection conformal equivalence", "Paper 7 (S^3 proof)", "the exact
+        # one-electron operator is the diagonal Casimir", graph eigenvalues "identified with the Fock eigenvalues",
+        # "the nuclear Coulomb potential IS the graph Laplacian propagator".
+        "pattern": r"coherent\s+discretization\s+of\s+(?:non-relativistic\s+)?quantum\s+mechanics|"
+                   r"conformal\s+equivalence\s*\(Paper~?7\)\s*ensures|"
+                   r"Paper~?7\s+is\s+the\s+Fock-projection|\(Fock-projection\s+conformal\s+equivalence\)|"
+                   r"Paper~?7\s*\(S\$\^3\$\s+proof\)|"
+                   r"exact\s+one-electron\s+operator\s+is\s+the\s+diagonal|"
+                   r"identifies\s+with\s+the\s+Fock\s+eigenvalues|"
+                   r"IS\s+the\s+graph\s+Laplacian",
+        "exempt_if_nearby": withdrawal_marker("p7-role-restatements"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_7 run 1 L5).",
+        "files": [
+            "papers/synthesis/group3_foundations_synthesis.tex",
+            "papers/synthesis/geovac_field_guide.tex",
+            "papers/group3_foundations/paper_18_exchange_constants.tex",
+            "papers/group2_quantum_chemistry/paper_17_composed_geometries.tex",
+            "papers/group6_precision_observations/paper_34_projection_taxonomy.tex",
+            "geovac/graph_qed_photon.py",
+            "geovac/cusp_graph.py",
+        ],
+        "cited_by": {
+            "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-12-02 (conclusion)",
+            "papers/synthesis/geovac_field_guide.tex": "remediated 2026-12-02 (headline + physicist route)",
+            "papers/group3_foundations/paper_18_exchange_constants.tex": "remediated 2026-12-02 (three-descriptions sentence)",
+            "papers/group2_quantum_chemistry/paper_17_composed_geometries.tex": "remediated 2026-12-02 (intro Casimir sentence)",
+            "papers/group1_operator_algebras/paper_32_spectral_triple.tex": "remediated 2026-12-02 (abstract credit)",
+            "papers/group2_quantum_chemistry/paper_12_algebraic_vee.tex": "remediated 2026-12-02 (Fock showed)",
+            "papers/group6_precision_observations/paper_34_projection_taxonomy.tex": "remediated 2026-12-02 (Used in)",
+            "geovac/graph_qed_photon.py": "remediated 2026-12-02 (docstring)",
+            "geovac/cusp_graph.py": "remediated 2026-12-02 (docstring premise)",
+        },
+    },
+    {
+        "id": "p7-hydrogen-is-the-operator",
+        # /qa paper_7 loop run 1, second L5 family search (2026-12-02), SURFACE-LARGE converted. Paper 7: the bound
+        # Hamiltonian is a FUNCTION of Delta_{S^3} fixed by Fock's kernel, a mathematical equivalence (no priority);
+        # the energies come from Fock's projection, not the lattice; the Coulomb kernel goes to the chordal kernel.
+        "pattern": r"Discrete\s+and\s+Continuous\s+Are\s+the\s+Same\s+Thing|"
+                   r"What\s+hydrogen\s+really\s+is|"
+                   r"same\s+object\s+in\s+two\s+coordinates|"
+                   r"right\s+labels\s+and\s+the\s+right\s+energies|"
+                   r"chordal-distance\s+identity\s+maps\s+continuum|"
+                   r"lambda_\{graph\}\s*=\s*n\(n\+2\)|"
+                   r"graph\s+L.\s+MATCHES\s+the\s+scalar\s+spectrum",
+        "exempt_if_nearby": withdrawal_marker("p7-hydrogen-is-the-operator"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-02 (/qa paper_7 run 1 second L5).",
+        "files": [
+            "papers/synthesis/geovac_field_guide.tex",
+            "papers/group1_operator_algebras/paper_32_spectral_triple.tex",
+            "docs/geovac_story.md",
+            "geovac/graph_qed_photon.py",
+        ],
+        "cited_by": {
+            "papers/synthesis/geovac_field_guide.tex": "remediated 2026-12-02 (sec:fock title, lead, quote block)",
+            "papers/group1_operator_algebras/paper_32_spectral_triple.tex": "remediated 2026-12-02 (L4972 chordal kernel)",
+            "docs/geovac_story.md": "remediated 2026-12-02 (energies from Fock's projection)",
+            "geovac/graph_qed_photon.py": "remediated 2026-12-02 (continuum gap formula)",
+        },
+    },
 ]
 
 

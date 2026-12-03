@@ -188,6 +188,19 @@ CLAIMS = {
         qualifier=r"check|limiting|definitional",
         overclaim=r"18 (independent )?(symbolic )?proofs|18/18 symbolic proofs|independent proofs",
         load_bearing=True, changed="2026-09-30"),
+    "p7-continuum-release-credit": dict(
+        statement="The hydrogen continuum as a released label: the continuation n -> i eta onto the hyperboloid "
+                  "(eigenvalues, eigenfunctions, every l), the normalization factor 1/(1-e^{-2 pi eta}) and the "
+                  "E = 0 contraction to E(3) on a paraboloid are Bander-Itzykson II [PRIOR ART] (factor and threshold "
+                  "limit also quantum defect theory); Paper 7 adds the check that every density tested is the "
+                  "continued bound one times that factor, and the released-label reading (2026-12-02, /qa paper_7 L0a).",
+        owner=P7, owner_anchor=r"label\{sec:continuum\}",
+        owner_tier=r"\[PRIOR ART", tier="PRIOR ART + SYMBOLIC PROOF + MEASURED (check)",
+        mention=r"hydrogen continuum|n \\to i\\eta|n -> i ?eta|n \\to iZ/k|1/\(1-e\^\{?-2\\pi|1/\(1 - e\^\(-2|"
+                r"Paper~7's continuum factor|J13's factor|ratio of the two normalizations|third shape",
+        qualifier=r"Bander|Itzykson|PRIOR ART|prior art|tested|Seaton",
+        overclaim=r"(?:new|novel|first)[^.;]{0,40}(?:continuation|hyperboloid)|flat space at",
+        load_bearing=False, changed="2026-12-02"),
     "p7-parseval-f0": dict(
         statement="The single-integral F^0 density-overlap formula is the standard Fourier-Parseval form "
                   "of the Coulomb integral written in the stereographic variable t = q/(2Z) [PRIOR ART]; "

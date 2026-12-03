@@ -329,6 +329,12 @@ def selftest() -> int:
                                 "the abelian residue: only the axial m-rule is forced cross-center"),
         "p58-nah-corroboration": ("NaH binds once the integrals are genuine; this localizes W1e",
                                   "NaH binds in a seven-orbital basis; this corroborates, on this system, the localization"),
+        "p60-dmatrix-guardrail": ("the Sturmian structural theorem: Sturmian bases cannot bind heteronuclear molecules",
+                                  "the Sturmian structural theorem concerns the imposed single-n D-matrix model"),
+        "p60-he-sturmian-inflation": ("the Sturmian 1-norm grows 2.3x, so non-orthogonal bases are structurally disadvantaged",
+                                      "the Sturmian 1-norm is 2.3x the hydrogenic one at equal qubit count"),
+        "p7-continuum-release-credit": ("the hydrogen continuum: a new continuation onto the hyperboloid",
+                                        "the hydrogen continuum: the continuation is Bander and Itzykson's [PRIOR ART]"),
         "p58-polyatomic-scope": ("FCI anchors +10.0% and +14.9% beat generation 1 at matched correlation (FCI on both sides)",
                                  "FCI anchors +10.0% and +14.9%, reported as scope, in a different basis and treatment"),
     }

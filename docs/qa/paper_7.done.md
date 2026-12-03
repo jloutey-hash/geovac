@@ -5,7 +5,15 @@
 > Paper-7 scope, deltas and watch-notes. The trunk deltas in [`trunk.done.md`](trunk.done.md) that
 > touch Paper 7 (C6/C8 graph->S^3 re-pricing; C8 kappa as Observation) are restated below.
 
-> **STATUS (2026-12-02, v6.27.17): loop run 1, L1-L3 clean; pre-L5 checkpoint.** L0a fixed the Bander-Itzykson II
+> **STATUS (2026-12-02, v6.27.18): /qa loop run 1 = claim-search DELTA #2 DEFECTS (surface only), RESEARCH-GRADE
+> earned.** First L5: 1 OWNER-LARGE (intro credited the 18 checks with backing item 1), fixed; ~12 SURFACE-LARGE
+> restatements fixed + C16 p7-role-restatements. Return to L1: round 3 = 0. Second L5: 0 OWNER-LARGE (owner read in
+> full); SURFACE-LARGE (field guide 'hydrogen really is the operator', story 'right energies', Paper 32 chordal
+> kernel, QED docstring and runtime note) fixed + C16 p7-hydrogen-is-the-operator. FULL not fired (SMALL debt rules
+> out PASS). Coverage 0/48. SMALL debt: `docs/qa/paper_7.debt.md`.
+> **RESEARCH-GRADE:** 2026-12-02 @ v6.27.18 (claim-search DELTA #2, loop run 1)
+>
+> *(superseded)* **STATUS (2026-12-02, v6.27.17): loop run 1, L1-L3 clean; pre-L5 checkpoint.** L0a fixed the Bander-Itzykson II
 > credit (continuation, normalization factor, E = 0 contraction; paraboloid, not flat space); L0b 1 OWNER-LARGE
 > (Summary 'established a chain connecting the lattice') + record-vs-guard attributions fixed; L1 rounds 0, 0;
 > L3 code 0 LARGE (441 passed, 27/28 plants rejected, the 28th covered two-sided elsewhere). Coverage 0/48.
@@ -155,3 +163,25 @@ measures lambda_max -> 2 d_max only). C16 backstops: `graph-laplacian-converges-
   phase scope, rR, Phi_2s poles). Diff checks + capped re-checks 25/25 MATCHES. L3 code (Opus): 0 LARGE; 5 SMALL to debt
   (items 14/16 same identity; one-sided 591-cutoff guard; He float guards; stale H2+ parenthetical, an upgrade).
   Coverage 0/48.
+- 2026-12-02 -- **loop run 1, L5 (v6.27.18) = claim-search DELTA #2 DEFECTS (surface only), RESEARCH-GRADE earned.**
+  First L5 (owner read in full + two family searches, fresh Opus): 1 OWNER-LARGE (L49 "These claims are supported by a
+  suite of 18 symbolic checks" covered item 1, the lambda_max theorem and the wall, which rest on Paper 0 sec. VI and
+  test_graph_s3_nonconvergence) fixed; owner SMALLs in opened units fixed (l = 0 eigenvalues for n <= 3; 16/(3Z^2);
+  Pauli's unnormalized Runge-Lenz vector; item 5 [MEASURED] check; Paper 38 best constant measured, lower bound open).
+  Family searches: continuum credit FAITHFUL at the owner, restatements credited (atlas row 23, seam J13, Paper 23);
+  role family ~12 SURFACE-LARGE (group3 synthesis "coherent discretization of non-relativistic QM", Paper 18 "ensures
+  all three descriptions", Paper 17 "exact one-electron operator is the Casimir", Paper 32 abstract, field guide x2,
+  Paper 12, Paper 34, Avery map "independent" -> "both Fock's", README/INDEX/positioning, two geovac docstrings) fixed,
+  C16 p7-role-restatements; C25 p7-continuum-release-credit registered gate-first (mention list widened). Diff check +
+  consequence reader on these fixes: knock-ons fixed (synthesis "auditing", l = 0 n <= 3, "on S^3 the two are linked").
+  Return to L1 (scoped): 0 OWNER-LARGE; SMALLs fixed (item 2 range, Stage 2 n <= 4, Fock credit for the hyperboloid).
+  Second L5 (fresh owner read + combined family search): 0 OWNER-LARGE; owner SMALLs fixed (N-electron S^2 vs S^3;
+  load-bearing list 11 -> 14, 14 and 16 the same identity; leftover "not constant"); SURFACE-LARGE (field guide sec:fock
+  "Discrete and Continuous Are the Same Thing" / "What hydrogen really is" / "same object in two coordinates", story
+  "right labels and the right energies", Paper 32 L4972 "maps -Z/r to the LB operator", graph_qed_photon gap formula and
+  runtime note "MATCHES the scalar spectrum") fixed, C16 p7-hydrogen-is-the-operator (fire 7/7, silent on HEAD).
+  Final capped re-check 21 rows, 1 neighbour break (the runtime note) fixed. Gates 62/62 PASS (C16 566/566). Title kept
+  (decision under the standing rule, below). Coverage 0/48.
+  Decision under the standing rule: the title "Recovering the Schrodinger Equation on a Scale-Invariant Label Lattice"
+  was graded STRONGER by one family reviewer; kept, because it places the recovery on the label set (Fock's kernel acting
+  on the label Casimir), which is what the body states, and does not credit the graph. Reversible by the PI.

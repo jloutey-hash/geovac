@@ -83,7 +83,7 @@ The Pauli term count and 1-norm are the dominant cost factors for near-term (VQE
 
 **Universal vs Coulomb-specific (Paper 22):** The angular sparsity guarantees are universal across spherical fermion systems — they hold for Coulomb, harmonic oscillator, Woods-Saxon, and any other radial potential, depending only on l_max. ERI density at l_max=3 is verified at 6.06% (global-M_L rule; the earlier 1.44% was the retired pair-diagonal rule) regardless of V(r). The S³ conformal projection and Hopf bundle structure are Coulomb-specific (by the Fock rigidity theorem, Paper 23). The sparsity extends to nuclear shell model Hamiltonians (Paper 23: deuteron 16 qubits / 688 Pauli, He-4 16 qubits / 904 Pauli); the conformal machinery does not.
 
-**The HO has its own discretization (Paper 24):** The 3D harmonic oscillator has a discrete graph encoding on the holomorphic sector of S⁵ via the Bargmann-Segal transform, parallel to Fock's discretization of the Coulomb problem on S³. The Bargmann graph is **bit-exactly π-free** in exact rational arithmetic at every finite N_max. In the Kustaanheimo–Stiefel frame the Coulomb problem is itself a constrained 4D oscillator, and π enters both sides the same ways (a measure and spectral sums), so the two differ in representation theory and arithmetic, not in where π enters.
+**The HO has its own discretization (Paper 24):** The 3D harmonic oscillator has a discrete graph encoding on the holomorphic sector of S⁵ via the Bargmann-Segal transform, parallel to the S³ label lattice of the Coulomb problem (Fock's projection; Paper 7). The Bargmann graph is **bit-exactly π-free** in exact rational arithmetic at every finite N_max. In the Kustaanheimo–Stiefel frame the Coulomb problem is itself a constrained 4D oscillator, and π enters both sides the same ways (a measure and spectral sums), so the two differ in representation theory and arithmetic, not in where π enters.
 
 ---
 
@@ -199,7 +199,7 @@ The "C-arc closure" sprints of June 2026 placed the Forced-Count dimension count
 |:-:|-------|------------|
 | 0 | Geometric Packing | Packing count equal to the 2l+1 angular degeneracy; κ = −1/16 matched (an Observation) |
 | 1 | Spectral Graph Theory | Eigenvalue methods, O(N) scaling |
-| **7** | **Dimensionless Vacuum** | **Fock S³ chain (18 symbolic checks, ten limiting-case or definitional), SO(3N) generalization** |
+| **7** | **Dimensionless Vacuum** | **Fock S³ chain (18 symbolic checks, ten limiting-case or definitional), SO(3N) label set (prior art, Avery)** |
 | **14** | **Qubit Hamiltonians** | **N_Pauli = 27.90 × Q exactly linear; 51×–317× vs Gaussian at equal qubits (H₂O)** |
 | **16** | **Chemical Periodicity** | **S_N representation theory, atomic classifier** |
 | 6 | Quantum Dynamics (archived) | Rabi, spectroscopy, AIMD at O(V) |
