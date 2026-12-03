@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.16] - 2026-12-02
+
+RESEARCH-GRADE lapse rule narrowed to owner documents (PI-approved). `debug/qa/check_cert_staleness.py` gains `owner_paths()`. A C16 entry now lapses a target only when its `files` or `cited_by` names one of the target's OWNER papers, not its group synthesis.
+
+- **Why:** for single-paper targets the tool watched the group synthesis too (right for drift, wrong for lapses). A synthesis is a derived document, never stamped. So three Paper 60 entries that list the shared group2 synthesis as a dependent lapsed Papers 58, 59 and 62. Every one of the ten former lapse hits was the synthesis alone; no entry names those papers' own files.
+- **Result:** all five stamped targets hold (58, 59, 60, 62, 63). No grade changes.
+- **Checks:** selftest case added (a synthesis-only dependent does not lapse a single-paper target, with a control that the full path set does match).
+- `docs/qa/criteria.md` RESEARCH-GRADE item 4 updated to say "owner document".
+- This changes how certification status is read, so it may warrant a MINOR bump; left as a patch for the PI to call.
+
 ## [v6.27.15] - 2026-12-02
 
 /qa paper_60 loop run 5, L5 = claim-search DELTA #2 DEFECTS (surface only), **RESEARCH-GRADE earned**. This re-certifies Paper 60 after the Paper 8 merge. FULL not fired, because the SMALL debt rules out PASS. Coverage 2/12.

@@ -223,6 +223,22 @@ def _registry() -> list:
     return list(getattr(mod, "REGISTRY", []))
 
 
+def owner_paths(target: str) -> list[str]:
+    """The target's OWNER documents, for the RESEARCH-GRADE lapse rule.
+
+    paths_for() adds the group synthesis to a single-paper target (right for drift: the synthesis is
+    contradiction-checked every run).  For the lapse rule it is wrong: a synthesis is a DERIVED document
+    (criteria.md, Incremental certification items 6-7), never stamped, so a retraction that lists the shared
+    group synthesis as a dependent lapsed every paper in that group.  Measured 2026-12-02: three Paper 60
+    entries naming the group2 synthesis lapsed Papers 58, 59 and 62, none of which owns or rests on the claim.
+    The synthesis target itself keeps its own paths.
+    """
+    paths = paths_for(target)
+    if target == "synthesis":
+        return paths
+    return [p for p in paths if not p.replace("\\", "/").startswith("papers/synthesis")]
+
+
 def rg_lapsing_entries(paths: list[str], since: str, registry: list) -> list[str]:
     """C16 entry ids that name a target document and are dated after `since`.
 
@@ -329,6 +345,21 @@ def _selftest() -> int:
         print(f"[FAIL] rg_lapsing_entries: {got!r}")
     else:
         print("[ok]   RESEARCH-GRADE lapses only on later, in-scope entries (files or cited_by)")
+    # A dependent that is only the shared group synthesis must NOT lapse a single-paper target.
+    syn_only = [{"id": "syn-only", "note": "2026-12-02", "files": [],
+                 "cited_by": {"papers/synthesis/group2_quantum_chemistry_synthesis.tex": None}}]
+    p58 = [p for p in paths_for("paper_58")]
+    if not any(p.startswith("papers/synthesis") for p in p58):
+        print("[skip] paper_58 has no synthesis path to test against")
+    else:
+        if rg_lapsing_entries(owner_paths("paper_58"), "2026-11-30", syn_only):
+            ok = False
+            print("[FAIL] a synthesis-only dependent lapsed a single-paper target")
+        elif not rg_lapsing_entries(p58, "2026-11-30", syn_only):
+            ok = False
+            print("[FAIL] control: the full path set should have matched the synthesis dependent")
+        else:
+            print("[ok]   a synthesis-only dependent does not lapse a single-paper target (control matches)")
 
     print("\nSELFTEST:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
@@ -396,7 +427,7 @@ def main() -> int:
         any_rg = True
         if reg is None:
             reg = _registry()
-        lapse = rg_lapsing_entries(paths_for(t), stamp[0], reg)
+        lapse = rg_lapsing_entries(owner_paths(t), stamp[0], reg)
         state = (f"LAPSED ({', '.join(lapse)})" if lapse else "holds")
         print(f"  {t:<12} {stamp[0]} @ {stamp[1]}  {state}")
     if not any_rg:

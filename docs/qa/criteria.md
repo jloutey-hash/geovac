@@ -151,7 +151,10 @@ a PI decision, or an external source.
 4. **It expires.** The status lapses when a claim inside the target, or a trunk
    claim the target rests on, changes status (retraction, re-tier, correction).
    The trigger is a new C16 registry entry whose `files` or `cited_by` names a
-   target document, or a claim-matrix tier change on a target row.
+   target OWNER document, or a claim-matrix tier change on a target row. A
+   derived document (a synthesis) does not count: a dependent that is only the
+   shared group synthesis does not lapse the group's other papers (2026-12-02,
+   PI-approved).
    `python debug/qa/check_cert_staleness.py` reports each stamp and whether it has
    lapsed. Ordinary edits do not lapse it; the next DELTA covers them.
 5. **It is not PASS.** Never cite RESEARCH-GRADE as certification, and never cite it
