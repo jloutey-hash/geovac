@@ -626,8 +626,13 @@ REGISTRY = [
             "papers/group3_foundations/paper_1_spectrum.tex",
             "papers/group3_foundations/paper_22_angular_sparsity.tex",
             "papers/synthesis/geovac_field_guide.tex",
+            # Widened 2026-12-04 (PI-approved site fix): the viz exporter's caption carried the claim onto the
+            # public site ("the kinetic scale -1/16 that maps graph eigenvalues to physical energies").
+            "geovac/viz_export.py",
+            "viz/public/data/spectrum/*.json",
         ],
         "cited_by": {
+            "geovac/viz_export.py": "remediated 2026-12-04 (kinetic-scale and S^3 notes; node energy -Z^2/(2n^2) added)",
             "papers/synthesis/group3_foundations_synthesis.tex": "remediated + summary surfaces reread 2026-09-28 (trunk DELTA remediation agent; PM-verified gate 0 live) -- L294/L279/L176 kappa role",
             "papers/group6_precision_observations/paper_34_projection_taxonomy.tex": "remediated + summary surfaces reread 2026-09-28 (trunk DELTA remediation agent; PM-verified gate 0 live) -- L440 kappa signature",
             "papers/group3_foundations/paper_18_exchange_constants.tex": "remediated + summary surfaces reread 2026-09-28 (trunk DELTA remediation agent; PM-verified gate 0 live) -- L147, L3063, L3326",

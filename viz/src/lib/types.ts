@@ -20,6 +20,8 @@ export interface LatticeData extends Envelope {
   edges: [number, number, EdgeType][]
   node_weights: number[]
   node_weight_rule: string
+  node_energies_ha: number[]
+  node_energy_rule: string
   edge_weighting: string
   shells: { n: number; degeneracy: number }[]
   num_states: number

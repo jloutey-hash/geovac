@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.19] - 2026-12-04
+
+Public site (viz) carried two retracted claims; fixed locally (PI-approved). Not pushed: the live site changes on the PI's push.
+
+- **Lattice page, spectrum panel:** the default "energy" view set the legacy graph Hamiltonian kappa Z^2 (D - A) beside the hydrogen levels, captioned "the kinetic scale -1/16 that maps graph eigenvalues to physical energies" (the retracted kappa-maps-the-spectrum claim; kappa matches only the band edge lambda_max -> 8 to the ground state). The caption now says this is the legacy graph model, not the physical Hamiltonian, and that its spectrum is not the Rydberg ladder. The dimensionless view (Laplacian vs S^3) is the default; the energy view is relabelled "legacy graph model vs hydrogen". The S^3 note no longer calls the continuum "the counterpart of the finite graph" and states the wall.
+- **Lattice page, node panel:** showed the legacy node weight -Z/n^2 times Z in Hartree, i.e. -Z^2/n^2, twice the hydrogen energy. It now shows the physical energy -Z^2/(2n^2) from a new exported field `node_energies_ha` (the legacy `node_weights` stays in the data, labelled "not an energy").
+- **Home card:** the spectrum panel "sets the graph Laplacian's eigenvalues beside the continuum S^3 spectrum, which they do not converge to" (was: "compares the graph eigenvalues with the standard hydrogen levels").
+- Source: `geovac/viz_export.py` (notes + new fields), `viz/src` (App, LatticeExplorer, SpectrumPanel, types). Lattice and spectrum data regenerated (numbers unchanged; notes and new fields only); QC data untouched. `tests/test_viz_export.py` 13 passed; `npm run build` clean.
+- Paper abstract pages rebuilt (`debug/build_paper_pages.py`): carries this run's Paper 7 / Paper 32 abstract changes, and removes raw `\gvc{...}` macros that older pages still showed.
+- C16 `kappa-maps-graph-spectrum` widened to `geovac/viz_export.py` and the exported spectrum data (fires on HEAD's exporter and data, silent now).
+
 ## [v6.27.18] - 2026-12-02
 
 /qa paper_7 loop run 1, L5 = claim-search DELTA #2 DEFECTS (surface only), **RESEARCH-GRADE earned**. FULL not fired (SMALL debt rules out PASS). Coverage 0/48.

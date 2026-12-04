@@ -100,10 +100,10 @@ export default function LatticeExplorer() {
                   </tr>
                   <tr>
                     <td>
-                      node weight ({lattice.node_weight_rule}, Z={Z})
+                      energy ({lattice.node_energy_rule}, Z={Z})
                     </td>
                     <td className="num">
-                      {(lattice.node_weights[selected!] * Z).toFixed(4)} Ha
+                      {(lattice.node_energies_ha[selected!] * Z * Z).toFixed(4)} Ha
                     </td>
                   </tr>
                   <tr>

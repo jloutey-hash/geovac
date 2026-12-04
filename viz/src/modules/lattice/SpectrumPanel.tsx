@@ -67,7 +67,7 @@ function LevelColumn({
 }
 
 export default function SpectrumPanel({ spectrum, Z }: { spectrum: SpectrumData; Z: number }) {
-  const [view, setView] = useState<View>('energy')
+  const [view, setView] = useState<View>('dimensionless')
   const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null)
 
   // Data is exported at Z=1; the artifact carries the exact scaling rules
@@ -83,7 +83,7 @@ export default function SpectrumPanel({ spectrum, Z }: { spectrum: SpectrumData;
           count: h.degeneracy,
           label: `n=${h.n}`,
         })),
-        leftTitle: 'Graph H = κZ²(D−A)',
+        leftTitle: 'Legacy graph H = κZ²(D−A)',
         rightTitle: 'Hydrogen −Z²/2n²',
         unit: 'Ha',
       }
@@ -124,8 +124,8 @@ export default function SpectrumPanel({ spectrum, Z }: { spectrum: SpectrumData;
         <label>
           view
           <select value={view} onChange={(e) => setView(e.target.value as View)}>
-            <option value="energy">energy (Ha)</option>
             <option value="dimensionless">dimensionless (Laplacian vs S³)</option>
+            <option value="energy">legacy graph model vs hydrogen (Ha)</option>
           </select>
         </label>
       </div>

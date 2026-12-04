@@ -45,23 +45,26 @@ SCHEMA_VERSION = 1
 HARTREE_EV = 27.211386245988   # Ha -> eV
 HC_EV_NM = 1239.841984         # h*c in eV*nm (photon energy <-> vacuum wavelength)
 
-# Universal topological kinetic scale (CLAUDE.md §8 sanctioned literal).
+# Kinetic scale kappa of the legacy graph model (CLAUDE.md §8 sanctioned literal).
 # Tier: Observation — matching constant, not derived (docs/claims_register.md).
 KINETIC_SCALE = -1.0 / 16.0
 
 _KAPPA_TIER_NOTE = (
-    "Observation: the kinetic scale -1/16 that maps graph eigenvalues to "
-    "physical energies is a matching constant. It coincides numerically "
-    "with a geometric factor of 1/16 arising in Fock's 1935 stereographic "
-    "projection, but no derivation connects the two - the match is an "
-    "observation, not a derived result."
+    "Legacy graph model H = kappa Z^2 (D - A), not the physical hydrogen "
+    "Hamiltonian. kappa = -1/16 matches only the graph's top eigenvalue "
+    "(a grid band edge, lambda_max -> 8) to the ground state -Z^2/2; the "
+    "rest of this spectrum lies in [-Z^2/2, 0] and is not the Rydberg "
+    "ladder (Paper 7). The hydrogen levels come from Fock's projection. "
+    "kappa coincides numerically with a geometric 1/16 of Fock's 1935 "
+    "projection; no derivation connects the two (an Observation)."
 )
 
 _S3_REFERENCE_NOTE = (
     "Continuum reference: eigenvalues n^2-1 (degeneracy n^2) are the "
-    "Laplace-Beltrami spectrum on the unit three-sphere, the continuum "
-    "counterpart of the finite graph. They are NOT the eigenvalues of the "
-    "finite graph Laplacian shown alongside."
+    "Laplace-Beltrami spectrum on the unit three-sphere, whose harmonics "
+    "the graph's nodes label. They are NOT the eigenvalues of the finite "
+    "graph Laplacian shown alongside, and the graph Laplacian does not "
+    "converge to them (n_max disconnected l-blocks; Paper 7)."
 )
 
 # Default tapering modes exported per QC system (ecosystem_export.hamiltonian
@@ -153,7 +156,9 @@ def export_lattice(Z: int = 1, max_n: int = 6) -> Dict[str, Any]:
         'states': [[int(n), int(l), int(m)] for (n, l, m) in lat.states],
         'edges': edges,
         'node_weights': [float(w) for w in lat.node_weights],
-        'node_weight_rule': '-Z/n^2',
+        'node_weight_rule': '-Z/n^2 (legacy graph node weight, not an energy)',
+        'node_energies_ha': [-(Z ** 2) / (2.0 * n ** 2) for (n, _l, _m) in lat.states],
+        'node_energy_rule': '-Z^2/(2 n^2) (hydrogen, Fock projection)',
         'edge_weighting': 'binary',
         'shells': [{'n': n, 'degeneracy': n * n}
                    for n in range(1, max_n + 1)],

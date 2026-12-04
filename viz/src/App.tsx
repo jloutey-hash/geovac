@@ -41,8 +41,9 @@ function Landing() {
           <p className="secondary">
             The (n, l, m) hydrogen-state graph in 3D: nodes are quantum states,
             edges are the graph&apos;s ladder connectivity between neighboring
-            quantum numbers, and the spectrum panel compares the graph
-            eigenvalues with the standard hydrogen levels.
+            quantum numbers, and the spectrum panel sets the graph
+            Laplacian&apos;s eigenvalues beside the continuum S³ spectrum, which
+            they do not converge to.
           </p>
         </div>
         <div className="card module-card">
