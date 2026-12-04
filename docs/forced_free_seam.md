@@ -36,7 +36,7 @@ For each entry we record three properties to be tested in the paper §5 candidat
 
 | # | Name | Status | Mechanism / Witness | Domain | MF | P | Dim |
 |---|------|:------:|---------------------|--------|:--:|:--:|:--:|
-| A1 | Label set $(n,l,m)$ with the diagonal SO(4) Casimir $n^2-1$ ($-\Delta_{S^3}$ on the labels) | **F** | Packing axiom; Paper 0 + Paper 7 (18 symbolic checks of the continuum chain). The graph edge Laplacian $D-A$ does NOT have this spectrum and does not converge to $\Delta_{S^3}$ (WALL, 2026-09-25) | Skeleton | 1 | none | dimensionless |
+| A1 | Label set $(n,l,m)$ with the diagonal SO(4) Casimir $n^2-1$ ($-\Delta_{S^3}$ on the labels) | **F** | Peter–Weyl label set; Paper 7 (18 symbolic checks of the continuum chain); Paper 0 counts its $2l+1$ degeneracy (the $n$ grouping is an Observation). The graph edge Laplacian $D-A$ does NOT have this spectrum and does not converge to $\Delta_{S^3}$ (WALL, 2026-09-25) | Skeleton | 1 | none | dimensionless |
 | A2 | $S^3$ as forced outer manifold | **F** | Bertrand + SO(4) closure; Paper 7 | Skeleton | 1 | none | dimensionless |
 | A3 | $\kappa = -1/16$ matched kinetic scale | **Obs** | Matched to the graph's band edge; its coincidence with the Fock value $1/\Omega^4(0)$ is an Observation, not a derivation | Skeleton | 1 | none | dimensionless |
 | A4 | Shell degeneracy $g_n = n^2$ | **F** | Representation theory; exact integer | Skeleton | 1 | none | dimensionless |

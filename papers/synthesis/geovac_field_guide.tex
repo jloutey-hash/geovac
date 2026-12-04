@@ -52,8 +52,8 @@ editorial decisions are the author's responsibility.}}
 \maketitle
 
 \begin{abstract}
-The Geometric Vacuum (GeoVac) framework began as a packing puzzle that
-produced something resembling the periodic table.  Over the course
+The Geometric Vacuum (GeoVac) framework began as a packing puzzle whose
+counts resembled the shell structure of the periodic table.  Over the course
 of the investigation, it acquired a precise structural identity:\ a
 discrete spectral triple that is an instance of the Marcolli--van
 Suijlekom 2014 graph-network construction at the data level and
@@ -121,8 +121,8 @@ foundation, not as a tool for approximating something continuous.
 The framing revived the old question.  This time I posed it in polar
 coordinates and treated Planck's constant as a unit volume to be
 packed.  I wrote down a small set of packing axioms.  The
-construction, executed honestly, produced circles whose node counts
-reproduced the periodic table.
+construction, executed honestly, produced circles whose node counts, grouped, reproduced the $2n^2$
+shell counts of atomic structure.
 
 \begin{quote}
 \itshape
@@ -149,13 +149,14 @@ What follows is the technical arc.
 The framework's origin is a geometric construction:\ pack
 Planck's constant.  Treat $\hbar$ as a unit volume to be filled, and
 ask which node arrangements complete the packing without gaps.  In two
-dimensions the node counts give $(l, m)$:\ the integer pair indexing
-azimuthal and magnetic quantum numbers, before any quantum-mechanical
-input.  In three dimensions, an inductive argument over periodic-table
-row lengths fixes the principal and spin quantum numbers
-$(n, s)$~\cite{loutey_paper0}.  The resulting graph has nodes labeled
-by quantum-number tuples $(n, l, m, s)$ and edges encoding spectral
-selection rules.
+dimensions ring $k$ holds $2k - 1$ angular slots, the number of
+$(l, m)$ pairs with $l = k - 1$, before any quantum-mechanical input
+(attaching those labels is a choice).  Grouping the rings cumulatively
+gives $n^2$, and the factor of~2 from the two-point start matches spin
+multiplicity;\ both are Observations, not
+derivations~\cite{loutey_paper0}.  The resulting graph has nodes labeled
+by quantum-number tuples $(n, l, m, s)$ and edges connecting labels
+related by ladder operators (not physical transitions).
 
 This graph's nodes are exactly the labels of a continuous operator on
 the unit three-sphere (the Laplace--Beltrami operator, whose negative
@@ -169,8 +170,8 @@ eigenvalues are
 with multiplicity $n^2$.  Through Fock's energy shell $p_0^2 = -2E$
 these become the hydrogen levels $E_n = -1/(2n^2)$ --- a map on the
 labels, not an overall rescaling of the graph's own spectrum, which is a
-grid band structure.  The shape of the periodic table fell out of
-the packing.
+grid band structure.  The $2n^2$ shell counts came out of the packing,
+through the two Observations above.
 
 This was the seed:\ a combinatorial object that, when interrogated,
 returned the same numerology as observed atomic structure.  Whether
@@ -193,9 +194,9 @@ potential is the coordinate distortion produced by the projection
 (specifically, the chordal-distance identity that takes the round
 metric to the stereographic one).
 
-The decisive observation for GeoVac is this:\ the nodes of the packed
-lattice of \S\ref{sec:packing}, the labels $(n, l, m)$ with $n^2$ per
-shell, are \emph{exactly} the labels of the unit-$\sthree$ harmonics at
+The decisive observation for GeoVac is this:\ the labels $(n, l, m)$
+whose shell counts the packing of \S\ref{sec:packing} reproduces, $n^2$
+per shell, are \emph{exactly} the labels of the unit-$\sthree$ harmonics at
 every cutoff, and on them the continuous $\sthree$ Laplace--Beltrami
 operator acts as a diagonal node weight, the $SO(4)$ Casimir $n^2 - 1$.
 Fock's conformal equivalence between hydrogen and that operator can be
@@ -1140,8 +1141,8 @@ action of Robertson--Walker spacetimes,''
 arXiv:1611.01815 (2016).
 
 \bibitem{loutey_paper0}
-J.~Loutey, ``Paper 0: Geometric Packing and the Universal Constant
-$\kappa = -1/16$,'' GeoVac corpus (2026).
+J.~Loutey, ``Counting Angular Momentum Labels by Isotropic Packing,''
+GeoVac Paper~0 (2026).
 
 \bibitem{loutey_paper2}
 J.~Loutey, ``The Fine Structure Constant as a Spectral Coincidence on

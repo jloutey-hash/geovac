@@ -176,7 +176,7 @@ class TestUniversalConstantOrigin:
         Honest framing: kappa = -1/16 matches lambda_max to -1/2 by
         construction; the bridge from the dimensionless labels to
         dimensionful energies is Fock's energy shell p0^2 = -2E, not kappa.
-        kappa's coincidence with the Fock-Jacobian 1/16 is an Observation.
+        kappa's coincidence with 1/Omega(0)^4 = 1/16 is an Observation.
         """
         # Compute kappa at two different max_n values
         r1 = compute_required_scale_factor(max_n=10)
@@ -364,7 +364,7 @@ def generate_full_report() -> str:
     lines.append("     scale (the Hartree).")
     lines.append("")
     lines.append("  4. -1/16 maps the extremal eigenvalue (band edge 8) to -1/2;")
-    lines.append("     its equality with the Fock-Jacobian 1/16 is an Observation")
+    lines.append("     its equality with 1/Omega(0)^4 = 1/16 is an Observation")
     lines.append("     (Papers 0/7), a matching condition, not a derivation.")
     lines.append("")
     lines.append("RECOMMENDED FRAMING:")

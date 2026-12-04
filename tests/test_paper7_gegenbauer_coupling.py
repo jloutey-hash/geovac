@@ -82,14 +82,14 @@ def test_s_wave_amplitude_is_one_half():
         assert abs(coupling_by_quadrature(n, 0) - 0.25) < 1e-10
 
 
-def test_inverse_fock_jacobian_is_a_different_quantity():
+def test_inverse_conformal_factor_fourth_power_is_a_different_quantity():
     """1/Omega^4(0) = 1/16 with Omega(0) = 2 is c^2(n,0)/4, not c^2(n,0):
     the kappa = -1/16 coincidence is with 1/Omega^4(0), not the coupling."""
     omega0 = Fraction(2, 1)
-    inv_jacobian = 1 / omega0 ** 4
-    assert inv_jacobian == Fraction(1, 16)
-    assert c2_derived(3, 0) / 4 == inv_jacobian
-    assert c2_derived(3, 0) != inv_jacobian
+    inv_omega4 = 1 / omega0 ** 4
+    assert inv_omega4 == Fraction(1, 16)
+    assert c2_derived(3, 0) / 4 == inv_omega4
+    assert c2_derived(3, 0) != inv_omega4
 
 
 def test_delta_is_the_composite_not_the_coupling():

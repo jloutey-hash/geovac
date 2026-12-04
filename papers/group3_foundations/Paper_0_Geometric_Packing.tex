@@ -42,11 +42,11 @@ Laplacian splits into $\ell$-blocks (the edges change
 $n$ or $m$, never $\ell$) and so does not converge to the $S^3$
 Laplacian---the spinless node set is the exact $S^3$ label set, on which
 $-\Delta_{S^3} = L^2 + A^2$ is the diagonal $SO(4)$ Casimir
-$n^2-1$---and \textbf{[INTERNAL THEOREM]} its top
+$n^2-1$---and \textbf{[INTERNAL THEOREM]} the graph Laplacian's top
 eigenvalue saturates the bipartite bound $\lambda_{\max} \to 2 d_{\max} = 8$
 (attained in a mid-$\ell$ block, not in the $s$-wave block, whose own
 bound is 4), so that under a single matched scale
-$K_{\mathrm{vac}} = -1/16$ the extremal eigenvalue reaches the hydrogen
+$K_{\mathrm{vac}} = -1/16$ the extremal eigenvalue tends to the hydrogen
 ground-state energy---matched, not derived: the content that could have
 failed is the spectral bound, not the target the scale is matched to.
 \gvc{graph-s3-wall}{The per-shell spectrum $E_n = -Z^2/(2n^2)$ is not a function of the
@@ -55,15 +55,18 @@ $E_n = -Z^2/(2(C+1))$ of the diagonal Casimir $C = n^2-1$, i.e.\ the
 bound-state Hamiltonian is $H = -\tfrac{Z^2}{2}(1-\Delta_{S^3})^{-1}$,
 and that function is fixed by Fock's continuum projection:\ the eigenvalue $2\pi^2/n$ of
 the $S^3$ Coulomb kernel forces the focal length $p_0 = Z/n$, and the
-energy shell $p_0^2 = -2E$ then gives $E_n$ (Paper~7).  \textbf{[OBSERVATION]} This angular cross-section recurs across the
+energy shell $p_0^2 = -2E$ then gives $E_n$ (Paper~7).  \textbf{[OBSERVATION]} The $(\ell, m)$ label set recurs across the
 natural geometries of the Geometric Vacuum series as a basis
 label:\ the full $(\ell, m)$ labeling, with $2\ell+1$ states per~$\ell$,
-labels the basis on $S^3$ for hydrogen, the per-electron partial waves
-of the hyperspherical treatment of helium, the angular channels of the
-molecule-frame hyperspherical treatment, and each fiber of the composed
-bundles ($\ell$ is a \emph{conserved} quantum number only for the
-one-electron atom;\ elsewhere it is a channel label coupled by Gaunt
-coefficients);\ in the two-centre prolate-spheroidal geometry only $m$
+labels the basis on $S^3$ for hydrogen;\ per-electron $(\ell, m)$ labels
+the angular channels of the molecule-frame hyperspherical treatment
+($m_1 + m_2 = 0$);\ $\ell$ alone labels the partial waves of the
+hyperspherical treatment of helium ($\ell_1 = \ell_2 = \ell$, coupled to
+$L = 0$), and $\ell$ without $m$ labels both fibers of the composed bundles as computed in Paper~17
+(a Level-3 core, and a valence fiber with per-electron $\ell$ in $\sigma$
+channels only, $m = 0$, at $l_{\max} = 2$) ($\ell$ is a \emph{conserved} quantum number only for the
+one-electron atom;\ in the hyperspherical and composed geometries it is
+a channel label coupled by Gaunt coefficients);\ in the two-centre prolate-spheroidal geometry only $m$
 survives as a label, because the $\eta$-separation replaces $\ell$ by a
 separation index that reduces to it only in the united-atom limit.  This
 is Paper~0 in the series.
@@ -96,13 +99,14 @@ metric (binary distinguishability), and (ii)~in the absence of
 external constraints, the distribution of states must maximize
 entropy, enforcing isotropy (geometric indifference).  These axioms,
 together with the natural choices of concentric shells and
-area-proportional state counting, produce the following results at
-three distinct levels of strength.
+area-proportional state counting with linearly spaced radii, produce
+the first of the following results;\ the others rest on further
+identifications.
 
 \medskip
 
 \textbf{[SYMBOLIC PROOF]} \noindent\textbf{Strong claim: angular quantum numbers.}  Shell~$k$
-has capacity $2k - 1$, which equals in count the spherical harmonic
+has angular capacity $2k - 1$, which equals in count the spherical harmonic
 basis $Y_{\ell m}$ with $\ell = k - 1$:\ the per-shell degeneracy
 $2\ell + 1$ is an exact count identity, and attaching the labels
 $(\ell, m)$ to the positions is a labelling choice.  This count identity
@@ -113,7 +117,7 @@ is the central result of the paper.
 \textbf{[OBSERVATION]} \noindent\textbf{Structural correspondences.}  The principal quantum
 number~$n$ arises when one groups the first $n$ shells cumulatively,
 yielding the count $\sum_{k=1}^{n}(2k-1) = n^2$.  This grouping is
-natural but not uniquely forced by the axioms.  The factor of~2 in the
+natural but not forced by the axioms.  The factor of~2 in the
 per-shell count comes from the binary initialization
 ($N_{\mathrm{init}} = 2$);\ the compactified packing manifold $S^2$ is
 also orientable (two orientations, a $\mathbb{Z}_2$), which offers a
@@ -128,22 +132,21 @@ axioms.
 sector counted here recurs inside the natural geometries of the
 Geometric Vacuum (GeoVac) series as a basis label.  The full $(\ell, m)$
 labeling, with $2\ell+1$ states per~$\ell$, appears on $S^3$ for
-hydrogen~\cite{paper7} (where $\ell$ is also conserved), in the
-per-electron angular factors of the hyperspherical coordinates for
-He~\cite{paper13}, in the angular channels of the molecule-frame
-hyperspherical treatment of H$_2$~\cite{paper15}, and in each fiber of
-the composed bundles for LiH~\cite{paper17};\ in the multi-electron and
-two-centre cases $\ell$ is a channel label coupled by Gaunt coefficients,
-not a conserved quantum number.  In the prolate spheroidal coordinates
+hydrogen~\cite{paper7} (where $\ell$ is also conserved);\ per-electron
+$(\ell, m)$ channel labels ($m_1 + m_2 = 0$) appear in the molecule-frame
+hyperspherical treatment of H$_2$~\cite{paper15};\ $\ell$ alone
+($\ell_1 = \ell_2 = \ell$, coupled to $L = 0$) labels the partial waves of
+the hyperspherical treatment of He~\cite{paper13}, and $\ell$ without $m$
+labels both fibers of the composed bundles for LiH as computed in
+Paper~17~\cite{paper17} (a Level-3 core, and a valence fiber with
+per-electron $\ell$ in $\sigma$ channels only, $m = 0$, at $l_{\max} = 2$);\ in these hyperspherical and composed cases $\ell$ is a channel
+label coupled by Gaunt coefficients, not a conserved quantum number.  In the prolate spheroidal coordinates
 for H$_2^+$ and H$_2$~\cite{paper11,paper12} only $m$ is a label:\ the
 $\eta$-separation replaces $\ell$ by a separation index whose node count
 correlates with $\ell$ only in the united-atom limit.  Where it
 appears, the full geometry separates into a system-specific radial or
-hyperradial part and an angular cross-section whose labeling, fixed by
-the rotational symmetry the geometry retains, is the one the packing
-counts.  This recurrence is the reason the packing
-construction is foundational to the series rather than merely a
-curiosity about hydrogen.
+hyperradial part and an angular cross-section whose labels are drawn
+from the label set the packing counts.
 
 \medskip
 
@@ -155,10 +158,14 @@ Fock~\cite{fock1935} and Bargmann~\cite{bargmann1936}.  What is new
 here is the specific packing algorithm that reproduces the per-shell
 count of the $(\ell, m)$ labels from geometric--combinatorial reasoning independent of the
 operator formalism, and the observation that this angular sector
-recurs as the angular fiber of the GeoVac natural geometries wherever
-their symmetry retains it (fully at the one-centre, molecule-frame
-hyperspherical and composed levels; only through $m$ at the two-centre
-prolate level).
+recurs in the angular part of the GeoVac natural geometries (fully on
+$S^3$;\ as per-electron $(\ell, m)$
+channel labels at the molecule-frame hyperspherical level;\ through $\ell$
+alone in the helium hyperspherical treatment and through $\ell$ without
+$m$ in the composed fibers as computed ($\sigma$ valence channels,
+$l_{\max} = 2$);\
+only through $m$
+at the two-centre prolate level).
 
 The paper is organized as follows.
 Section~\ref{sec:construction} presents the packing algorithm.
@@ -471,7 +478,7 @@ particular choices above.
 %% ================================================================
 %%  V.  RECURRING ANGULAR CROSS-SECTION
 %% ================================================================
-\section{The Packing as Recurring Angular Cross-Section}
+\section{The Recurring Angular Cross-Section}
 \label{sec:cross-section}
 
 The packing construction of Sec.~\ref{sec:construction} counts a
@@ -479,12 +486,14 @@ recurring $(\ell, m)$ angular sector.  In the subsequent papers of
 the GeoVac series, this angular sector appears as a structural factor
 inside the natural geometries used for quantum chemistry calculations,
 as a basis label:\ the full $(\ell, m)$ labeling, with $2\ell+1$ states
-per~$\ell$, at Levels~1, 3 and~4 and in each Level-5 fiber ($\ell$
-conserved only at Level~1, a Gaunt-coupled channel label elsewhere), but
-only $m$ at the two-centre Level~2, where the prolate separation replaces
-$\ell$.  Where it appears, the full geometry of each system separates into a
-system-specific radial (or hyperradial) coordinate and the angular
-cross-section counted here.
+per~$\ell$, at Level~1;\ per-electron $(\ell, m)$ channel labels at
+Level~4;\ $\ell$ alone at Level~3;\ $\ell$ without $m$ in both Level-5 fibers as computed
+(the valence fiber in $\sigma$ channels only, $m = 0$, at Paper~17's
+$l_{\max} = 2$) ($\ell$ conserved only at Level~1, a Gaunt-coupled
+channel label elsewhere);\ and only $m$ at the two-centre Level~2, where
+the prolate separation replaces $\ell$.  Where it appears, the full geometry of each system separates into a
+system-specific radial (or hyperradial) coordinate and an angular
+cross-section labeled from the set counted here.
 
 Table~\ref{tab:cross-section} summarizes the hierarchy.
 
@@ -504,24 +513,24 @@ Level & System & Full Geometry & Angular Cross-Section & Ref.\ \\
   & \cite{paper11,paper12} \\
 3 & He (1-center, 2$e$)
   & Hyperspherical
-  & $Y_{\ell m}$ per electron in fiber
+  & partial waves $\ell_1 = \ell_2 = \ell$ ($L = 0$)
   & \cite{paper13} \\
 4 & H$_2$ (2-center, 2$e$)$^{\ast}$
   & Mol-frame hyperspherical
-  & $Y_{\ell m}$ angular channels
+  & $(\ell_1, m_1, \ell_2, m_2)$, $m_1 + m_2 = 0$
   & \cite{paper15} \\
 5 & LiH (core + valence)
   & Composed fiber bundle
-  & $Y_{\ell m}$ per electron group
+  & $\ell$ without $m$, as computed (Level-3 core; $\sigma$ valence, $l_{\max} = 2$)
   & \cite{paper17} \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{[OBSERVATION]} The $(\ell, m)$ angular cross-section
-  inside each natural geometry of the GeoVac series.  At Levels~1, 3, 4
-  and in each Level-5 fiber the coordinate system separates into a
-  system-specific radial part and the full $(\ell, m)$ labeling
-  counted in this paper (a basis label;\ conserved only at
-  Level~1);\ at the two-centre Level~2 only $m$ is a label.
+  inside each natural geometry of the GeoVac series.  The full
+  $(\ell, m)$ labeling counted in this paper is the basis label at
+  Level~1 (the only level where $\ell$ is conserved);\ Level~4 carries
+  per-electron $(\ell, m)$ channel labels, Level~3 $\ell$ alone, Level~5
+  (as computed, $\sigma$ valence channels at $l_{\max} = 2$) $\ell$ without $m$, and the two-centre Level~2 only $m$.
   $^{\ast}$H$_2$'s natural geometry is Level~2 (prolate spheroidal,
   Paper~12);\ Level~4 is its structural $N$-electron hyperspherical
   treatment.}
@@ -536,7 +545,7 @@ harmonics, which decompose as $Y_{n\ell m} = R_{n\ell}(\chi) \,
 Y_{\ell m}(\theta, \phi)$ (the radial factor depends on $\ell$,
 $R_{n\ell} \propto \sin^\ell\chi\, C^{\ell+1}_{n-\ell-1}(\cos\chi)$).  The angular factor $Y_{\ell m}$ carries
 the per-shell count $2\ell + 1$ that the packing reproduces, with $\ell = k - 1$.
-The graph's node set is exactly the label set of these harmonics
+The graph's spinless node set is exactly the label set of these harmonics
 (the Peter--Weyl truncation of $L^2(S^3)$), on which
 $-\Delta_{S^3} = L^2 + A^2$ acts as the diagonal $SO(4)$ Casimir
 $n^2 - 1$;\ Paper~7~\cite{paper7}
@@ -574,12 +583,13 @@ coordinates.
 
 \textbf{Level~3: Helium in hyperspherical coordinates.}
 For two-electron atoms, the six-dimensional configuration space is
-parameterized by a hyperradius~$R$ and five angles.  The angular
-eigenstates decompose into single-electron angular momenta
-$(\ell_1, m_1)$ and $(\ell_2, m_2)$, each carrying the per-shell
-structure of the packing.  Paper~13~\cite{paper13} implements this as
-a fiber bundle: the base space is the hyperradius, and the fiber is
-the angular manifold.
+parameterized by a hyperradius~$R$ and five angles.  For $L = 0$ the
+angular channels of Paper~13~\cite{paper13} are labeled by a single
+partial-wave index, $\ell_1 = \ell_2 = \ell$;\ $m$ is summed over, not a
+label.  The coupled-channel structure has the form of a fiber bundle
+(base the hyperradius, fiber the angular Hilbert space spanned by the
+channel functions), though the computation uses no fiber bundle
+machinery.
 
 \textbf{Level~4: H$_2$ in molecule-frame hyperspherical coordinates.}
 The structural $N$-electron treatment of two-electron diatomics
@@ -593,22 +603,26 @@ result, is the prolate Level~2 above.
 
 \textbf{Level~5: LiH via composed geometries.}
 For core--valence systems, the total geometry is a fiber bundle
-$G_{\mathrm{total}} = G_{\mathrm{nuc}} \rtimes G_{\mathrm{core}}(R)
-\rtimes G_{\mathrm{val}}(R)$, where each electron group occupies its
-own natural geometry.  The angular labeling $(\ell, m)$ appears
-independently in each fiber.  Paper~17~\cite{paper17} applies this to
+$G_{\mathrm{total}} = G_{\mathrm{nuc}} \ltimes G_{\mathrm{core}}(R)
+\ltimes G_{\mathrm{val}}(R, \text{core state})$, where each electron group
+occupies its own natural geometry.  As computed in Paper~17, both fibers
+carry $\ell$ without $m$:\ the Level-3 core ($L = 0$) and the valence
+pair, whose per-electron $(\ell_1, \ell_2)$ channels are solved in
+$\sigma$ only ($m = 0$) at $l_{\max} = 2$.  Paper~17~\cite{paper17} applies this to
 LiH and BeH$^+$.
 
 \medskip
 
-\textbf{[OBSERVATION]} The recurrence of the angular sector across the five levels follows
-from the rotational symmetry each geometry retains, and it is not uniform:\ $m$ is an exact label wherever
-axial symmetry survives;\ $\ell$ is an exact \emph{basis} label (with
-$2\ell+1$ states per $\ell$) wherever the separated coordinates carry an
-angular $S^2$ factor---Levels~1, 3, 4 and each Level-5 fiber---but a
-\emph{conserved} quantum number only where the full SO(3) survives
-(Level~1);\ at Level~2 the prolate separation replaces $\ell$ by a
-separation index.  The packing construction counts this angular factor.
+\textbf{[OBSERVATION]} The recurrence of the angular sector across the five levels is not
+uniform:\ $\ell$ is an exact \emph{basis}
+label at Levels~1, 3 and~4 and in both kinds of Level-5 fiber, and $m$
+at Levels~1, 2 and~4 (at Level~3 the $L = 0$ coupling sums over it, and
+the Level-5 valence fiber is computed in $\sigma$ channels only at
+$l_{\max} = 2$);\ the full $(\ell, m)$ labeling with
+$2\ell+1$ states per~$\ell$ occurs at Level~1, the only level where
+$\ell$ is a \emph{conserved} quantum number (the full SO(3) survives);\
+at Level~2 the prolate separation replaces $\ell$ by a separation index.
+The packing construction counts the Level-1 labeling.
 
 \subsection{The node structure as combinatorial invariant}
 \label{sec:combinatorial_invariant}
@@ -616,20 +630,21 @@ separation index.  The packing construction counts this angular factor.
 The preceding survey reveals a structural feature that merits explicit
 comment.  \textbf{[OBSERVATION]} The discrete quantum-number set
 $\{(\ell, m) : 0 \leq \ell, \; -\ell \leq m \leq \ell\}$---with its
-degeneracy $2\ell + 1$ and selection rules---appears inside several
-continuum geometries, as the labels of the rotational (SO(3), or axial
-SO(2)) symmetry each retains.  The five geometries catalogued in
+degeneracy $2\ell + 1$ and selection rules---appears, in full or in
+part, inside several continuum geometries, as basis or channel
+labels.  The five geometries catalogued in
 Table~\ref{tab:cross-section} differ in their separated coordinates and
 coordinate singularity structures.
 $S^3$ is compact with constant positive curvature; prolate spheroidal
 coordinates are a coordinate system on flat $\mathbb{R}^3$ with
 coordinate singularities at the foci;
 the hyperspherical manifold $S^5$ is compact but five-dimensional (for two electrons); the
-composed fiber bundle is a product of manifolds with different
-dimensionalities at each level.  Levels~1, 3 and~4, and each fiber of
-Level~5, share the full $(\ell, m)$ node structure as a basis labeling,
-with its $2\ell+1$ count and angular momentum coupling rules ($\ell$
-conserved only at Level~1);\ the two-centre Level~2 shares only the $m$
+composed geometry is a fiber bundle over the nuclear coordinate.  Level~1 carries the full $(\ell, m)$
+node structure as a basis labeling, with its $2\ell+1$ count ($\ell$
+conserved only there);\ Level~4 carries per-electron $(\ell, m)$
+channel labels with their angular momentum coupling rules, and Level~3
+and both Level-5 fibers as computed ($\sigma$ valence channels at
+$l_{\max} = 2$) $\ell$ without $m$;\ the two-centre Level~2 shares only the $m$
 label, its $\eta$-separation index reducing to $\ell$ only in the
 united-atom limit.
 
@@ -639,7 +654,7 @@ different lattice discretizations (square, triangular, hexagonal) flow
 under renormalization to the same continuum field theory, and the
 continuum description is usually read as fundamental.  Here the shared
 object runs the other way:\ one discrete label structure (fully, or
-through $m$ alone at Level~2) is carried by several continuum
+in part) is carried by several continuum
 geometries.  This does not make either side prior:\ the label set and
 the continuum operators are dual descriptions of the same
 quantum-number structure, and the observation is about what they share,
@@ -674,10 +689,12 @@ had already exhibited isospectral, non-isometric flat tori, and Gordon,
 Webb and Wolpert~\cite{gww1992} answered Kac's question negatively for
 planar domains.  \textbf{[OBSERVATION]} The present result differs in a
 specific sense:\ the geometries in Table~\ref{tab:cross-section} share
-a labeled node structure---quantum number assignments and per-shell
-state counts, with the $(\ell, m)$ selection rules shared as basis
-labels ($m$ in every row; $\ell$ in every row except the two-center
-Level~2, where the prolate separation replaces it).  The spectra themselves differ across rows; what is shared is
+labels---quantum number assignments, with the $(\ell, m)$ selection
+rules shared as basis labels ($\ell$ in every row except the two-center
+Level~2, where the prolate separation replaces it;\
+$m$ in every row except Level~3, whose $L = 0$ coupling sums over it, and
+Level~5, whose fibers carry $\ell$ without $m$ as computed in Paper~17, with
+$\sigma$ valence channels at $l_{\max} = 2$).  The spectra themselves differ across rows; what is shared is
 combinatorial structure, which is richer than a list of eigenvalues
 and different in kind from isospectrality.
 
@@ -879,7 +896,8 @@ the graph Laplacian in the archived Paper~6~\cite{paper6} (superseded).
   converts it to $E_n$;\ Paper~7), not from the graph Laplacian, whose spectrum lies in
   $[0, 8]$;\ the matched kinetic scale $K_{\mathrm{vac}}$ fixes only the
   extremal eigenvalue (its value is matched, and its coincidence with
-  the Fock-Jacobian factor $1/16$ is an Observation rather than a
+  the fourth power $\Omega(0)^{-4} = 1/16$ of the inverse Fock conformal
+  factor is an Observation rather than a
   derivation;\ Papers~1, 7).
 
 \item[$\times$] Wavefunctions $R_{n\ell}(r)$ or
@@ -993,7 +1011,7 @@ identity, not a derivation of the degeneracy.
 \section{Conclusions}
 \label{sec:conclusions}
 
-The per-shell count of the angular momentum quantum numbers $(\ell, m)$
+\textbf{[SYMBOLIC PROOF]} The per-shell count of the angular momentum quantum numbers $(\ell, m)$
 follows from uniform-density packing on isotropic shells: shell~$k$
 carries $2k - 1$ angular slots, equal in count to the spherical harmonic basis
 $Y_{\ell m}$ with $\ell = k - 1$.  This result follows from two
@@ -1009,21 +1027,20 @@ the first~$n$ shells, yielding $n^2$ orbital states.  The factor of~2
 in the per-shell count, set by the binary initialization, corresponds
 in counting to spin multiplicity.
 These are structural correspondences---genuine mathematical
-observations that match hydrogen's quantum numbers---but they depend
+observations that match hydrogen's state counts---but they depend
 on identifications beyond what the two axioms alone determine.
 
-The $(\ell, m)$ angular sector counted here recurs as the
-angular cross-section inside the natural geometries of the GeoVac
-series as a basis label---in full on $S^3$ for
-single-electron atoms~\cite{paper7} (where $\ell$ is also conserved),
-as Gaunt-coupled channel labels in the hyperspherical and
-molecule-frame hyperspherical treatments and in each fiber of the
-composed bundles for core--valence molecules~\cite{paper17};\ only
+\textbf{[OBSERVATION]} The $(\ell, m)$ label set counted here recurs inside the natural
+geometries of the GeoVac series as a basis label---in full on $S^3$ for
+single-electron atoms~\cite{paper7} (where $\ell$ is also conserved);\
+as per-electron $(\ell, m)$ channel labels in the molecule-frame
+hyperspherical treatment~\cite{paper15};\ through $\ell$ alone in the
+hyperspherical treatment of helium~\cite{paper13} ($L = 0$);\ through
+$\ell$ without $m$ in both fibers of the composed bundles as computed in Paper~17~\cite{paper17}
+($\sigma$ valence channels at $l_{\max} = 2$);\ only
 through $m$ in the two-centre prolate geometry, where the separation
-replaces $\ell$.  The computational framework of the series
-is built on this label set, on Fock's continuum projection, and on the
-natural geometries in which each problem separates---not on the graph
-Laplacian and its kinetic scale, whose spectrum is a two-dimensional
+replaces $\ell$.  The computational framework of the series does not
+rest on the graph Laplacian and its kinetic scale, whose spectrum is a two-dimensional
 grid band structure and does not carry the hydrogen ladder (\S VI).
 It has been applied to H, He, H$_2^+$, H$_2$, HeH$^+$, LiH, and
 BeH$^+$, benchmarked against exact and experimental values.
@@ -1034,11 +1051,11 @@ equilibrium bond length reaches $-0.5\%$ at $l_{\max} = 3$ (from
 $-4.5\%$ at $l_{\max} = 2$;\ Paper~12);\ the LiH
 equilibrium geometry is $+0.2\%$ in an all-electron prolate treatment
 with an analytic core (Paper~19~\cite{paper19}) and $5.3\%$ in the
-composed Level~5 treatment (Paper~17), where BeH$^+$ is markedly worse
-($R_{\rm eq}$ 3.25 vs ${\sim}\,2.48$ bohr with the ab-initio
-pseudopotential);\ and in the mol-frame hyperspherical treatment
+composed Level~5 treatment with the $l$-dependent PK variant (Paper~17;\
+$6.9\%$ with the plain channel-blind PK;\ BeH$^+$ with the ab-initio
+PK gives $R_{\rm eq}$ \gvq{p17_beh_req_bohr}{3.22} vs ${\sim}\,2.48$ bohr);\ and in the mol-frame hyperspherical treatment
 (Paper~15~\cite{paper15}) HeH$^+$ at fixed bond length recovers 93\% of
-$D_e$ adiabatically but only ${\sim}\,5\%$ in the consistent
+$D_e$ adiabatically (a non-variational over-binding figure) but only ${\sim}\,5\%$ in the consistent
 2D-variational solver.  These inherited figures are owned, and
 test-backed or not, by the cited papers.
 

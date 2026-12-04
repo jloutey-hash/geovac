@@ -14293,6 +14293,133 @@ REGISTRY = [
             "geovac/graph_qed_photon.py": "remediated 2026-12-02 (continuum gap formula)",
         },
     },
+    {
+        "id": "p0-fock-jacobian-one-sixteenth",
+        # /qa paper_0 loop run 1, L0b (2026-12-04). Owner Paper 7: the Fock Jacobian is Omega^3
+        # (dOmega_{S^3} = Omega^3 d^3p); 1/16 is the fourth power of the INVERSE conformal factor,
+        # 1/Omega^4(0). "Fock(-)Jacobian 1/16" mislabels it; the 2026-10-03 entry's whitespace-only
+        # pattern missed the hyphenated form.
+        "pattern": r"Fock[-\s]+Jacobian(?:\s+factor)?\s*\$?\s*(?:1/16|1/\\Omega\^4)|"
+                   r"Fock[-\s]+Jacobian\s+factor|inverse\s+Fock[-\s]+Jacobian|INVERSE_FOCK_JACOBIAN|"
+                   r"(?:coincidence|coincides)\s+with\s+the\s+Fock[-\s]+Jacobian|"
+                   r"1/16\$?\s+of\s+the\s+Fock\s+projection\s+Jacobian|Fock\s+projection\s+Jacobian|"
+                   r"inverse\s+Jacobian\s+1/",
+        "exempt_if_nearby": withdrawal_marker("p0-fock-jacobian-one-sixteenth"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-04 (/qa paper_0 run 1 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "tests/test_*.py",
+            "geovac/*.py",
+            "docs/claims_register.md",
+        ],
+        "cited_by": {
+            "papers/group3_foundations/Paper_0_Geometric_Packing.tex": "remediated 2026-12-04 (Scope list: Omega(0)^-4 wording)",
+            "papers/group3_foundations/paper_18_exchange_constants.tex": "remediated 2026-12-04 (three loci)",
+            "papers/group3_foundations/paper_24_bargmann_segal.tex": "remediated 2026-12-04",
+            "papers/group3_foundations/paper_31_universal_coulomb_partition.tex": "remediated 2026-12-04 (L1 round-1 consequence reader)",
+            "docs/claims_register.md": "remediated 2026-12-04 (row 2, L5 family search)",
+            "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-12-04 (conformal/calibration item)",
+        },
+    },
+    {
+        "id": "p0-packing-labels-surface",
+        # /qa paper_0 loop run 1, L5 family search (2026-12-04), SURFACE-LARGE converted. Owner Paper 0: the
+        # packing COUNTS (2k-1 per shell = 2l+1); attaching (l, m) is a labelling choice; n (grouping) and the
+        # factor 2 are Observations; edges connect ladder-operator-related labels (not physical transitions);
+        # d_max is the degree of the chosen edge set, not an axiom output; kappa is matched (Paper 34: "matched,
+        # rational"), not an input of the Fock projection.
+        "pattern": r"labels\s+that\s+come\s+out\s+of\s+the\s+packing|"
+                   r"packing\s+produces\s+a\s+scale-free\s+structural\s+skeleton|"
+                   r"fixes\s+the\s+principal\s+and\s+spin\s+quantum\s+numbers|"
+                   r"periodic\s+table\s+fell\s+out\s+of|"
+                   r"node\s+counts\s+reproduced\s+the\s+periodic\s+table|"
+                   r"edges\s+encoding\s+spectral\s+selection\s+rules|"
+                   r"gives\s+exactly\s+that\s+list\s+of\s+labels|"
+                   r"nodes\s+are\s+quantum\s+numbers|"
+                   r"packing\s+axiom\s+outputs|emits\s+the\s+label\s+set|"
+                   r"outputs\s+the\s+labels\s+\$\(n|"
+                   r"(?:packing\s+)?produces\s+labels\s+and\s+(?:\n\s*)?graph\s+topology|"
+                   r"Geometric\s+Packing\s+and\s+the\s+Universal\s+Constant|"
+                   r"Packing\s+axiom;\s+Paper\s+0\s+\+\s+Paper\s+7|"
+                   r"packing\s+exponent\s+\$s\s*=\s*d_\{\\max\}\s*=\s*4\$\s+of\s+Paper|"
+                   r"from\s+Paper~0's\s+packing\s+axiom|"
+                   r"maximum\s+degree\s+\$d_\{\\max\}\$\s+(?:of\s+the\s+)?(?:\n\s*)?(?:packing|of\s+the\s+packing)|"
+                   r"builds\s+a\s+finite\s+directed\s+graph|"
+                   r"lattice\s+is\s+constructed\s+by\s+a\s+packing|lattice\s+is\s+built\s+by\s+the\s+packing|"
+                   r"packed\s+lattice\s+of\s+quantum-number\s+labels|The\s+packed\s+lattice\s+acquires|"
+                   r"constant\s+\$\\kappa=-1/16\$\s+and\s+the\s+volume\s+\$\\pi\$\s+enter\s+at\s+the\s+Fock",
+        "exempt_if_nearby": withdrawal_marker("p0-packing-labels-surface"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-04 (/qa paper_0 run 1 L5).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "docs/claims_register.md",
+            "docs/forced_free_seam.md",
+            "docs/geovac_story.md",
+            "docs/atlas.md",
+            "docs/geovac_positioning.md",
+            "papers/INDEX.md",
+            "README.md",
+            "docs/outreach/avery_hyperspherical_map.tex",
+        ],
+        "cited_by": {
+            "papers/synthesis/group3_foundations_synthesis.tex": "remediated 2026-12-04 (scale-freedom passage; intro graph sentence)",
+            "papers/synthesis/geovac_field_guide.tex": "remediated 2026-12-04 (packing section, origin story, abstract, Paper 0 bibitem)",
+            "papers/synthesis/group5_qed_gauge_synthesis.tex": "remediated 2026-12-04 (d_max of the label graph)",
+            "papers/synthesis/group6_precision_observations_synthesis.tex": "remediated 2026-12-04 (kappa matched, rational; Paper 34 wording)",
+            "papers/group1_operator_algebras/paper_32_spectral_triple.tex": "remediated 2026-12-04 (Direction 2, thm:n_gen proof, KO-dim theorem, Fact 1)",
+            "papers/group3_foundations/paper_57_forced_free_seam.tex": "remediated 2026-12-04 (KO-dim restatement)",
+            "papers/group3_foundations/paper_31_universal_coulomb_partition.tex": "remediated 2026-12-04 (intro 'packed lattice')",
+            "papers/group3_foundations/paper_18_exchange_constants.tex": "remediated 2026-12-04 (Thm 3(F), s = d_max reading)",
+            "papers/group5_qed_gauge/paper_2_alpha.tex": "remediated 2026-12-04 (d_max of the label graph)",
+            "docs/forced_free_seam.md": "remediated 2026-12-04 (row A1 route)",
+            "docs/geovac_story.md": "remediated 2026-12-04",
+            "papers/INDEX.md": "remediated 2026-12-04 (row 0)",
+        },
+    },
+    {
+        "id": "p0-level3-full-lm-label",
+        # /qa paper_0 loop run 1, L0b (2026-12-04), OWNER-LARGE. Owner Paper 13: the helium hyperspherical
+        # basis is the L = 0 coupled expansion, channels labelled by l alone (l1 = l2 = l), m summed; the
+        # composed (Paper 17) core fiber is that Level-3 solve. Only Level 1 carries the full (l, m) labeling
+        # with 2l+1 states per l; Level 4 per-electron (l1, m1, l2, m2) with m1 + m2 = 0 (Paper 15). Paper 13's
+        # fiber bundle is a form only ("uses no fiber bundle machinery").
+        "pattern": r"per\s+electron\s+in\s+fiber|"
+                   r"per-electron\s+partial\s+waves\s+of\s+the\s+hyperspherical\s+treatment\s+of\s+helium|"
+                   r"Levels[~\s]*1,\s*3,?\s*(?:and[~\s]*)?4,?\s*and\s+(?:in\s+)?each\s+(?:Level-5\s+)?fiber|"
+                   r"Levels[~\s]*1,\s*3,?\s*(?:and[~\s]*)?4\s+and\s+each\s+Level-5\s+fiber|"
+                   r"Levels[~\s]*1,\s*3\s+and[~\s]*4,\s+and\s+each\s+fiber|"
+                   r"appears\s+independently\s+in\s+each\s+fiber|"
+                   r"\$m\$\s+in\s+every\s+row(?!\s+except)|"
+                   r"implements\s+this\s+as\s+a\s+fiber\s+bundle|"
+                   r"fully\s+at\s+the\s+one-centre,\s+molecule-frame\s+hyperspherical\s+and\s+composed\s+levels|"
+                   r"follows\s+from\s+the\s+rotational\s+symmetry\s+each\s+geometry\s+retains|"
+                   r"fixed\s+by\s+the\s+rotational\s+symmetry\s+the\s+geometry\s+retains|"
+                   r"labels\s+of\s+the\s+rotational\s+\(SO\(3\),\s+or\s+axial\s+SO\(2\)\)\s+symmetry|"
+                   r"Gaunt-coupled\s+channel\s+labels\s+in\s+the\s+hyperspherical\s+and|"
+                   r"valence\s+fibers\s+of\s+the\s+composed\s+bundles|Level-5\s+valence\s+fibers|"
+                   r"Level-4\s+valence\s+(?:labels|pairs)",
+        "exempt_if_nearby": withdrawal_marker("p0-level3-full-lm-label"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-04 (/qa paper_0 run 1 L0b).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "docs/outreach/avery_hyperspherical_map.tex",
+            "README.md",
+            "papers/INDEX.md",
+        ],
+        "cited_by": {
+            "papers/group3_foundations/Paper_0_Geometric_Packing.tex": "remediated 2026-12-04 (abstract, intro, Sec. V, Table II, isospectral para)",
+            "papers/synthesis/group3_foundations_synthesis.tex": "reviewed 2026-12-04 (no Level-3 (l,m) restatement; pattern silent)",
+        },
+    },
 ]
 
 

@@ -187,10 +187,14 @@ SCOPES: Dict[str, Dict[str, Sequence]] = {
     # Paper 7 alone (2026-12-02): a trunk root certified ahead of the full trunk run.
     "paper_7": {"papers": [7],
                 "extra": ["synthesis/group3_foundations_synthesis.tex"]},
+    # Paper 0 alone (2026-12-04): trunk root, after paper_7.
+    "paper_0": {"papers": [0],
+                "extra": ["synthesis/group3_foundations_synthesis.tex"]},
 }
 
 # Convenience aliases matching how the PI types the target.
 ALIASES = {
+    "paper 0": "paper_0", "paper0": "paper_0", "p0": "paper_0",
     "paper 7": "paper_7", "paper7": "paper_7", "p7": "paper_7",
     "paper 58": "paper_58", "paper58": "paper_58", "p58": "paper_58",
     "paper 59": "paper_59", "paper59": "paper_59", "p59": "paper_59",

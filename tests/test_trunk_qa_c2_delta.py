@@ -32,12 +32,12 @@ def c2_formula(n: int, l: int) -> sp.Rational:
     return Rational(1, 4) * casimir_factor(n, l)
 
 
-INVERSE_FOCK_JACOBIAN = Rational(1, 16)      # 1/Omega^4(0), Omega(0) = 2
+INVERSE_CONFORMAL_FACTOR_4 = Rational(1, 16)      # 1/Omega^4(0), Omega(0) = 2
 
 
 def delta_composite(n: int, l: int) -> sp.Rational:
     """The composite that equals Delta at (4,3): casimir_factor / Omega^4(0)."""
-    return casimir_factor(n, l) * INVERSE_FOCK_JACOBIAN
+    return casimir_factor(n, l) * INVERSE_CONFORMAL_FACTOR_4
 
 
 def test_composite_4_3_is_one_fortieth_and_coupling_is_one_tenth():
@@ -64,7 +64,7 @@ def test_g3_dirac_is_genuinely_independent():
     g3 = dirac_degeneracy(3, sector="dirac", convention="ch")
     assert g3 == 2 * (3 + 1) * (3 + 2) == 40
     # And the composite route does not reference degeneracy: it is built from
-    # the Casimir ratio and the Fock Jacobian. Different objects, same 1/40.
+    # the Casimir ratio and 1/Omega^4(0). Different objects, same 1/40.
     assert delta_composite(4, 3) == Rational(1, g3)
 
 
