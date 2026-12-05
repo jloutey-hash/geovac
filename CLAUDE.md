@@ -3,7 +3,7 @@
 ## 1. Project Identity
 
 **Name:** GeoVac (The Geometric Vacuum)
-**Version:** v6.27.22 (December 4, 2026)
+**Version:** v6.27.23 (December 4, 2026)
 **Mission:** Spectral graph theory approach to computational quantum chemistry. The GeoVac lattice is the finite label set (n,l,m) of the S³ hyperspherical harmonics, on which the S³ Laplace–Beltrami operator acts exactly as the diagonal SO(4) Casimir n²−1 at every cutoff; Fock's 1935 conformal projection makes that operator equivalent to the Schrödinger equation. (The lattice's edge Laplacian D−A preserves l, splits into n_max disconnected blocks, and does NOT converge to Δ_{S³} — a documented wall, 2026-09-25, `tests/test_graph_s3_nonconvergence.py`.) This structure is exploited computationally to replace expensive continuous integration with O(N) sparse matrix eigenvalue problems.
 
 **Mission statement (adopted 2026-08-29, PI direction):** GeoVac charts the forced/free boundary of quantum physics. For every structure -- quantum number, selection rule, degeneracy, sparsity pattern, convergence rate, physical constant -- the program renders one of three verdicts: **FORCED** (derived from the packing construction, exactly, with a frozen falsifier), **FREE** (an exchange constant, with its projection chain named and its minimal transcendental content classified), or **WALL** (a proven obstruction with the mechanism pinned). The deliverable is the atlas of that boundary. Under this statement the corpus is one program: the chemistry/QC arc surveys how far the forced side reaches computationally; the 40+ documented negatives are the boundary itself, measured; the precision program (SS1.8) is the atlas's experimental interface; the periods/transcendence work (Papers 18/34/54-59) is the coordinate system for the free side; and the QA apparatus is what makes the atlas trustworthy. *Scope note:* this is the internal research mission (the register of SS1.7); papers remain under the SS1.5 rhetoric rule -- "forced" is atlas vocabulary, not ontology language for publication.
@@ -112,6 +112,7 @@ it is a PI call.
 
 > **Older entries (258 bullets, rounds 2–9; round 9 = everything from v5.20.12 back) are in `docs/development_frontier_archive.md`.** §2 is the index; CHANGELOG.md is the chronicle.
 
+- **Sec. 13.4 gate 3 aligned with the Sec. 4 directive (2026-12-04, v6.27.23, PI-approved):** reject exact-symmetry violations; channel-set changes cite the owner and go to the PI. CHANGELOG v6.27.23.
 - **Sec. 4 prime directive rewritten (2026-12-04, v6.27.22, PI-approved):** exact symmetries inviolable; channel set a stated convergence parameter; graph-Laplacian clause dropped. CHANGELOG v6.27.22.
 - **Paper 0 follow-ups (2026-12-04, v6.27.21, PI-approved):** CLAUDE.md Sec. 4 packing scope narrowed to the 2l+1 count; Paper 34 / group6 Layer-1 "labels" not "spectral data" + C16. CHANGELOG v6.27.21.
 - **/qa paper_0 loop run 1 = claim-search DELTA #2 DEFECTS (surface only), RESEARCH-GRADE earned (2026-12-04, v6.27.20, PI-invoked):** recurrence restated level by level; 11 count-vs-label restatements fixed + 3 C16. CHANGELOG v6.27.20.
@@ -897,7 +898,7 @@ Before the PM agent accepts a sub-agent result, it checks:
 
 1. **Test gate:** Do all relevant tests pass? (Non-negotiable.)
 2. **Dead-end gate:** Does the approach match any entry in the failed approaches table? If so, reject unless the sub-agent explicitly explains what is different this time.
-3. **Prime directive gate:** Does the result modify any discrete structure — quantum number labeling, selection rules, channel structure, Gaunt integral coupling? If so, do NOT accept. Escalate to plan mode for human review.
+3. **Prime directive gate (§4; revised 2026-12-04, PI-approved):** Does the result violate or approximate a selection rule or degeneracy that is an exact symmetry of the Hamiltonian at that level (as the owning paper states it)? If so, do NOT accept. Does it change the label set, the allowed couplings, or which channels are kept? Then it must cite the owning paper and state any truncation, and it goes to the PI before acceptance; adding channels is not by itself a violation.
 4. **Consistency gate:** Does the result contradict any established result in the papers? If uncertain, flag in the session summary rather than accepting.
 5. **Equation gate:** Does every equation in affected papers have a corresponding test in `tests/`? If a new equation was added to a paper in this session, was a verification test also added? If not, the session summary must flag this as an open item.
 

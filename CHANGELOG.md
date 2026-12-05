@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.23] - 2026-12-04
+
+CLAUDE.md Sec. 13.4 gate 3 aligned with the rewritten Sec. 4 prime directive (PI-approved, 2026-12-04).
+
+- **Old text:** "Does the result modify any discrete structure -- quantum number labeling, selection rules, channel structure, Gaunt integral coupling? If so, do NOT accept. Escalate to plan mode for human review." Read literally it rejected a channel addition such as Paper 12's restored m != 0 channels.
+- **New text:** reject a result that violates or approximates a selection rule or degeneracy that is an exact symmetry at that level (as the owning paper states it); a change to the label set, the allowed couplings, or the kept channels cites the owning paper, states any truncation, and goes to the PI before acceptance; adding channels is not by itself a violation.
+
 ## [v6.27.22] - 2026-12-04
 
 CLAUDE.md Sec. 4 prime directive rewritten (PI-approved, 2026-12-04).
