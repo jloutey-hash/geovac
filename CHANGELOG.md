@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.22] - 2026-12-04
+
+CLAUDE.md Sec. 4 prime directive rewritten (PI-approved, 2026-12-04).
+
+- **Old text:** the labeling, 2l+1, Gaunt selection rules and "the channel structure" were frozen as packing-derived invariants that "must never be modified, approximated, or bypassed at any level"; at Level 1 "the graph Laplacian is the exact object and must not be modified"; practical test: any change to "which quantum numbers label the states" violates it.
+- **Why it changed:** (1) the Level-1 clause contradicted the 2026-09-25 wall (the edge Laplacian does not converge to the S3 operator; the exact objects are the label set and the diagonal SO(4) Casimir; the default atomic solver uses the physical diagonal); (2) read literally it forbade Paper 12's restoration of the m != 0 channels, which removed a truncation, not a symmetry, and reached chemical accuracy on H2; (3) the labels differ level by level (Paper 0 Sec. V, v6.27.20), so no single frozen channel set ever matched the corpus; (4) the discrete-structure error the project actually had (the pair-diagonal sign bug) was caught by tests, not by the directive.
+- **New text:** selection rules and degeneracies that are exact symmetries of the Hamiltonian at a level are inviolable in production code, as the level's owning paper states them; the kept channel set is a convergence parameter (adding is legitimate, removing is a stated truncation); any change to the label set or allowed couplings cites the owner and goes to the PI; radial accuracy improvements are always legitimate. The algebraic-first paragraphs are now labelled a research direction, not a rule. Practical test updated to match.
+- **Not changed (PI-only, raised):** Sec. 13.4 gate 3 ("modifies ... channel structure ... do NOT accept") still uses the old wording.
+
 ## [v6.27.21] - 2026-12-04
 
 PI-approved follow-ups to /qa paper_0 loop run 1 (the two items v6.27.20 raised).
