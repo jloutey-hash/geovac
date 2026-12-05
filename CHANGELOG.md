@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 > **Note:** the CHANGELOG is currently behind the `CLAUDE.md` version cursor (intermediate version entries for the RH sprint series v2.20–v2.25, Lorentzian arc v2.50–v2.58, and the modular propinquity / α-arc / F1–F6 sprints v2.59 are in `git log` commit messages but have not been fully back-filled). A consolidation sprint is flagged for future work. With v3.0.0 the convention shifts: CHANGELOG.md is the canonical home for sprint chronicle per the new CLAUDE.md §13.11 content-discipline policy.
 
+## [v6.27.21] - 2026-12-04
+
+PI-approved follow-ups to /qa paper_0 loop run 1 (the two items v6.27.20 raised).
+
+- **CLAUDE.md Sec. 4 (PI-approved edit):** the prime directive said the (n, l, m) labeling, 2l+1, the Gaunt selection rules and the channel structure are "derived from the packing construction (Paper 0)". Now: they are combinatorial invariants of the label set; the packing counts the 2l+1 states per shell; the labels and selection rules are those of the S3 harmonics and Wigner 3j algebra (Paper 7); which labels survive at each level is set by that level's owner paper (Paper 0 Sec. V). The directive itself is unchanged.
+- **Paper 34 Def. layer1 and the group6 synthesis:** "its spectral data are integers" -> "the labels it carries are integers" (the Casimir and Dirac values are continuum spectra encoded as labels); the bare graph Laplacian's spectrum is algebraic, not integer (Paper 0). Wording only; no claim moves.
+- **C16:** `layer1-spectral-data-integers` (fires on HEAD v6.27.20 at both loci, silent now, case-insensitive).
+
 ## [v6.27.20] - 2026-12-04
 
 /qa paper_0 loop run 1 (PI-invoked; criteria drafted by the PM, frozen by the PI as written) = claim-search DELTA #2 DEFECTS (surface only), **RESEARCH-GRADE earned**. Unseeded; standing calibration record (trunk FULL #2 / DELTA #1-#2, 2026-09-02). FULL certifying run not fired; not PASS.

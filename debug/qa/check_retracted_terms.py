@@ -14325,6 +14325,31 @@ REGISTRY = [
         },
     },
     {
+        "id": "layer1-spectral-data-integers",
+        # 2026-12-04 (PI-approved follow-up to /qa paper_0 run 1). Owner Paper 34 Def. layer1: the Layer-1
+        # LABELS are integers / half-integers (continuum Casimir / Dirac spectra encoded as labels); the bare
+        # graph Laplacian's own spectrum is algebraic (Paper 0 Sec. VI), so "its spectral data are integers"
+        # with the hedge in a parenthetical overstated it.
+        "pattern": r"spectral\s+data\s+(?:are|is)\s+integers?",
+        "exempt_if_nearby": withdrawal_marker("layer1-spectral-data-integers"),
+        "severity": "fail",
+        "scope": "trunk group1 group2 group3 group4 group5 group6 synthesis",
+        "note": "Registered 2026-12-04 (PI-approved, Paper 34 / group6 Layer-1 wording).",
+        "files": [
+            "papers/group*/*.tex",
+            "papers/synthesis/*.tex",
+            "docs/claims_register.md",
+            "docs/forced_free_seam.md",
+            "docs/geovac_story.md",
+            "papers/INDEX.md",
+            "README.md",
+        ],
+        "cited_by": {
+            "papers/group6_precision_observations/paper_34_projection_taxonomy.tex": "remediated 2026-12-04 (Def. layer1)",
+            "papers/synthesis/group6_precision_observations_synthesis.tex": "remediated 2026-12-04 (Layer 1 paragraph)",
+        },
+    },
+    {
         "id": "p0-packing-labels-surface",
         # /qa paper_0 loop run 1, L5 family search (2026-12-04), SURFACE-LARGE converted. Owner Paper 0: the
         # packing COUNTS (2k-1 per shell = 2l+1); attaching (l, m) is a labelling choice; n (grouping) and the
